@@ -119,21 +119,26 @@
             <div class="cp-stat" :class="{ 'cp-warn': completeness.totals.unverifiedParams > 0 }"><b>{{ completeness.totals.unverifiedParams }}</b><em>待核验</em></div>
           </div>
           <p v-if="completeness.guangdong.cities && completeness.guangdong.incomplete === 0" class="cp-note">
-            <b>广东做透：</b>21 市 {{ completeness.guangdong.totalParams }} 项政策参数已全部核完（0 项待核验）；市级人社 / 医保 / 公积金 / 就业四类入口可在「政策原文 → 办事入口」按城市查看。
+            <b>广东做透：</b>21 市 {{ completeness.guangdong.totalParams }} 项政策参数已全部核完（0 项待核验）。
           </p>
           <p v-else-if="completeness.guangdong.cities" class="cp-note cp-warn-text">
             广东还有 {{ completeness.guangdong.incomplete }} 市存在待核验参数，下拉明细可见具体缺项。
           </p>
+          <p class="cp-note cp-channel-note">
+            <b>本地官方入口：</b>已覆盖 {{ channelCoveredCount }} / {{ completeness.totals.cities }} 城（人社 / 医保 / 公积金 / 就业四类；广东 21 市 + 31 个省会 / 重点城市）。点下方城市名可直接切换城市查看本城入口。
+          </p>
           <details class="df-details">
             <summary>查看 {{ completeness.totals.cities }} 城完整度明细</summary>
             <div class="cp-grid">
-              <span
+              <button
                 v-for="row in completeness.rows"
                 :key="row.city"
+                type="button"
                 class="cp-chip"
-                :class="row.complete ? 'cp-ok' : 'cp-gap'"
-                :title="row.complete ? `${row.name}：${row.total} 项政策参数已核（官方 ${row.official} / 推算 ${row.derived}）` : `${row.name} 待核：${row.gapLabels.join('、')}`"
-              >{{ row.name }} · {{ row.complete ? '已核完' : `待 ${row.unverified} 项` }}</span>
+                :class="[row.complete ? 'cp-ok' : 'cp-gap', { 'cp-current': row.city === store.work.city }]"
+                :title="row.complete ? `${row.name}：${row.total} 项政策参数已核（官方 ${row.official} / 推算 ${row.derived}）；点击切换到${row.name}` : `${row.name} 待核：${row.gapLabels.join('、')}；点击切换到${row.name}`"
+                @click="switchCity(row.city)"
+              >{{ row.name }} · {{ row.complete ? '已核完' : `待 ${row.unverified} 项` }}<template v-if="row.city === store.work.city">（当前）</template></button>
             </div>
           </details>
         </n-card>
@@ -435,7 +440,7 @@ import KbResultCard from '../components/KbResultCard.vue'
 import { REALITY_FACTS, REALITY_CATEGORY_ORDER, REALITY_CATEGORY_LABELS } from '../utils/reality'
 import { splitManualGuides } from '../data/rights/manual'
 import { POLICIES, RELIEF_GUIDE, PROVINCE_POLICY_CHECKLIST, type PolicyStatus } from '../data/policies'
-import { resolveServiceChannel } from '../data/cityChannels'
+import { resolveServiceChannel, cityChannelOf } from '../data/cityChannels'
 import { summarizeCityFreshness, summarizeSourceFreshness } from '../utils/sourceFreshness'
 import { summarizeCompleteness, POLICY_PARAM_KEYS } from '../utils/completeness'
 import {
@@ -597,6 +602,7 @@ const gdCompletePct = computed(() => completeness.value.guangdong.cities
   ? Math.round((completeness.value.guangdong.complete / completeness.value.guangdong.cities) * 100) : 0)
 const allCompletePct = computed(() => completeness.value.totals.cities
   ? Math.round((completeness.value.totals.complete / completeness.value.totals.cities) * 100) : 0)
+const channelCoveredCount = computed(() => CITY_REGISTRY.filter(c => cityChannelOf(c.value)).length)
 
 /* ---------- 知识库 ---------- */
 const STATIC_KB = buildStaticKbEntries()
@@ -759,7 +765,10 @@ const freshnessLabel = computed(() => {
 .cp-note b { color: #1f8a5b; }
 .cp-warn-text { color: var(--color-text-warning); }
 .cp-grid { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0 2px; }
-.cp-chip { font-size: 11.5px; line-height: 1.5; padding: 3px 9px; border-radius: 999px; border: 1px solid transparent; }
+.cp-chip { font: inherit; font-size: 11.5px; line-height: 1.5; padding: 3px 9px; border-radius: 999px; border: 1px solid transparent; cursor: pointer; transition: transform .12s ease, box-shadow .12s ease; }
+.cp-chip:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+.cp-chip.cp-current { outline: 2px solid var(--color-primary-400, #5fb8ae); outline-offset: 1px; }
+.cp-channel-note { margin-top: 4px; }
 .cp-ok { color: #1f8a5b; background: rgba(31,138,91,.09); border-color: rgba(31,138,91,.18); }
 .cp-gap { color: var(--color-text-tertiary); background: rgba(0,0,0,.03); border-color: var(--color-border-primary); }
 @media (max-width: 640px) {

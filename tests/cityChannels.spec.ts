@@ -10,17 +10,15 @@ import {
   resolveServiceChannel,
 } from '../src/data/cityChannels'
 
-const BASE_CITIES = ['beijing', 'shanghai', 'guangzhou', 'shenzhen', 'chengdu', 'chongqing', 'wuhan', 'xian', 'zhengzhou', 'hangzhou']
-const GD_CITIES = CITY_REGISTRY.filter(c => c.province === '广东').map(c => c.value)
-const TARGET_CITIES = [...new Set([...BASE_CITIES, ...GD_CITIES])]
+const TARGET_CITIES = CITY_REGISTRY.map(c => c.value)
 
-const OFFICIAL_HOST = /(\.gov\.cn|^shzfgjj\.cn|^www\.shzfgjj\.cn|^cqgjj\.cn|^www\.cqgjj\.cn|^zqgjj\.net|^yjgjj\.cn|^www\.yjgjj\.cn|^jygjj\.cn|^www\.jygjj\.cn)$/
+const OFFICIAL_HOST = /(\.gov\.cn|^shzfgjj\.cn|^www\.shzfgjj\.cn|^cqgjj\.cn|^www\.cqgjj\.cn|^zqgjj\.net|^yjgjj\.cn|^www\.yjgjj\.cn|^jygjj\.cn|^www\.jygjj\.cn|^zfgjj\.cn|^www\.zfgjj\.cn|^wx\.sjzgjj\.cn|^www\.hhhtgjj\.org\.cn|^www\.hrbgjj\.org\.cn|^www\.xnzfgjj\.com)$/
 
-describe('29 城本地官方入口（广东 21 市 + 8 个原深核城市）', () => {
-  it('恰好覆盖 29 个深核城市', () => {
+describe('52 城本地官方入口（收录城市全覆盖）', () => {
+  it('恰好覆盖注册表全部 52 个城市', () => {
     expect(CITY_CHANNELS.map((c) => c.city).sort()).toEqual([...TARGET_CITIES].sort())
-    expect(TARGET_CITIES).toHaveLength(29)
-    expect(new Set(CITY_CHANNELS.map((c) => c.city)).size).toBe(29)
+    expect(TARGET_CITIES).toHaveLength(52)
+    expect(new Set(CITY_CHANNELS.map((c) => c.city)).size).toBe(52)
   })
 
   it('每城四类入口齐全，名称、地址、核验日期都不空', () => {

@@ -10,7 +10,7 @@ See [docs/VERSIONING.md](docs/VERSIONING.md) for the release rule.
 
 ## Where we are now
 
-**0.1.9** is the current baseline. The product direction is settled — a rights-navigation and
+**0.1.10** is the current baseline. The product direction is settled — a rights-navigation and
 public-service guide for workers — and the six-section navigation, standalone guide page,
 new-grad first-year mode, plain-language guide search, guide sharing, whole-checklist sharing,
 the checklist export/share edge fixes, a local phone-calendar reminder, four front-end
@@ -76,6 +76,10 @@ dedupe fixes, the `/policy` manual-body dedupe, the 34-city loading/coverage cle
   card to sit beside the ring (labels off, legend + tooltip), and adds a P10–P90 income range ruler
   to the volatility card; visual baselines are re-recorded and the e2e helper waits for the
   first-paint shell to detach
+- 0.1.10 (2026-12-26) completes local official channels for all 52 recorded cities: adds the
+  remaining 23 provincial-capital / major-city social, medical, housing-fund and employment
+  entries (cross-jurisdiction bodies labelled as such), makes the completeness ledger show
+  52/52 channel coverage, and lets every city chip switch the active city.
 - 0.1.9 (2026-12-25) lands the patrol loop: it watches only 204 policy-source URLs
   (196 rule sources + 8 policy-library URLs), excluding service homepages whose banners caused
   six false "changes" on GitHub runners; the daily workflow publishes baseline + status to an

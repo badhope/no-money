@@ -1,5 +1,5 @@
 /**
- * 29 城深核：社保、医保、公积金、就业服务的本地官方入口（广东 21 市全覆盖 + 北京/上海/成都/重庆/武汉/西安/郑州/杭州）。
+ * 52 城深核：社保、医保、公积金、就业服务的本地官方入口（收录的全部 52 城均已补齐；31 个省会/重点城市于 2026-12-26 补齐）。
  *
  * 为什么单独一层：省级入口只能告诉用户「去省里办」，但多数人实际要落在
  * 市级人社/医保/公积金中心。这里只放**官网首页或栏目页**，不放具体办件深链：
@@ -7,7 +7,7 @@
  *
  * 内容纪律：
  * - 不写城市级金额、缴费基数、报销比例；这些必须看当地最新文件。
- * - 只收录实际核到官方域名的 29 城（广东 21 市于 2026-12-25 补齐）；其余城市回退省级入口。
+ * - 只收录实际核到官方域名的 52 城（广东 21 市 2026-12-25 补齐，其余 23 城 2026-12-26 补齐）；未收录城市回退省级入口。
  * - 同一城市人社与就业服务可能是同一官网，但必须明确告诉用户站内去哪里找。
  * - 成都等站点对机房 IP 可能返回 412，手机浏览器可正常访问；不因此改成非官方链接。
  */
@@ -69,9 +69,7 @@ export interface CityChannel {
 }
 
 /**
- * 29 城：广东 21 市全覆盖（广州 / 深圳 / 东莞 / 珠海 / 汕头 / 佛山 / 韶关 / 河源 / 梅州 /
- * 惠州 / 汕尾 / 江门 / 阳江 / 湛江 / 茂名 / 肇庆 / 清远 / 中山 / 潮州 / 揭阳 / 云浮）
- * + 北京 / 上海 / 成都 / 重庆 / 武汉 / 西安 / 郑州 / 杭州。不是全国所有城市都已深核。
+ * 52 城：收录的全部城市均为市级深核（广东 21 市 + 31 个省会/重点城市）。
  */
 export const CITY_CHANNELS: CityChannel[] = [
   {
@@ -451,6 +449,305 @@ export const CITY_CHANNELS: CityChannel[] = [
     hotlines: '0766-12333 / 12345 / 12329',
     lastVerified: '2026-12-25',
   },
+  {
+    city: 'tianjin',
+    label: '天津',
+    province: '天津',
+    services: {
+      social: { name: '天津市人力资源和社会保障局', url: 'https://hrss.tj.gov.cn/', note: '站内「社会保险 / 个人服务」' },
+      medical: { name: '天津市医疗保障局', url: 'https://ylbz.tj.gov.cn/', note: '站内「网上办事大厅 / 医保服务」' },
+      housing: { name: '天津市住房公积金管理中心', url: 'http://www.zfgjj.cn/', note: '网上服务大厅 / 公积金查询' },
+      employment: { name: '天津市人社局就业服务', url: 'https://hrss.tj.gov.cn/', note: '站内「就业创业 / 公共就业」' },
+    },
+    hotlines: '022-12333 / 12393 / 12329',
+    lastVerified: '2026-12-26',
+  },
+  {
+    city: 'nanjing',
+    label: '南京',
+    province: '江苏',
+    services: {
+      social: { name: '南京市人力资源和社会保障局', url: 'https://rsj.nanjing.gov.cn/', note: '站内「政务服务 / 社保」' },
+      medical: { name: '南京市医疗保障局', url: 'https://ybj.nanjing.gov.cn/', note: '站内「网上办事 / 医保服务」' },
+      housing: { name: '南京住房公积金管理中心', url: 'http://gjj.nanjing.gov.cn/', note: '网上办事大厅 / 公积金查询' },
+      employment: { name: '南京市人社局就业服务', url: 'https://rsj.nanjing.gov.cn/', note: '站内「就业创业 / 公共就业」' },
+    },
+    hotlines: '025-12333 / 12345 / 12329',
+    lastVerified: '2026-12-26',
+  },
+  {
+    city: 'suzhou',
+    label: '苏州',
+    province: '江苏',
+    services: {
+      social: { name: '苏州市人力资源和社会保障局', url: 'http://hrss.suzhou.gov.cn/', note: '站内「社保服务 / 个人办事」' },
+      medical: { name: '苏州市医疗保障局', url: 'http://ybj.suzhou.gov.cn/', note: '站内「政务服务 / 医保服务」' },
+      housing: { name: '苏州市住房公积金管理中心', url: 'http://gjj.suzhou.gov.cn/', note: '网上办事 / 公积金查询' },
+      employment: { name: '苏州市人社局就业服务', url: 'http://hrss.suzhou.gov.cn/', note: '站内「就业创业 / 公共就业」' },
+    },
+    hotlines: '0512-12333 / 12345 / 12329',
+    lastVerified: '2026-12-26',
+  },
+  {
+    city: 'changsha',
+    label: '长沙',
+    province: '湖南',
+    services: {
+      social: { name: '长沙市人力资源和社会保障局', url: 'http://rsj.changsha.gov.cn/', note: '站内「个人网厅 / 社保服务」' },
+      medical: { name: '长沙市医疗保障局', url: 'http://ybj.changsha.gov.cn/', note: '站内「医保业务 / 办事指南」' },
+      housing: { name: '长沙住房公积金管理中心', url: 'http://gjjzx.changsha.gov.cn/', note: '网上业务大厅 / 公积金查询' },
+      employment: { name: '长沙市人社局就业服务', url: 'http://rsj.changsha.gov.cn/', note: '站内「就业创业 / 公共就业」' },
+    },
+    hotlines: '0731-12333 / 12345 / 12329',
+    lastVerified: '2026-12-26',
+  },
+  {
+    city: 'shijiazhuang',
+    label: '石家庄',
+    province: '河北',
+    services: {
+      social: { name: '石家庄市人力资源和社会保障局', url: 'https://rsj.sjz.gov.cn/', note: '站内「一网通办 / 社保」' },
+      medical: { name: '石家庄市医疗保障局', url: 'https://ylbzj.sjz.gov.cn/', note: '站内「网上服务 / 医保办事」' },
+      housing: { name: '石家庄住房公积金管理中心', url: 'https://wx.sjzgjj.cn/', note: '网上业务大厅 / 公积金查询' },
+      employment: { name: '石家庄市人社局就业服务', url: 'https://rsj.sjz.gov.cn/', note: '站内「求职招聘 / 就业服务」' },
+    },
+    hotlines: '0311-12333 / 12345 / 12329',
+    lastVerified: '2026-12-26',
+  },
+  {
+    city: 'taiyuan',
+    label: '太原',
+    province: '山西',
+    services: {
+      social: { name: '太原市人力资源和社会保障局', url: 'https://rsj.taiyuan.gov.cn/', note: '站内「公共服务 / 社会保障」' },
+      medical: { name: '太原市医疗保障局', url: 'https://ybzx.taiyuan.gov.cn/', note: '站内「办事指南 / 医保业务」' },
+      housing: { name: '太原市住房公积金管理中心', url: 'https://zfgjj.taiyuan.gov.cn/', note: '业务指南 / 公积金查询' },
+      employment: { name: '太原市人社局就业服务', url: 'https://rsj.taiyuan.gov.cn/', note: '站内「就业创业」' },
+    },
+    hotlines: '0351-12333 / 12345 / 12329',
+    lastVerified: '2026-12-26',
+  },
+  {
+    city: 'huhehaote',
+    label: '呼和浩特',
+    province: '内蒙古',
+    services: {
+      social: { name: '呼和浩特市人力资源和社会保障局', url: 'http://rsj.huhhot.gov.cn/', note: '站内「人社网上办事大厅」' },
+      medical: { name: '呼和浩特市医疗保障局', url: 'https://ybj.huhhot.gov.cn/', note: '站内「办事服务 / 医保服务」' },
+      housing: { name: '呼和浩特市住房公积金中心', url: 'https://www.hhhtgjj.org.cn/website/index.html', note: '网上业务大厅 / 公积金查询' },
+      employment: { name: '呼和浩特市人社局就业服务', url: 'http://rsj.huhhot.gov.cn/', note: '站内「就业创业 / 公共就业」' },
+    },
+    hotlines: '0471-12333 / 12345 / 12329',
+    lastVerified: '2026-12-26',
+  },
+  {
+    city: 'shenyang',
+    label: '沈阳',
+    province: '辽宁',
+    services: {
+      social: { name: '沈阳市人力资源和社会保障局', url: 'https://rsj.shenyang.gov.cn/', note: '站内「办事服务 / 社会保险」' },
+      medical: { name: '沈阳市医疗保障局', url: 'http://ybj.shenyang.gov.cn/', note: '站内「个人办事 / 医保服务」' },
+      housing: { name: '沈阳住房公积金管理中心', url: 'https://sygjj.shenyang.gov.cn/', note: '网上业务 / 公积金查询' },
+      employment: { name: '沈阳市人社局就业服务', url: 'https://rsj.shenyang.gov.cn/', note: '站内「就业创业」' },
+    },
+    hotlines: '024-12333 / 12345 / 12329',
+    lastVerified: '2026-12-26',
+  },
+  {
+    city: 'changchun',
+    label: '长春',
+    province: '吉林',
+    services: {
+      social: { name: '长春市人力资源和社会保障局', url: 'http://ccrs.changchun.gov.cn/', note: '站内「社会保险 / 个人办事」' },
+      medical: { name: '长春市医疗保障局', url: 'http://ccyb.changchun.gov.cn/', note: '站内「办事指南 / 医保服务」' },
+      housing: { name: '长春市住房公积金管理中心', url: 'http://zfgjj.changchun.gov.cn/', note: '网上服务 / 公积金查询' },
+      employment: { name: '长春市人社局就业服务', url: 'http://ccrs.changchun.gov.cn/', note: '站内「就业创业」' },
+    },
+    hotlines: '0431-12333 / 12393 / 12329',
+    lastVerified: '2026-12-26',
+  },
+  {
+    city: 'haerbin',
+    label: '哈尔滨',
+    province: '黑龙江',
+    services: {
+      social: { name: '哈尔滨市人力资源和社会保障局', url: 'https://www.harbin.gov.cn/haerbin/c107195/', note: '市政府门户 → 市人社局专栏' },
+      medical: { name: '哈尔滨市医疗保障局', url: 'https://www.harbin.gov.cn/haerbin/zdgkjbmlfd/', note: '市政府门户 → 市医保局专栏' },
+      housing: { name: '哈尔滨住房公积金管理中心', url: 'https://www.hrbgjj.org.cn/', note: '网上业务大厅 / 公积金查询' },
+      employment: { name: '哈尔滨市人社局就业服务', url: 'https://www.harbin.gov.cn/haerbin/c107195/', note: '市人社局专栏「就业创业」' },
+    },
+    hotlines: '0451-12333 / 12393 / 12329',
+    lastVerified: '2026-12-26',
+  },
+  {
+    city: 'hefei',
+    label: '合肥',
+    province: '安徽',
+    services: {
+      social: { name: '合肥市人力资源和社会保障局', url: 'https://rsj.hefei.gov.cn/', note: '站内「社保服务 / 个人办事」' },
+      medical: { name: '合肥市医疗保障局', url: 'https://ybj.hefei.gov.cn/', note: '站内「办事服务 / 医保服务」' },
+      housing: { name: '合肥市住房公积金管理中心', url: 'https://gjjzx.hefei.gov.cn/', note: '安徽政务服务网合肥公积金分厅' },
+      employment: { name: '合肥市人社局就业服务', url: 'https://rsj.hefei.gov.cn/', note: '站内「就业创业」' },
+    },
+    hotlines: '0551-12333 / 12345 / 12329',
+    lastVerified: '2026-12-26',
+  },
+  {
+    city: 'fuzhou',
+    label: '福州',
+    province: '福建',
+    services: {
+      social: { name: '福州市人力资源和社会保障局', url: 'https://www.fuzhou.gov.cn/zgfzzt/srsj/fzrs/', note: '站内「社保服务 / 个人办事」' },
+      medical: { name: '福州市医疗保障局', url: 'https://ybj.fuzhou.gov.cn/', note: '站内「办事服务 / 政策指南」' },
+      housing: { name: '福州住房公积金中心', url: 'http://zfgjj.fuzhou.gov.cn/', note: '网上服务大厅 / 公积金查询' },
+      employment: { name: '福州市人社局就业服务', url: 'https://www.fuzhou.gov.cn/zgfzzt/srsj/fzrs/', note: '站内「就业创业」' },
+    },
+    hotlines: '0591-12333 / 12345 / 12329',
+    lastVerified: '2026-12-26',
+  },
+  {
+    city: 'nanchang',
+    label: '南昌',
+    province: '江西',
+    services: {
+      social: { name: '南昌市人力资源和社会保障局', url: 'https://rsj.nc.gov.cn/', note: '站内「政务服务 / 社保」' },
+      medical: { name: '南昌市医疗保障局', url: 'http://ybj.nc.gov.cn/', note: '站内「办事服务 / 医保服务」' },
+      housing: { name: '南昌住房公积金管理中心', url: 'https://ncgjj.nc.gov.cn/', note: '网上业务大厅 / 公积金查询' },
+      employment: { name: '南昌市人社局就业服务', url: 'https://rsj.nc.gov.cn/', note: '站内「就业创业」' },
+    },
+    hotlines: '0791-12333 / 12345 / 12329',
+    lastVerified: '2026-12-26',
+  },
+  {
+    city: 'jinan',
+    label: '济南',
+    province: '山东',
+    services: {
+      social: { name: '济南市人力资源和社会保障局', url: 'http://jnhrss.jinan.gov.cn/', note: '站内「社会保险 / 公共就业」' },
+      medical: { name: '济南市医疗保障局', url: 'http://ybj.jinan.gov.cn/', note: '站内「办事指南 / 网上办事」' },
+      housing: { name: '济南住房公积金中心', url: 'https://gjj.jinan.gov.cn/', note: '网上大厅 / 公积金查询' },
+      employment: { name: '济南市人社局就业服务', url: 'http://jnhrss.jinan.gov.cn/', note: '站内「公共就业」' },
+    },
+    hotlines: '0531-12333 / 12345 / 12329',
+    lastVerified: '2026-12-26',
+  },
+  {
+    city: 'nanning',
+    label: '南宁',
+    province: '广西',
+    services: {
+      social: { name: '南宁市人力资源和社会保障局', url: 'https://rsj.nanning.gov.cn/', note: '站内「社保服务 / 个人办事」' },
+      medical: { name: '南宁市医疗保障局', url: 'https://ybj.nanning.gov.cn/', note: '站内「办事服务 / 医保服务」' },
+      housing: { name: '南宁住房公积金管理中心', url: 'https://gjj.nanning.gov.cn/', note: '个人网厅 / 公积金查询' },
+      employment: { name: '南宁市人社局就业服务', url: 'https://rsj.nanning.gov.cn/', note: '站内「就业创业」' },
+    },
+    hotlines: '0771-12333 / 12345 / 12329',
+    lastVerified: '2026-12-26',
+  },
+  {
+    city: 'haikou',
+    label: '海口',
+    province: '海南',
+    services: {
+      social: { name: '海口市人力资源和社会保障局', url: 'http://rsj.haikou.gov.cn/', note: '站内「办事服务 / 社保」' },
+      medical: { name: '海口市医疗保障局', url: 'https://ybj.haikou.gov.cn/', note: '站内「办事服务 / 医保服务」' },
+      housing: { name: '海南省住房公积金管理局（海口各管理部）', url: 'https://gjj.hainan.gov.cn/', note: '网上办事大厅 / 海易办 APP → 公积金' },
+      employment: { name: '海口市人社局就业服务', url: 'http://rsj.haikou.gov.cn/', note: '站内「就业创业 / 公共就业」' },
+    },
+    hotlines: '0898-12333 / 12345 / 12329',
+    lastVerified: '2026-12-26',
+  },
+  {
+    city: 'guiyang',
+    label: '贵阳',
+    province: '贵州',
+    services: {
+      social: { name: '贵阳市人力资源和社会保障局', url: 'https://rsj.guiyang.gov.cn/', note: '站内「社保服务 / 个人办事」' },
+      medical: { name: '贵阳市医疗保障局', url: 'https://ybj.guiyang.gov.cn/', note: '站内「办事服务 / 医保服务」' },
+      housing: { name: '贵阳市住房公积金管理中心', url: 'https://gjj.guiyang.gov.cn/', note: '网上业务平台 / 公积金查询' },
+      employment: { name: '贵阳市人社局就业服务', url: 'https://rsj.guiyang.gov.cn/', note: '站内「就业创业」' },
+    },
+    hotlines: '0851-12333 / 12345 / 12329',
+    lastVerified: '2026-12-26',
+  },
+  {
+    city: 'kunming',
+    label: '昆明',
+    province: '云南',
+    services: {
+      social: { name: '昆明市人力资源和社会保障局', url: 'https://rsj.km.gov.cn/', note: '站内「政务服务 / 社保」' },
+      medical: { name: '昆明市医疗保障局', url: 'https://ybj.km.gov.cn/', note: '站内「办事服务 / 医保服务」' },
+      housing: { name: '昆明市住房公积金管理中心', url: 'https://zfgjj.km.gov.cn/', note: '网上服务大厅 / 公积金查询' },
+      employment: { name: '昆明市人社局就业服务', url: 'https://rsj.km.gov.cn/', note: '站内「就业创业」' },
+    },
+    hotlines: '0871-12333 / 12345 / 12329',
+    lastVerified: '2026-12-26',
+  },
+  {
+    city: 'lasa',
+    label: '拉萨',
+    province: '西藏',
+    services: {
+      social: { name: '拉萨市人力资源和社会保障局', url: 'http://hrss.lasa.gov.cn/', note: '站内「办事服务 / 社保」' },
+      medical: { name: '拉萨市医疗保障局', url: 'http://ybj.lasa.gov.cn/', note: '站内「办事服务 / 医保服务」' },
+      housing: { name: '西藏住房公积金网上服务大厅（自治区住建厅）', url: 'https://zfgjj.zjt.xizang.gov.cn/', note: '个人业务 / 公积金查询' },
+      employment: { name: '拉萨市人社局就业服务', url: 'http://hrss.lasa.gov.cn/', note: '站内「就业创业」' },
+    },
+    hotlines: '0891-12333 / 12345 / 12329',
+    lastVerified: '2026-12-26',
+  },
+  {
+    city: 'lanzhou',
+    label: '兰州',
+    province: '甘肃',
+    services: {
+      social: { name: '兰州市人力资源和社会保障局', url: 'https://rsj.lanzhou.gov.cn/', note: '站内「社保服务 / 个人办事」' },
+      medical: { name: '兰州市医疗保障局', url: 'https://ybj.lanzhou.gov.cn/', note: '站内「网上办事 / 医保服务」' },
+      housing: { name: '兰州住房公积金管理中心', url: 'http://gjj.lanzhou.gov.cn/', note: '网上业务 / 公积金查询' },
+      employment: { name: '兰州市人社局就业服务', url: 'https://rsj.lanzhou.gov.cn/', note: '站内「就业创业」' },
+    },
+    hotlines: '0931-12333 / 12345 / 12329',
+    lastVerified: '2026-12-26',
+  },
+  {
+    city: 'xining',
+    label: '西宁',
+    province: '青海',
+    services: {
+      social: { name: '西宁市人力资源和社会保障局', url: 'https://xnsrsj.xining.gov.cn/', note: '站内「社保服务 / 个人办事」' },
+      medical: { name: '西宁市医疗保障局（青海省医保局专栏）', url: 'https://ybj.qinghai.gov.cn/xnyb/index.html', note: '站内「政务服务 / 办事指南」' },
+      housing: { name: '西宁住房公积金管理中心', url: 'https://www.xnzfgjj.com/', note: '网上服务大厅 / 公积金查询' },
+      employment: { name: '西宁市人社局就业服务', url: 'https://xnsrsj.xining.gov.cn/', note: '站内「就业创业」' },
+    },
+    hotlines: '0971-12333 / 12345 / 12329',
+    lastVerified: '2026-12-26',
+  },
+  {
+    city: 'yinchuan',
+    label: '银川',
+    province: '宁夏',
+    services: {
+      social: { name: '银川市人力资源和社会保障局', url: 'https://rsj.yinchuan.gov.cn/', note: '站内「社保服务 / 个人办事」' },
+      medical: { name: '银川市医疗保障局', url: 'https://www.yinchuan.gov.cn/xxgk/bmxxgkml/ycsylbzj/', note: '银川市政府门户 → 市医保局专栏' },
+      housing: { name: '银川住房公积金管理中心', url: 'https://gjj.yinchuan.gov.cn/', note: '网上业务 / 公积金查询' },
+      employment: { name: '银川市人社局就业服务', url: 'https://rsj.yinchuan.gov.cn/', note: '站内「就业创业」' },
+    },
+    hotlines: '0951-12333 / 12345 / 12329',
+    lastVerified: '2026-12-26',
+  },
+  {
+    city: 'wulumuqi',
+    label: '乌鲁木齐',
+    province: '新疆',
+    services: {
+      social: { name: '乌鲁木齐市人力资源和社会保障局', url: 'https://www.wlmq.gov.cn/wlmqs/c119187/bm_com_list.shtml', note: '市政府门户 → 市人社局（新疆人社公共服务平台）' },
+      medical: { name: '乌鲁木齐市医疗保障局', url: 'https://www.wlmq.gov.cn/wlmqs/c119364/bm_com_list.shtml', note: '市政府门户 → 市医保局专栏' },
+      housing: { name: '乌鲁木齐住房公积金管理中心', url: 'https://xjgjj.xjjs.gov.cn/wlmqgjj/index.htm', note: '网上业务 / 公积金查询' },
+      employment: { name: '乌鲁木齐市人社局就业服务', url: 'https://www.wlmq.gov.cn/wlmqs/c119187/bm_com_list.shtml', note: '市人社局专栏「就业服务」' },
+    },
+    hotlines: '0991-12333 / 12345 / 12329',
+    lastVerified: '2026-12-26',
+  },
 ]
 
 const BY_CITY = new Map<string, CityChannel>()
@@ -459,7 +756,7 @@ for (const channel of CITY_CHANNELS) {
   BY_CITY.set(channel.label, channel)
 }
 
-/** 查 29 城深核入口；未收录返回 null，调用方回退省级入口。 */
+/** 查 52 城深核入口；未收录返回 null，调用方回退省级入口。 */
 export function cityChannelOf(city?: string | null): CityChannel | null {
   if (!city) return null
   const key = city.trim()
