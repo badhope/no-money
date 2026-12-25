@@ -3,6 +3,31 @@
 All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 版本口径：`0.MINOR.PATCH` 三段式，默认只递增末段；架构/依赖边界级切换才升 MINOR；历史 `3.x` 标签保留。
 
+## [0.1.5] — 2026-12-25
+
+界面减法与可视化版：不改业务口径、数字与信息架构，只改「第一眼」——把首页和算一算从一屏小字改成能扫、能看出来。
+
+### Changed
+
+- `/start` 首屏重排：左边一句话 + 主按钮，右边一张「选城市 → 选身份 → 拿清单」三步流程图（`start-flow`），原来那段「这个平台把…一条条摊开」的说明文删掉；首屏高度约减三分之一。
+- 四个办事入口从「01 / 02 编号条」换成「图标 + 标题 + 一行短说明」的卡片：`ListChecksIcon`（我该做什么）、`WalletIcon`（我能拿什么）、`ShieldCheckIcon`（社保医保）、`AlertTriangleIcon`（遇到麻烦）；`RIGHTS_ENTRIES` 增加 `short` 字段（`desc` 仍用于 `title` 与读屏），选中入口整块描边 + 图标底色变实。
+- `/start` 三步向导：进度条从三个小药丸改成三段式步骤条（当前段实心编号 + 描边、走过的段变绿）；「常见情况一键清单」压成更紧凑的四列卡；城市下拉 44px、按钮 40px 起。
+- `/dashboard` 首屏删繁：「先办事，再算钱」大卡 + 口径块 + 分隔条（约 300px）收成一条两行小字的窄带（`dash-strip`），「当前只支持灵活就业 / 平台按单计价」原文保留。
+- 「权益保障评估」改为 **SVG 评分环**（半径 52 按分数取弧长，中心 `50/100` + 等级），旁边是「保障缺口 N 项」；不再是 6px 横条。
+- 「收支结构」饼图从默认收起的 FoldCard 搬出来，与评分环并排；环图取消外置引线标签（图例竖排 + tooltip），半栏宽不再糊成一团。
+- 收入波动卡：4 行说明压成 2 行，新增「收入区间尺」（P10–P90 落在模拟区间整段轨道上，竖线是 P50），下面仍是 P10/P50/P90 与「不够覆盖成本月份占比」四格。
+- 视觉基线 `start-first-screen` / `wizard-step-2`（桌面 + 手机）按新布局重录；`e2e/helpers.ts` 的 `dismissOnboarding` 先等首帧壳 `#boot` 摘掉再读页面，修掉 `/policy` 两条数据溯源用例并行时偶发读到「正在加载…」的问题。
+
+### Tests
+
+- 单测 72 文件 / 903 条全过（5m44s）；coverage 90.6 / 80.19 / 96.36 / 94.96（与 0.1.4 持平）。
+- E2E 11 文件 / 152 条（桌面 + 手机）全过；`typecheck`、`typecheck:test`、`lint:cycles`、`verify`、`verify:reality`、`kb:check`、`freshness:check`、`build`、`doctor` 全过。
+- 截图核对：1440×900 与 390×844 下 /start、/dashboard 无横向溢出，首屏可见主按钮与图表。
+
+### Docs
+
+- `ROADMAP.md` 基线改为 0.1.5；`docs/VERSIONING.md` 历史补 0.1.5；`docs/REALITY-AND-SCOPE.md` §6.8 补「首屏用图说话」一条。
+
 ## [0.1.4] — 2026-12-25
 
 大白话文案与依赖升级版，不改业务口径、不改数字。把 §6.7 人话词典落到正文，补上文案门禁与真实用户测试物料；同时合入 0.1.3 之后积压的 4 个 dependabot 依赖 PR。

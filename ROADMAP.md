@@ -10,7 +10,7 @@ See [docs/VERSIONING.md](docs/VERSIONING.md) for the release rule.
 
 ## Where we are now
 
-**0.1.4** is the current baseline. The product direction is settled — a rights-navigation and
+**0.1.5** is the current baseline. The product direction is settled — a rights-navigation and
 public-service guide for workers — and the six-section navigation, standalone guide page,
 new-grad first-year mode, plain-language guide search, guide sharing, whole-checklist sharing,
 the checklist export/share edge fixes, a local phone-calendar reminder, four front-end
@@ -68,6 +68,14 @@ dedupe fixes, the `/policy` manual-body dedupe, the 34-city loading/coverage cle
   guards the banned promise words and the glosses; `docs/USER-TEST-2026-12.md` ships the 10-person
   user-test kit; four dependabot PRs land (vue 3.5.48, cookie 0.18.4, tauri 2.13.1 + tauri-build
   2.8.1, seven dev dependencies)
+- 0.1.5 (2026-12-25) is the UI-density and visualization pass: the `/start` hero becomes one line of
+  copy plus a three-step flow (pick city → pick identity → get checklist) and four icon entry cards
+  (new `ListChecksIcon` / `AlertTriangleIcon`, `RIGHTS_ENTRIES.short`); the wizard progress becomes a
+  three-segment step bar; `/dashboard` collapses three orientation blocks into one two-line strip,
+  swaps the rights bar for an SVG score ring, moves the income-structure donut out of the collapsed
+  card to sit beside the ring (labels off, legend + tooltip), and adds a P10–P90 income range ruler
+  to the volatility card; visual baselines are re-recorded and the e2e helper waits for the
+  first-paint shell to detach
 
 **What is shipped:** `/start` with four entries; a 3-step wizard; a **60-item `RightsItem` catalog**
 (23 migrated + 20 new L2 + 17 L1), **30 items at L2**, **30 at L1**; **10 cities with four local official entries**;
@@ -79,7 +87,7 @@ content tests. The calculator and all routes still work.
 (the kit is ready in `docs/USER-TEST-2026-12.md`, execution needs real people); tap-to-expand term
 glosses in the UI (the plain wording now lives in the copy itself, there is no glossary popover
 yet). The accessibility pass is shipped in 0.1.1, the visual hierarchy pass in 0.1.2, the
-plain-language copy pass in 0.1.4. The
+plain-language copy pass in 0.1.4, the UI-density and visualization pass in 0.1.5. The
 18 guide-scope L2 entries now each have a user-phrase test and a working search alias. The
 six-section nav, standalone guide page and new-grad first-year mode are shipped; 3.8.0 also ships the rights guide, the freshness gate, failure-to-issue automation,
 repository automation, the employee wage-slip slice, seven ready-made checklists and the
