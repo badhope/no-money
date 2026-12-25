@@ -1,5 +1,5 @@
 <template>
-  <article class="right-card surface-card" :class="{ 'is-done': done, 'is-first': rank === 1 }">
+  <article class="right-card surface-card" :class="{ 'is-done': done, 'is-first': rank === 1, 'is-dense': dense }">
     <div class="rc-top">
       <div class="rc-left">
         <span v-if="rank" class="rc-order" :class="{ first: rank === 1 }">
@@ -15,22 +15,36 @@
     <h3 class="rc-title">{{ item.title }}</h3>
     <p class="rc-one">{{ item.oneLiner }}</p>
 
-    <div v-if="item.whatToDo.length" class="rc-block">
-      <span class="rc-label">第一步</span>
-      <span class="rc-text">{{ item.whatToDo[0] }}</span>
-    </div>
-    <div v-if="item.whatToGet.length" class="rc-block">
-      <span class="rc-label">能拿什么</span>
-      <span class="rc-text">{{ item.whatToGet.slice(0, 2).join('；') }}</span>
-    </div>
-    <div class="rc-meta">
-      <span v-if="item.deadline"><b>时限：</b>{{ item.deadline }}</span>
-      <span><b>去哪办：</b>{{ item.whereToGo }}</span>
-    </div>
-    <div v-if="item.caution" class="rc-caution">{{ item.caution }}</div>
+    <!-- 紧凑模式（/guides）：默认只留标题 + 一句话，步骤/时限/材料收进下面折叠，
+         想细看再展开——18 张卡摊成四面字墙谁也看不下去 -->
+    <template v-if="!dense">
+      <div v-if="item.whatToDo.length" class="rc-block">
+        <span class="rc-label">第一步</span>
+        <span class="rc-text">{{ item.whatToDo[0] }}</span>
+      </div>
+      <div v-if="item.whatToGet.length" class="rc-block">
+        <span class="rc-label">能拿什么</span>
+        <span class="rc-text">{{ item.whatToGet.slice(0, 2).join('；') }}</span>
+      </div>
+      <div class="rc-meta">
+        <span v-if="item.deadline"><b>时限：</b>{{ item.deadline }}</span>
+        <span><b>去哪办：</b>{{ item.whereToGo }}</span>
+      </div>
+      <div v-if="item.caution" class="rc-caution">{{ item.caution }}</div>
+    </template>
 
     <details v-if="hasDetail" class="rc-detail">
-      <summary>展开完整步骤 / 材料 / 依据</summary>
+      <summary>{{ dense ? '看步骤、时限、材料' : '展开完整步骤 / 材料 / 依据' }}</summary>
+      <template v-if="dense">
+        <div v-if="item.whatToDo.length" class="rc-block">
+          <span class="rc-label">第一步</span>
+          <span class="rc-text">{{ item.whatToDo[0] }}</span>
+        </div>
+        <div class="rc-meta">
+          <span v-if="item.deadline"><b>时限：</b>{{ item.deadline }}</span>
+          <span><b>去哪办：</b>{{ item.whereToGo }}</span>
+        </div>
+      </template>
       <!-- 手册迁移条目直接复用同一张 GuideCard：正文只在 livingGuide 维护一份 -->
       <GuideCard v-if="guideItem" :item="guideItem" />
       <template v-else>
@@ -102,7 +116,7 @@ import { GUIDE_ITEMS } from '../utils/livingGuide'
 import { buildRightsShareText, shareErrorMessage, shareRightsText } from '../utils/rightsShare'
 import { useRightsChecklistStore } from '../stores/rightsChecklist'
 
-const props = defineProps<{ item: RightsItem; rank?: number }>()
+const props = defineProps<{ item: RightsItem; rank?: number; dense?: boolean }>()
 const GUIDE_BY_ID = new Map(GUIDE_ITEMS.map((guide) => [guide.id, guide]))
 const guideItem = computed(() => (props.item.guideId ? GUIDE_BY_ID.get(props.item.guideId) : undefined))
 
@@ -253,6 +267,15 @@ async function onShare() {
 .rc-track-done.on { border-color: var(--color-success-500); color: var(--color-success-700); background: var(--color-success-50); }
 .rc-track-hint { margin-left: auto; font-size: 10px; color: var(--color-text-tertiary); }
 .rc-share-feedback { flex-basis: 100%; font-size: var(--font-size-xs); color: var(--color-success-700); }
+/* 紧凑模式：列表页一张卡只回答「这是什么、能不能办」，细节点开再看 */
+.right-card.is-dense { gap: 6px; padding: 12px 14px; border-radius: var(--radius-md); }
+.right-card.is-dense .rc-title { font-size: var(--font-size-base); line-height: 1.45; }
+.right-card.is-dense .rc-one { font-size: var(--font-size-xs); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.right-card.is-dense .rc-detail { border-top: none; padding-top: 0; }
+.right-card.is-dense .rc-actions { margin-top: 0; }
+.right-card.is-dense .rc-track { border-top: 1px solid var(--color-border-primary); padding-top: 6px; gap: 6px; }
+.right-card.is-dense .rc-track-btn { min-height: 32px; padding: 0 10px; }
+.right-card.is-dense .rc-track-hint { display: none; }
 @media (max-width: 480px) {
   .rc-track-hint { margin-left: 0; }
 }

@@ -15,6 +15,19 @@
       </n-alert>
     </n-card>
 
+    <!-- 先看图再看卡：三四个方案谁高谁低，一眼扫完 -->
+    <n-card class="card" style="margin-top: 12px">
+      <template #header>
+        <span class="sc-chart-title">方案净收入对比（每月）</span>
+      </template>
+      <template #header-extra>
+        <span v-if="store.comparison?.best" class="sc-chart-best">
+          {{ provisional ? '假设最优' : '最优' }}：{{ store.comparison.best.name }}
+        </span>
+      </template>
+      <ChartBox :option="compareOption" :height="240" label="方案净收入对比柱状图" />
+    </n-card>
+
     <n-grid :x-gap="12" cols="1 s:2 m:3" responsive="screen" style="margin-top: 12px">
       <n-gi v-for="s in store.scenarios" :key="s.id">
         <n-card class="sc-card" :class="{ 'sc-best': s.id === store.comparison?.best?.id }">
@@ -27,6 +40,7 @@
             </div>
           </template>
           <div class="sc-net">¥{{ s.netMonthly.toLocaleString() }}<small>/月</small></div>
+          <div class="sc-bar" aria-hidden="true"><i :style="{ width: barWidth(s.netMonthly) }"></i></div>
           <div class="sc-grid">
             <div><span>日工时</span><b>{{ s.work.dailyHours }}h</b></div>
             <div><span>日单量</span><b>{{ s.work.dailyOrders }}单</b></div>
@@ -41,14 +55,6 @@
         </n-card>
       </n-gi>
     </n-grid>
-
-    <FoldCard
-      title="方案净收入对比"
-      :summary="store.comparison?.best ? `${provisional ? '假设最优' : '最优'}「${store.comparison.best.name}」` : '暂无方案'"
-      style="margin-top: 12px"
-    >
-      <ChartBox :option="compareOption" :height="320" />
-    </FoldCard>
 
     <!-- 自定义方案 -->
     <n-modal v-model:show="showAdd" preset="card" title="添加自定义方案" style="width: 420px">
@@ -86,7 +92,6 @@ import { calcCapacity } from '../../domain/income/capacity'
 import { axisX, axisY, GRID, chartColors } from '../../utils/chart'
 import { scoreTier } from '../../utils/score'
 import ChartBox from '../ChartBox.vue'
-import FoldCard from '../FoldCard.vue'
 
 const store = useMainStore()
 const message = useMessage()
@@ -106,10 +111,26 @@ const compareOption = computed<EChartsCoreOption>(() => {
     xAxis: axisX(comp.scenarios.map(s => s.name), P),
     yAxis: axisY(P),
     series: [
-      { name: '月净收入', type: 'bar', data: comp.scenarios.map((s, i) => ({ value: s.netMonthly, itemStyle: { color: P.series[i] || P.light } })), barWidth: '35%' },
+      {
+        name: '月净收入', type: 'bar', barWidth: '34%',
+        // 最优方案用主色、其余统一浅灰：颜色只表达「谁是第一」，不按序号乱上色
+        data: comp.scenarios.map((s) => ({
+          value: s.netMonthly,
+          itemStyle: {
+            color: s.id === comp.best?.id ? P.primary : P.light,
+            borderRadius: [4, 4, 0, 0],
+          },
+        })),
+        label: { show: true, position: 'top', fontSize: 11, color: P.axisLabel, formatter: (p: { value: number }) => `¥${Number(p.value).toLocaleString()}` },
+      },
     ]
   }
 })
+
+const maxNet = computed(() => Math.max(...store.scenarios.map(s => s.netMonthly), 1))
+function barWidth(net: number): string {
+  return `${Math.max(6, Math.round((net / maxNet.value) * 100))}%`
+}
 
 const showAdd = ref(false)
 const draft = reactive({ name: '', dailyHours: 10, dailyOrders: 35 })
@@ -158,6 +179,11 @@ function confirmAdd() {
   padding: 6px 0 12px;
 }
 .sc-net small { font-size: 12px; font-weight: 400; color: var(--color-text-tertiary); margin-left: 2px; }
+.sc-bar { height: 6px; border-radius: 999px; background: var(--color-bg-tertiary); overflow: hidden; margin: -4px 0 10px; }
+.sc-bar i { display: block; height: 100%; border-radius: 999px; background: var(--color-primary-500); }
+.sc-best .sc-bar i { background: var(--color-text-brand); }
+.sc-chart-title { font-size: var(--font-size-md); font-weight: 600; color: var(--color-text-primary); }
+.sc-chart-best { font-size: var(--font-size-xs); color: var(--color-text-brand); font-weight: 600; }
 .sc-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;

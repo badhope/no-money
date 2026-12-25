@@ -3,16 +3,28 @@
   <div>
     <n-card title="政策百科 — 法规依据与维权指引" class="card">
       <p class="desc">
-        本页四组：<b>政策原文</b>、<b>数据溯源</b>、<b>现实与救济</b>、<b>手册与知识库</b>。
-        每条政策均标注文件名、文号、施行状态与原文链接；标注「待核实」的条目尚无权威出处，请勿对外引用。
-        办事清单、材料和教程先看「<router-link class="link-brand" to="/start">办事入口</router-link>」页，这里只负责查依据。
+        四组内容：<b>政策原文</b>、<b>数据溯源</b>、<b>现实与救济</b>、<b>手册与知识库</b>。每条政策都标了文号、施行状态和原文链接；「待核实」条目请勿对外引用。
+        办事清单和教程先看「<router-link class="link-brand" to="/start">办事入口</router-link>」，这里只查依据。
       </p>
     </n-card>
 
     <n-tabs type="line" v-model:value="activeTab" style="margin-top: 12px">
       <n-tab-pane name="policy" tab="政策原文">
+        <!-- 一张小概览：几份文件、各状态多少，先用眼睛扫一遍再看长列表 -->
+        <div class="policy-sum" role="group" aria-label="政策文件概览">
+          <div class="ps-cell ps-total">
+            <span class="ps-num">{{ policyTotal }}</span>
+            <span class="ps-lab">份文件</span>
+            <small>国家级 {{ policies.national.length }} · 广东地方 {{ policies.guangdong.length }}</small>
+          </div>
+          <div v-for="st in policyStatusStats" :key="st.status" class="ps-cell">
+            <span class="ps-num">{{ st.count }}</span>
+            <span class="ps-lab">{{ st.status }}</span>
+          </div>
+        </div>
+
         <h2 class="group-title">国家级</h2>
-        <div class="policy-list">
+        <div class="policy-list is-grid">
           <FoldCard v-for="p in policies.national" :key="p.id">
             <template #header>
               <n-tag :type="statusType(p.status)" size="small" :bordered="false">{{ p.status }}</n-tag>
@@ -36,7 +48,7 @@
           不能直接套用——请以{{ currentProvince }}人社/医保部门的现行文件为准。
           全国性政策见上方「国家级」。
         </n-alert>
-        <div class="policy-list">
+        <div class="policy-list is-grid">
           <FoldCard v-for="p in policies.guangdong" :key="p.id">
             <template #header>
               <n-tag :type="statusType(p.status)" size="small" :bordered="false">{{ p.status }}</n-tag>
@@ -94,16 +106,27 @@
             {{ freshnessError }}
           </n-alert>
           <template v-if="!freshnessLoading && freshnessOverview.loaded">
-            <div class="df-summary">
-              <span>已读取 <b>{{ freshnessOverview.loaded }} / {{ CITY_REGISTRY.length }}</b> 城</span>
-              <span>参数 <b>{{ freshnessOverview.totals.total }}</b></span>
-              <span>官方 <b>{{ freshnessOverview.totals.official }}</b></span>
-              <span>推算 <b>{{ freshnessOverview.totals.derived }}</b></span>
-              <span>待核验 <b>{{ freshnessOverview.totals.unverified }}</b></span>
-              <span :class="{ 'df-warn': freshnessOverview.totals.staleCount > 0 }">超 12 个月 <b>{{ freshnessOverview.totals.staleCount }}</b></span>
-            </div>
-            <div v-if="freshnessOverview.missing.length" class="df-missing">
-              未读取城市已在上方提示中列出；总览只统计成功读取的城市，不补 0。
+            <div class="df-viz">
+              <div class="df-viz-chart">
+                <ChartBox :option="freshnessOption" :height="204" :label="freshnessLabel" />
+              </div>
+              <div class="df-viz-main">
+                <div class="df-summary">
+                  <span>已读取 <b>{{ freshnessOverview.loaded }} / {{ CITY_REGISTRY.length }}</b> 城</span>
+                  <span>参数 <b>{{ freshnessOverview.totals.total }}</b></span>
+                  <span>官方 <b>{{ freshnessOverview.totals.official }}</b></span>
+                  <span>推算 <b>{{ freshnessOverview.totals.derived }}</b></span>
+                  <span>待核验 <b>{{ freshnessOverview.totals.unverified }}</b></span>
+                  <span :class="{ 'df-warn': freshnessOverview.totals.staleCount > 0 }">超 12 个月 <b>{{ freshnessOverview.totals.staleCount }}</b></span>
+                </div>
+                <p class="df-insight">
+                  官方口径占全部参数的 <b>{{ officialSharePct }}%</b>；
+                  {{ freshnessOverview.totals.unverified > 0 ? `还有 ${freshnessOverview.totals.unverified} 项待核验，只作占位、不能当官方口径引用。` : '没有待核验占位项。' }}
+                </p>
+                <div v-if="freshnessOverview.missing.length" class="df-missing">
+                  未读取城市已在上方提示中列出；总览只统计成功读取的城市，不补 0。
+                </div>
+              </div>
             </div>
             <details class="df-details">
               <summary>查看 34 城明细</summary>
@@ -322,6 +345,9 @@ import { SOURCE_LABELS, sourceLabel, confidenceType, confidenceLabel, retrievedD
 import { assetUrl } from '../utils/asset'
 import FoldCard from '../components/FoldCard.vue'
 import RealityList from '../components/RealityList.vue'
+import ChartBox from '../components/ChartBox.vue'
+import type { EChartsCoreOption } from 'echarts/core'
+import { chartColors } from '../utils/chart'
 import GuideCard from '../components/GuideCard.vue'
 import KbResultCard from '../components/KbResultCard.vue'
 import { REALITY_FACTS, REALITY_CATEGORY_ORDER, REALITY_CATEGORY_LABELS } from '../utils/reality'
@@ -448,11 +474,61 @@ const statusType = (s: Status) => s === '已施行' ? 'success' : s === '待核�
 const policies = POLICIES
 const reliefGuide = RELIEF_GUIDE
 
+/* ---------- 政策原文概览与数据全景 ---------- */
+const POLICY_STATUS_ORDER: Status[] = ['已施行', '试点扩围', '待核实', '企业披露']
+const policyTotal = computed(() => policies.national.length + policies.guangdong.length)
+const policyStatusStats = computed(() => POLICY_STATUS_ORDER
+  .map(status => ({ status, count: [...policies.national, ...policies.guangdong].filter(p => p.status === status).length }))
+  .filter(item => item.count > 0))
+
+const officialSharePct = computed(() => {
+  const t = freshnessOverview.value.totals
+  return t.total > 0 ? Math.round((t.official / t.total) * 100) : 0
+})
+const freshnessOption = computed<EChartsCoreOption>(() => {
+  void store.isDark
+  const t = freshnessOverview.value.totals
+  const P = chartColors()
+  return {
+    tooltip: { trigger: 'item', formatter: '{b}：{c} 项（{d}%）' },
+    legend: { bottom: 0, itemWidth: 10, itemHeight: 10, itemGap: 12, textStyle: { fontSize: 11, color: P.legendText } },
+    series: [{
+      type: 'pie', radius: ['50%', '76%'], center: ['50%', '44%'],
+      label: { show: false }, labelLine: { show: false },
+      emphasis: { scale: true, scaleSize: 4 },
+      data: [
+        { value: t.official, name: '官方原文', itemStyle: { color: P.primary } },
+        { value: t.derived, name: '按口径推算', itemStyle: { color: P.warn } },
+        { value: t.unverified, name: '待核验', itemStyle: { color: P.light } },
+      ].filter(d => d.value > 0),
+    }],
+  }
+})
+const freshnessLabel = computed(() => {
+  const t = freshnessOverview.value.totals
+  return `34 城参数来源构成环形图：官方原文 ${t.official} 项，按口径推算 ${t.derived} 项，待核验 ${t.unverified} 项，共 ${t.total} 项`
+})
+
 </script>
 
 <style scoped>
 
 .policy-list { display: flex; flex-direction: column; gap: 8px; }
+/* 政策原文两列：一列 18 行像药房价目表，两列一屏能扫完 */
+.policy-list.is-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; }
+@media (max-width: 980px) { .policy-list.is-grid { grid-template-columns: 1fr; } }
+
+.policy-sum { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+.ps-cell {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0;
+  min-width: 108px; padding: 8px 14px;
+  border: 1px solid var(--color-border-primary); border-radius: var(--radius-md);
+  background: var(--color-bg-primary);
+}
+.ps-total { background: var(--color-bg-brand-light); border-color: var(--color-primary-300, var(--color-border-primary)); flex: 0 1 260px; }
+.ps-num { font-size: 24px; font-weight: 700; line-height: 1.15; color: var(--color-text-brand); font-variant-numeric: tabular-nums; }
+.ps-lab { font-size: var(--font-size-xs); color: var(--color-text-secondary); }
+.ps-total small { font-size: 11px; color: var(--color-text-tertiary); margin-top: 2px; }
 .group-title { margin: 18px 0 8px; font-size: var(--font-size-lg); color: var(--color-text-primary); }
 .group-title:first-child { margin-top: 0; }
 .pi-title { font-size: 14px; color: var(--color-text-primary); font-weight: 600; }
@@ -504,6 +580,12 @@ const reliefGuide = RELIEF_GUIDE
 
 /* ---------- 34 城数据新鲜度 ---------- */
 .df-loading { font-size: 12px; color: var(--color-text-tertiary); padding: 8px 0; }
+.df-viz { display: grid; grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); gap: 18px; align-items: center; }
+.df-viz-chart { min-width: 0; }
+.df-viz-main { min-width: 0; }
+.df-insight { margin: 8px 0 0; font-size: 13px; line-height: 1.7; color: var(--color-text-secondary); }
+.df-insight b { color: var(--color-text-brand); }
+@media (max-width: 760px) { .df-viz { grid-template-columns: 1fr; gap: 8px; } }
 .df-summary { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--color-text-secondary); line-height: 1.7; }
 .df-summary b { color: var(--color-text-primary); font-family: var(--font-family-num); }
 .df-warn { color: var(--color-text-warning); }

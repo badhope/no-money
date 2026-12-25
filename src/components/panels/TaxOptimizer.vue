@@ -15,7 +15,15 @@
     <n-grid :x-gap="12" cols="1 m:2" responsive="screen" style="margin-top: 12px">
       <n-gi>
         <n-card title="劳务报酬（当前）" class="card">
-          <div class="tax-block">
+          <div class="tax-hero-row">
+            <div class="tax-hero"><span>全年税后收入</span><b class="ok">¥{{ afterLabor.toLocaleString() }}</b></div>
+            <div class="tax-hero"><span>年度个人所得税</span><b class="danger">¥{{ laborTax.toLocaleString() }}</b></div>
+            <div class="tax-hero"><span>应纳税所得额</span><b>¥{{ taxableLabor.toLocaleString() }}</b></div>
+          </div>
+          <p class="tax-hero-note">实际税率 <b>{{ laborRate }}%</b> · 到手占税前 <b>{{ retainPct }}%</b></p>
+          <details class="tax-detail">
+            <summary>看计算过程（逐项减除）</summary>
+            <div class="tax-block">
             <div class="t-row"><span>年收入总额 <SourceTag source-key="taxPlatform" /></span><b>¥{{ labor.toLocaleString() }}</b></div>
             <div class="t-row"><span>费用减除</span><span>-{{ laborExpense.toLocaleString() }}</span></div>
             <div class="t-row"><span>基本减除</span><span>-60,000</span></div>
@@ -25,12 +33,20 @@
             <div class="t-row danger"><span>年度个人所得税 <SourceTag source-key="tax" /></span><b>¥{{ laborTax.toLocaleString() }}</b></div>
             <div class="t-row danger"><span>实际税率</span><b>{{ laborRate }}%</b></div>
             <div class="t-row total"><span>全年税后收入</span><b class="ok">¥{{ afterLabor.toLocaleString() }}</b></div>
-          </div>
+            </div>
+          </details>
         </n-card>
       </n-gi>
       <n-gi>
         <n-card title="个体工商户（增值税 + 经营所得个税）" class="card">
-          <div class="tax-block">
+          <div class="tax-hero-row">
+            <div class="tax-hero"><span>年营业额</span><b>¥{{ soleIncome.toLocaleString() }}</b></div>
+            <div class="tax-hero"><span>{{ itrVerified ? '年度税费合计' : '年度增值税' }}</span><b class="danger">¥{{ soleTotalTax.toLocaleString() }}</b></div>
+            <div class="tax-hero"><span>{{ itrVerified ? '全年税后收入' : '经营所得个税' }}</span><b :class="itrVerified ? 'ok' : 'text-warn'">{{ itrVerified ? '¥' + afterSole.toLocaleString() : '待核定' }}</b></div>
+          </div>
+          <details class="tax-detail">
+            <summary>看计算过程（增值税 + 经营所得个税）</summary>
+            <div class="tax-block">
             <div class="t-row"><span>年营业额</span><b>¥{{ soleIncome.toLocaleString() }}</b></div>
 
             <div class="t-row" style="margin-top:6px"><span><b>一、增值税</b></span><span></span></div>
@@ -48,7 +64,8 @@
               <div class="t-row total"><span>全年税后收入</span><b class="ok">¥{{ afterSole.toLocaleString() }}</b></div>
             </template>
             <div v-else class="t-row"><span>年度个人所得税</span><b class="text-warn">待核定，不可估算</b></div>
-          </div>
+            </div>
+          </details>
 
           <n-alert v-if="saving > 0" type="success" :show-icon="true" style="margin-top: 10px">
             年节税：¥{{ saving.toLocaleString() }}（较劳务报酬省 {{ savingRate }}%）
@@ -74,9 +91,7 @@
     <!-- 预扣预缴 vs 年度汇算：当月现金流与次年退补 -->
     <n-card title="平台按次预扣会先扣多少钱？（与年度汇算并列的第二口径）" class="card" style="margin-top: 12px">
       <n-alert type="info" :show-icon="true" style="margin-bottom: 10px">
-        本页上方算的是<strong>年度汇算清缴</strong>口径（税率表一，3%-45%）。但平台打款时通常按次
-        <strong>预扣预缴</strong>（劳务报酬预扣率表二，20%/30%/40%），两者差额可能很大：
-        当月到手更少，次年汇算再退。依据：国家税务总局公告2018年第61号附件2。
+        上面是<strong>年度汇算清缴</strong>口径；平台打款通常按次<strong>预扣预缴</strong>（20%/30%/40%），当月到手更少、次年汇算再退。依据：国家税务总局公告2018年第61号附件2。
       </n-alert>
 
       <div class="t-row">
@@ -84,7 +99,13 @@
         <n-select v-model:value="paymentsPerMonth" :options="PAYMENT_OPTIONS" size="small" style="width: 190px" />
       </div>
 
-      <div class="tax-block" style="margin-top: 8px">
+      <div class="tax-withhold-chart">
+        <ChartBox :option="withholdOption" :height="190" />
+      </div>
+
+      <details class="tax-detail">
+        <summary>看逐项数字（月毛收入、每次结算、预扣、汇算差额）</summary>
+        <div class="tax-block" style="margin-top: 8px">
         <div class="t-row"><span>月毛收入</span><b>¥{{ monthlyGross.toFixed(0) }}</b></div>
         <div class="t-row"><span>每次结算金额</span><span>¥{{ (monthlyGross / paymentsPerMonth).toFixed(0) }}</span></div>
         <div class="t-row danger"><span>当月预扣个税</span><b>¥{{ withholdingMonthlyCash.toFixed(0) }}</b></div>
@@ -95,7 +116,8 @@
           <span>汇算后{{ refundOnSettlement >= 0 ? '可退' : '需补' }}</span>
           <b :class="refundOnSettlement >= 0 ? 'ok' : 'danger'">¥{{ Math.abs(refundOnSettlement).toFixed(0) }}</b>
         </div>
-      </div>
+        </div>
+      </details>
 
       <div class="t-row note">
         <span>
@@ -234,6 +256,28 @@ const itrVerified = computed(() => store.rule?.sources.soleItr?.confidence === '
 const saving = computed(() => (itrVerified.value ? Math.max(0, laborTax.value - soleTotalTax.value) : 0))
 const savingRate = computed(() => laborTax.value > 0 ? (saving.value / laborTax.value * 100).toFixed(0) : '0')
 
+const retainPct = computed(() => (labor.value > 0 ? ((afterLabor.value / labor.value) * 100).toFixed(1) : '0.0'))
+
+/** 预扣 vs 汇算：两根柱把「当月被扣了多少、最后到底缴多少」放在一起比 */
+const withholdOption = computed<EChartsCoreOption>(() => {
+  void store.isDark
+  const P = chartColors()
+  return {
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: (v: number) => `¥${Math.round(Number(v)).toLocaleString()}` },
+    grid: { ...GRID, top: 24, bottom: 0 },
+    xAxis: axisX(['平台全年预扣', '年度汇算应缴'], P),
+    yAxis: axisY(P),
+    series: [{
+      type: 'bar', barWidth: '30%',
+      data: [
+        { value: Math.round(withholdingAnnual.value), itemStyle: { color: P.warn, borderRadius: [4, 4, 0, 0] } },
+        { value: Math.round(laborTax.value), itemStyle: { color: P.primary, borderRadius: [4, 4, 0, 0] } },
+      ],
+      label: { show: true, position: 'top', fontSize: 11, color: P.axisLabel, formatter: (p: { value: number }) => `¥${Number(p.value).toLocaleString()}` },
+    }],
+  }
+})
+
 const taxCompareOption = computed<EChartsCoreOption>(() => {
   void store.isDark // 主题依赖：浅深切换后重算配色
   const incomes = [36000, 50000, 80000, 100000, 120000, 150000, 200000, 300000]
@@ -283,4 +327,28 @@ const taxCompareOption = computed<EChartsCoreOption>(() => {
 }
 .tax-guide-link b { color: var(--color-text-primary); }
 .tax-guide-link a { color: var(--color-text-brand); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- 去密集：大数字 + 折叠计算过程 ---------- */
+.tax-hero-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tax-hero {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 10px 12px; border-radius: var(--radius-md);
+  background: var(--color-bg-secondary);
+}
+.tax-hero span { font-size: var(--font-size-xs); color: var(--color-text-tertiary); }
+.tax-hero b { font-size: var(--font-size-lg, 20px); line-height: 1.3; font-variant-numeric: tabular-nums; }
+.tax-hero b.ok { color: var(--color-text-brand); }
+.tax-hero b.danger { color: var(--color-danger-500, #ef4444); }
+.tax-hero b.text-warn { color: var(--color-text-warning); font-size: var(--font-size-md); }
+.tax-hero-note { margin: 8px 0 0; font-size: var(--font-size-xs); color: var(--color-text-secondary); }
+.tax-hero-note b { color: var(--color-text-primary); }
+.tax-detail { margin-top: 10px; }
+.tax-detail summary {
+  cursor: pointer; min-height: 30px; display: flex; align-items: center;
+  font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-brand);
+}
+.tax-withhold-chart { margin: 8px 0 2px; }
+@media (max-width: 640px) {
+  .tax-hero-row { grid-template-columns: 1fr; }
+}
 </style>

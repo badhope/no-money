@@ -5,10 +5,7 @@
     <section class="guides-hero">
       <span class="guides-kicker">怎么弄</span>
       <h2 class="guides-title">照着这张清单办，不用再到处问</h2>
-      <p class="guides-lead">
-        这里只收有材料、有步骤、有时限、有官方入口的 L2 教程。先选一个分类，再挑和你现在最相关的一条；
-        没写金额的，一律以当地经办机构核定为准。
-      </p>
+      <p class="guides-lead">只收能直接照着办的教程：有材料、有步骤、有时限、有官方入口。点一个主题，挑和你最相关的一条。</p>
       <div class="guides-facts">
         <span>{{ totalCount }} 条可办教程</span>
         <span>{{ filters.length - 1 }} 个分类</span>
@@ -16,18 +13,20 @@
       </div>
     </section>
 
-    <section class="guides-filter" aria-label="教程分类">
+    <!-- 分类导览：每个主题一张小卡，数字 + 细条一眼看出哪类教程最多，点一下就是筛选 -->
+    <section class="guides-cats" aria-label="教程分类">
       <button
         v-for="filter in filters"
         :key="filter.key"
         type="button"
-        class="guides-chip"
+        class="guides-cat"
         :class="{ active: category === filter.key }"
         :aria-pressed="category === filter.key"
         @click="setCategory(filter.key)"
       >
-        {{ filter.label }}
-        <span>{{ filter.count }}</span>
+        <span class="gcat-label">{{ filter.label }}</span>
+        <span class="gcat-count">{{ filter.count }}<small> 条</small></span>
+        <span class="gcat-bar" aria-hidden="true"><i :style="{ width: barPct(filter.count) }"></i></span>
       </button>
     </section>
 
@@ -64,7 +63,7 @@
     </div>
 
     <section v-else class="guides-list" aria-label="可办教程列表">
-      <RightsItemCard v-for="item in items" :key="item.id" :item="item" />
+      <RightsItemCard v-for="item in items" :key="item.id" :item="item" dense />
     </section>
 
     <p class="guides-foot">
@@ -96,7 +95,12 @@ const filters = guideFilters()
 const allGuides = guidesForCategory('all')
 const totalCount = allGuides.length
 const officialCount = allGuides.filter((item) => item.officialUrl).length
+const maxCount = Math.max(...filters.map((filter) => filter.count), 1)
 const SEARCH_EXAMPLES = ['被辞退能领失业金吗', '异地看病怎么报销', '租房提取公积金']
+
+function barPct(count: number): string {
+  return `${Math.max(8, Math.round((count / maxCount) * 100))}%`
+}
 
 function readCategory(): GuideFilterKey {
   const q = route.query.cat
@@ -118,19 +122,41 @@ function setCategory(next: GuideFilterKey) {
 </script>
 
 <style scoped>
-.guides { display: flex; flex-direction: column; gap: 14px; padding-bottom: 8px; }
+.guides { display: flex; flex-direction: column; gap: 12px; padding-bottom: 8px; }
 .guides-hero {
-  display: flex; flex-direction: column; gap: 8px;
-  padding: 22px 24px;
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 18px 22px;
   background: linear-gradient(135deg, var(--color-bg-brand-light), var(--color-bg-primary));
   border: 1px solid var(--color-border-primary);
   border-radius: var(--radius-lg);
 }
 .guides-kicker { font-size: var(--font-size-xs); color: var(--color-text-brand); letter-spacing: .08em; }
-.guides-title { margin: 0; font-size: calc(var(--font-size-xl) + 4px); line-height: 1.35; color: var(--color-text-primary); }
-.guides-lead { margin: 0; max-width: 780px; font-size: var(--font-size-md); line-height: 1.75; color: var(--color-text-secondary); }
-.guides-facts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 4px; font-size: var(--font-size-xs); color: var(--color-text-brand); }
-.guides-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.guides-title { margin: 0; font-size: calc(var(--font-size-xl) + 2px); line-height: 1.35; color: var(--color-text-primary); }
+.guides-lead { margin: 0; max-width: 780px; font-size: var(--font-size-sm); line-height: 1.7; color: var(--color-text-secondary); }
+.guides-facts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 2px; font-size: var(--font-size-xs); color: var(--color-text-brand); }
+
+.guides-cats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+}
+.guides-cat {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 10px 12px 9px;
+  border: 1px solid var(--color-border-primary); border-radius: var(--radius-md);
+  background: var(--color-bg-primary); color: var(--color-text-secondary);
+  cursor: pointer; text-align: left;
+  transition: border-color .15s ease, background .15s ease;
+}
+.guides-cat:hover { border-color: var(--color-primary-400); }
+.guides-cat.active { border-color: var(--color-primary-500); background: var(--color-primary-50); }
+.gcat-label { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-primary); }
+.gcat-count { font-size: 20px; font-weight: 700; line-height: 1.2; color: var(--color-text-brand); font-variant-numeric: tabular-nums; }
+.gcat-count small { font-size: 11px; font-weight: 400; color: var(--color-text-tertiary); }
+.gcat-bar { display: block; width: 100%; height: 4px; margin-top: 4px; border-radius: 999px; background: var(--color-bg-tertiary); overflow: hidden; }
+.gcat-bar i { display: block; height: 100%; border-radius: 999px; background: var(--color-primary-400); opacity: .55; }
+.guides-cat.active .gcat-bar i { opacity: 1; background: var(--color-primary-500); }
+
 .guides-search { display: flex; flex-direction: column; gap: 6px; }
 .guides-search :deep(.n-input) { max-width: 760px; }
 .guides-search-count { margin: 0; font-size: var(--font-size-xs); color: var(--color-text-tertiary); }
@@ -147,20 +173,13 @@ function setCategory(next: GuideFilterKey) {
   font-size: var(--font-size-xs); cursor: pointer;
 }
 .guides-empty-sample:hover { border-color: var(--color-primary-400); }
-.guides-chip {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 8px 12px; border: 1px solid var(--color-border-primary); border-radius: 999px;
-  background: var(--color-bg-primary); color: var(--color-text-secondary);
-  font-size: var(--font-size-sm); cursor: pointer;
-}
-.guides-chip span { color: var(--color-text-tertiary); font-size: var(--font-size-xs); }
-.guides-chip.active { border-color: var(--color-primary-500); background: var(--color-primary-50); color: var(--color-text-brand); font-weight: 650; }
-.guides-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; align-items: start; }
+.guides-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; align-items: start; }
 .guides-foot { margin: 2px 0 0; font-size: var(--font-size-xs); line-height: 1.7; color: var(--color-text-tertiary); }
 .guides-foot a { color: var(--color-text-brand); text-decoration: underline; }
 @media (max-width: 640px) {
-  .guides-hero { padding: 18px; }
+  .guides-hero { padding: 16px 18px; }
   .guides-title { font-size: var(--font-size-xl); }
+  .guides-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .guides-list { grid-template-columns: 1fr; }
 }
 </style>

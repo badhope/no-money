@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { calcEmployeePay } from '../src/application/employee/EmployeePayService'
+import { calcEmployeePay, reverseEmployeeGross } from '../src/application/employee/EmployeePayService'
 import { calcNewGradPay } from '../src/application/employee/NewGradPayService'
 import type { CityRule } from '../src/types'
 
@@ -29,6 +29,40 @@ describe('企业职工到手服务', () => {
     expect(result.value.monthlyTaxAverage).toBe(190)
     expect(result.value.annualNet).toBe(105720)
     expect(result.value.effectiveRate).toBe(1.9)
+  })
+
+  it('反推税前：月到手 8,810 对应税前 10,000 左右，回代月到手不低于目标', () => {
+    const result = reverseEmployeeGross(8810, 1000, 0, rule)
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.value.monthlyGross).toBeGreaterThan(9999)
+    expect(result.value.monthlyGross).toBeLessThan(10001)
+    expect(result.value.monthlyNet).toBeGreaterThanOrEqual(8810)
+    const back = calcEmployeePay({
+      monthlyGross: result.value.monthlyGross,
+      monthlySocialFund: 1000,
+      monthlySpecialDeduction: 0,
+    }, rule)
+    expect(back.ok).toBe(true)
+    if (!back.ok) return
+    expect(back.value.monthlyNet).toBe(result.value.monthlyNet)
+  })
+
+  it('反推税前：非法目标或五险一金高于目标时给出错误', () => {
+    expect(reverseEmployeeGross(0, 1000, 0, rule).ok).toBe(false)
+    expect(reverseEmployeeGross(-5, 1000, 0, rule).ok).toBe(false)
+    expect(reverseEmployeeGross(500, 1000, 0, rule).ok).toBe(false)
+    expect(reverseEmployeeGross(8000, -1, 0, rule).ok).toBe(false)
+  })
+
+  it('反推税前：目标越高税前越高，且个税起征点以下不缴税', () => {
+    const low = reverseEmployeeGross(4000, 0, 0, rule)
+    const high = reverseEmployeeGross(9000, 0, 0, rule)
+    expect(low.ok && high.ok).toBe(true)
+    if (!low.ok || !high.ok) return
+    expect(low.value.monthlyGross).toBeCloseTo(4000, 0)
+    expect(low.value.annualTax).toBe(0)
+    expect(high.value.monthlyGross).toBeGreaterThan(low.value.monthlyGross)
   })
 
   it('扣款大于工资时给出核对标记', () => {

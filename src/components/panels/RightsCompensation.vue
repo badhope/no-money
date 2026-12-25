@@ -247,6 +247,19 @@
               <span>按月给付（持续至退休，<strong>不计入上述一次性合计</strong>）</span>
               <strong>¥{{ monthlyTotal.toLocaleString() }}/月</strong>
             </div>
+            <!-- 一眼看清结构：可直接主张 vs 条件项，占比条 + 构成条形图 -->
+            <div v-if="splitTotal > 0" class="comp-split" role="img" :aria-label="`可直接主张 ¥${result.total.toLocaleString()}，条件项 ¥${result.conditionalTotal.toLocaleString()}`">
+              <span class="cs-fill cs-claim" :style="{ width: splitClaimPct }"></span>
+              <span v-if="result.conditionalTotal > 0" class="cs-fill cs-cond" :style="{ width: splitCondPct }"></span>
+            </div>
+            <div v-if="splitTotal > 0" class="comp-legend">
+              <span><i class="lg-dot claim"></i>可直接主张 ¥{{ result.total.toLocaleString() }}</span>
+              <span v-if="result.conditionalTotal > 0"><i class="lg-dot cond"></i>条件项 ¥{{ result.conditionalTotal.toLocaleString() }}（前置成立才拿得到）</span>
+            </div>
+            <div v-if="compBars.length" class="comp-chart">
+              <ChartBox :option="compOption" :height="compChartHeight" :label="compChartLabel" />
+            </div>
+
             <n-table :bordered="false" :single-line="true" size="small" :style="{ marginBottom: '12px' }">
               <thead>
                 <tr><th>项目</th><th style="text-align:right">金额</th></tr>
@@ -315,6 +328,9 @@ import { useMainStore } from '../../stores/main'
 import SourceTag from '../SourceTag.vue'
 import FoldCard from '../FoldCard.vue'
 import RealityList from '../RealityList.vue'
+import ChartBox from '../ChartBox.vue'
+import type { EChartsCoreOption } from 'echarts/core'
+import { chartColors } from '../../utils/chart'
 import { realityFactsBy } from '../../utils/reality'
 import { CompensationService } from '../../application/compensation/CompensationService'
 import { provinceOf } from '../../data/provinces'
@@ -376,6 +392,60 @@ const conditionalSummary = computed(() => {
 /** 按月给付项（1–4 级伤残津贴）：单独展示，不混入一次性合计 */
 const monthlyItems = computed(() => result.value?.items.filter(i => i.period === 'monthly' && i.amount > 0) ?? [])
 const monthlyTotal = computed(() => monthlyItems.value.reduce((s, i) => s + i.amount, 0))
+
+/** 结构可视化：一次性的「可直接主张」与「条件项」画成占比条 + 横向条形图，
+ *  按月给付不混进条形（口径不同，日历上已单列）。 */
+const splitTotal = computed(() => {
+  const r = result.value
+  if (!r) return 0
+  return r.total + r.conditionalTotal
+})
+const splitClaimPct = computed(() => (splitTotal.value > 0 ? `${(result.value!.total / splitTotal.value) * 100}%` : '0%'))
+const splitCondPct = computed(() => (splitTotal.value > 0 ? `${(result.value!.conditionalTotal / splitTotal.value) * 100}%` : '0%'))
+
+interface CompBar { name: string; amount: number; kind: string }
+const compBars = computed<CompBar[]>(() => {
+  const r = result.value
+  if (!r) return []
+  return r.items
+    .filter((i) => i.kind !== 'info' && i.amount > 0 && (i.period ?? 'one-time') !== 'monthly')
+    .map((i) => ({ name: i.name, amount: i.amount, kind: i.kind }))
+    .sort((a, b) => b.amount - a.amount)
+    .slice(0, 8)
+})
+const compChartHeight = computed(() => Math.max(150, compBars.value.length * 34 + 40))
+const compChartLabel = computed(() => {
+  const r = result.value
+  if (!r) return '补偿构成条形图'
+  const parts = compBars.value.map((b) => `${b.name} ${b.amount.toLocaleString()} 元`)
+  return `补偿构成条形图：${parts.join('，')}`
+})
+const compOption = computed<EChartsCoreOption>(() => {
+  void store.isDark
+  const P = chartColors()
+  const bars = [...compBars.value].reverse()
+  return {
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    grid: { left: 4, right: 24, top: 4, bottom: 4, containLabel: true },
+    xAxis: { type: 'value', axisLabel: { fontSize: 11, color: P.axisLabel }, splitLine: { lineStyle: { color: P.splitLine } } },
+    yAxis: {
+      type: 'category',
+      data: bars.map((b) => b.name),
+      axisLabel: { fontSize: 12, color: P.axisLabel, width: 150, overflow: 'truncate' },
+      axisLine: { lineStyle: { color: P.axisLine } },
+      axisTick: { show: false },
+    },
+    series: [{
+      type: 'bar',
+      barWidth: 16,
+      data: bars.map((b) => ({
+        value: b.amount,
+        itemStyle: { color: b.kind === 'conditional' ? P.warn : P.primary, borderRadius: [0, 4, 4, 0] },
+      })),
+      label: { show: true, position: 'right', fontSize: 11, color: P.axisLabel, formatter: (p: { value: number }) => `¥${Number(p.value).toLocaleString()}` },
+    }],
+  }
+})
 
 /** 计算逻辑单一事实源在 application 层服务（可单测）；组件只负责表单与展示。
  *  此前本组件内联副本与提取件并行且已开始漂移（1–4 级伤残待遇两处同时缺失） */
@@ -582,4 +652,22 @@ calc()
 }
 .hotline-bar span{white-space:nowrap;}
 .hotline-bar b { color: var(--color-text-primary); }
+/* 结构可视化：占比条 + 构成图 */
+.comp-split {
+  display: flex;
+  height: 10px;
+  margin: 8px 0 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--color-bg-tertiary);
+}
+.cs-fill { display: block; height: 100%; }
+.cs-claim { background: var(--color-primary-500); }
+.cs-cond { background: var(--color-warning-500); }
+.comp-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--font-size-xs); color: var(--color-text-secondary); margin-bottom: 6px; }
+.comp-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.lg-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.lg-dot.claim { background: var(--color-primary-500); }
+.lg-dot.cond { background: var(--color-warning-500); }
+.comp-chart { margin: 2px 0 10px; }
 </style>

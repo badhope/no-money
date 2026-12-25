@@ -6,10 +6,7 @@
       <div>
         <span class="ep-kicker">企业职工</span>
         <h2 class="ep-title">工资条到手</h2>
-        <p class="ep-desc">
-          按工资条填，不猜你的社保费率。单月工资条看当月；新毕业生按「试用期 + 转正」第一年估算。
-          这里只算「税前工资 − 个人五险一金 − 个税」，不算单位缴费、年终奖、报销和补贴。
-        </p>
+        <p class="ep-desc">按工资条填，不猜你的社保费率。只算「税前 − 个人五险一金 − 个税」，不含单位缴费、年终奖和补贴。</p>
       </div>
       <router-link class="ep-back" to="/dashboard">灵活就业算一算 →</router-link>
     </section>
@@ -204,6 +201,33 @@
         </div>
       </div>
 
+      <!-- 一张瀑布图：年税前怎么一步步变成年到手（五险一金、个税各扣掉多少） -->
+      <div class="ep-flow">
+        <div class="ep-flow-head">
+          <span>钱从税前到手上，中间扣在哪</span>
+          <span class="ep-flow-retain">到手占税前 <b>{{ monthlyRetain.toFixed(1) }}%</b></span>
+        </div>
+        <ChartBox :option="waterfallOption" :height="252" :label="waterfallLabel" />
+      </div>
+
+      <!-- 功能增量：反推税前——想月到手 X 元，税前月薪至少要开多少 -->
+      <details class="ep-reverse">
+        <summary>反推：想月到手多少，税前要开多少？</summary>
+        <div class="ep-reverse-body">
+          <label class="ep-reverse-field">
+            <span>想拿到的月到手</span>
+            <n-input-number v-model:value="targetNet" :min="1" :precision="0" :show-button="false" placeholder="例如 8000" size="large" />
+          </label>
+          <div v-if="reverseError" class="ep-reverse-msg warn">{{ reverseError }}</div>
+          <div v-else-if="reverseResult" class="ep-reverse-msg">
+            税前月薪约 <b>{{ money(reverseResult.monthlyGross) }}</b>
+            （月到手 {{ money(reverseResult.monthlyNet) }}、月均个税 {{ money(reverseResult.monthlyTaxAverage) }}）。
+            <small>五险一金与专项附加扣除按上面填的值固定，不随税前缩放。</small>
+          </div>
+          <div v-else class="ep-reverse-msg muted">填一个想要的月到手数字，按现在的五险一金和你所在城市的税率倒推。</div>
+        </div>
+      </details>
+
       <div class="ep-breakdown">
         <span>年税前 <b>{{ money(result.annualGross) }}</b></span>
         <span>年应纳税所得额 <b>{{ money(result.annualTaxable) }}</b></span>
@@ -242,6 +266,14 @@
         </div>
       </div>
 
+      <div class="ep-flow">
+        <div class="ep-flow-head">
+          <span>第一年：税前怎么变成到手</span>
+          <span class="ep-flow-retain">到手占税前 <b>{{ newGradRetain.toFixed(1) }}%</b></span>
+        </div>
+        <ChartBox :option="newGradWaterfallOption" :height="240" :label="newGradWaterfallLabel" />
+      </div>
+
       <div class="ep-breakdown">
         <span>第一年税前 <b>{{ money(newGradResult.annualGross) }}</b></span>
         <span>试用期 <b>{{ newGradResult.probationMonths }}</b> 个月 + 转正 <b>{{ newGradResult.regularMonths }}</b> 个月</span>
@@ -273,8 +305,11 @@ import { NCard, NAlert, NSelect, NInputNumber } from 'naive-ui'
 import { createPageHeading } from '../components/PageHeading'
 import { useMainStore } from '../stores/main'
 import { CITY_REGISTRY } from '../data/cities'
-import { calcEmployeePay } from '../application/employee/EmployeePayService'
+import type { EChartsCoreOption } from 'echarts/core'
+import { calcEmployeePay, reverseEmployeeGross } from '../application/employee/EmployeePayService'
 import { calcNewGradPay } from '../application/employee/NewGradPayService'
+import ChartBox from '../components/ChartBox.vue'
+import { chartColors, axisX, axisY, GRID } from '../utils/chart'
 
 const PageHeading = createPageHeading('employee')
 const store = useMainStore()
@@ -329,6 +364,72 @@ const newGradInputError = computed(() => newGradPayResult.value && !newGradPayRe
 function money(value: number): string {
   return `¥${value.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 }
+
+/* ---------- 到手占比 + 瀑布图 ---------- */
+function retainRatio(net: number, gross: number): number {
+  return gross > 0 ? (net / gross) * 100 : 0
+}
+const monthlyRetain = computed(() => (result.value ? retainRatio(result.value.monthlyNet, result.value.monthlyGross) : 0))
+const newGradRetain = computed(() => (newGradResult.value ? retainRatio(newGradResult.value.annualNet, newGradResult.value.annualGross) : 0))
+
+/** 年度口径瀑布：年税前 → 减个人五险一金 → 减个税 → 年税后。
+ *  用堆叠柱模拟：base 系列透明（把第二段顶到该在的位置），value 系列着色。 */
+function buildWaterfall(gross: number, fund: number, tax: number, net: number): { option: EChartsCoreOption; label: string } {
+  const P = chartColors()
+  const fundC = Math.min(Math.max(fund, 0), gross)
+  const taxC = Math.min(Math.max(tax, 0), Math.max(gross - fundC, 0))
+  const base = [0, gross - fundC, gross - fundC - taxC, 0]
+  const values = [gross, fundC, taxC, net]
+  const colors = [P.primary, P.warn, P.danger, P.safe]
+  const names = ['年税前', '个人五险一金', '年度个税', '年税后']
+  const fmt = (v: number) => `¥${Math.round(v).toLocaleString('zh-CN')}`
+  return {
+    option: {
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'shadow' },
+        formatter: (params: { dataIndex: number }[]) => {
+          const i = params[0]?.dataIndex ?? 0
+          return `${names[i]}：${fmt(values[i] ?? 0)}`
+        },
+      },
+      grid: { ...GRID, left: 4, right: 8, top: 16, bottom: 0, containLabel: true },
+      xAxis: axisX(names, P),
+      yAxis: axisY(P),
+      series: [
+        { type: 'bar', stack: 'wf', silent: true, data: base, itemStyle: { color: 'transparent' }, barWidth: '46%', tooltip: { show: false } },
+        {
+          type: 'bar', stack: 'wf', barWidth: '46%',
+          data: values.map((v, i) => ({
+            value: v,
+            itemStyle: { color: colors[i], borderRadius: i === 0 || i === 3 ? [4, 4, 0, 0] : 0 },
+          })),
+          label: { show: true, position: 'top', fontSize: 11, color: P.axisLabel, formatter: (p: { value: number }) => fmt(Number(p.value)) },
+        },
+      ],
+    },
+    label: `税前到到手瀑布图：${names.map((n, i) => `${n} ${fmt(values[i] ?? 0)}`).join('，')}`,
+  }
+}
+const monthlyFlow = computed(() => (result.value
+  ? buildWaterfall(result.value.annualGross, result.value.monthlySocialFund * 12, result.value.annualTax, result.value.annualNet)
+  : null))
+const waterfallOption = computed<EChartsCoreOption>(() => { void store.isDark; return monthlyFlow.value?.option ?? {} })
+const waterfallLabel = computed(() => monthlyFlow.value?.label ?? '')
+const newGradFlow = computed(() => (newGradResult.value
+  ? buildWaterfall(newGradResult.value.annualGross, newGradResult.value.monthlySocialFund * 12, newGradResult.value.annualTax, newGradResult.value.annualNet)
+  : null))
+const newGradWaterfallOption = computed<EChartsCoreOption>(() => { void store.isDark; return newGradFlow.value?.option ?? {} })
+const newGradWaterfallLabel = computed(() => newGradFlow.value?.label ?? '')
+
+/* ---------- 反推税前（新增能力） ---------- */
+const targetNet = ref<number | null>(null)
+const reverseOutcome = computed(() => {
+  if (mode.value !== 'monthly' || !rule.value || targetNet.value === null || targetNet.value <= 0) return null
+  return reverseEmployeeGross(targetNet.value, monthlySocialFund.value ?? 0, monthlySpecialDeduction.value ?? 0, rule.value)
+})
+const reverseResult = computed(() => (reverseOutcome.value?.ok ? reverseOutcome.value.value : null))
+const reverseError = computed(() => (reverseOutcome.value && !reverseOutcome.value.ok ? reverseOutcome.value.error.message : null))
 </script>
 
 <style scoped>
@@ -368,4 +469,18 @@ function money(value: number): string {
     white-space: nowrap;
   }
 }
+
+/* 瀑布图 + 反推 */
+.ep-flow { margin: 6px 0 4px; padding-top: 10px; border-top: 1px dashed var(--color-border-primary); }
+.ep-flow-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+.ep-flow-retain b { color: var(--color-text-brand); font-size: var(--font-size-md); }
+.ep-reverse { margin: 10px 0 4px; padding: 10px 14px; border: 1px solid var(--color-border-primary); border-radius: var(--radius-md); background: var(--color-bg-secondary); }
+.ep-reverse summary { cursor: pointer; min-height: 28px; display: flex; align-items: center; font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-brand); }
+.ep-reverse-body { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding-top: 8px; }
+.ep-reverse-field { display: flex; flex-direction: column; gap: 4px; min-width: 200px; font-size: var(--font-size-xs); color: var(--color-text-secondary); }
+.ep-reverse-msg { flex: 1 1 280px; font-size: var(--font-size-sm); line-height: 1.7; color: var(--color-text-secondary); }
+.ep-reverse-msg b { color: var(--color-text-primary); font-size: var(--font-size-md); }
+.ep-reverse-msg small { display: block; font-size: 11px; color: var(--color-text-tertiary); }
+.ep-reverse-msg.warn { color: var(--color-text-warning); }
+.ep-reverse-msg.muted { color: var(--color-text-tertiary); }
 </style>
