@@ -6,8 +6,8 @@
 
 | 文件 | 类型 | 大小 | SHA-256 |
 |---|---|---:|---|
-| `NoMoney_0.1.5_x64-setup.exe` | NSIS 安装程序 | 3.07 MB | `1618cd94220ccfbc183c3c17e16463c2479b98f662b3d7bcd050f99dc9be24d8` |
-| `NoMoney_0.1.5_x64_zh-CN.msi` | MSI 安装包（简体中文） | 4.02 MB | `a96f675fddd496a38eae14d9c9b03e04a70492d2c90914e98d043375c3034725` |
+| `NoMoney_0.1.5_x64-setup.exe` | NSIS 安装程序 | 3.07 MB | `43362a14dce5fb578364ee010610150f4e84957c32be8b61cb378348875f064a` |
+| `NoMoney_0.1.5_x64_zh-CN.msi` | MSI 安装包（简体中文） | 4.02 MB | `727db0da8871c967e994a92526c4018af4b05709f6ef5bfa5479d1584733b3fb` |
 
 - 适用系统：Windows 10 / 11 x64
 - 构建来源：Desktop installers workflow，run `51716580634`，tag `v0.1.5`（提交 `f0c091e`）
