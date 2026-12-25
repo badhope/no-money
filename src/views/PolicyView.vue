@@ -125,20 +125,62 @@
             广东还有 {{ completeness.guangdong.incomplete }} 市存在待核验参数，下拉明细可见具体缺项。
           </p>
           <p class="cp-note cp-channel-note">
-            <b>本地官方入口：</b>已覆盖 {{ channelCoveredCount }} / {{ completeness.totals.cities }} 城（人社 / 医保 / 公积金 / 就业四类；广东 21 市 + 31 个省会 / 重点城市）。点下方城市名可直接切换城市查看本城入口。
+            <b>本地官方入口：</b>已覆盖 {{ channelCoveredCount }} / {{ completeness.totals.cities }} 城（人社 / 医保 / 公积金 / 就业四类；广东 21 市 + 31 个省会 / 重点城市）。点开下方 52 城明细，点城市名就能直接切到该城查看本城入口。
           </p>
-          <details class="df-details">
-            <summary>查看 {{ completeness.totals.cities }} 城完整度明细</summary>
-            <div class="cp-grid">
-              <button
+          <div class="cp-matrix-wrap">
+            <div
+              class="cp-matrix"
+              role="img"
+              :aria-label="`52 城政策参数完整度：${completeness.totals.complete} 城已核完，${completeness.totals.incomplete} 城共待核 ${completeness.totals.unverifiedParams} 项`"
+            >
+              <span
                 v-for="row in completeness.rows"
                 :key="row.city"
-                type="button"
-                class="cp-chip"
-                :class="[row.complete ? 'cp-ok' : 'cp-gap', { 'cp-current': row.city === store.work.city }]"
-                :title="row.complete ? `${row.name}：${row.total} 项政策参数已核（官方 ${row.official} / 推算 ${row.derived}）；点击切换到${row.name}` : `${row.name} 待核：${row.gapLabels.join('、')}；点击切换到${row.name}`"
-                @click="switchCity(row.city)"
-              >{{ row.name }} · {{ row.complete ? '已核完' : `待 ${row.unverified} 项` }}<template v-if="row.city === store.work.city">（当前）</template></button>
+                class="cp-matrix-dot"
+                :class="{ 'is-gap': !row.complete, 'is-current': row.city === store.work.city }"
+                :title="row.complete ? `${row.name}：已核完` : `${row.name}：待核 ${row.gapLabels.join('、')}`"
+              ></span>
+            </div>
+            <div class="cp-legend">
+              <span><i class="cp-key cp-key-ok"></i>已核完 {{ completeness.totals.complete }} 城</span>
+              <span><i class="cp-key cp-key-gap"></i>待核 {{ completeness.totals.incomplete }} 城（共 {{ completeness.totals.unverifiedParams }} 项）</span>
+              <span><i class="cp-key cp-key-current"></i>描边 = 当前城市</span>
+            </div>
+          </div>
+          <details class="df-details">
+            <summary>查看 {{ completeness.totals.cities }} 城完整度明细（已核完 {{ completeness.totals.complete }} · 待核 {{ completeness.totals.incomplete }}）</summary>
+            <div class="cp-groups">
+              <section class="cp-group">
+                <h4 class="cp-group-title"><span class="cp-group-dot cp-group-dot-ok"></span>已核完 · {{ completeRows.length }} 城</h4>
+                <div class="cp-grid">
+                  <button
+                    v-for="row in completeRows"
+                    :key="row.city"
+                    type="button"
+                    class="cp-chip cp-ok"
+                    :class="{ 'cp-current': row.city === store.work.city }"
+                    :title="`${row.name}：${row.total} 项政策参数已核（官方 ${row.official} / 推算 ${row.derived}）；来源最早登记 ${oldestByCity[row.city] ?? '—'}；点击切换到${row.name}`"
+                    @click="switchCity(row.city)"
+                  >{{ row.name }}<template v-if="row.city === store.work.city">（当前）</template></button>
+                </div>
+              </section>
+              <section v-if="incompleteRows.length" class="cp-group">
+                <h4 class="cp-group-title"><span class="cp-group-dot cp-group-dot-gap"></span>待核 · {{ incompleteRows.length }} 城（共 {{ completeness.totals.unverifiedParams }} 项）</h4>
+                <p v-if="allGapsSoleItr" class="cp-group-note">
+                  这 {{ incompleteRows.length }} 城缺的都是同一项：<b>个体户核定所得率</b>。各地核定口径不一样（成本费用率 / 附征率 / 5% 等），不能照搬一个数，所以先留空、不编数。
+                </p>
+                <div class="cp-grid">
+                  <button
+                    v-for="row in incompleteRows"
+                    :key="row.city"
+                    type="button"
+                    class="cp-chip cp-gap"
+                    :class="{ 'cp-current': row.city === store.work.city }"
+                    :title="`${row.name} 待核：${row.gapLabels.join('、')}；来源最早登记 ${oldestByCity[row.city] ?? '—'}；点击切换到${row.name}`"
+                    @click="switchCity(row.city)"
+                  >{{ row.name }}<template v-if="row.city === store.work.city">（当前）</template></button>
+                </div>
+              </section>
             </div>
           </details>
         </n-card>
@@ -157,36 +199,38 @@
               </div>
             </div>
             <p class="desc ops-desc">
-              巡检每日 09:00（北京时间）自动跑一次：抓取规则库与政策库里的 204 个政策原文 URL，比对正文 hash（办事首页轮播不在巡检范围，避免误报）。发现变化会自动开 GitHub issue，<b>人工复核原文后才改规则</b>——它不是秒级实时，但不会再把旧数据假装成实时。
+              每天 09:00（北京时间）比对 204 个政策原文 URL 的正文 hash（办事首页轮播不在巡检范围，避免误报）。发现变化自动开 GitHub issue，<b>人工复核原文后才改规则</b>——不是秒级实时，也不把旧数据假装成实时。
               <a class="pi-link" href="https://github.com/badhope/no-money/actions/workflows/source-watch.yml" target="_blank" rel="noopener noreferrer">手动触发一次巡检 ↗</a>
               <a class="pi-link" href="https://github.com/badhope/no-money/issues?q=is%3Aissue+is%3Aopen+%E6%95%B0%E6%8D%AE%E6%BA%90%E5%8F%98%E5%8C%96" target="_blank" rel="noopener noreferrer">查看数据变化 issue ↗</a>
             </p>
             <div class="ops-ai-note">
-              <b>AI 助手口径：</b>只依据本地知识库与规则文件（最近更新 {{ updateLog?.updatedAt || '2026-12-25' }}），不联网查询最新政策；需要最新口径请直接点开本页官方原文。
+              <b>AI 助手口径：</b>只依据本地知识库与规则文件（最近更新 {{ updateLog?.updatedAt || '2026-12-25' }}），不联网查最新政策；要最新口径请直接点开本页官方原文。
             </div>
             <div v-if="watchStatus?.changes?.length" class="ops-changes">
               <b>本次发现来源变化（待人工复核）：</b>
               <a v-for="c in watchStatus.changes" :key="c.url" :href="c.url" target="_blank" rel="noopener noreferrer" class="pi-link">{{ c.label }}</a>
             </div>
-            <div v-if="updateLog?.entries?.length" class="ops-log">
-              <div v-for="entry in updateLog.entries.slice(0, 4)" :key="entry.date + entry.version" class="ops-entry">
-                <div class="ops-entry-head">
-                  <b>{{ entry.title }}</b>
-                  <span>{{ entry.date }} · v{{ entry.version }}</span>
+            <details v-if="updateLog?.entries?.length" class="ops-log-details">
+              <summary>查看更新日志 · 最新 v{{ updateLog.entries[0].version }}（{{ updateLog.entries[0].date }}）</summary>
+              <div class="ops-log">
+                <div v-for="entry in updateLog.entries.slice(0, 4)" :key="entry.date + entry.version" class="ops-entry">
+                  <div class="ops-entry-head">
+                    <b>{{ entry.title }}</b>
+                    <span>{{ entry.date }} · v{{ entry.version }}</span>
+                  </div>
+                  <ul>
+                    <li v-for="(item, i) in entry.items" :key="i">{{ item }}</li>
+                  </ul>
                 </div>
-                <ul>
-                  <li v-for="(item, i) in entry.items" :key="i">{{ item }}</li>
-                </ul>
               </div>
-            </div>
+            </details>
             <p v-if="!watchStatus && !updateLog" class="desc">还没有巡检状态文件；下一次每日巡检后会出现在这里。</p>
           </template>
         </n-card>
 
         <n-card class="card" style="margin-top: 12px" title="52 城数据新鲜度总览">
           <p class="desc" style="margin-bottom:10px">
-            汇总 52 个城市规则文件的来源等级和登记日期。<b>只统计成功读取的城市</b>；读取失败的城市单独列出，不补 0、不冒充已核对。
-            点开明细可切到任一城市，下面的「本城数据状态」会随之刷新。
+            汇总 52 个城市规则文件的<b>全部来源条目</b>（含平台计价等非政策参数，所以数字比上方「9 项政策参数」账本大）。<b>只统计成功读取的城市</b>，读取失败的城市单独列出，不补 0、不冒充已核对；切城市在上方账本明细里点选，下方「本城数据状态」会随之刷新。
           </p>
           <div v-if="freshnessLoading" class="df-loading">正在读取 52 城规则…</div>
           <n-alert v-if="!freshnessLoading && freshnessError" type="warning" :show-icon="true" style="margin-bottom:8px">
@@ -200,41 +244,22 @@
               <div class="df-viz-main">
                 <div class="df-summary">
                   <span>已读取 <b>{{ freshnessOverview.loaded }} / {{ CITY_REGISTRY.length }}</b> 城</span>
-                  <span>参数 <b>{{ freshnessOverview.totals.total }}</b></span>
+                  <span>来源条目 <b>{{ freshnessOverview.totals.total }}</b></span>
                   <span>官方 <b>{{ freshnessOverview.totals.official }}</b></span>
                   <span>推算 <b>{{ freshnessOverview.totals.derived }}</b></span>
                   <span>待核验 <b>{{ freshnessOverview.totals.unverified }}</b></span>
                   <span :class="{ 'df-warn': freshnessOverview.totals.staleCount > 0 }">超 12 个月 <b>{{ freshnessOverview.totals.staleCount }}</b></span>
                 </div>
                 <p class="df-insight">
-                  官方口径占全部参数的 <b>{{ officialSharePct }}%</b>；
+                  官方口径占全部来源条目的 <b>{{ officialSharePct }}%</b>；
                   {{ freshnessOverview.totals.unverified > 0 ? `还有 ${freshnessOverview.totals.unverified} 项待核验，只作占位、不能当官方口径引用。` : '没有待核验占位项。' }}
                 </p>
+                <p v-if="unverifiedBreakdown" class="df-breakdown">{{ unverifiedBreakdown }}</p>
                 <div v-if="freshnessOverview.missing.length" class="df-missing">
                   未读取城市已在上方提示中列出；总览只统计成功读取的城市，不补 0。
                 </div>
               </div>
             </div>
-            <details class="df-details">
-              <summary>查看 52 城明细</summary>
-              <div class="df-list">
-                <div v-for="row in freshnessOverview.rows" :key="row.city" class="df-row">
-                  <div class="df-city">
-                    <b>{{ row.label }}</b><span>{{ row.province }}</span>
-                    <n-tag v-if="row.city === store.work.city" size="tiny" :bordered="false" type="success">当前</n-tag>
-                  </div>
-                  <div class="df-metrics">
-                    官 <b>{{ row.official }}</b> · 推 <b>{{ row.derived }}</b> · 待 <b>{{ row.unverified }}</b>
-                  </div>
-                  <div class="df-date">最早 {{ row.oldestRetrievedAt ?? '—' }}</div>
-                  <div class="df-stale" :class="{ 'df-warn': row.staleCount > 0 }">超期 {{ row.staleCount }}</div>
-                  <div class="df-action">
-                    <button v-if="row.city !== store.work.city" type="button" class="df-switch" @click="switchCity(row.city)">切到此城</button>
-                    <span v-else class="df-current">当前城市</span>
-                  </div>
-                </div>
-              </div>
-            </details>
           </template>
           <n-empty v-else-if="!freshnessLoading" description="52 城规则均未读取，请检查网络后重试">
             <template #extra>
@@ -598,11 +623,43 @@ watch(activeTab, (tab) => {
 }, { immediate: true })
 
 const completeness = computed(() => summarizeCompleteness(CITY_REGISTRY, freshnessByCity.value))
+const oldestByCity = computed(() => Object.fromEntries(
+  freshnessOverview.value.rows.map((row) => [row.city, row.oldestRetrievedAt ?? '—']),
+))
+const unverifiedKeyCounts = computed(() => {
+  const counts: Record<string, number> = {}
+  for (const r of freshnessRules.value) {
+    const sources = (r.sources ?? {}) as Record<string, { confidence?: string } | undefined>
+    for (const [key, src] of Object.entries(sources)) {
+      if (src?.confidence === 'unverified') counts[key] = (counts[key] ?? 0) + 1
+    }
+  }
+  return counts
+})
+const unverifiedBreakdown = computed(() => {
+  const total = freshnessOverview.value.totals.unverified
+  if (total === 0) return ''
+  const income = unverifiedKeyCounts.value.income ?? 0
+  const sole = unverifiedKeyCounts.value.soleItr ?? 0
+  const parts: string[] = []
+  if (income) parts.push(`平台计价 income ${income} 项（要你用自己 APP 流水自填，不是政府参数）`)
+  if (sole) parts.push(`个体户核定所得率 ${sole} 项（非广东城市待核）`)
+  return parts.length ? `这 ${total} 项待核验里：${parts.join('；')}。` : ''
+})
 const gdCompletePct = computed(() => completeness.value.guangdong.cities
   ? Math.round((completeness.value.guangdong.complete / completeness.value.guangdong.cities) * 100) : 0)
 const allCompletePct = computed(() => completeness.value.totals.cities
   ? Math.round((completeness.value.totals.complete / completeness.value.totals.cities) * 100) : 0)
 const channelCoveredCount = computed(() => CITY_REGISTRY.filter(c => cityChannelOf(c.value)).length)
+const completeRows = computed(() => completeness.value.rows.filter(r => r.complete))
+const incompleteRows = computed(() => completeness.value.rows.filter(r => !r.complete))
+/** 当前唯一的系统性缺口：非广东城市的个体户核定所得率尚未逐省核定 */
+const allGapsSoleItr = computed(() => {
+  const rows = incompleteRows.value
+  return rows.length > 0
+    && completeness.value.totals.unverifiedParams === rows.length
+    && rows.every(r => r.gaps.length === 1 && r.gaps[0] === 'soleItr')
+})
 
 /* ---------- 知识库 ---------- */
 const STATIC_KB = buildStaticKbEntries()
@@ -764,13 +821,31 @@ const freshnessLabel = computed(() => {
 .cp-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.75; color: var(--color-text-secondary); }
 .cp-note b { color: #1f8a5b; }
 .cp-warn-text { color: var(--color-text-warning); }
-.cp-grid { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0 2px; }
-.cp-chip { font: inherit; font-size: 11.5px; line-height: 1.5; padding: 3px 9px; border-radius: 999px; border: 1px solid transparent; cursor: pointer; transition: transform .12s ease, box-shadow .12s ease; }
+.cp-grid { display: flex; flex-wrap: wrap; gap: 7px; padding: 4px 0 2px; }
+.cp-chip { font: inherit; font-size: 13px; line-height: 1.5; padding: 5px 11px; border-radius: 999px; border: 1px solid transparent; cursor: pointer; transition: transform .12s ease, box-shadow .12s ease; }
 .cp-chip:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,.08); }
 .cp-chip.cp-current { outline: 2px solid var(--color-primary-400, #5fb8ae); outline-offset: 1px; }
 .cp-channel-note { margin-top: 4px; }
 .cp-ok { color: #1f8a5b; background: rgba(31,138,91,.09); border-color: rgba(31,138,91,.18); }
-.cp-gap { color: var(--color-text-tertiary); background: rgba(0,0,0,.03); border-color: var(--color-border-primary); }
+.cp-gap { color: #755711; background: rgba(232,195,106,.18); border-color: rgba(196,150,40,.42); }
+.cp-matrix-wrap { margin: 6px 0 12px; }
+.cp-matrix { display: flex; flex-wrap: wrap; gap: 5px; }
+.cp-matrix-dot { width: 15px; height: 15px; border-radius: 4px; background: #2f9e72; box-shadow: inset 0 0 0 1px rgba(0,0,0,.04); }
+.cp-matrix-dot.is-gap { background: #e3b856; }
+.cp-matrix-dot.is-current { outline: 2px solid var(--color-text-primary, #1f2937); outline-offset: 1px; }
+.cp-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 7px; font-size: 12px; line-height: 1.6; color: var(--color-text-secondary); }
+.cp-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.cp-key { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+.cp-key-ok { background: #2f9e72; }
+.cp-key-gap { background: #e3b856; }
+.cp-key-current { background: transparent; border: 2px solid var(--color-text-primary, #1f2937); }
+.cp-groups { display: flex; flex-direction: column; gap: 14px; padding: 6px 0 4px; }
+.cp-group-title { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--color-text-primary); }
+.cp-group-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.cp-group-dot-ok { background: #2f9e72; }
+.cp-group-dot-gap { background: #e3b856; }
+.cp-group-note { margin: 2px 0 6px; max-width: 68em; font-size: 12px; line-height: 1.7; color: var(--color-text-secondary); }
+.cp-group-note b { color: var(--color-text-primary); }
 @media (max-width: 640px) {
   .cp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cp-bar-row { grid-template-columns: 78px minmax(0, 1fr) 80px; gap: 6px; }
@@ -790,7 +865,9 @@ const freshnessLabel = computed(() => {
 .ops-ai-note b { color: var(--color-text-primary); }
 .ops-changes { margin-top: 10px; font-size: 12px; line-height: 1.8; }
 .ops-changes a { margin-right: 10px; }
-.ops-log { margin-top: 12px; border-top: 1px solid var(--color-border-primary); padding-top: 4px; }
+.ops-log-details { margin-top: 10px; border-top: 1px solid var(--color-border-primary); }
+.ops-log-details > summary { cursor: pointer; padding: 9px 0 4px; font-size: 12.5px; font-weight: 600; color: var(--color-text-brand); }
+.ops-log { padding-top: 2px; }
 .ops-entry { padding: 10px 0; border-bottom: 1px solid var(--color-border-primary); }
 .ops-entry:last-child { border-bottom: 0; }
 .ops-entry-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
@@ -810,26 +887,9 @@ const freshnessLabel = computed(() => {
 .df-summary { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--color-text-secondary); line-height: 1.7; }
 .df-summary b { color: var(--color-text-primary); font-family: var(--font-family-num); }
 .df-warn { color: var(--color-text-warning); }
+.df-breakdown { margin: 6px 0 0; font-size: 12px; line-height: 1.7; color: var(--color-text-tertiary); }
 .df-missing { margin-top: 8px; font-size: 11px; color: var(--color-text-warning); line-height: 1.7; }
-.df-details { margin-top: 10px; border-top: 1px solid var(--color-border-primary); }
-.df-details summary { cursor: pointer; padding: 9px 0 6px; font-size: 12px; font-weight: 600; color: var(--color-text-brand); }
-.df-list { padding-top: 2px; }
-.df-row { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 12px; padding: 7px 0; border-bottom: 1px solid var(--color-border-primary); font-size: 11px; line-height: 1.5; }
-.df-row:last-child { border-bottom: 0; }
-.df-city { display: flex; align-items: center; gap: 5px; min-width: 92px; }
-.df-city b { font-size: 12px; color: var(--color-text-primary); }
-.df-city span { color: var(--color-text-tertiary); }
-.df-metrics { color: var(--color-text-secondary); }
-.df-metrics b { color: var(--color-text-primary); font-family: var(--font-family-num); }
-.df-date { color: var(--color-text-tertiary); }
-.df-stale { color: var(--color-text-tertiary); }
-.df-action { margin-left: auto; }
 .df-switch { border: 0; background: transparent; padding: 0; color: var(--color-text-brand); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
-.df-current { color: var(--color-text-tertiary); }
-@media (max-width: 640px) {
-  .df-row { gap: 3px 8px; }
-  .df-action { margin-left: 0; }
-}
 
 /* ---------- 知识库 ---------- */
 .kb-file-link { color: var(--color-text-brand); }

@@ -10,7 +10,7 @@ See [docs/VERSIONING.md](docs/VERSIONING.md) for the release rule.
 
 ## Where we are now
 
-**0.1.10** is the current baseline. The product direction is settled — a rights-navigation and
+**0.1.11** is the current baseline. The product direction is settled — a rights-navigation and
 public-service guide for workers — and the six-section navigation, standalone guide page,
 new-grad first-year mode, plain-language guide search, guide sharing, whole-checklist sharing,
 the checklist export/share edge fixes, a local phone-calendar reminder, four front-end
@@ -76,6 +76,12 @@ dedupe fixes, the `/policy` manual-body dedupe, the 34-city loading/coverage cle
   card to sit beside the ring (labels off, legend + tooltip), and adds a P10–P90 income range ruler
   to the volatility card; visual baselines are re-recorded and the e2e helper waits for the
   first-paint shell to detach
+- 0.1.11 (2026-12-26) de-densifies the data-sources page: a 52-cell completeness matrix
+  (21 verified / 31 pending, current city outlined), two grouped city chip sections that
+  explain the shared sole-trader assessed-income gap once, a collapsed update log that cuts
+  the patrol card from ~829px to ~300px, and the duplicate 52-row freshness list is removed
+  in favour of a clear 541-source vs 9-policy-parameter breakdown (83 unverified = 52 income
+  + 31 soleItr). Desktop page height drops from ~2833px to ~2315px.
 - 0.1.10 (2026-12-26) completes local official channels for all 52 recorded cities: adds the
   remaining 23 provincial-capital / major-city social, medical, housing-fund and employment
   entries (cross-jurisdiction bodies labelled as such), makes the completeness ledger show
