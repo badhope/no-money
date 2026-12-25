@@ -3,6 +3,34 @@
 All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 版本口径：`0.MINOR.PATCH` 三段式，默认只递增末段；架构/依赖边界级切换才升 MINOR；历史 `3.x` 标签保留。
 
+## [0.1.4] — 2026-12-25
+
+大白话文案与依赖升级版，不改业务口径、不改数字。把 §6.7 人话词典落到正文，补上文案门禁与真实用户测试物料；同时合入 0.1.3 之后积压的 4 个 dependabot 依赖 PR。
+
+### Changed
+
+- 人话词典（`docs/REALITY-AND-SCOPE.md` §6.7）里的术语第一次出现时补一句人话解释，官方说法留在括号里方便对照：
+  - 失业金：`非因本人意愿中断就业` → 「不是自己主动辞职（官方叫「非因本人意愿中断就业」，比如被辞退、合同到期不续签、单位倒闭）」（`right-unemployment-claim`、`unemployment-insurance`）
+  - `缴费基数` / `社平工资` → 「按哪个工资档交钱」/「当地公布的职工平均工资」（`how-to-pay`、`RELIEF_GUIDE`）
+  - `封顶线` → 「最高报销额」、`统筹区` → 「按城市/地区分开的社保池子」、`视同缴费年限` → 「以前没实际交钱、但国家认的那段工龄」
+  - `劳动能力鉴定` → 「看你的伤情能定几级伤残」、`经济补偿 N` → 「每干满 1 年补 1 个月工资」、`连续缴费` → 「中间不断缴」、`不完全符合确立劳动关系情形` → 「不属于标准劳动关系」
+- 长句拆短：`rookie-penalty` 的「算法取中」加注、`medical-choose` 的 2024 标准说明、`rookie-contract` 加注合同性质说明。
+- 依赖升级（dependabot）：`vue 3.5.44 → 3.5.48`、`cookie 0.18.2 → 0.18.4`、`tauri 2.12.7 → 2.13.1`、`tauri-build 2.7.6 → 2.8.1`；开发依赖 7 项：`@modelcontextprotocol/server 2.6.0`、`@playwright/test 1.66.1`、`@tauri-apps/cli 2.13.1`、`@types/node 26.6.12`、`dependency-cruiser 18.9.1`、`tsx 4.23.16`、`vue-tsc 3.4.4`。
+
+### Added
+
+- `tests/plainLanguage.spec.ts`（3 条）：承诺型禁用词（一键办理 / 内部渠道 / 必领 / 躺赚 / 最后机会 / 不转就亏）不得出现在 `src`；引用型词语（包过 / 月入过万）只能出现在警示或引用语境；人话词典术语出现时至少有一处同句带解释。
+- `docs/USER-TEST-2026-12.md`：10 人真实用户测试方案（参与者配额、招募话术、5 个任务卡、记录表、合格线、归档流程）。**需要真人执行，尚未执行**；结果另存 `docs/USER-TEST-RESULTS-2026-12.md`。
+
+### Tests
+
+- 单测 72 文件 / 903 条全过（5m41s）；`typecheck`、`typecheck:test`、`lint:cycles`、`verify`、`verify:reality`、`kb:check`、`freshness:check`、`build`、`doctor` 全过。
+- `kb:check` 409 条与数据源一致（已按新文案执行 `npm run kb:export`，`public/knowledge/kb.json` 同步）。
+
+### Docs
+
+- `ROADMAP.md` 基线改为 0.1.4；`docs/VERSIONING.md` 历史切换补 0.1.4；`docs/ENGINEERING.md` 基线数据更新。
+
 ## [0.1.3] — 2026-12-25
 
 发布链路与门禁修复版，不改业务口径与信息架构。解决三件事：仓库转入 badhope 后官网与下载链接全部 404、`npm audit` 门禁因新公告变红、dependabot 自动合并工作流从 12-06 起 `startup_failure`。
@@ -29,6 +57,10 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.
 
 - `docs/SECURITY-EXCEPTIONS.md` 增加 2026-12-25 状态行（0 高危 / 0 中危 / 0 低危）。
 - `docs/ENGINEERING.md`、`AGENTS.md` 补 `links:check` 与 Actions 事件策略说明。
+
+### Release
+
+- tag `v0.1.3` 与 GitHub Release 同日发布，附 Windows 安装包：`NoMoney_0.1.3_x64-setup.exe`（NSIS，3.08 MB）、`NoMoney_0.1.3_x64_zh-CN.msi`（MSI 简体中文，4.07 MB），由 `Desktop installers` workflow 在 tag 上构建（run `51699426478`）。GitCode / Gitee 镜像见 `releases/0.1.3/`，README 下载区同步指向 v0.1.3。
 
 ## [0.1.2] — 2026-11-22
 
