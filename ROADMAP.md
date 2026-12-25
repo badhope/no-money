@@ -10,7 +10,7 @@ See [docs/VERSIONING.md](docs/VERSIONING.md) for the release rule.
 
 ## Where we are now
 
-**0.1.2** is the current baseline. The product direction is settled — a rights-navigation and
+**0.1.3** is the current baseline. The product direction is settled — a rights-navigation and
 public-service guide for workers — and the six-section navigation, standalone guide page,
 new-grad first-year mode, plain-language guide search, guide sharing, whole-checklist sharing,
 the checklist export/share edge fixes, a local phone-calendar reminder, four front-end
@@ -54,6 +54,13 @@ dedupe fixes, the `/policy` manual-body dedupe, the 34-city loading/coverage cle
   the rule-time banner collapses to one line, the two dashboard warnings become one expandable
   caveat strip, and the rights page puts its two prerequisites side-by-side so scenarios fit
   above the fold; accessibility contrast and `role="status"` are preserved
+- 0.1.3 (2026-12-25) repairs the release chain and gates: after the repo moved from the old
+  account to `badhope/no-money`, 26 stale-account references in README / site / SECURITY /
+  the Pages workflow now point at `badhope`, GitHub Pages is enabled again, `npm audit` is
+  green via overrides (`minimatch 11.0.23`, `glob 14.0.9`, `ws 8.23.4`, `terser 5.51.4`), a
+  scoped Actions event policy restores dependabot auto-merge (GitHub blocked
+  `pull_request_target` by default on 2026-12-02), and `links:check` + the doctor
+  external-link ownership guard catch dead links before users do
 
 **What is shipped:** `/start` with four entries; a 3-step wizard; a **60-item `RightsItem` catalog**
 (23 migrated + 20 new L2 + 17 L1), **30 items at L2**, **30 at L1**; **10 cities with four local official entries**;
@@ -70,6 +77,18 @@ repository automation, the employee wage-slip slice, seven ready-made checklists
 content-review loop. Page-level deadline hints and a user-set `.ics` phone-calendar export exist, but there is no push service or account.
 
 ---
+
+## 0.1.3 — Release chain and gate repairs (shipped 2026-12-25)
+
+**Goal: make the public site and downloads real again and get every CI gate back to green, without touching product logic.**
+
+- [x] Replace all 26 stale `Morningstar202604` references (README ×2, `site/index.html`, `site/sitemap.xml`, `site/robots.txt`, `SECURITY.md`, `pages.yml`) with `badhope/no-money` / `badhope.github.io/no-money`.
+- [x] Enable GitHub Pages (Source: GitHub Actions), fix the `pages.yml` `if:` guard to `badhope/no-money`, update the repo homepage, and verify the site + og-cover return 200.
+- [x] Clear `npm audit --audit-level=high`: overrides bump `minimatch 11.0.23`, `glob 14.0.9`, add `ws 8.23.4` and `terser 5.51.4` — 0 vulnerabilities; `docs/SECURITY-EXCEPTIONS.md` status row updated.
+- [x] Diagnose the `dependabot-auto-merge` `startup_failure`: GitHub blocks `pull_request_target` by default on public repos since 2026-12-02; added a repo-level Actions event policy scoped to that one workflow file.
+- [x] Add `npm run links:check` (16 external URLs from README / SECURITY / site) and wire it into the CI `verify` job.
+- [x] Add a doctor `外链归属` guard so any `github.com/*/no-money` or `*.github.io/no-money` link pointing away from `badhope` fails offline.
+- [x] Unit 71 files / 900 tests, typecheck, lint:cycles, verify, verify:reality, kb:check, freshness:check, build, doctor all green; `links:check` 16/16 reachable.
 
 ## 0.1.2 — Visual hierarchy pass (shipped 2026-11-22)
 

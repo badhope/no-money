@@ -3,6 +3,33 @@
 All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 版本口径：`0.MINOR.PATCH` 三段式，默认只递增末段；架构/依赖边界级切换才升 MINOR；历史 `3.x` 标签保留。
 
+## [0.1.3] — 2026-12-25
+
+发布链路与门禁修复版，不改业务口径与信息架构。解决三件事：仓库转入 badhope 后官网与下载链接全部 404、`npm audit` 门禁因新公告变红、dependabot 自动合并工作流从 12-06 起 `startup_failure`。
+
+### Fixed
+
+- 对外链接全部改回当前仓库：`README.md`、`README.zh-CN.md`、`site/index.html`、`site/sitemap.xml`、`site/robots.txt`、`SECURITY.md`、`.github/workflows/pages.yml` 共 26 处 `Morningstar202604` 旧账号引用换成 `badhope`；`SECURITY.md` 删掉两条已 404 的旧账号漏洞上报入口。
+- GitHub Pages 恢复：`pages.yml` 的 `if` 条件改为 `badhope/no-money`，仓库开启 Pages（Source: GitHub Actions），官网 `https://badhope.github.io/no-money/` 重新可访问；仓库 homepage 同步为同一地址。
+- `npm audit --audit-level=high` 回绿：`overrides` 升级 `minimatch 11.0.1 → 11.0.23`、`glob 14.0.3 → 14.0.9`，新增 `ws 8.23.4`、`terser 5.51.4` 覆盖；**0 vulnerabilities**。
+- `dependabot-auto-merge` 的 `startup_failure` 根因是 GitHub 自 2026-12-02 起对公开仓默认禁止 `pull_request_target` 触发。已加一条仓库级 Actions 事件策略，仅放行 `.github/workflows/dependabot-auto-merge.yml` 的 `pull_request_target`（`workflow_path` 限定，不影响其他工作流与事件）；工作流文件本身未改。
+
+### Added
+
+- `npm run links:check`（`scripts/check-links.ts`）：抓取 README / SECURITY / 官网单页里的 16 个对外 URL 逐个请求，4xx/5xx/超时即失败；已接入 CI 的 `Typecheck, test, build` job。
+- `doctor` 新增「外链归属」检查：README / 官网 / SECURITY / Pages workflow 里的 `github.com/*/no-money` 与 `*.github.io/no-money` 必须指向 `badhope/no-money`；离线可查，防止旧账号回归。
+
+### Tests
+
+- 单测 71 文件 / 900 条全过（6m31s）；`typecheck`、`typecheck:test`、`lint:cycles`、`verify`、`verify:reality`、`kb:check`、`freshness:check`、`build`、`doctor` 全过。
+- `links:check`：16 个外链全部 2xx/3xx。
+- `npm audit --audit-level=high`：0 vulnerabilities。
+
+### Docs
+
+- `docs/SECURITY-EXCEPTIONS.md` 增加 2026-12-25 状态行（0 高危 / 0 中危 / 0 低危）。
+- `docs/ENGINEERING.md`、`AGENTS.md` 补 `links:check` 与 Actions 事件策略说明。
+
 ## [0.1.2] — 2026-11-22
 
 视觉层级小版本，不改信息架构与业务口径。解决 0.1.1「颜色能看清了，但页面还是平」的问题：字号差太小、主操作不突出、首屏被提示条占满。

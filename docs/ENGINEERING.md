@@ -4,11 +4,11 @@
 > 产品定位见 [`POSITIONING.md`](POSITIONING.md)，范围与内容标准见
 > [`REALITY-AND-SCOPE.md`](REALITY-AND-SCOPE.md)。
 
-## 1. 当前基线（2026-11-22）
+## 1. 当前基线（2026-12-25）
 
 | 项目 | 结果 |
 |---|---|
-| 单元/组件/规则测试 | **71 文件 / 900 项全过**，耗时 6m24s |
+| 单元/组件/规则测试 | **71 文件 / 900 项全过**，耗时 6m31s |
 | E2E | **11 文件 / 152 项全过**（含 4 条视觉基线、首帧壳、naive-ui 拆包与 ARIA 关系断言，6.6 分钟） |
 | 可访问性 | 10 条路由 Lighthouse 12 mobile `accessibility` **1.00**；`color-contrast` / `aria-*` / `button-name` / `link-in-text-block` 0 失败 |
 | 覆盖率 | `domain` + `application`：语句 **90.6%** / 分支 **80.19%** / 函数 **96.36%** / 行 **94.96%**，四项门槛均 80% |
@@ -22,7 +22,8 @@
 | 构建 | 34.92s（并发回归负载下）；`dist` **3.51 MB**（assets 2.62 MB）；首屏 **193K gzip**（预算 300K） |
 | PWA | 75 条 precache（72 个去重文件）/ **2,862.20 KiB（约 2.79 MB）**（预算 3 MB） |
 | 健康检查 | `doctor` 全部通过（25 个关键文件、版本三处一致、34 城、PWA、体积、文档、首屏依赖） |
-| 依赖漏洞 | `npm audit --audit-level=high` **0 vulnerabilities** |
+| 依赖漏洞 | `npm audit --audit-level=high` **0 vulnerabilities**（0.1.3 恢复：overrides minimatch 11.0.23 / glob 14.0.9 / ws 8.23.4 / terser 5.51.4） |
+| 外链 | `links:check` 16/16 可达；`doctor` 外链归属守卫通过（0.1.3） |
 | 运行环境 | Node `v22.23.4`，npm `10.9.9` |
 
 关键 chunk（gzip）：
@@ -58,10 +59,11 @@ npm run freshness:check
 npm run verify:entrypoints
 npm run build
 npm run doctor
+npm run links:check   # 联网检查 README / 官网 / SECURITY 的 16 个对外 URL，CI 也跑
 ```
 
 任何一项失败都不提交。只改文档时至少跑 `npm run doctor`（它会检查 README 链接、
-测试数字、版本、PWA 产物与体积）。
+外链归属、测试数字、版本、PWA 产物与体积）。
 
 ### CI
 
@@ -69,10 +71,17 @@ npm run doctor
 
 | job | 内容 |
 |---|---|
-| `verify` | Node 22 / `npm ci` / typecheck / typecheck:test / test / verify / verify:entrypoints / build:entries / doctor / verify:reality / kb:check / **freshness:check** / build / 无 sourcemap 检查 / `npm audit --audit-level=high` |
+| `verify` | Node 22 / `npm ci` / typecheck / typecheck:test / test / verify / verify:entrypoints / build:entries / doctor / verify:reality / kb:check / **freshness:check** / build / 无 sourcemap 检查 / `npm audit --audit-level=high` / **links:check** |
 | `e2e` | 安装 Chromium / `npm run test:e2e` / 失败上传 `playwright-report` 与 `test-results` |
 | `freshness` | 月度/手动 `npm run freshness:check`；失败时列出超期城市 + 字段，并自动开/更新 issue（GitHub Actions） |
 | `dependabot-auto-merge` | 仅开发依赖 minor/patch 自动合并；生产依赖、Cargo 和 major 仍人工 |
+
+**`pull_request_target` 事件策略（仓库设置，不在代码里）**：GitHub 自 2026-12-02 起对公开仓默认
+禁止 `pull_request_target` 触发（被拦的运行是 `startup_failure`、0 job）。本仓在
+`Settings → Actions → Policies`（REST `repos/badhope/no-money/actions/policies`，API 版本 `2026-03-10`）
+有一条生效策略：`workflow_path.include` 只有 `.github/workflows/dependabot-auto-merge.yml`，
+`allowed_events` 只有 `pull_request_target`。**重建仓库、改这个工作流的文件名、或在同一文件里加
+`push` / `workflow_dispatch` 触发器时，必须同步改策略**；其他工作流不受影响（策略限定路径，不是全仓白名单）。
 
 已知缺口：CI 未缓存 Playwright 浏览器；`rules:verify` 依赖本地 `.rules-snapshots`，
 CI 没有快照，因此不跑（本地需要时手动跑）。这两项是 P1，不是当前故障。
@@ -218,6 +227,7 @@ PLAYWRIGHT_BROWSERS_PATH=/home/user/.cache/ms-playwright npx playwright test
 | R10 | `rules:verify` 不在 CI | 中 | 低 | 本地快照 + 手动跑；或 CI 生成快照 | 接受 |
 | R11 | `madge` 无法解析 `.vue` | 高 | 低 | `dependency-cruiser` 扫描 `src`（含 `.vue`），0 环；架构测试 + build/typecheck 兜底 | 已接（0.0.44） |
 | R12 | `naive-ui` 首屏 176K | 中 | 低 | 已拆到异步 `NaiveShell`，首屏 193K；`doctor` + E2E 双门禁（0.1.0） | 已解决 |
+| R13 | 对外链接静默 404（仓库改名/迁账号后官网、下载、SECURITY 全指向旧账号） | 中 | 高 | `doctor` 外链归属离线守卫 + CI `links:check` 在线可达性（0.1.3） | 已加门禁 |
 
 ### 运营节奏
 
