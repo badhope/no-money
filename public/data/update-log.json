@@ -8,7 +8,8 @@
       "items": [
         "巡检范围从 344 个（含办事首页）收窄为 204 个政策原文 URL（规则来源 196 + 政策库 8）；办事与服务首页有轮播图/访问量等动态内容，在 GitHub runner 上会误报，已排除。",
         "巡检基线与状态改存独立的 data-status 分支（main 受保护分支不允许 workflow 直推），每日 workflow 自动刷新；Actions 手动触发可勾选 update_baseline 在人工复核后刷新基线。",
-        "应用联网时从 data-status 分支读取最新 source-watch-status.json，从 main 读取 update-log.json；离线或读取失败回退内置快照，并标注状态来源。"
+        "应用联网时从 data-status 分支读取最新 source-watch-status.json，从 main 读取 update-log.json；离线或读取失败回退内置快照，并标注状态来源。",
+        "GitHub Actions 首次 data-status 基线：204 个 URL 中 95 个在该环境可达、109 个被政府站拦截（不可达不报错）；后续每天与这份同环境基线比对，避免跨网络误报。"
       ]
     },
     {
