@@ -30,20 +30,20 @@ test.describe('权益导航 P0：四入口与三步向导', () => {
     await expect(page.getByText('民生手册', { exact: true })).toBeHidden()
 
     await page.locator('.n-tabs-tab').filter({ hasText: '数据溯源' }).click()
-    await expect(page.getByText('52 城数据新鲜度总览')).toBeVisible()
+    await expect(page.getByText('城市数据可信度', { exact: true })).toBeVisible()
     await expect(page.getByText(/已读取 52 \/ 52 城/)).toBeVisible()
     // 完整度账本：52 点矩阵 + 已核完 / 待核两组明细，城市可点选切换
     await expect(page.locator('.cp-matrix-dot')).toHaveCount(52)
     await expect(page.locator('.cp-matrix-dot.is-gap')).toHaveCount(31)
-    await page.getByText(/查看 52 城完整度明细/).click()
+    await page.getByText(/看 52 城明细/).click()
     await expect(page.locator('.cp-group')).toHaveCount(2)
     await expect(page.locator('.cp-group').nth(0).locator('.cp-chip')).toHaveCount(21)
     await expect(page.locator('.cp-group').nth(1).locator('.cp-chip')).toHaveCount(31)
     await expect(page.locator('.cp-chip.cp-current')).toContainText('广州（当前）')
     // 来源构成讲清与 9 项政策参数的差别，不再重复列一遍 52 城明细
-    await expect(page.locator('.df-breakdown')).toContainText('平台计价 income 52 项')
+    await expect(page.locator('.src-footnote')).toContainText('平台计价 income 52 项')
     await expect(page.getByText('本城数据状态：')).toBeVisible()
-    await expect(page.getByText(/项参数/)).toBeVisible()
+    await expect(page.getByText(/共 \d+ 项参数/)).toBeVisible()
 
     await page.locator('.n-tabs-tab').filter({ hasText: '手册与知识库' }).click()
     await expect(page.getByText('民生手册', { exact: true })).toBeVisible()

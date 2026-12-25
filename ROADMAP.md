@@ -10,7 +10,7 @@ See [docs/VERSIONING.md](docs/VERSIONING.md) for the release rule.
 
 ## Where we are now
 
-**0.1.11** is the current baseline. The product direction is settled — a rights-navigation and
+**0.1.12** is the current baseline. The product direction is settled — a rights-navigation and
 public-service guide for workers — and the six-section navigation, standalone guide page,
 new-grad first-year mode, plain-language guide search, guide sharing, whole-checklist sharing,
 the checklist export/share edge fixes, a local phone-calendar reminder, four front-end
@@ -76,6 +76,12 @@ dedupe fixes, the `/policy` manual-body dedupe, the 34-city loading/coverage cle
   card to sit beside the ring (labels off, legend + tooltip), and adds a P10–P90 income range ruler
   to the volatility card; visual baselines are re-recorded and the e2e helper waits for the
   first-paint shell to detach
+- 0.1.12 (2026-12-26) redesigns the data-sources page instead of tweaking it: a 1120px
+  reading column, one quiet lead line, one two-column "城市数据可信度" card (big 21/52 headline,
+  52-cell matrix, four borderless facts, badges and folded city chips on the left; 75% headline,
+  donut and three-row source list on the right), a single-line patrol card, and a current-city
+  card titled with the active city. Desktop default height drops from ~2315px to ~1945px and
+  mobile from ~3821px to ~2912px; body copy is 13.5–15px and key figures 38px.
 - 0.1.11 (2026-12-26) de-densifies the data-sources page: a 52-cell completeness matrix
   (21 verified / 31 pending, current city outlined), two grouped city chip sections that
   explain the shared sole-trader assessed-income gap once, a collapsed update log that cuts
