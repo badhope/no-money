@@ -9,7 +9,7 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.
 
 ### Changed
 
-- `/start` 首屏重排：左边一句话 + 主按钮，右边一张「选城市 → 选身份 → 拿清单」三步流程图（`start-flow`），原来那段「这个平台把…一条条摊开」的说明文删掉；首屏高度约减三分之一。
+- `/start` 首屏重排：左边一句话 + 主按钮，右边一张「选城市 → 选身份 → 拿清单」三步流程图（`start-flow`），原来那段「这个平台把…一条条摊开」的说明文删掉、主文案压成一行、留白收紧（hero 360 → 310px）。
 - 四个办事入口从「01 / 02 编号条」换成「图标 + 标题 + 一行短说明」的卡片：`ListChecksIcon`（我该做什么）、`WalletIcon`（我能拿什么）、`ShieldCheckIcon`（社保医保）、`AlertTriangleIcon`（遇到麻烦）；`RIGHTS_ENTRIES` 增加 `short` 字段（`desc` 仍用于 `title` 与读屏），选中入口整块描边 + 图标底色变实。
 - `/start` 三步向导：进度条从三个小药丸改成三段式步骤条（当前段实心编号 + 描边、走过的段变绿）；「常见情况一键清单」压成更紧凑的四列卡；城市下拉 44px、按钮 40px 起。
 - `/dashboard` 首屏删繁：「先办事，再算钱」大卡 + 口径块 + 分隔条（约 300px）收成一条两行小字的窄带（`dash-strip`），「当前只支持灵活就业 / 平台按单计价」原文保留。

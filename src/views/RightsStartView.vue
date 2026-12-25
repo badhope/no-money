@@ -8,10 +8,7 @@
       <div class="start-hero-main">
         <span class="start-kicker">劳动者权益导航 · 办事入口</span>
         <h2 class="start-title">刚出社会，没人告诉你这些事该先办哪件</h2>
-        <p class="start-lead">
-          选城市、选身份、选想解决的事，3 步给你一张 3–7 条的办事清单：
-          先办哪件、什么时候截止、去哪个官方入口。
-        </p>
+        <p class="start-lead">选城市、选身份、选想做的事，3 步给你一张 3–7 条的办事清单。</p>
         <div class="start-cta-row">
           <button type="button" class="start-cta" @click="startWizard">
             3 步生成我的清单 <span aria-hidden="true">→</span>
@@ -407,8 +404,8 @@ function clearReminders() {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(300px, .88fr);
   align-items: center;
-  gap: 18px 44px;
-  padding: 30px 34px 22px;
+  gap: 14px 44px;
+  padding: 26px 32px 20px;
   background: var(--hero-bg);
   border: 1px solid var(--hero-border);
   border-radius: var(--radius-xl);
