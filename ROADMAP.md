@@ -10,7 +10,7 @@ See [docs/VERSIONING.md](docs/VERSIONING.md) for the release rule.
 
 ## Where we are now
 
-**0.1.5** is the current baseline. The product direction is settled — a rights-navigation and
+**0.1.6** is the current baseline. The product direction is settled — a rights-navigation and
 public-service guide for workers — and the six-section navigation, standalone guide page,
 new-grad first-year mode, plain-language guide search, guide sharing, whole-checklist sharing,
 the checklist export/share edge fixes, a local phone-calendar reminder, four front-end
@@ -76,6 +76,15 @@ dedupe fixes, the `/policy` manual-body dedupe, the 34-city loading/coverage cle
   card to sit beside the ring (labels off, legend + tooltip), and adds a P10–P90 income range ruler
   to the volatility card; visual baselines are re-recorded and the e2e helper waits for the
   first-paint shell to detach
+- 0.1.6 (2026-12-25) finishes the de-densify + visualization pass beyond the two flagship pages:
+  `/guides` cards go compact (title + one-liner, steps folded, 3223 → 1692px) with 9 numeric
+  category tiles; `/rights` adds a claim-vs-conditional split bar and a horizontal breakdown
+  chart of the compensation items; `/policy` lays the policy list in two columns with a status
+  summary strip and a 34-city source-composition donut; `/planning` turns the two tax tables
+  into headline numbers with folded steps and adds a withholding-vs-settlement bar chart;
+  `/scenario` lifts the net-income chart above the cards; `/employee` adds a pre-tax → take-home
+  waterfall chart and a new **reverse salary** feature (target monthly net → minimum pre-tax,
+  `reverseEmployeeGross`, binary search, 3 unit tests)
 
 **What is shipped:** `/start` with four entries; a 3-step wizard; a **60-item `RightsItem` catalog**
 (23 migrated + 20 new L2 + 17 L1), **30 items at L2**, **30 at L1**; **10 cities with four local official entries**;
@@ -87,7 +96,7 @@ content tests. The calculator and all routes still work.
 (the kit is ready in `docs/USER-TEST-2026-12.md`, execution needs real people); tap-to-expand term
 glosses in the UI (the plain wording now lives in the copy itself, there is no glossary popover
 yet). The accessibility pass is shipped in 0.1.1, the visual hierarchy pass in 0.1.2, the
-plain-language copy pass in 0.1.4, the UI-density and visualization pass in 0.1.5. The
+plain-language copy pass in 0.1.4, the UI-density and visualization pass in 0.1.5 and the rest-of-app pass in 0.1.6. The
 18 guide-scope L2 entries now each have a user-phrase test and a working search alias. The
 six-section nav, standalone guide page and new-grad first-year mode are shipped; 3.8.0 also ships the rights guide, the freshness gate, failure-to-issue automation,
 repository automation, the employee wage-slip slice, seven ready-made checklists and the
