@@ -10,7 +10,7 @@ See [docs/VERSIONING.md](docs/VERSIONING.md) for the release rule.
 
 ## Where we are now
 
-**0.1.7** is the current baseline. The product direction is settled — a rights-navigation and
+**0.1.8** is the current baseline. The product direction is settled — a rights-navigation and
 public-service guide for workers — and the six-section navigation, standalone guide page,
 new-grad first-year mode, plain-language guide search, guide sharing, whole-checklist sharing,
 the checklist export/share edge fixes, a local phone-calendar reminder, four front-end
@@ -76,6 +76,10 @@ dedupe fixes, the `/policy` manual-body dedupe, the 34-city loading/coverage cle
   card to sit beside the ring (labels off, legend + tooltip), and adds a P10–P90 income range ruler
   to the volatility card; visual baselines are re-recorded and the e2e helper waits for the
   first-paint shell to detach
+- 0.1.8 (2026-12-25) lets an installed desktop app see the latest patrol without a new
+  installer: on `/policy?tab=sources` it fetches the repo's latest `source-watch-status.json` /
+  `update-log.json` when online (3.5s timeout), falls back to the bundled snapshot offline, and
+  labels which source is shown.
 - 0.1.7 (2026-12-25) makes Guangdong complete — all 21 prefecture-level cities now have rules,
   9 policy parameters each verified (186 official / 3 derived / 0 pending) and four local service
   channels each, 52 cities / 541 sources in total (405 official / 53 derived / 83 unverified; the

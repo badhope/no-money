@@ -3,6 +3,19 @@
 All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 版本口径：`0.MINOR.PATCH` 三段式，默认只递增末段；架构/依赖边界级切换才升 MINOR；历史 `3.x` 标签保留。
 
+## [0.1.8] — 2026-12-25
+
+让「最近巡检状态」不再冻结在安装包里。
+
+### Added
+
+- `/policy?tab=sources` 的「数据更新与巡检」卡在联网时优先读取仓库 `main` 分支上的最新 `source-watch-status.json` 与 `update-log.json`（超时 3.5 秒；离线、localhost 本地预览或读取失败时回退安装包内置快照），并标注「已同步仓库最新 / 内置快照 · 联网自动更新」。每日巡检 workflow 把最新状态提交回仓库，已安装的桌面端不用等下一版也能看到最近巡检时间、可达数量与变化。
+- `public/data/update-log.json` 增加「桌面端联网读取最新巡检状态」说明。
+
+### Tests
+
+- 单测 74 文件 / 914 条、E2E 152 条沿用 0.1.7 全量结果；本版仅改 `/policy` 读取来源与文案，复跑 `typecheck`、`build`、`doctor` 与 `rights-navigation` E2E。
+
 ## [0.1.7] — 2026-12-25
 
 把广东 21 市做透 + 数据更新机制版：先把数据补齐、把「实时」说老实，再谈界面。

@@ -145,6 +145,7 @@
               <span class="ops-dot"></span>
               <div>
                 <b>最近一次官方来源巡检：{{ formatWatchTime(watchStatus.checkedAt) }}</b>
+                <span class="ops-src" :class="{ 'ops-src-live': opsSource === 'remote' }">{{ opsSource === 'remote' ? '已同步仓库最新' : '内置快照 · 联网自动更新' }}</span>
                 <p>
                   正常 {{ watchStatus.ok }} / {{ watchStatus.total }} 个来源页面；内容变化 <b>{{ watchStatus.changed }}</b> 处；暂不可达 {{ watchStatus.unreachable }} 个（政府站点常拦机房 IP，不等于页面失效）。
                 </p>
@@ -525,20 +526,46 @@ interface WatchStatus {
 const updateLog = ref<UpdateLog | null>(null)
 const watchStatus = ref<WatchStatus | null>(null)
 const opsLoading = ref(false)
+const opsSource = ref<'bundled' | 'remote'>('bundled')
 let opsLoaded = false
+
+/**
+ * 联网时优先读取仓库 main 上的最新数据状态；离线、本地预览（localhost）或读取失败时
+ * 回退到安装包内置快照。每日巡检 workflow 会把最新 status 提交回仓库，所以已安装
+ * 的桌面端不需要重新发版也能看到最近一次巡检时间与更新日志。
+ */
+async function loadJsonWithFallback<T>(name: string): Promise<{ data: T | null; remote: boolean }> {
+  let local: T | null = null
+  try {
+    const res = await fetch(assetUrl(`data/${name}`))
+    if (res.ok) local = await res.json() as T
+  } catch { /* 内置快照缺失不阻塞 */ }
+  const host = typeof location !== 'undefined' ? location.hostname : ''
+  const online = typeof navigator === 'undefined' || navigator.onLine
+  if (host && host !== 'localhost' && host !== '127.0.0.1' && online) {
+    try {
+      const ctrl = new AbortController()
+      const timer = setTimeout(() => ctrl.abort(), 3500)
+      const res = await fetch(`https://raw.githubusercontent.com/badhope/no-money/main/public/data/${name}?t=${Date.now()}`, { signal: ctrl.signal, cache: 'no-store' })
+      clearTimeout(timer)
+      if (res.ok) return { data: await res.json() as T, remote: true }
+    } catch { /* 网络不可达时静默回退内置快照 */ }
+  }
+  return { data: local, remote: false }
+}
+
 async function loadDataOps() {
   if (opsLoaded || opsLoading.value) return
   opsLoading.value = true
   try {
-    const [logRes, watchRes] = await Promise.all([
-      fetch(assetUrl('data/update-log.json')),
-      fetch(assetUrl('data/source-watch-status.json')),
+    const [log, watch] = await Promise.all([
+      loadJsonWithFallback<UpdateLog>('update-log.json'),
+      loadJsonWithFallback<WatchStatus>('source-watch-status.json'),
     ])
-    if (logRes.ok) updateLog.value = await logRes.json() as UpdateLog
-    if (watchRes.ok) watchStatus.value = await watchRes.json() as WatchStatus
-    opsLoaded = true
-  } catch {
-    // 状态文件缺失不阻塞页面：下次切到本页签再试
+    updateLog.value = log.data
+    watchStatus.value = watch.data
+    opsSource.value = (log.remote || watch.remote) ? 'remote' : 'bundled'
+    if (log.data || watch.data) opsLoaded = true
   } finally {
     opsLoading.value = false
   }
@@ -734,6 +761,8 @@ const freshnessLabel = computed(() => {
 /* ---------- 数据更新与巡检 ---------- */
 .ops-watch { display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; border-radius: var(--radius-md); background: rgba(31,138,91,.07); }
 .ops-watch-warn { background: rgba(208,140,0,.1); }
+.ops-src { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; line-height: 1.7; color: var(--color-text-tertiary); background: rgba(0,0,0,.05); vertical-align: 1px; }
+.ops-src-live { color: #1f8a5b; background: rgba(31,138,91,.1); }
 .ops-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; background: #1f8a5b; box-shadow: 0 0 0 3px rgba(31,138,91,.16); }
 .ops-watch-warn .ops-dot { background: #d08c00; box-shadow: 0 0 0 3px rgba(208,140,0,.18); }
 .ops-watch b { font-size: 13px; color: var(--color-text-primary); }
