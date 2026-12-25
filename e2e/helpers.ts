@@ -9,6 +9,9 @@ import { expect, type Page } from '@playwright/test'
  * 这里只对确实有引导的 `/dashboard` 等待，给弹窗 2 秒出现窗口；其他页面直接跳过。
  */
 export async function dismissOnboarding(page: Page) {
+  // 首帧壳 #boot 摘掉才算真的挂载完；否则像 /policy 这种不等弹窗的页面，
+  // 会读到「正在加载办事清单…」的壳文本（整页并行时偶发）。
+  await page.locator('#boot').waitFor({ state: 'detached', timeout: 15_000 }).catch(() => {})
   if (!new URL(page.url()).pathname.includes('/dashboard')) return
   const start = page.getByRole('button', { name: '开始调整参数' })
   await start.waitFor({ state: 'visible', timeout: 2000 }).catch(() => {})

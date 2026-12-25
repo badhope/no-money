@@ -3,30 +3,19 @@
     <PageHeading />
     <OnboardingHint />
 
-    <!-- 办事入口已在 /start 作为唯一首页；这里不再重复四张卡，只留一句指路。 -->
-    <section class="rights-entry-section">
-      <div class="rights-entry-head">
-        <div>
-          <h2 class="rights-entry-title">先办事，再算钱</h2>
-          <p class="rights-entry-desc">我该做什么、我能拿什么、社保医保怎么办、遇到麻烦怎么办，四件事都在那里一次摊开。这一页只负责算钱，不再重复一套入口。</p>
-        </div>
-        <router-link class="rights-entry-all" to="/start">打开四入口 →</router-link>
-      </div>
-    </section>
-
-    <section class="calc-scope" aria-label="算一算当前口径">
-      <span class="calc-scope-tag">口径</span>
-      <p>
-        <b>当前只支持灵活就业 / 平台按单计价。</b>
-        企业职工、城乡居民的工资条和单位缴费口径不同，别直接把这里的净收入当工资；
-        先去 <router-link class="link-brand calc-scope-link" to="/start">办事入口</router-link> 看入职、合同和社保清单；有工资条的，直接 <router-link class="link-brand calc-scope-link" to="/employee">按工资条算到手</router-link>。
+    <!-- 一条窄带说完「先办事，再算钱」与口径。
+         原来图上方叠了三块说明（指路段 + 口径段 + 分隔条，近 300px），
+         把 KPI 和第一张图全顶出首屏；现在压成两行小字。 -->
+    <section class="dash-strip" aria-label="算一算当前口径">
+      <p class="dash-strip-line">
+        <b>先办事，再算钱</b>——这一页只负责算钱；入职、补贴、社保医保、维权四个入口在
+        <router-link class="dash-link" to="/start">办事入口 →</router-link>
+      </p>
+      <p class="dash-strip-line dash-strip-muted">
+        口径：当前只支持灵活就业 / 平台按单计价；有工资条的，直接
+        <router-link class="dash-link" to="/employee">按工资条算到手 →</router-link>
       </p>
     </section>
-
-    <div class="calc-divider">
-      <span class="calc-divider-label">下面是「算一算」</span>
-      <span class="calc-divider-desc">收入/社保/个税测算仍是工具，不是平台主线；先办完上面的事再看数字。</span>
-    </div>
 
     <!-- 规则未就绪（加载中/加载失败）时不得显示 0 值：¥0/0分 会被读成真实结论。
          加载中给骨架屏而不是空白页——空白会让人以为页面坏了。 -->
@@ -83,7 +72,7 @@
         {{ store.comparison?.best?.work.dailyOrders }}单/天 ·
         {{ store.comparison?.best?.work.workDaysMonth }}天/月
       </span>
-      <span class="kpi-scope-hint">左侧「当前方案」的数字见 <router-link class="link-brand calc-scope-link" to="/scenario">方案对比页</router-link></span>
+      <span class="kpi-scope-hint">左侧「当前方案」的数字见 <router-link class="dash-link" to="/scenario">方案对比页</router-link></span>
     </div>
 
     <!-- KPI Row：数字用滚动动画呈现，让"拖滑块 → 数字变化"的因果可见 -->
@@ -130,48 +119,78 @@
       </div>
     </div>
 
-    <!-- Rights Score Card -->
-    <n-card title="权益保障评估" class="card" style="margin-top: 12px">
-      <div class="rights-row">
-        <div class="rights-score-box">
-          <div class="rs-label">权益保护评分</div>
-          <div class="rs-value" :class="rightsScoreClass">{{ rightsScore }}/100</div>
-          <div class="rs-bar">
-            <div class="rs-bar-fill" :style="{ width: rightsScore + '%', background: barColor }"></div>
-          </div>
-          <div class="rs-level">{{ rightsLevel }}</div>
-        </div>
-        <div class="rights-flags">
-          <div class="rf-title">保障缺口</div>
-          <div class="rf-list">
-            <div v-for="(flag, i) in rightsFlags" :key="i" class="rf-item">
-              <span class="rf-dot"></span>{{ flag }}
+    <!-- 一眼看懂：左边权益评分环，右边收支结构图，并排摆在 KPI 正下方。
+         原先权益是「一条横线 + 五条文字」，图还折在折叠面板里，首屏一张图都看不到。 -->
+    <div class="dash-visual-grid">
+      <n-card title="权益保障评估" class="card">
+        <div class="rights-row">
+          <div class="rights-score-box">
+            <div class="rs-gauge-wrap">
+              <svg
+                class="rs-gauge"
+                viewBox="0 0 120 120"
+                role="img"
+                :aria-label="`权益保护评分 ${rightsScore} / 100，${rightsLevel}`"
+              >
+                <circle class="rs-gauge-track" cx="60" cy="60" r="52" />
+                <circle
+                  class="rs-gauge-fill"
+                  cx="60"
+                  cy="60"
+                  r="52"
+                  :stroke="barColor"
+                  :stroke-dasharray="`${gaugeDash} 999`"
+                />
+              </svg>
+              <div class="rs-gauge-center">
+                <span class="rs-value" :class="rightsScoreClass">{{ rightsScore }}<small>/100</small></span>
+                <span class="rs-level">{{ rightsLevel }}</span>
+              </div>
             </div>
           </div>
-          <n-button size="small" @click="router.push('/rights')" ghost style="margin-top:8px">前往权益护航 →</n-button>
+          <div class="rights-flags">
+            <div class="rf-title">保障缺口 {{ rightsFlags.length }} 项</div>
+            <div class="rf-list">
+              <div v-for="(flag, i) in rightsFlags" :key="i" class="rf-item">
+                <span class="rf-dot"></span>{{ flag }}
+              </div>
+            </div>
+            <n-button size="small" @click="router.push('/rights')" ghost style="margin-top:8px">前往权益护航 →</n-button>
+          </div>
         </div>
-      </div>
-    </n-card>
-
-    <!-- 图表分析：默认收起，点开才渲染 -->
-    <FoldCard
-      title="收支结构图表"
-      summary="当前最优方案的收入构成"
-      style="margin-top: 12px"
-    >
-      <n-card title="收支结构分析" class="card">
-        <ChartBox :option="pieOption" :height="300" />
       </n-card>
-    </FoldCard>
+
+      <n-card title="收支结构" class="card">
+        <template #header-extra>
+          <span class="dash-card-note">当前最优方案 · 每月</span>
+        </template>
+        <ChartBox
+          :option="pieOption"
+          :height="252"
+          label="收支结构饼图：实得净收入、运营成本、个税、社保的构成"
+        />
+      </n-card>
+    </div>
 
     <!-- 收入波动与风险：单点数字会让人误以为是稳定现金流 -->
     <n-card v-if="volatility" title="这个收入有多稳？—— 收入波动与应急储备" class="card" style="margin-top: 12px">
       <n-alert type="info" :show-icon="true" style="margin-bottom: 10px">
-        上面的 ¥{{ bestNetMonthly.toLocaleString() }} 是<strong>点估计</strong>。灵活就业的真实特征是波动，
-        所以更该看「最差的月份能有多少」。下方以月毛收入为均值、按 {{ (volatilityCv * 100).toFixed(0) }}% 的月度波动率
-        模拟 {{ volatility.sampleSize }} 个月，逐月扣除固定成本后得到净收入分布（固定种子，可复现），
-        模拟净收入均值 ¥{{ Math.round(volatility.mean).toLocaleString() }} 与点估计的微小差异来自抽样误差。
+        上面的 ¥{{ bestNetMonthly.toLocaleString() }} 是<strong>点估计</strong>。灵活就业的收入会波动，
+        更该看「最差的月份能有多少」——按 {{ (volatilityCv * 100).toFixed(0) }}% 的月度波动率
+        模拟 {{ volatility.sampleSize }} 个月、逐月扣掉固定成本（固定种子，可复现）。
       </n-alert>
+
+      <!-- 收入区间尺：P10–P90 落在整段模拟区间里的位置，中点竖线是 P50 -->
+      <div v-if="volRange" class="vol-scale" aria-hidden="true">
+        <div class="vol-scale-track">
+          <span class="vol-scale-band" :style="{ left: volRange.left + '%', width: volRange.width + '%' }"></span>
+          <span class="vol-scale-pin" :style="{ left: volRange.median + '%' }"></span>
+        </div>
+        <div class="vol-scale-ends">
+          <span>模拟最差 ¥{{ Math.round(volatility.min).toLocaleString() }}</span>
+          <span>模拟最好 ¥{{ Math.round(volatility.max).toLocaleString() }}</span>
+        </div>
+      </div>
 
       <div class="vol-controls">
         <span class="vc-label">月度波动率假设</span>
@@ -302,6 +321,21 @@ const rightsFlags = computed(() => bestScenario.value?.rightsFlags || [])
 const rightsLevel = computed(() => scoreLevel(rightsScore.value))
 const rightsScoreClass = computed(() => ({ good: 'text-safe', mid: 'text-warn', bad: 'text-danger' })[scoreTier(rightsScore.value)])
 const barColor = computed(() => TIER_COLORS[scoreTier(rightsScore.value)])
+/** 环形仪表弧长：半径 52 的圆周长 ≈ 326.7，按评分比例取弧段 */
+const gaugeDash = computed(() => (Math.max(0, Math.min(100, rightsScore.value)) / 100) * 2 * Math.PI * 52)
+
+/** 收入区间尺：P10–P90 落在 [min, max] 里的位置（%），中位线用 P50 */
+const volRange = computed(() => {
+  const v = volatility.value
+  if (!v || v.max <= v.min) return null
+  const span = v.max - v.min
+  const pct = (x: number) => Math.min(100, Math.max(0, ((x - v.min) / span) * 100))
+  return {
+    left: pct(v.p10),
+    width: Math.max(2, pct(v.p90) - pct(v.p10)),
+    median: pct(v.p50),
+  }
+})
 
 const insights = computed(() => store.comparison?.best?.keyInsights || [])
 
@@ -330,12 +364,18 @@ const pieOption = computed<EChartsCoreOption>(() => {
   const best = store.comparison?.best
   if (!best) return {}
   const P = chartColors()
+  // 环形图不放外置标签：卡片只有半栏宽，引线和图例文字会叠成一团。
+  // 图例在右侧竖排，鼠标悬停看金额（tooltip），图本身只负责「构成比例」这一件事。
   return {
     tooltip: { trigger: 'item' },
-    legend: { orient: 'vertical', right: '5%', top: 'center', textStyle: { fontSize: 11, color: P.legendText } },
+    legend: {
+      orient: 'vertical', right: 6, top: 'center', itemWidth: 12, itemHeight: 12, itemGap: 10,
+      textStyle: { fontSize: 12, color: P.legendText },
+    },
     series: [{
-      type: 'pie', radius: ['48%', '72%'], center: ['38%', '50%'], avoidLabelOverlap: false,
-      label: { show: true, fontSize: 11, color: P.axisLabel },
+      type: 'pie', radius: ['54%', '80%'], center: ['30%', '50%'], avoidLabelOverlap: false,
+      label: { show: false }, labelLine: { show: false },
+      emphasis: { scale: true, scaleSize: 4 },
       data: [
         { value: best.netMonthly, name: '实得净收入', itemStyle: { color: P.primary } },
         { value: best.costBreakdown.total, name: '运营成本', itemStyle: { color: P.warn } },
@@ -348,27 +388,22 @@ const pieOption = computed<EChartsCoreOption>(() => {
 </script>
 
 <style scoped>
-.calc-scope {
+/* 一条窄带：先办事再算钱 + 口径，两行小字说完 */
+.dash-strip {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 10px 12px;
-  margin: 0 0 10px;
+  flex-direction: column;
+  gap: 2px;
+  padding: 11px 16px;
+  margin: 0 0 12px;
   background: var(--color-bg-secondary);
   border-left: 3px solid var(--color-primary-500);
-  border-radius: var(--radius-sm);
-  font-size: var(--font-size-xs);
-  line-height: 1.65;
-  color: var(--color-text-secondary);
+  border-radius: var(--radius-md);
 }
-.calc-scope-tag {
-  flex: none;
-  color: var(--color-text-brand);
-  font-weight: 600;
-}
-.calc-scope p { margin: 0; }
-.calc-scope b { color: var(--color-text-primary); }
-.calc-scope-link { display: inline-flex; align-items: center; min-height: 24px; vertical-align: middle; }
+.dash-strip-line { margin: 0; font-size: var(--font-size-base); line-height: 1.6; color: var(--color-text-secondary); }
+.dash-strip-line b { color: var(--color-text-primary); }
+.dash-strip-muted { font-size: var(--font-size-xs); color: var(--color-text-tertiary); }
+.dash-link { display: inline-flex; align-items: center; min-height: 24px; vertical-align: middle; color: var(--color-text-brand); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.dash-link:hover { text-decoration: underline; }
 
 /* 测算前提：折叠时只占一条，关键词仍露在外面 */
 .calc-caveats {
@@ -434,41 +469,78 @@ const pieOption = computed<EChartsCoreOption>(() => {
   .kpi-scope-hint { margin-left: 0; width: 100%; }
 }
 
-/* Rights Score */
-.rights-row { display: flex; gap: 12px; align-items: stretch; }
+/* 一眼看懂：左评分环 + 右收支图，并排 */
+.dash-visual-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: 12px;
+  margin-top: 12px;
+  align-items: stretch;
+}
+.dash-visual-grid > * { min-width: 0; }
+.dash-card-note { font-size: var(--font-size-xs); color: var(--color-text-tertiary); }
+
+.rights-row { display: flex; gap: 14px; align-items: center; }
 .rights-score-box {
-  width: 160px; flex-shrink: 0;
+  flex: none; width: 168px;
   display: flex; flex-direction: column; align-items: center;
-  padding: 12px;
+  padding-right: 10px;
   border-right: 1px solid var(--color-border-primary);
 }
-.rs-label { font-size: 11px; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.5px; }
-.rs-value { font-size: 28px; font-weight: 700; color: var(--color-text-primary); line-height: 1.2; margin: 4px 0; }
-.rs-bar { width: 100%; height: 6px; background: var(--color-bg-tertiary); border-radius: 3px; overflow: hidden; margin: 4px 0; }
-.rs-bar-fill { height: 100%; border-radius: 3px; transition: width 0.5s; }
-.rs-level { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.rs-gauge-wrap { position: relative; width: 144px; height: 144px; }
+.rs-gauge { width: 100%; height: 100%; transform: rotate(-90deg); }
+.rs-gauge-track { fill: none; stroke: var(--color-bg-tertiary); stroke-width: 12; }
+.rs-gauge-fill { fill: none; stroke-width: 12; stroke-linecap: round; transition: stroke-dasharray .5s; }
+.rs-gauge-center {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+}
+.rs-value { font-size: 30px; font-weight: 750; color: var(--color-text-primary); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.rs-value small { font-size: 12px; font-weight: 500; color: var(--color-text-tertiary); margin-left: 1px; }
+.rs-level { font-size: var(--font-size-xs); color: var(--color-text-secondary); }
+.rights-flags { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.rf-title { font-size: var(--font-size-xs); font-weight: 650; color: var(--color-text-primary); margin-bottom: 4px; }
+.rf-list { flex: 1; display: flex; flex-direction: column; gap: 3px; max-height: 132px; overflow-y: auto; }
+.rf-item { font-size: var(--font-size-xs); color: var(--color-text-secondary); line-height: 1.55; display: flex; align-items: flex-start; gap: 6px; }
+.rf-item span:last-child { min-width: 0; }
+.rf-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--color-text-warning); flex-shrink: 0; margin-top: 7px; }
 
-/* 窄屏改纵向：160px 固定评分框 + 缺口列表在 390px 视口里会把文字挤成竖条。
+/* 收入区间尺 */
+.vol-scale { margin: 2px 0 12px; }
+.vol-scale-track {
+  position: relative; height: 12px; border-radius: var(--radius-full);
+  background: var(--color-bg-tertiary);
+}
+.vol-scale-band {
+  position: absolute; top: 0; bottom: 0; border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--color-warning-500), var(--color-primary-500));
+  opacity: .82;
+}
+.vol-scale-pin {
+  position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1px;
+  border-radius: 2px; background: var(--color-text-primary);
+}
+.vol-scale-ends {
+  display: flex; justify-content: space-between; margin-top: 4px;
+  font-size: var(--font-size-xs); color: var(--color-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  .dash-visual-grid { grid-template-columns: 1fr; }
+}
+/* 窄屏改纵向：评分环 + 缺口列表在 390px 视口里会把文字挤成竖条。
    必须写在基础规则之后，否则同特异性下基础规则的 width/border 会覆盖它 */
 @media (max-width: 640px) {
-  .rights-entry-section { padding: 20px 18px; }
-  .rights-entry-head { flex-direction: column; gap: 14px; }
-  .rights-entry-all { width: 100%; justify-content: center; }
-  .rights-row { flex-direction: column; }
+  .rights-row { flex-direction: column; align-items: stretch; }
   .rights-score-box {
     width: 100%;
     border-right: none;
     border-bottom: 1px solid var(--color-border-primary);
-    padding-bottom: 10px;
+    padding: 0 0 10px;
   }
   .rf-list { max-height: none; }
 }
-.rights-flags { flex: 1; display: flex; flex-direction: column; }
-.rf-title { font-size: 11px; font-weight: 600; color: var(--color-text-primary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
-.rf-list { flex: 1; display: flex; flex-direction: column; gap: 3px; max-height: 120px; overflow-y: auto; }
-.rf-item { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; display: flex; align-items: flex-start; gap: 6px; }
-.rf-item span:last-child { min-width: 0; }
-.rf-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--color-text-warning); flex-shrink: 0; margin-top: 7px; }
 .vol-controls { display: flex; align-items: center; gap: 10px; }
 .vc-label { font-size: 12px; color: var(--color-text-secondary); white-space: nowrap; }
 .vc-value { font-size: 13px; font-weight: 600; color: var(--color-text-primary); min-width: 40px; }
@@ -479,32 +551,5 @@ const pieOption = computed<EChartsCoreOption>(() => {
 .vs-value.danger { color: var(--color-text-danger, #d03050); }
 .vs-foot { font-size: 11px; color: var(--color-text-tertiary); }
 .vol-boundary { font-size: 11px; color: var(--color-text-tertiary); line-height: 1.6; margin: 8px 0 0; }
-/* 权益导航首屏：不依赖规则加载，规则失败时也能用 */
-.rights-entry-section {
-  margin-bottom: 16px;
-  padding: 26px 28px;
-  background: var(--hero-bg);
-  border: 1px solid var(--hero-border);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--hero-shadow);
-}
-.rights-entry-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 10px; }
-.rights-entry-title { margin: 0; font-size: clamp(24px, 2.2vw, 30px); font-weight: 750; line-height: 1.28; letter-spacing: -.02em; color: var(--color-text-primary); }
-.rights-entry-desc { margin: 6px 0 0; max-width: 780px; font-size: var(--font-size-md); line-height: 1.7; color: var(--color-text-secondary); }
-.rights-entry-all {
-  flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 42px;
-  padding: 0 18px; border-radius: var(--radius-full);
-  background: var(--color-primary-800); color: #fff;
-  font-size: var(--font-size-sm); font-weight: 650; text-decoration: none;
-  box-shadow: 0 12px 26px -16px rgba(13, 148, 136, .7);
-  transition: background var(--transition-fast), transform var(--transition-fast);
-}
-.rights-entry-all:hover { background: var(--color-primary-900); transform: translateY(-1px); text-decoration: none; }
-.calc-divider {
-  display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px;
-  margin: 4px 0 10px; padding-top: 10px; border-top: 1px dashed var(--color-border-primary);
-}
-.calc-divider-label { font-size: var(--font-size-sm); font-weight: 650; color: var(--color-text-primary); }
-.calc-divider-desc { font-size: var(--font-size-xs); color: var(--color-text-tertiary); }
 
 </style>

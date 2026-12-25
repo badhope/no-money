@@ -2,23 +2,38 @@
   <div class="start">
     <PageHeading />
 
+    <!-- 首屏只干一件事：让人 3 秒看懂「这里能干什么」。
+         左边一句人话 + 主按钮，右边一张三步流程图，底部一行小字交代边界。 -->
     <section class="start-hero">
-      <span class="start-kicker">劳动者权益导航 · 办事入口</span>
-      <h2 class="start-title">刚出社会，没人告诉你这些事该先办哪件</h2>
-      <p class="start-lead">
-        这个平台把「该做什么、能拿什么、去哪办」一条条摊开。先选一个入口，3 步给你 3–7 条清单；
-        每条都写第一步、时限和官方入口。算收入只是下面的工具，不是主线。
-      </p>
-      <div class="start-cta-row">
-        <button type="button" class="start-cta" @click="startWizard">
-          3 步生成我的清单 <span aria-hidden="true">→</span>
-        </button>
-        <button type="button" class="start-cta-secondary" @click="setEntry('benefits')">先看我能领什么</button>
-        <span class="start-cta-meta">不注册 · 约 3 分钟 · 只存本机</span>
+      <div class="start-hero-main">
+        <span class="start-kicker">劳动者权益导航 · 办事入口</span>
+        <h2 class="start-title">刚出社会，没人告诉你这些事该先办哪件</h2>
+        <p class="start-lead">
+          选城市、选身份、选想解决的事，3 步给你一张 3–7 条的办事清单：
+          先办哪件、什么时候截止、去哪个官方入口。
+        </p>
+        <div class="start-cta-row">
+          <button type="button" class="start-cta" @click="startWizard">
+            3 步生成我的清单 <span aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="start-cta-secondary" @click="setEntry('benefits')">先看我能领什么</button>
+          <span class="start-cta-meta">不注册 · 约 3 分钟 · 只存本机</span>
+        </div>
+        <p class="start-facts">
+          {{ RIGHTS_CATALOG.length }} 条权益 · {{ l2Count }} 条可办清单 · {{ CITY_CHANNELS.length }} 城本地入口已核验
+        </p>
       </div>
-      <p class="start-facts">
-        {{ RIGHTS_CATALOG.length }} 条权益 · {{ l2Count }} 条可办清单 · {{ CITY_CHANNELS.length }} 城本地入口已核验
-      </p>
+
+      <ol class="start-flow" aria-label="三步生成我的清单">
+        <li v-for="(s, i) in flowSteps" :key="s.title" class="start-flow-step">
+          <span class="start-flow-num" aria-hidden="true">{{ i + 1 }}</span>
+          <span class="start-flow-text">
+            <b>{{ s.title }}</b>
+            <span>{{ s.desc }}</span>
+          </span>
+        </li>
+      </ol>
+
       <p class="start-disclaimer">
         不注册、不填身份证/工资；不代办、不代缴。具体金额、比例、截止日期以当地最新文件为准。
       </p>
@@ -109,11 +124,13 @@
         :title="tab.desc"
         @click="setEntry(tab.key)"
       >
-        <span class="start-tab-index">{{ tab.index }}</span>
-        <span>{{ tab.label }}</span>
+        <span class="start-tab-icon" aria-hidden="true"><component :is="tab.icon" /></span>
+        <span class="start-tab-body">
+          <span class="start-tab-label">{{ tab.label }}</span>
+          <span class="start-tab-desc">{{ tab.short }}</span>
+        </span>
       </button>
     </div>
-    <p class="start-entry-hint">{{ activeEntry.desc }}</p>
 
     <section v-if="entry === 'tasks'" ref="wizardEl" class="start-section">
       <RightsWizard @browse="scrollToList" @calc="router.push('/dashboard')" @policy="router.push('/policy')" @ask-ai="openAi" />
@@ -205,11 +222,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch, type Component } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { createPageHeading } from '../components/PageHeading'
 import RightsWizard from '../components/RightsWizard.vue'
 import RightsItemCard from '../components/RightsItemCard.vue'
+import { AlertTriangleIcon, ListChecksIcon, ShieldCheckIcon, WalletIcon } from '../components/icons'
 import { RIGHTS_ENTRIES, type RightsEntryKey } from '../data/rights/entries'
 import { RIGHTS_CATALOG, rightsForEntry, type RightsItem } from '../data/rights/catalog'
 import { CITY_CHANNELS } from '../data/cityChannels'
@@ -227,7 +245,27 @@ type EntryKey = RightsEntryKey
 const router = useRouter()
 const route = useRoute()
 
-const entryTabs = RIGHTS_ENTRIES.map(({ key, index, title, desc }) => ({ key, index, label: title, desc }))
+/** 四个入口各配一个图标：纯文字的四张卡看不出区别，用形状先把「该做什么 / 能拿什么 / 社保 / 麻烦」分开 */
+const ENTRY_ICONS: Record<EntryKey, Component> = {
+  tasks: ListChecksIcon,
+  benefits: WalletIcon,
+  social: ShieldCheckIcon,
+  trouble: AlertTriangleIcon,
+}
+const entryTabs = RIGHTS_ENTRIES.map(({ key, title, desc, short }) => ({
+  key,
+  label: title,
+  desc,
+  short,
+  icon: ENTRY_ICONS[key],
+}))
+
+/** 首屏右侧的三步流程图：把原来要读一段话才懂的流程，变成三个能一眼扫完的节点 */
+const flowSteps = [
+  { title: '选城市', desc: '按你工作 / 参保的城市，给本地官方入口' },
+  { title: '选身份', desc: '在职、灵活就业、刚毕业，点一下就行' },
+  { title: '拿清单', desc: '3–7 条该办的事：第一步、时限、去哪办' },
+]
 
 /** 四个入口实际覆盖的 L2；用于把被高频截断挡在外面的条目补成入口，避免首页宣称 30 条却只能找到 25 条。 */
 const coveredL2Ids = new Set(
@@ -242,7 +280,6 @@ function readEntry(): EntryKey {
 
 const checklist = useRightsChecklistStore()
 const entry = ref<EntryKey>(readEntry())
-const activeEntry = computed(() => RIGHTS_ENTRIES.find((item) => item.key === entry.value) ?? RIGHTS_ENTRIES[0])
 const listEl = ref<HTMLElement | null>(null)
 const wizardEl = ref<HTMLElement | null>(null)
 const list = computed<RightsItem[]>(() => rightsForEntry(entry.value))
@@ -362,11 +399,16 @@ function clearReminders() {
 </script>
 
 <style scoped>
-.start { display: flex; flex-direction: column; gap: 18px; padding-bottom: 8px; }
+.start { display: flex; flex-direction: column; gap: 20px; padding-bottom: 8px; }
+/* 首屏两栏：左边一句话 + 按钮，右边三步流程图；底部一行免责声明横跨两栏。
+   文字不再铺满整行，右侧留一块视觉锚点，眼睛有地方落。 */
 .start-hero {
   position: relative; overflow: hidden;
-  display: flex; flex-direction: column; gap: 11px;
-  padding: 30px 34px 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(300px, .88fr);
+  align-items: center;
+  gap: 18px 44px;
+  padding: 30px 34px 22px;
   background: var(--hero-bg);
   border: 1px solid var(--hero-border);
   border-radius: var(--radius-xl);
@@ -378,10 +420,11 @@ function clearReminders() {
   pointer-events: none;
 }
 .start-hero > * { position: relative; z-index: 1; }
+.start-hero-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .start-kicker { font-size: var(--font-size-xs); font-weight: 600; color: var(--color-text-brand); letter-spacing: .1em; }
-.start-title { margin: 2px 0 0; max-width: 900px; font-size: clamp(28px, 2.6vw, 36px); font-weight: 750; line-height: 1.28; letter-spacing: -.025em; color: var(--color-text-primary); }
-.start-lead { margin: 0; max-width: 800px; font-size: var(--font-size-lg); line-height: 1.72; color: var(--color-text-secondary); }
-.start-cta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 8px 0 2px; }
+.start-title { margin: 2px 0 0; max-width: 720px; font-size: clamp(28px, 2.6vw, 36px); font-weight: 750; line-height: 1.28; letter-spacing: -.025em; color: var(--color-text-primary); }
+.start-lead { margin: 0; max-width: 560px; font-size: var(--font-size-lg); line-height: 1.7; color: var(--color-text-secondary); }
+.start-cta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 2px; }
 .start-cta {
   min-height: 46px; display: inline-flex; align-items: center; gap: 10px; padding: 0 22px;
   border: 0; border-radius: var(--radius-full); cursor: pointer;
@@ -400,12 +443,31 @@ function clearReminders() {
 }
 .start-cta-secondary:hover { border-color: var(--color-primary-500); background: var(--color-primary-50); }
 .start-cta-meta { font-size: var(--font-size-xs); color: var(--color-text-tertiary); }
-.start-facts { margin: 8px 0 0; font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-brand); }
+.start-facts { margin: 2px 0 0; font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-brand); }
 .start-disclaimer {
-  margin: 3px 0 0; font-size: var(--font-size-xs); line-height: 1.65; color: var(--color-text-tertiary);
-  border-top: 1px dashed var(--color-border-primary); padding-top: 10px;
+  grid-column: 1 / -1; margin: 0;
+  font-size: var(--font-size-xs); line-height: 1.65; color: var(--color-text-tertiary);
+  border-top: 1px dashed var(--color-border-primary); padding-top: 12px;
 }
-.start-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+
+/* 三步流程图：圆点编号 + 连接线 + 一句话说明，替代原来那一整段「怎么用」的散文 */
+.start-flow { list-style: none; margin: 0; padding: 4px 0; display: flex; flex-direction: column; gap: 0; }
+.start-flow-step { position: relative; display: flex; align-items: flex-start; gap: 14px; padding: 9px 0; }
+.start-flow-step:not(:last-child)::after {
+  content: ''; position: absolute; left: 17px; top: 46px; bottom: -8px;
+  border-left: 2px dashed var(--color-primary-200, var(--color-border-primary));
+}
+.start-flow-num {
+  flex: none; width: 36px; height: 36px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--color-primary-50); border: 1px solid var(--color-primary-200, var(--color-border-primary));
+  color: var(--color-text-brand); font-size: var(--font-size-md); font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.start-flow-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-top: 1px; }
+.start-flow-text b { font-size: var(--font-size-lg); font-weight: 700; color: var(--color-text-primary); line-height: 1.35; }
+.start-flow-text span { font-size: var(--font-size-sm); line-height: 1.5; color: var(--color-text-secondary); }
+
 .start-note {
   margin-bottom: 10px; padding: 9px 12px;
   border: 1px solid var(--color-border-primary); border-radius: var(--radius-sm);
@@ -413,22 +475,31 @@ function clearReminders() {
   background: var(--color-bg-secondary);
 }
 .start-note-info { border-color: var(--color-alert-border-info); background: var(--color-alert-bg-info); color: var(--color-alert-text-info); }
-.start-entry-hint { margin: -2px 0 0; font-size: var(--font-size-xs); line-height: 1.6; color: var(--color-text-tertiary); }
+/* 入口卡：图标 + 标题 + 一句话说明，四张并排；选中的那张描边 + 图标底色变实 */
+.start-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .start-tab {
-  display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 12px 16px; cursor: pointer;
+  display: flex; align-items: flex-start; gap: 12px; min-height: 92px; padding: 16px; cursor: pointer;
   background: var(--color-bg-primary); border: 1px solid var(--color-border-primary);
-  border-radius: var(--radius-md); color: var(--color-text-secondary); font-size: var(--font-size-md);
+  border-radius: var(--radius-lg); color: var(--color-text-secondary);
   text-align: left; transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
-.start-tab:hover { transform: translateY(-1px); border-color: var(--color-primary-300); box-shadow: var(--color-shadow-sm); }
-.start-tab-index { color: var(--color-text-tertiary); font-size: var(--font-size-sm); font-weight: 650; }
+.start-tab:hover { transform: translateY(-2px); border-color: var(--color-primary-300); box-shadow: var(--color-shadow-sm); }
+.start-tab-icon {
+  flex: none; width: 40px; height: 40px; border-radius: var(--radius-md);
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--color-bg-tertiary); color: var(--color-text-secondary);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.start-tab-icon :deep(svg) { width: 22px; height: 22px; }
+.start-tab-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.start-tab-label { font-size: var(--font-size-lg); font-weight: 700; line-height: 1.35; color: var(--color-text-primary); }
+.start-tab-desc { font-size: var(--font-size-xs); line-height: 1.55; color: var(--color-text-tertiary); }
 .start-tab.active {
   border-color: var(--color-primary-500);
   background: linear-gradient(180deg, var(--color-primary-50), var(--color-bg-primary));
-  color: var(--color-text-primary); font-weight: 700;
   box-shadow: 0 14px 28px -22px rgba(13, 148, 136, .7);
 }
-.start-tab.active .start-tab-index { color: var(--color-text-brand); }
+.start-tab.active .start-tab-icon { background: var(--color-primary-500); color: var(--color-text-on-primary); }
 .start-section { display: flex; flex-direction: column; gap: 12px; }
 .start-list-head { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; scroll-margin-top: 84px; }
 .start-section-title {
@@ -538,18 +609,34 @@ function clearReminders() {
 .start-remind-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .start-remind-hint { font-size: 10px; color: var(--color-text-tertiary); }
 
+@media (max-width: 900px) {
+  /* 窄屏：流程图从右侧竖排改成三列横排，仍是一眼能扫完的三个节点 */
+  .start-hero { grid-template-columns: 1fr; gap: 16px; }
+  .start-flow { flex-direction: row; gap: 8px; padding: 0; }
+  .start-flow-step { flex: 1; flex-direction: column; gap: 6px; padding: 0; }
+  .start-flow-step:not(:last-child)::after { display: none; }
+  .start-flow-num { width: 30px; height: 30px; font-size: var(--font-size-sm); }
+  .start-flow-text b { font-size: var(--font-size-md); }
+  .start-flow-text span { font-size: var(--font-size-xs); }
+}
 @media (max-width: 700px) {
   .start-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .start-tab { min-height: 0; padding: 12px; gap: 10px; }
+  .start-tab-icon { width: 34px; height: 34px; }
+  .start-tab-icon :deep(svg) { width: 18px; height: 18px; }
+  .start-tab-label { font-size: var(--font-size-md); }
   .start-quick { grid-template-columns: 1fr; }
   .start-extra-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
-  .start-hero { padding: 22px 18px 20px; }
+  .start-hero { padding: 22px 18px 18px; }
   .start-lead { font-size: var(--font-size-base); }
   .start-cta-row { gap: 10px; }
   .start-cta, .start-cta-secondary { width: 100%; justify-content: center; }
   .start-cta-meta { width: 100%; text-align: center; }
-  .start-tabs { grid-template-columns: 1fr; }
+  /* 手机上先保住形状：步骤标题、入口标题够大，说明句藏起来（入口的说明仍在 title 里） */
+  .start-flow-text span { display: none; }
+  .start-tab-desc { display: none; }
   .start-remind-row { grid-template-columns: 1fr; gap: 2px; }
 }
 </style>
