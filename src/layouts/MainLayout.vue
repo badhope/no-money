@@ -230,7 +230,7 @@ const route = useRoute()
 const store = useMainStore()
 
 /**
- * 顶栏数据状态：34 城 `verified` 仍是“全字段 official”总标记，当前全是 false。
+ * 顶栏数据状态：52 城 `verified` 仍是“全字段 official”总标记，当前全是 false。
  * 只显示“部分待核验”会把“官方已核 9 项、只差平台单价”说得像整城不可信；
  * 这里直接给官方覆盖率，并把待核验字段放进 title，不改变数据标记。
  */

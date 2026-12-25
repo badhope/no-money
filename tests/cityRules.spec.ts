@@ -34,17 +34,17 @@ function fetcherWithIndex(index: string[] | null, missingId?: string): CityRuleF
   }
 }
 
-describe('34 城规则加载与统计', () => {
-  it('真实数据：343 条来源、225 条官方；7 项核心 186/238', () => {
-    expect(summary.totals.cities).toBe(34)
-    expect(summary.totals.sources).toBe(343)
-    expect(summary.totals.official).toBe(225)
-    expect(summary.totals.derived).toBe(50)
-    expect(summary.totals.unverified).toBe(68)
-    expect(summary.sourceCoverage).toEqual({ numerator: 225, denominator: 343, percent: 66 })
-    expect(summary.totals.coreFields).toBe(238)
-    expect(summary.totals.coreOfficial).toBe(186)
-    expect(summary.coreCoverage).toEqual({ numerator: 186, denominator: 238, percent: 78 })
+describe('52 城规则加载与统计', () => {
+  it('真实数据：541 条来源、405 条官方；7 项核心 291/364', () => {
+    expect(summary.totals.cities).toBe(52)
+    expect(summary.totals.sources).toBe(541)
+    expect(summary.totals.official).toBe(405)
+    expect(summary.totals.derived).toBe(53)
+    expect(summary.totals.unverified).toBe(83)
+    expect(summary.sourceCoverage).toEqual({ numerator: 405, denominator: 541, percent: 75 })
+    expect(summary.totals.coreFields).toBe(364)
+    expect(summary.totals.coreOfficial).toBe(291)
+    expect(summary.coreCoverage).toEqual({ numerator: 291, denominator: 364, percent: 80 })
   })
 
   it('每个城市都有 7 项核心字段的明细分母，平台计价计入缺口', () => {
@@ -55,12 +55,12 @@ describe('34 城规则加载与统计', () => {
     }
   })
 
-  it('索引缺失或不完整时回退到 34 城注册表，不再用页面各自的 38/8 城列表', async () => {
+  it('索引缺失或不完整时回退到 52 城注册表，不再用页面各自的 38/8 城列表', async () => {
     for (const index of [null, CITY_FALLBACK_IDS.slice(0, 8)]) {
       const loaded = await loadCityRules('/', fetcherWithIndex(index))
       expect(loaded.usedRegistryFallback).toBe(true)
       expect(loaded.ids).toEqual(CITY_FALLBACK_IDS)
-      expect(loaded.rules).toHaveLength(34)
+      expect(loaded.rules).toHaveLength(52)
       expect(loaded.missing).toEqual([])
     }
   })
@@ -68,7 +68,7 @@ describe('34 城规则加载与统计', () => {
   it('完整索引不触发回退，单城读取失败只进 missing', async () => {
     const loaded = await loadCityRules('/', fetcherWithIndex(CITY_FALLBACK_IDS, 'beijing'))
     expect(loaded.usedRegistryFallback).toBe(false)
-    expect(loaded.rules).toHaveLength(33)
+    expect(loaded.rules).toHaveLength(51)
     expect(loaded.missing).toEqual(['beijing'])
   })
 })

@@ -37,7 +37,7 @@ describe('数据新鲜度摘要', () => {
   })
 })
 
-describe('34 城数据新鲜度总览', () => {
+describe('52 城数据新鲜度总览', () => {
   const cities = [
     { value: 'guangzhou', label: '广州', province: '广东' },
     { value: 'shenzhen', label: '深圳', province: '广东' },

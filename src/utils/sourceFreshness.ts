@@ -94,7 +94,7 @@ export interface FreshnessOverview {
 }
 
 /**
- * 34 城总览：输入城市注册表和「城市 id → 规则」映射。
+ * 52 城总览：输入城市注册表和「城市 id → 规则」映射。
  * 只汇总成功读取的规则；失败的城市单独列出，不用零值冒充“已核对”。
  */
 export function summarizeCityFreshness(

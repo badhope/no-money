@@ -10,7 +10,7 @@ See [docs/VERSIONING.md](docs/VERSIONING.md) for the release rule.
 
 ## Where we are now
 
-**0.1.6** is the current baseline. The product direction is settled — a rights-navigation and
+**0.1.7** is the current baseline. The product direction is settled — a rights-navigation and
 public-service guide for workers — and the six-section navigation, standalone guide page,
 new-grad first-year mode, plain-language guide search, guide sharing, whole-checklist sharing,
 the checklist export/share edge fixes, a local phone-calendar reminder, four front-end
@@ -76,6 +76,15 @@ dedupe fixes, the `/policy` manual-body dedupe, the 34-city loading/coverage cle
   card to sit beside the ring (labels off, legend + tooltip), and adds a P10–P90 income range ruler
   to the volatility card; visual baselines are re-recorded and the e2e helper waits for the
   first-paint shell to detach
+- 0.1.7 (2026-12-25) makes Guangdong complete — all 21 prefecture-level cities now have rules,
+  9 policy parameters each verified (186 official / 3 derived / 0 pending) and four local service
+  channels each, 52 cities / 541 sources in total (405 official / 53 derived / 83 unverified; the
+  31 remaining gaps are the assessed-income rate outside Guangdong) — and adds an honest data
+  update loop: a daily source-watch workflow over 344 official URLs (hash of normalised page
+  text, auto issue on change, human review before any number moves), `update-log.json`, and a
+  city completeness ledger + watch status card on `/policy?tab=sources`. The assistant now says
+  its knowledge cutoff is the local knowledge base (updated 2026-12-25) and it does not fetch
+  live policy. Not real-time; maintenance alarms only. Shipped with 74 unit files / 914 tests and 152 E2E green.
 - 0.1.6 (2026-12-25) finishes the de-densify + visualization pass beyond the two flagship pages:
   `/guides` cards go compact (title + one-liner, steps folded, 3223 → 1692px) with 9 numeric
   category tiles; `/rights` adds a claim-vs-conditional split bar and a horizontal breakdown

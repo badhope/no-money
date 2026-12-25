@@ -1,6 +1,6 @@
 {
   "name": "no-money",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "private": true,
   "type": "module",
   "description": "面向中国劳动者的权益导航与办事平台：该做什么、能领什么、去哪办。",
@@ -39,7 +39,8 @@
     "freshness:check": "tsx scripts/freshness-check.ts",
     "links:check": "tsx scripts/check-links.ts",
     "test:coverage": "vitest run --coverage",
-    "lint:cycles": "depcruise src --config .dependency-cruiser.cjs"
+    "lint:cycles": "depcruise src --config .dependency-cruiser.cjs",
+    "watch:sources": "tsx scripts/watch-sources.ts"
   },
   "dependencies": {
     "echarts": "^6.1.0",

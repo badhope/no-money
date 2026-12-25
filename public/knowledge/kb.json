@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "app": "没钱 No Money",
-  "generatedAt": "2026-12-25T01:36:00.115Z",
+  "generatedAt": "2026-12-25T06:00:36.632Z",
   "counts": {
     "policy": 17,
     "guide": 26,
     "reality": 23,
-    "source": 343
+    "source": 541
   },
   "entries": [
     {
@@ -262,14 +262,14 @@
       "type": "policy",
       "category": "广东省政策",
       "title": "广东省人民政府关于调整我省最低工资标准的通知",
-      "summary": "广州一类2680元/月、深圳一类2700元/月，广深非全日制小时最低工资均为25.4元/小时；二类2300元/月（东莞执行）。",
+      "summary": "2026-09-01 起分三类执行：一类 2,680 元/月、25.4 元/小时（广州；深圳 2,700 元/月、25.4 元/小时）；二类 2,300 元/月、21.9 元/小时（珠海、佛山、东莞、中山）；三类 2,040 元/月、20.2 元/小时（汕头、韶关、河源、梅州、惠州、汕尾、江门、阳江、湛江、茂名、肇庆、清远、潮州、揭阳、云浮）。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "早前版本使用的\"深圳小时最低工资22.2元\"已失效，测算与文案均已改为25.4元。东莞非全日制小时最低工资18.9元未能回溯到原文表格数值，标记待核实。"
+        "本表按广东省人社厅《粤府函〔2026〕188号》原文整理解读；非全日制小时最低工资适用于小时工，全日制月最低工资适用于月薪制，两者不可混用。"
       ],
-      "docNo": "粤府2026年调整通知",
+      "docNo": "粤府函〔2026〕188号",
       "status": "已施行",
       "tags": [
         "政策",
@@ -278,7 +278,7 @@
       "links": [
         {
           "title": "原文",
-          "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12936470.html"
+          "url": "https://hrss.gd.gov.cn/gkmlpt/content/4/4942/mpost_4942224.html"
         }
       ]
     },
@@ -1950,18 +1950,17 @@
       "id": "src-guangzhou-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "summary": "核定征收应纳税所得额 = 经营额 × 行业所得率 − 费用减除标准 × 实际经营月数，再套经营所得税率表（5%-35%）。行业所得率由各省市税务局按行业分别核定（广州见 2019年第1号公告的分行业表，深圳、东莞另有各自公告），不存在全国统一税率。本文件取 10% 作为占位值，未回溯到三市现行有效的行业所得率表，对外引用前须补原文并按行业调整",
+      "title": "国家税务总局广州市税务局关于个人所得税行业所得率有关问题的公告",
+      "summary": "广州市经营所得个人所得税核定征收行业所得率：工业、商业、交通运输业 6%，建筑业 8%，饮食业 10%，娱乐业 20%，服务业 10%，其他 10%。本规则按「交通运输业」口径取 6%。公告自 2019-01-01 起执行。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "国家税务总局广东省税务局",
-        "生效：2018-10-01 起施行",
-        "登记于 2026-10-12"
+        "生效：2019-01-01",
+        "核对于 2026-12-25"
       ],
-      "docNo": "国家税务总局广东省税务局公告2018年第22号；粤税发〔2018〕79号",
-      "confidence": "unverified",
+      "docNo": "国家税务总局广州市税务局公告 2019 年第 1 号",
+      "confidence": "official",
       "city": "guangzhou",
       "tags": [
         "溯源",
@@ -1970,7 +1969,7 @@
       "links": [
         {
           "title": "原文",
-          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2018-09/29/content_aa1c5b79dea14f14b70cce002411b5e2.shtml"
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/sffggzs/2019-03/26/content_ce09c4aec7df4879bb2829e4c023b742.shtml"
         }
       ]
     },
@@ -2264,18 +2263,15 @@
       "id": "src-shenzhen-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "summary": "核定征收应纳税所得额 = 经营额 × 行业所得率 − 费用减除标准 × 实际经营月数，再套经营所得税率表（5%-35%）。行业所得率由各省市税务局按行业分别核定（深圳按本市公告执行），不存在全国统一税率。本文件取 10% 作为占位值，未回溯到深圳现行有效的行业所得率表，对外引用前须补原文并按行业调整",
+      "title": "国家税务总局深圳市税务局关于经营所得核定征收个人所得税有关问题的公告（深圳市个人所得税核定征收行业所得率表）",
+      "summary": "深圳市经营所得个人所得税核定征收行业所得率：除娱乐业外，制造业、批发零售、交通运输业、服务业等行业 5%（娱乐业 20%）。本规则按「交通运输业」口径取 5%。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "国家税务总局广东省税务局",
-        "生效：2018-10-01 起施行",
-        "登记于 2026-10-12"
+        "核对于 2026-12-25"
       ],
-      "docNo": "国家税务总局广东省税务局公告2018年第22号；粤税发〔2018〕79号",
-      "confidence": "unverified",
+      "confidence": "official",
       "city": "shenzhen",
       "tags": [
         "溯源",
@@ -2284,7 +2280,7 @@
       "links": [
         {
           "title": "原文",
-          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2018-09/29/content_aa1c5b79dea14f14b70cce002411b5e2.shtml"
+          "url": "https://shenzhen.chinatax.gov.cn/sztax/zcwj/zcfgk/dfzcfgk/202010/6af1cff6e7414b92895b1be88e261ee0.shtml"
         }
       ]
     },
@@ -2558,18 +2554,16 @@
       "id": "src-dongguan-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "summary": "核定征收应纳税所得额 = 经营额 × 行业所得率 − 费用减除标准 × 实际经营月数，再套经营所得税率表（5%-35%）。行业所得率由各省市税务局按行业分别核定，不存在全国统一税率。本文件取 10% 作为占位值，未回溯到东莞现行有效的行业所得率表，对外引用前须补原文并按行业调整",
+      "title": "国家税务总局东莞市税务局关于个人所得税行业所得率有关问题的公告",
+      "summary": "东莞市个人所得税行业所得率：交通运输业 5%；制造业 5%、批发零售 5%、建筑业 8%、服务业 10%、娱乐业 20%、其他 10%。本规则按「交通运输业」口径取 5%。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "国家税务总局广东省税务局",
-        "生效：2018-10-01 起施行",
-        "登记于 2026-10-12"
+        "核对于 2026-12-25"
       ],
-      "docNo": "国家税务总局广东省税务局公告2018年第22号；粤税发〔2018〕79号",
-      "confidence": "unverified",
+      "docNo": "国家税务总局东莞市税务局公告 2022 年第 5 号",
+      "confidence": "official",
       "city": "dongguan",
       "tags": [
         "溯源",
@@ -2578,7 +2572,7 @@
       "links": [
         {
           "title": "原文",
-          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2018-09/29/content_aa1c5b79dea14f14b70cce002411b5e2.shtml"
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfgdgs/2022-12/28/content_37d914a242104a679c2b9b7fb0d033a1.shtml"
         }
       ]
     },
@@ -2632,6 +2626,5219 @@
         {
           "title": "原文",
           "url": "https://www.dg.gov.cn/zwgk/zfxxgkml/sylbzj/content/post_4481570.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhuhai-pension",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知",
+      "summary": "广东省人社厅等三部门《关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知》（粤人社发〔2026〕24号）：2026-01-01 起全省（含深圳）企业职工基本养老保险缴费基数下限统一为 5510 元/月，不再按片区划分；2026-07-01 起下限调整为 5521 元、上限调整为 27603 元/月。文件明确以全省全口径城镇单位就业人员平均工资核定，未再按片区单列，故本城 2026 年下半年起按 5521–27603 元/月测算；灵活就业人员缴费比例 20%（12% 记入统筹、8% 记入个人账户）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01；2026-07-01 起执行 5521–27603 元",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2026〕24号",
+      "confidence": "official",
+      "city": "zhuhai",
+      "tags": [
+        "溯源",
+        "珠海"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-zhuhai-pensionRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省灵活就业人员参加企业职工基本养老保险办法",
+      "summary": "《广东省灵活就业人员参加企业职工基本养老保险办法》（粤人社规〔2026〕14号，2026-05-01 施行）：本省户籍或符合条件的灵活就业人员可在就业地/户籍地自愿参保，缴费基数在上年度全省全口径城镇单位就业人员月平均工资的 60%–300% 区间内自选。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-05-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社规〔2026〕14号",
+      "confidence": "official",
+      "city": "zhuhai",
+      "tags": [
+        "溯源",
+        "珠海"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.sz.gov.cn/szsi/sbjxxgk/zcfggfxwj/zcfg/sbzs/content/post_12855003.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhuhai-medical",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "珠海市医疗保障局关于公布2026年珠海市职工基本医疗保险缴费基数上下限的通知（政策问答）",
+      "summary": "2026-01-01 至 2026-12-31 珠海职工基本医疗保险（含生育保险）缴费基数上限 27549 元/月、下限 4775 元/月；统账结合职工费率 7.5%（含生育 0.5%），灵活就业人员按 7%（统账结合）或 2.5%（单建统筹）缴纳。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "珠海市医疗保障局 2025 年 12 月政策问答",
+      "confidence": "official",
+      "city": "zhuhai",
+      "tags": [
+        "溯源",
+        "珠海"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.zhuhai.gov.cn/ylbzj/gkmlpt/content/3/3861/post_3861172.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhuhai-medicalRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "珠海市医疗保障局关于公布2026年珠海市职工基本医疗保险缴费基数上下限的通知（政策问答）",
+      "summary": "灵活就业人员（含无雇工的个体工商户）参加职工医保：统账结合 7%（单位 5% + 个人 2%），单建统筹 2.5%；统账结合职工单位 6% + 个人 2% + 生育 0.5%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "珠海市医疗保障局 2025-12 政策问答",
+      "confidence": "official",
+      "city": "zhuhai",
+      "tags": [
+        "溯源",
+        "珠海"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.zhuhai.gov.cn/ylbzj/gkmlpt/content/3/3861/post_3861172.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhuhai-tax",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "中华人民共和国个人所得税法实施条例 + 个人所得税税率表一（综合所得）",
+      "summary": "本产品按【年度汇算清缴】口径测算：劳务报酬收入额按减除20%费用（每次收入不超4000元的按800元减除，见61号公告第八条）后并入综合所得，减除费用按5000元/月累计，适用税率表一（3%-45%）。注意：若平台成为扣缴义务人，真实预扣预缴应改用61号公告附件2【预扣率表二】（20%/30%/40%，速算扣除0/2000/7000）按次计算，与本口径差异可能很大，本结果不代表平台应扣金额",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2019-01-01",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第707号；国家税务总局公告2018年第61号",
+      "confidence": "official",
+      "city": "zhuhai",
+      "tags": [
+        "溯源",
+        "珠海"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/"
+        }
+      ]
+    },
+    {
+      "id": "src-zhuhai-taxPlatform",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "互联网平台企业涉税信息报送规定",
+      "summary": "关键限制：官方解读明确在互联网平台内从事配送、运输、家政等便民劳务活动的从业人员，其收入信息免予报送。骑手不属该规定的报送/代扣范围",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-10-01 首次报送",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第810号",
+      "confidence": "official",
+      "city": "zhuhai",
+      "tags": [
+        "溯源",
+        "珠海"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202506/t20250624_1121806.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-zhuhai-soleVat",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于增值税法施行后增值税优惠政策衔接事项的公告",
+      "summary": "第三条(六)6：小规模纳税人发生除销售、出租不动产或转让土地使用权之外的增值税应税交易，依照3%征收率减按1%征收率征收增值税。第一条：以一个月为计税期间的，起征点为月销售额10万元。本产品的1%指增值税优惠税率，与个人所得税无关",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "财政部、国家税务总局",
+        "生效：2026-01-01 至 2027-12-31",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "财政部 税务总局公告2026年第10号",
+      "confidence": "official",
+      "city": "zhuhai",
+      "tags": [
+        "溯源",
+        "珠海"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhuhai-soleItr",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "珠海市、横琴粤澳深度合作区个人所得税行业所得率表（国家税务总局珠海市税务局公告 2025 年第 2 号修正）",
+      "summary": "珠海（含横琴粤澳深度合作区）经营所得个人所得税核定征收行业所得率：交通运输业、制造业、批发零售和贸易业等行业 8%（原为 10%），服务业 10% 等；本规则按「交通运输业」口径取 8%。自 2025-12-01 起执行。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-12-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "国家税务总局珠海市税务局 国家税务总局横琴粤澳深度合作区税务局公告 2025 年第 2 号",
+      "confidence": "official",
+      "city": "zhuhai",
+      "tags": [
+        "溯源",
+        "珠海"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/gfxwjzhs/2025-12/01/d85bcee1ad214d13a099553f27bd23fa/files/40a94680fb1a4f44b6101077f3ab555d.pdf"
+        }
+      ]
+    },
+    {
+      "id": "src-zhuhai-income",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "平台接单计价规则（起步价/距离费率/时段与天气补贴/冲单奖）",
+      "summary": "现行 5 元/单、1.2 元/公里、时段补贴 1.25 倍、雨天 1.35 倍、节假日 1.6 倍等为通用占位假设，未回溯平台最新计价规则，不可引用；请用「我的收入」按自己 APP 流水覆盖，覆盖后无效项会被排除。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "登记于 2026-12-25"
+      ],
+      "confidence": "unverified",
+      "city": "zhuhai",
+      "tags": [
+        "溯源",
+        "珠海"
+      ],
+      "links": []
+    },
+    {
+      "id": "src-zhuhai-minimumWage",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省人民政府关于调整我省最低工资标准的通知",
+      "summary": "珠海市执行广东省最低工资标准二类：月最低工资 2300 元、非全日制小时最低工资 21.9 元；2026-09-01 起执行（粤府函〔2026〕188号）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤府函〔2026〕188号",
+      "confidence": "official",
+      "city": "zhuhai",
+      "tags": [
+        "溯源",
+        "珠海"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/gkmlpt/content/4/4942/mpost_4942224.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhuhai-retirement",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知",
+      "summary": "《关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知》（粤人社发〔2025〕32号）：广东省（不含深圳）企业职工基本养老保险基本养老金计发基数 2025 年为 9493 元/月；深圳另行公布，2025 年为 11293 元/月。2026 年计发基数尚未公布，本城以 9493 元/月作为最新可引用值，退休测算结果按 2025 基数水平估算。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2025〕32号",
+      "confidence": "official",
+      "city": "zhuhai",
+      "tags": [
+        "溯源",
+        "珠海"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/post_4789618.html"
+        }
+      ]
+    },
+    {
+      "id": "src-shantou-pension",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知",
+      "summary": "广东省人社厅等三部门《关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知》（粤人社发〔2026〕24号）：2026-01-01 起全省（含深圳）企业职工基本养老保险缴费基数下限统一为 5510 元/月，不再按片区划分；2026-07-01 起下限调整为 5521 元、上限调整为 27603 元/月。文件明确以全省全口径城镇单位就业人员平均工资核定，未再按片区单列，故本城 2026 年下半年起按 5521–27603 元/月测算；灵活就业人员缴费比例 20%（12% 记入统筹、8% 记入个人账户）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01；2026-07-01 起执行 5521–27603 元",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2026〕24号",
+      "confidence": "official",
+      "city": "shantou",
+      "tags": [
+        "溯源",
+        "汕头"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-shantou-pensionRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省灵活就业人员参加企业职工基本养老保险办法",
+      "summary": "《广东省灵活就业人员参加企业职工基本养老保险办法》（粤人社规〔2026〕14号，2026-05-01 施行）：本省户籍或符合条件的灵活就业人员可在就业地/户籍地自愿参保，缴费基数在上年度全省全口径城镇单位就业人员月平均工资的 60%–300% 区间内自选。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-05-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社规〔2026〕14号",
+      "confidence": "official",
+      "city": "shantou",
+      "tags": [
+        "溯源",
+        "汕头"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.sz.gov.cn/szsi/sbjxxgk/zcfggfxwj/zcfg/sbzs/content/post_12855003.html"
+        }
+      ]
+    },
+    {
+      "id": "src-shantou-medical",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "汕头市医疗保障局 汕头市财政局 国家税务总局汕头市税务局关于明确我市职工基本医疗保险（生育保险）缴费基数及缴费费率有关问题的通知",
+      "summary": "2026 年度（2026-01-01 至 2026-12-31）汕头市职工基本医疗保险（含生育保险）缴费基数上限 19764 元/月、下限 3953 元/月（按 2024 年全口径月平均工资 6588 元 × 300%/60% 核定）；灵活就业人员统账结合 8%、单建统筹 5%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "汕医保〔2025〕228号",
+      "confidence": "official",
+      "city": "shantou",
+      "tags": [
+        "溯源",
+        "汕头"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.shantou.gov.cn/stsylbzj/gkmlpt/content/2/2497/post_2497259.html"
+        }
+      ]
+    },
+    {
+      "id": "src-shantou-medicalRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "汕头市医疗保障局关于明确我市职工基本医疗保险（生育保险）缴费基数及缴费费率有关问题的通知",
+      "summary": "灵活就业人员（含无雇工个体工商户）统账结合 8%、单建统筹 5%；用人单位职工单位 6% + 个人 2%。详见汕头市医保局政策知识库。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "汕医保〔2025〕228号",
+      "confidence": "official",
+      "city": "shantou",
+      "tags": [
+        "溯源",
+        "汕头"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.shantou.gov.cn/stsylbzj/gkmlpt/content/2/2497/post_2497259.html"
+        }
+      ]
+    },
+    {
+      "id": "src-shantou-tax",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "中华人民共和国个人所得税法实施条例 + 个人所得税税率表一（综合所得）",
+      "summary": "本产品按【年度汇算清缴】口径测算：劳务报酬收入额按减除20%费用（每次收入不超4000元的按800元减除，见61号公告第八条）后并入综合所得，减除费用按5000元/月累计，适用税率表一（3%-45%）。注意：若平台成为扣缴义务人，真实预扣预缴应改用61号公告附件2【预扣率表二】（20%/30%/40%，速算扣除0/2000/7000）按次计算，与本口径差异可能很大，本结果不代表平台应扣金额",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2019-01-01",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第707号；国家税务总局公告2018年第61号",
+      "confidence": "official",
+      "city": "shantou",
+      "tags": [
+        "溯源",
+        "汕头"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/"
+        }
+      ]
+    },
+    {
+      "id": "src-shantou-taxPlatform",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "互联网平台企业涉税信息报送规定",
+      "summary": "关键限制：官方解读明确在互联网平台内从事配送、运输、家政等便民劳务活动的从业人员，其收入信息免予报送。骑手不属该规定的报送/代扣范围",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-10-01 首次报送",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第810号",
+      "confidence": "official",
+      "city": "shantou",
+      "tags": [
+        "溯源",
+        "汕头"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202506/t20250624_1121806.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-shantou-soleVat",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于增值税法施行后增值税优惠政策衔接事项的公告",
+      "summary": "第三条(六)6：小规模纳税人发生除销售、出租不动产或转让土地使用权之外的增值税应税交易，依照3%征收率减按1%征收率征收增值税。第一条：以一个月为计税期间的，起征点为月销售额10万元。本产品的1%指增值税优惠税率，与个人所得税无关",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "财政部、国家税务总局",
+        "生效：2026-01-01 至 2027-12-31",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "财政部 税务总局公告2026年第10号",
+      "confidence": "official",
+      "city": "shantou",
+      "tags": [
+        "溯源",
+        "汕头"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html"
+        }
+      ]
+    },
+    {
+      "id": "src-shantou-soleItr",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "国家税务总局汕头市税务局关于调整个体工商户定期定额征收适用所得率的公告",
+      "summary": "汕头市个体工商户、个人独资（合伙）企业定期定额征收经营所得个人所得税：交通运输业、工业、商业 5%，建筑业、饮食业、服务业、其他 10%，娱乐业 20%。本规则按「交通运输业」口径取 5%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2022-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "国家税务总局汕头市税务局公告 2021 年第 10 号",
+      "confidence": "official",
+      "city": "shantou",
+      "tags": [
+        "溯源",
+        "汕头"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/sffgsts/2021-12/24/content_fcd96b541f9346828c7f5dba5a3ce728.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-shantou-income",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "平台接单计价规则（起步价/距离费率/时段与天气补贴/冲单奖）",
+      "summary": "现行 5 元/单、1.2 元/公里、时段补贴 1.25 倍、雨天 1.35 倍、节假日 1.6 倍等为通用占位假设，未回溯平台最新计价规则，不可引用；请用「我的收入」按自己 APP 流水覆盖，覆盖后无效项会被排除。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "登记于 2026-12-25"
+      ],
+      "confidence": "unverified",
+      "city": "shantou",
+      "tags": [
+        "溯源",
+        "汕头"
+      ],
+      "links": []
+    },
+    {
+      "id": "src-shantou-minimumWage",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省人民政府关于调整我省最低工资标准的通知",
+      "summary": "汕头市执行广东省最低工资标准三类：月最低工资 2040 元、非全日制小时最低工资 20.2 元；2026-09-01 起执行（粤府函〔2026〕188号）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤府函〔2026〕188号",
+      "confidence": "official",
+      "city": "shantou",
+      "tags": [
+        "溯源",
+        "汕头"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/gkmlpt/content/4/4942/mpost_4942224.html"
+        }
+      ]
+    },
+    {
+      "id": "src-shantou-retirement",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知",
+      "summary": "《关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知》（粤人社发〔2025〕32号）：广东省（不含深圳）企业职工基本养老保险基本养老金计发基数 2025 年为 9493 元/月；深圳另行公布，2025 年为 11293 元/月。2026 年计发基数尚未公布，本城以 9493 元/月作为最新可引用值，退休测算结果按 2025 基数水平估算。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2025〕32号",
+      "confidence": "official",
+      "city": "shantou",
+      "tags": [
+        "溯源",
+        "汕头"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/post_4789618.html"
+        }
+      ]
+    },
+    {
+      "id": "src-foshan-pension",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知",
+      "summary": "广东省人社厅等三部门《关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知》（粤人社发〔2026〕24号）：2026-01-01 起全省（含深圳）企业职工基本养老保险缴费基数下限统一为 5510 元/月，不再按片区划分；2026-07-01 起下限调整为 5521 元、上限调整为 27603 元/月。文件明确以全省全口径城镇单位就业人员平均工资核定，未再按片区单列，故本城 2026 年下半年起按 5521–27603 元/月测算；灵活就业人员缴费比例 20%（12% 记入统筹、8% 记入个人账户）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01；2026-07-01 起执行 5521–27603 元",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2026〕24号",
+      "confidence": "official",
+      "city": "foshan",
+      "tags": [
+        "溯源",
+        "佛山"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-foshan-pensionRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省灵活就业人员参加企业职工基本养老保险办法",
+      "summary": "《广东省灵活就业人员参加企业职工基本养老保险办法》（粤人社规〔2026〕14号，2026-05-01 施行）：本省户籍或符合条件的灵活就业人员可在就业地/户籍地自愿参保，缴费基数在上年度全省全口径城镇单位就业人员月平均工资的 60%–300% 区间内自选。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-05-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社规〔2026〕14号",
+      "confidence": "official",
+      "city": "foshan",
+      "tags": [
+        "溯源",
+        "佛山"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.sz.gov.cn/szsi/sbjxxgk/zcfggfxwj/zcfg/sbzs/content/post_12855003.html"
+        }
+      ]
+    },
+    {
+      "id": "src-foshan-medical",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "佛山市医疗保障局 佛山市财政局 国家税务总局佛山市税务局关于公布2026年度我市职工医保和生育保险缴费费率和缴费基数的通知",
+      "summary": "2026 年度佛山市职工基本医疗保险缴费基数下限 4669 元/月、上限 9660 元/月；统账结合单位 4.5% + 个人 2%（合计 6.5%），灵活就业人员按 6.5%（统账结合）或 4.5%（单建统筹）缴纳；生育保险与职工医保合并实施。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "佛医保〔2025〕69号",
+      "confidence": "official",
+      "city": "foshan",
+      "tags": [
+        "溯源",
+        "佛山"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.foshan.gov.cn/gzjg/fsylbzj/zwdt/tzgg/content/post_6929067.html"
+        }
+      ]
+    },
+    {
+      "id": "src-foshan-medicalRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "佛山市医疗保障局等三部门关于公布2026年度我市职工医保和生育保险缴费费率和缴费基数的通知",
+      "summary": "2026 年度灵活就业人员（含无雇工个体工商户）职工医保：统账结合 4.5% + 2% = 6.5%；单建统筹 4.5%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "佛医保〔2025〕69号",
+      "confidence": "official",
+      "city": "foshan",
+      "tags": [
+        "溯源",
+        "佛山"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.foshan.gov.cn/gzjg/fsylbzj/zwdt/tzgg/content/post_6929067.html"
+        }
+      ]
+    },
+    {
+      "id": "src-foshan-tax",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "中华人民共和国个人所得税法实施条例 + 个人所得税税率表一（综合所得）",
+      "summary": "本产品按【年度汇算清缴】口径测算：劳务报酬收入额按减除20%费用（每次收入不超4000元的按800元减除，见61号公告第八条）后并入综合所得，减除费用按5000元/月累计，适用税率表一（3%-45%）。注意：若平台成为扣缴义务人，真实预扣预缴应改用61号公告附件2【预扣率表二】（20%/30%/40%，速算扣除0/2000/7000）按次计算，与本口径差异可能很大，本结果不代表平台应扣金额",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2019-01-01",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第707号；国家税务总局公告2018年第61号",
+      "confidence": "official",
+      "city": "foshan",
+      "tags": [
+        "溯源",
+        "佛山"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/"
+        }
+      ]
+    },
+    {
+      "id": "src-foshan-taxPlatform",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "互联网平台企业涉税信息报送规定",
+      "summary": "关键限制：官方解读明确在互联网平台内从事配送、运输、家政等便民劳务活动的从业人员，其收入信息免予报送。骑手不属该规定的报送/代扣范围",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-10-01 首次报送",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第810号",
+      "confidence": "official",
+      "city": "foshan",
+      "tags": [
+        "溯源",
+        "佛山"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202506/t20250624_1121806.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-foshan-soleVat",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于增值税法施行后增值税优惠政策衔接事项的公告",
+      "summary": "第三条(六)6：小规模纳税人发生除销售、出租不动产或转让土地使用权之外的增值税应税交易，依照3%征收率减按1%征收率征收增值税。第一条：以一个月为计税期间的，起征点为月销售额10万元。本产品的1%指增值税优惠税率，与个人所得税无关",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "财政部、国家税务总局",
+        "生效：2026-01-01 至 2027-12-31",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "财政部 税务总局公告2026年第10号",
+      "confidence": "official",
+      "city": "foshan",
+      "tags": [
+        "溯源",
+        "佛山"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html"
+        }
+      ]
+    },
+    {
+      "id": "src-foshan-soleItr",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "国家税务总局佛山市税务局关于个人所得税行业所得率有关问题的公告",
+      "summary": "佛山市个人所得税行业所得率表（税款所属期 2025-01-01 起适用）：制造业 6%、批发零售和贸易业 6%、服务业 10%、娱乐业 20%、建筑业 8%、交通运输业 6%、其他 10%。本规则按「交通运输业」口径取 6%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "国家税务总局佛山市税务局公告 2024 年第 2 号",
+      "confidence": "official",
+      "city": "foshan",
+      "tags": [
+        "溯源",
+        "佛山"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/fssw_gkwj/2024-09/14/content_89139612f00847b38684fe1238cfd9e6.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-foshan-income",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "平台接单计价规则（起步价/距离费率/时段与天气补贴/冲单奖）",
+      "summary": "现行 5 元/单、1.2 元/公里、时段补贴 1.25 倍、雨天 1.35 倍、节假日 1.6 倍等为通用占位假设，未回溯平台最新计价规则，不可引用；请用「我的收入」按自己 APP 流水覆盖，覆盖后无效项会被排除。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "登记于 2026-12-25"
+      ],
+      "confidence": "unverified",
+      "city": "foshan",
+      "tags": [
+        "溯源",
+        "佛山"
+      ],
+      "links": []
+    },
+    {
+      "id": "src-foshan-minimumWage",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省人民政府关于调整我省最低工资标准的通知",
+      "summary": "佛山市执行广东省最低工资标准二类：月最低工资 2300 元、非全日制小时最低工资 21.9 元；2026-09-01 起执行（粤府函〔2026〕188号）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤府函〔2026〕188号",
+      "confidence": "official",
+      "city": "foshan",
+      "tags": [
+        "溯源",
+        "佛山"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/gkmlpt/content/4/4942/mpost_4942224.html"
+        }
+      ]
+    },
+    {
+      "id": "src-foshan-retirement",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知",
+      "summary": "《关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知》（粤人社发〔2025〕32号）：广东省（不含深圳）企业职工基本养老保险基本养老金计发基数 2025 年为 9493 元/月；深圳另行公布，2025 年为 11293 元/月。2026 年计发基数尚未公布，本城以 9493 元/月作为最新可引用值，退休测算结果按 2025 基数水平估算。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2025〕32号",
+      "confidence": "official",
+      "city": "foshan",
+      "tags": [
+        "溯源",
+        "佛山"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/post_4789618.html"
+        }
+      ]
+    },
+    {
+      "id": "src-shaoguan-pension",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知",
+      "summary": "广东省人社厅等三部门《关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知》（粤人社发〔2026〕24号）：2026-01-01 起全省（含深圳）企业职工基本养老保险缴费基数下限统一为 5510 元/月，不再按片区划分；2026-07-01 起下限调整为 5521 元、上限调整为 27603 元/月。文件明确以全省全口径城镇单位就业人员平均工资核定，未再按片区单列，故本城 2026 年下半年起按 5521–27603 元/月测算；灵活就业人员缴费比例 20%（12% 记入统筹、8% 记入个人账户）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01；2026-07-01 起执行 5521–27603 元",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2026〕24号",
+      "confidence": "official",
+      "city": "shaoguan",
+      "tags": [
+        "溯源",
+        "韶关"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-shaoguan-pensionRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省灵活就业人员参加企业职工基本养老保险办法",
+      "summary": "《广东省灵活就业人员参加企业职工基本养老保险办法》（粤人社规〔2026〕14号，2026-05-01 施行）：本省户籍或符合条件的灵活就业人员可在就业地/户籍地自愿参保，缴费基数在上年度全省全口径城镇单位就业人员月平均工资的 60%–300% 区间内自选。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-05-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社规〔2026〕14号",
+      "confidence": "official",
+      "city": "shaoguan",
+      "tags": [
+        "溯源",
+        "韶关"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.sz.gov.cn/szsi/sbjxxgk/zcfggfxwj/zcfg/sbzs/content/post_12855003.html"
+        }
+      ]
+    },
+    {
+      "id": "src-shaoguan-medical",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于调整2026年度职工基本医疗保险和生育保险缴费基数上下限有关事项的通知（韶医保〔2025〕86号）",
+      "summary": "韶关市 2026 年度职工基本医疗保险（含生育保险）缴费基数上限 24504 元/月、下限 4901 元/月，按上上年度（2024 年）全口径城镇单位就业人员月平均工资 8168 元 × 300%/60% 核定；灵活就业人员按 7.5% 缴纳（2027-01-01 起调整为 7.35%）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "韶医保〔2025〕86号",
+      "confidence": "official",
+      "city": "shaoguan",
+      "tags": [
+        "溯源",
+        "韶关"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://wx.12345.sg.gov.cn/201904/page/order/detail.html?formId=2a9e28943e1136d47ee590103175920f"
+        }
+      ]
+    },
+    {
+      "id": "src-shaoguan-medicalRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "韶关市医疗保障局关于调整职工基本医疗保险缴费费率的通知（2027 年起）及 2026 年度缴费基数通知",
+      "summary": "本城 2026 年灵活就业人员职工医保费率 7.5%，由 2026 年度「单位 5.5% + 个人 2%」合并口径推得（无雇工个体工商户、灵活就业人员不缴生育保险）；官方通知明确 2027-01-01 起降至 7.35%。如参保地税务/医保另有口径，请以参保地为准。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "韶医保〔2025〕86号；韶府办发函〔2026〕63号",
+      "confidence": "derived",
+      "city": "shaoguan",
+      "tags": [
+        "溯源",
+        "韶关"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.sg.gov.cn/zfxxgkml/content/post_2901774.html"
+        }
+      ]
+    },
+    {
+      "id": "src-shaoguan-tax",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "中华人民共和国个人所得税法实施条例 + 个人所得税税率表一（综合所得）",
+      "summary": "本产品按【年度汇算清缴】口径测算：劳务报酬收入额按减除20%费用（每次收入不超4000元的按800元减除，见61号公告第八条）后并入综合所得，减除费用按5000元/月累计，适用税率表一（3%-45%）。注意：若平台成为扣缴义务人，真实预扣预缴应改用61号公告附件2【预扣率表二】（20%/30%/40%，速算扣除0/2000/7000）按次计算，与本口径差异可能很大，本结果不代表平台应扣金额",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2019-01-01",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第707号；国家税务总局公告2018年第61号",
+      "confidence": "official",
+      "city": "shaoguan",
+      "tags": [
+        "溯源",
+        "韶关"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/"
+        }
+      ]
+    },
+    {
+      "id": "src-shaoguan-taxPlatform",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "互联网平台企业涉税信息报送规定",
+      "summary": "关键限制：官方解读明确在互联网平台内从事配送、运输、家政等便民劳务活动的从业人员，其收入信息免予报送。骑手不属该规定的报送/代扣范围",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-10-01 首次报送",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第810号",
+      "confidence": "official",
+      "city": "shaoguan",
+      "tags": [
+        "溯源",
+        "韶关"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202506/t20250624_1121806.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-shaoguan-soleVat",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于增值税法施行后增值税优惠政策衔接事项的公告",
+      "summary": "第三条(六)6：小规模纳税人发生除销售、出租不动产或转让土地使用权之外的增值税应税交易，依照3%征收率减按1%征收率征收增值税。第一条：以一个月为计税期间的，起征点为月销售额10万元。本产品的1%指增值税优惠税率，与个人所得税无关",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "财政部、国家税务总局",
+        "生效：2026-01-01 至 2027-12-31",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "财政部 税务总局公告2026年第10号",
+      "confidence": "official",
+      "city": "shaoguan",
+      "tags": [
+        "溯源",
+        "韶关"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html"
+        }
+      ]
+    },
+    {
+      "id": "src-shaoguan-soleItr",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "韶关市地方税务局关于公布我市定期定额户个人所得税所得率的公告",
+      "summary": "韶关市定期定额户个人所得税所得率：交通运输业 10%；农林牧渔 5%、工业 7%、商业 7%、建筑业 10%、饮食业 10%、服务业 10%、娱乐业 20%、其他 12%。本规则按「交通运输业」口径取 10%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2014-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "韶关市地方税务局公告 2014 年第 6 号",
+      "confidence": "official",
+      "city": "shaoguan",
+      "tags": [
+        "溯源",
+        "韶关"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/sffgsgs/2014-11/04/content_21d894d6bd094e328f95b4bb1f4803c5.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-shaoguan-income",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "平台接单计价规则（起步价/距离费率/时段与天气补贴/冲单奖）",
+      "summary": "现行 5 元/单、1.2 元/公里、时段补贴 1.25 倍、雨天 1.35 倍、节假日 1.6 倍等为通用占位假设，未回溯平台最新计价规则，不可引用；请用「我的收入」按自己 APP 流水覆盖，覆盖后无效项会被排除。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "登记于 2026-12-25"
+      ],
+      "confidence": "unverified",
+      "city": "shaoguan",
+      "tags": [
+        "溯源",
+        "韶关"
+      ],
+      "links": []
+    },
+    {
+      "id": "src-shaoguan-minimumWage",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省人民政府关于调整我省最低工资标准的通知",
+      "summary": "韶关市执行广东省最低工资标准三类：月最低工资 2040 元、非全日制小时最低工资 20.2 元；2026-09-01 起执行（粤府函〔2026〕188号）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤府函〔2026〕188号",
+      "confidence": "official",
+      "city": "shaoguan",
+      "tags": [
+        "溯源",
+        "韶关"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/gkmlpt/content/4/4942/mpost_4942224.html"
+        }
+      ]
+    },
+    {
+      "id": "src-shaoguan-retirement",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知",
+      "summary": "《关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知》（粤人社发〔2025〕32号）：广东省（不含深圳）企业职工基本养老保险基本养老金计发基数 2025 年为 9493 元/月；深圳另行公布，2025 年为 11293 元/月。2026 年计发基数尚未公布，本城以 9493 元/月作为最新可引用值，退休测算结果按 2025 基数水平估算。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2025〕32号",
+      "confidence": "official",
+      "city": "shaoguan",
+      "tags": [
+        "溯源",
+        "韶关"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/post_4789618.html"
+        }
+      ]
+    },
+    {
+      "id": "src-heyuan-pension",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知",
+      "summary": "广东省人社厅等三部门《关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知》（粤人社发〔2026〕24号）：2026-01-01 起全省（含深圳）企业职工基本养老保险缴费基数下限统一为 5510 元/月，不再按片区划分；2026-07-01 起下限调整为 5521 元、上限调整为 27603 元/月。文件明确以全省全口径城镇单位就业人员平均工资核定，未再按片区单列，故本城 2026 年下半年起按 5521–27603 元/月测算；灵活就业人员缴费比例 20%（12% 记入统筹、8% 记入个人账户）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01；2026-07-01 起执行 5521–27603 元",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2026〕24号",
+      "confidence": "official",
+      "city": "heyuan",
+      "tags": [
+        "溯源",
+        "河源"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-heyuan-pensionRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省灵活就业人员参加企业职工基本养老保险办法",
+      "summary": "《广东省灵活就业人员参加企业职工基本养老保险办法》（粤人社规〔2026〕14号，2026-05-01 施行）：本省户籍或符合条件的灵活就业人员可在就业地/户籍地自愿参保，缴费基数在上年度全省全口径城镇单位就业人员月平均工资的 60%–300% 区间内自选。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-05-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社规〔2026〕14号",
+      "confidence": "official",
+      "city": "heyuan",
+      "tags": [
+        "溯源",
+        "河源"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.sz.gov.cn/szsi/sbjxxgk/zcfggfxwj/zcfg/sbzs/content/post_12855003.html"
+        }
+      ]
+    },
+    {
+      "id": "src-heyuan-medical",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "河源市医疗保障局 国家税务总局河源市税务局关于公布2026年度城镇职工基本医疗保险缴费基数有关事项的通知",
+      "summary": "2026 年度（2026-01-01 至 2026-12-31）河源市职工基本医疗保险（含生育保险）缴费基数上限 21441 元/月、下限 4288 元/月（按 2024 年全口径月平均工资 7147 元 × 300%/60% 核定）；灵活就业人员可选 7%（建立个人账户）或 5%（不建个人账户）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "河医保发〔2025〕67号",
+      "confidence": "official",
+      "city": "heyuan",
+      "tags": [
+        "溯源",
+        "河源"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "http://www.heyuan.gov.cn/hysylbzj/gkmlpt/content/0/678/post_678017.html"
+        }
+      ]
+    },
+    {
+      "id": "src-heyuan-medicalRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "河源市 12345 政务服务便民热线：2026 年灵活就业人员职工医保缴费比例答复",
+      "summary": "2026 年度河源市灵活就业人员（含无雇工个体工商户）职工医保：建立个人账户 7%，不建个人账户 5%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "confidence": "official",
+      "city": "heyuan",
+      "tags": [
+        "溯源",
+        "河源"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.heyuan.gov.cn/hd/hys12345/web/kmDetail.html?id=39480"
+        }
+      ]
+    },
+    {
+      "id": "src-heyuan-tax",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "中华人民共和国个人所得税法实施条例 + 个人所得税税率表一（综合所得）",
+      "summary": "本产品按【年度汇算清缴】口径测算：劳务报酬收入额按减除20%费用（每次收入不超4000元的按800元减除，见61号公告第八条）后并入综合所得，减除费用按5000元/月累计，适用税率表一（3%-45%）。注意：若平台成为扣缴义务人，真实预扣预缴应改用61号公告附件2【预扣率表二】（20%/30%/40%，速算扣除0/2000/7000）按次计算，与本口径差异可能很大，本结果不代表平台应扣金额",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2019-01-01",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第707号；国家税务总局公告2018年第61号",
+      "confidence": "official",
+      "city": "heyuan",
+      "tags": [
+        "溯源",
+        "河源"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/"
+        }
+      ]
+    },
+    {
+      "id": "src-heyuan-taxPlatform",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "互联网平台企业涉税信息报送规定",
+      "summary": "关键限制：官方解读明确在互联网平台内从事配送、运输、家政等便民劳务活动的从业人员，其收入信息免予报送。骑手不属该规定的报送/代扣范围",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-10-01 首次报送",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第810号",
+      "confidence": "official",
+      "city": "heyuan",
+      "tags": [
+        "溯源",
+        "河源"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202506/t20250624_1121806.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-heyuan-soleVat",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于增值税法施行后增值税优惠政策衔接事项的公告",
+      "summary": "第三条(六)6：小规模纳税人发生除销售、出租不动产或转让土地使用权之外的增值税应税交易，依照3%征收率减按1%征收率征收增值税。第一条：以一个月为计税期间的，起征点为月销售额10万元。本产品的1%指增值税优惠税率，与个人所得税无关",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "财政部、国家税务总局",
+        "生效：2026-01-01 至 2027-12-31",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "财政部 税务总局公告2026年第10号",
+      "confidence": "official",
+      "city": "heyuan",
+      "tags": [
+        "溯源",
+        "河源"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html"
+        }
+      ]
+    },
+    {
+      "id": "src-heyuan-soleItr",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "国家税务总局河源市税务局关于个体工商户生产经营所得税所得率的公告",
+      "summary": "河源市个体工商户定期定额征收经营所得个人所得税行业所得率：交通运输业 7%；农林牧渔 5%、工业 7%、商业 7%、建筑业 10%、饮食业 10%、服务业 10%、娱乐业 20%、其他 10%。本规则按「交通运输业」口径取 7%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2018-10-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "国家税务总局河源市税务局公告 2018 年第 6 号",
+      "confidence": "official",
+      "city": "heyuan",
+      "tags": [
+        "溯源",
+        "河源"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/gfxwjhys/2023-01/16/content_fa7bf17f4fa44436a2a5619eefd9f3f9.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-heyuan-income",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "平台接单计价规则（起步价/距离费率/时段与天气补贴/冲单奖）",
+      "summary": "现行 5 元/单、1.2 元/公里、时段补贴 1.25 倍、雨天 1.35 倍、节假日 1.6 倍等为通用占位假设，未回溯平台最新计价规则，不可引用；请用「我的收入」按自己 APP 流水覆盖，覆盖后无效项会被排除。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "登记于 2026-12-25"
+      ],
+      "confidence": "unverified",
+      "city": "heyuan",
+      "tags": [
+        "溯源",
+        "河源"
+      ],
+      "links": []
+    },
+    {
+      "id": "src-heyuan-minimumWage",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省人民政府关于调整我省最低工资标准的通知",
+      "summary": "河源市执行广东省最低工资标准三类：月最低工资 2040 元、非全日制小时最低工资 20.2 元；2026-09-01 起执行（粤府函〔2026〕188号）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤府函〔2026〕188号",
+      "confidence": "official",
+      "city": "heyuan",
+      "tags": [
+        "溯源",
+        "河源"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/gkmlpt/content/4/4942/mpost_4942224.html"
+        }
+      ]
+    },
+    {
+      "id": "src-heyuan-retirement",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知",
+      "summary": "《关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知》（粤人社发〔2025〕32号）：广东省（不含深圳）企业职工基本养老保险基本养老金计发基数 2025 年为 9493 元/月；深圳另行公布，2025 年为 11293 元/月。2026 年计发基数尚未公布，本城以 9493 元/月作为最新可引用值，退休测算结果按 2025 基数水平估算。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2025〕32号",
+      "confidence": "official",
+      "city": "heyuan",
+      "tags": [
+        "溯源",
+        "河源"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/post_4789618.html"
+        }
+      ]
+    },
+    {
+      "id": "src-meizhou-pension",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知",
+      "summary": "广东省人社厅等三部门《关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知》（粤人社发〔2026〕24号）：2026-01-01 起全省（含深圳）企业职工基本养老保险缴费基数下限统一为 5510 元/月，不再按片区划分；2026-07-01 起下限调整为 5521 元、上限调整为 27603 元/月。文件明确以全省全口径城镇单位就业人员平均工资核定，未再按片区单列，故本城 2026 年下半年起按 5521–27603 元/月测算；灵活就业人员缴费比例 20%（12% 记入统筹、8% 记入个人账户）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01；2026-07-01 起执行 5521–27603 元",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2026〕24号",
+      "confidence": "official",
+      "city": "meizhou",
+      "tags": [
+        "溯源",
+        "梅州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-meizhou-pensionRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省灵活就业人员参加企业职工基本养老保险办法",
+      "summary": "《广东省灵活就业人员参加企业职工基本养老保险办法》（粤人社规〔2026〕14号，2026-05-01 施行）：本省户籍或符合条件的灵活就业人员可在就业地/户籍地自愿参保，缴费基数在上年度全省全口径城镇单位就业人员月平均工资的 60%–300% 区间内自选。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-05-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社规〔2026〕14号",
+      "confidence": "official",
+      "city": "meizhou",
+      "tags": [
+        "溯源",
+        "梅州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.sz.gov.cn/szsi/sbjxxgk/zcfggfxwj/zcfg/sbzs/content/post_12855003.html"
+        }
+      ]
+    },
+    {
+      "id": "src-meizhou-medical",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "梅州市医疗保障局 国家税务总局梅州市税务局关于公布2026年度梅州市职工医疗保险参保缴费基数和费率的通知",
+      "summary": "2026 年度梅州市职工医疗保险（含生育保险）缴费基数上限 21567 元/月、下限 4313 元/月（按 2024 年全口径月平均工资 7189 元 × 300%/60% 核定）；灵活就业人员缴费费率 8%，另需缴纳职工大额医疗费用补助 13 元/月。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "梅市医保函〔2025〕156号",
+      "confidence": "official",
+      "city": "meizhou",
+      "tags": [
+        "溯源",
+        "梅州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.meizhou.gov.cn/mzsybj/gkmlpt/content/2/2846/mpost_2846318.html"
+        }
+      ]
+    },
+    {
+      "id": "src-meizhou-medicalRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "梅州市 2026 年度职工医疗保险参保缴费基数和费率通知",
+      "summary": "2026 年度梅州市灵活就业人员（含无雇工个体工商户）职工医保缴费费率 8%，另缴职工大额医疗费用补助 13 元/月。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "梅市医保函〔2025〕156号",
+      "confidence": "official",
+      "city": "meizhou",
+      "tags": [
+        "溯源",
+        "梅州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.meizhou.gov.cn/mzsybj/gkmlpt/content/2/2846/mpost_2846318.html"
+        }
+      ]
+    },
+    {
+      "id": "src-meizhou-tax",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "中华人民共和国个人所得税法实施条例 + 个人所得税税率表一（综合所得）",
+      "summary": "本产品按【年度汇算清缴】口径测算：劳务报酬收入额按减除20%费用（每次收入不超4000元的按800元减除，见61号公告第八条）后并入综合所得，减除费用按5000元/月累计，适用税率表一（3%-45%）。注意：若平台成为扣缴义务人，真实预扣预缴应改用61号公告附件2【预扣率表二】（20%/30%/40%，速算扣除0/2000/7000）按次计算，与本口径差异可能很大，本结果不代表平台应扣金额",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2019-01-01",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第707号；国家税务总局公告2018年第61号",
+      "confidence": "official",
+      "city": "meizhou",
+      "tags": [
+        "溯源",
+        "梅州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/"
+        }
+      ]
+    },
+    {
+      "id": "src-meizhou-taxPlatform",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "互联网平台企业涉税信息报送规定",
+      "summary": "关键限制：官方解读明确在互联网平台内从事配送、运输、家政等便民劳务活动的从业人员，其收入信息免予报送。骑手不属该规定的报送/代扣范围",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-10-01 首次报送",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第810号",
+      "confidence": "official",
+      "city": "meizhou",
+      "tags": [
+        "溯源",
+        "梅州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202506/t20250624_1121806.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-meizhou-soleVat",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于增值税法施行后增值税优惠政策衔接事项的公告",
+      "summary": "第三条(六)6：小规模纳税人发生除销售、出租不动产或转让土地使用权之外的增值税应税交易，依照3%征收率减按1%征收率征收增值税。第一条：以一个月为计税期间的，起征点为月销售额10万元。本产品的1%指增值税优惠税率，与个人所得税无关",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "财政部、国家税务总局",
+        "生效：2026-01-01 至 2027-12-31",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "财政部 税务总局公告2026年第10号",
+      "confidence": "official",
+      "city": "meizhou",
+      "tags": [
+        "溯源",
+        "梅州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html"
+        }
+      ]
+    },
+    {
+      "id": "src-meizhou-soleItr",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "国家税务总局梅州市税务局关于个体工商户定期定额征收适用所得率的公告",
+      "summary": "梅州市个体工商户定期定额征收经营所得个人所得税行业所得率：交通运输业 5%；制造业 5%、批发零售 5%、建筑业 7%、服务业 7%、娱乐业 20%、其他 10%。本规则按「交通运输业」口径取 5%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-04-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "国家税务总局梅州市税务局公告 2025 年第 1 号",
+      "confidence": "official",
+      "city": "meizhou",
+      "tags": [
+        "溯源",
+        "梅州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/gfxwjmzs/2025-03/24/content_2058eb40874147be9774f43b1c0b997f.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-meizhou-income",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "平台接单计价规则（起步价/距离费率/时段与天气补贴/冲单奖）",
+      "summary": "现行 5 元/单、1.2 元/公里、时段补贴 1.25 倍、雨天 1.35 倍、节假日 1.6 倍等为通用占位假设，未回溯平台最新计价规则，不可引用；请用「我的收入」按自己 APP 流水覆盖，覆盖后无效项会被排除。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "登记于 2026-12-25"
+      ],
+      "confidence": "unverified",
+      "city": "meizhou",
+      "tags": [
+        "溯源",
+        "梅州"
+      ],
+      "links": []
+    },
+    {
+      "id": "src-meizhou-minimumWage",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省人民政府关于调整我省最低工资标准的通知",
+      "summary": "梅州市执行广东省最低工资标准三类：月最低工资 2040 元、非全日制小时最低工资 20.2 元；2026-09-01 起执行（粤府函〔2026〕188号）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤府函〔2026〕188号",
+      "confidence": "official",
+      "city": "meizhou",
+      "tags": [
+        "溯源",
+        "梅州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/gkmlpt/content/4/4942/mpost_4942224.html"
+        }
+      ]
+    },
+    {
+      "id": "src-meizhou-retirement",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知",
+      "summary": "《关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知》（粤人社发〔2025〕32号）：广东省（不含深圳）企业职工基本养老保险基本养老金计发基数 2025 年为 9493 元/月；深圳另行公布，2025 年为 11293 元/月。2026 年计发基数尚未公布，本城以 9493 元/月作为最新可引用值，退休测算结果按 2025 基数水平估算。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2025〕32号",
+      "confidence": "official",
+      "city": "meizhou",
+      "tags": [
+        "溯源",
+        "梅州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/post_4789618.html"
+        }
+      ]
+    },
+    {
+      "id": "src-huizhou-pension",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知",
+      "summary": "广东省人社厅等三部门《关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知》（粤人社发〔2026〕24号）：2026-01-01 起全省（含深圳）企业职工基本养老保险缴费基数下限统一为 5510 元/月，不再按片区划分；2026-07-01 起下限调整为 5521 元、上限调整为 27603 元/月。文件明确以全省全口径城镇单位就业人员平均工资核定，未再按片区单列，故本城 2026 年下半年起按 5521–27603 元/月测算；灵活就业人员缴费比例 20%（12% 记入统筹、8% 记入个人账户）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01；2026-07-01 起执行 5521–27603 元",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2026〕24号",
+      "confidence": "official",
+      "city": "huizhou",
+      "tags": [
+        "溯源",
+        "惠州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-huizhou-pensionRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省灵活就业人员参加企业职工基本养老保险办法",
+      "summary": "《广东省灵活就业人员参加企业职工基本养老保险办法》（粤人社规〔2026〕14号，2026-05-01 施行）：本省户籍或符合条件的灵活就业人员可在就业地/户籍地自愿参保，缴费基数在上年度全省全口径城镇单位就业人员月平均工资的 60%–300% 区间内自选。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-05-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社规〔2026〕14号",
+      "confidence": "official",
+      "city": "huizhou",
+      "tags": [
+        "溯源",
+        "惠州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.sz.gov.cn/szsi/sbjxxgk/zcfggfxwj/zcfg/sbzs/content/post_12855003.html"
+        }
+      ]
+    },
+    {
+      "id": "src-huizhou-medical",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "2026年12月惠州市医疗（生育）保险、长期护理保险费率费基执行标准",
+      "summary": "2026-12-01 起惠州市长期护理保险实施后：职工医保（含生育）缴费基数下限 4463 元/月、上限 22315 元/月；灵活就业人员统账结合 4.95% + 2% + 长护 0.3% = 7.25%，单建统筹 3.35% + 长护 0.3% = 3.65%。2026 年 1–11 月统账结合为 7.1%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-12-01",
+        "核对于 2026-12-25"
+      ],
+      "confidence": "official",
+      "city": "huizhou",
+      "tags": [
+        "溯源",
+        "惠州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.huizhou.gov.cn/hzhsa/gkmlpt/content/5/5906/post_5906750.html"
+        }
+      ]
+    },
+    {
+      "id": "src-huizhou-medicalRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "惠州市医疗保障局 2026年12月医疗（生育）保险、长期护理保险费率费基执行标准",
+      "summary": "2026-12-01 起灵活就业人员（含无雇工个体工商户）职工医保：统账结合 7.25%（含长护 0.3%），单建统筹 3.65%（含长护 0.3%）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-12-01",
+        "核对于 2026-12-25"
+      ],
+      "confidence": "official",
+      "city": "huizhou",
+      "tags": [
+        "溯源",
+        "惠州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.huizhou.gov.cn/hzhsa/gkmlpt/content/5/5906/post_5906750.html"
+        }
+      ]
+    },
+    {
+      "id": "src-huizhou-tax",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "中华人民共和国个人所得税法实施条例 + 个人所得税税率表一（综合所得）",
+      "summary": "本产品按【年度汇算清缴】口径测算：劳务报酬收入额按减除20%费用（每次收入不超4000元的按800元减除，见61号公告第八条）后并入综合所得，减除费用按5000元/月累计，适用税率表一（3%-45%）。注意：若平台成为扣缴义务人，真实预扣预缴应改用61号公告附件2【预扣率表二】（20%/30%/40%，速算扣除0/2000/7000）按次计算，与本口径差异可能很大，本结果不代表平台应扣金额",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2019-01-01",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第707号；国家税务总局公告2018年第61号",
+      "confidence": "official",
+      "city": "huizhou",
+      "tags": [
+        "溯源",
+        "惠州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/"
+        }
+      ]
+    },
+    {
+      "id": "src-huizhou-taxPlatform",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "互联网平台企业涉税信息报送规定",
+      "summary": "关键限制：官方解读明确在互联网平台内从事配送、运输、家政等便民劳务活动的从业人员，其收入信息免予报送。骑手不属该规定的报送/代扣范围",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-10-01 首次报送",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第810号",
+      "confidence": "official",
+      "city": "huizhou",
+      "tags": [
+        "溯源",
+        "惠州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202506/t20250624_1121806.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-huizhou-soleVat",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于增值税法施行后增值税优惠政策衔接事项的公告",
+      "summary": "第三条(六)6：小规模纳税人发生除销售、出租不动产或转让土地使用权之外的增值税应税交易，依照3%征收率减按1%征收率征收增值税。第一条：以一个月为计税期间的，起征点为月销售额10万元。本产品的1%指增值税优惠税率，与个人所得税无关",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "财政部、国家税务总局",
+        "生效：2026-01-01 至 2027-12-31",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "财政部 税务总局公告2026年第10号",
+      "confidence": "official",
+      "city": "huizhou",
+      "tags": [
+        "溯源",
+        "惠州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html"
+        }
+      ]
+    },
+    {
+      "id": "src-huizhou-soleItr",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "《惠州市定期定额个体工商户个人所得税所得率表》政策解读（含所得率表）",
+      "summary": "惠州市定期定额个体工商户个人所得税所得率：交通运输业 10%；农林牧渔 5%、制造业 7%、批发零售 7%、服务业 10%、娱乐业 20%、建筑业 10%、其他 12%。本规则按「交通运输业」口径取 10%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2014-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "惠州市地方税务局公告 2014 年第 1 号",
+      "confidence": "official",
+      "city": "huizhou",
+      "tags": [
+        "溯源",
+        "惠州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/hzsw_zcjd/2014-11/07/content_cad27d5796ce49e7855778e0d5346547.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-huizhou-income",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "平台接单计价规则（起步价/距离费率/时段与天气补贴/冲单奖）",
+      "summary": "现行 5 元/单、1.2 元/公里、时段补贴 1.25 倍、雨天 1.35 倍、节假日 1.6 倍等为通用占位假设，未回溯平台最新计价规则，不可引用；请用「我的收入」按自己 APP 流水覆盖，覆盖后无效项会被排除。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "登记于 2026-12-25"
+      ],
+      "confidence": "unverified",
+      "city": "huizhou",
+      "tags": [
+        "溯源",
+        "惠州"
+      ],
+      "links": []
+    },
+    {
+      "id": "src-huizhou-minimumWage",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省人民政府关于调整我省最低工资标准的通知",
+      "summary": "惠州市执行广东省最低工资标准三类：月最低工资 2040 元、非全日制小时最低工资 20.2 元；2026-09-01 起执行（粤府函〔2026〕188号）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤府函〔2026〕188号",
+      "confidence": "official",
+      "city": "huizhou",
+      "tags": [
+        "溯源",
+        "惠州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/gkmlpt/content/4/4942/mpost_4942224.html"
+        }
+      ]
+    },
+    {
+      "id": "src-huizhou-retirement",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知",
+      "summary": "《关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知》（粤人社发〔2025〕32号）：广东省（不含深圳）企业职工基本养老保险基本养老金计发基数 2025 年为 9493 元/月；深圳另行公布，2025 年为 11293 元/月。2026 年计发基数尚未公布，本城以 9493 元/月作为最新可引用值，退休测算结果按 2025 基数水平估算。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2025〕32号",
+      "confidence": "official",
+      "city": "huizhou",
+      "tags": [
+        "溯源",
+        "惠州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/post_4789618.html"
+        }
+      ]
+    },
+    {
+      "id": "src-shanwei-pension",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知",
+      "summary": "广东省人社厅等三部门《关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知》（粤人社发〔2026〕24号）：2026-01-01 起全省（含深圳）企业职工基本养老保险缴费基数下限统一为 5510 元/月，不再按片区划分；2026-07-01 起下限调整为 5521 元、上限调整为 27603 元/月。文件明确以全省全口径城镇单位就业人员平均工资核定，未再按片区单列，故本城 2026 年下半年起按 5521–27603 元/月测算；灵活就业人员缴费比例 20%（12% 记入统筹、8% 记入个人账户）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01；2026-07-01 起执行 5521–27603 元",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2026〕24号",
+      "confidence": "official",
+      "city": "shanwei",
+      "tags": [
+        "溯源",
+        "汕尾"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-shanwei-pensionRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省灵活就业人员参加企业职工基本养老保险办法",
+      "summary": "《广东省灵活就业人员参加企业职工基本养老保险办法》（粤人社规〔2026〕14号，2026-05-01 施行）：本省户籍或符合条件的灵活就业人员可在就业地/户籍地自愿参保，缴费基数在上年度全省全口径城镇单位就业人员月平均工资的 60%–300% 区间内自选。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-05-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社规〔2026〕14号",
+      "confidence": "official",
+      "city": "shanwei",
+      "tags": [
+        "溯源",
+        "汕尾"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.sz.gov.cn/szsi/sbjxxgk/zcfggfxwj/zcfg/sbzs/content/post_12855003.html"
+        }
+      ]
+    },
+    {
+      "id": "src-shanwei-medical",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "汕尾市医疗保障局 国家税务总局汕尾市税务局关于公布2026年我市职工基本医疗保险和生育保险缴费基数上下限的通知",
+      "summary": "2026 年度汕尾市职工基本医疗保险（含生育保险）缴费基数上限 22923 元/月、下限 4585 元/月；灵活就业人员按单建统筹 4.8% 缴纳（不建立个人账户）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "汕医保〔2025〕113号",
+      "confidence": "official",
+      "city": "shanwei",
+      "tags": [
+        "溯源",
+        "汕尾"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.shanwei.gov.cn/swsybj/gkmlpt/content/1/1208/post_1208052.html"
+        }
+      ]
+    },
+    {
+      "id": "src-shanwei-medicalRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "汕尾市职工基本医疗保险待遇清单（2026 年）及 2026 年度缴费基数通知",
+      "summary": "2026 年度汕尾市灵活就业人员（含无雇工个体工商户）职工医保按单建统筹 4.8% 缴纳，不建立个人账户；单位职工统账结合单位 6% + 个人 2%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "confidence": "official",
+      "city": "shanwei",
+      "tags": [
+        "溯源",
+        "汕尾"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.shanwei.gov.cn/swybj/zwgk/zc/bmgfxwj/content/post_1215758.html"
+        }
+      ]
+    },
+    {
+      "id": "src-shanwei-tax",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "中华人民共和国个人所得税法实施条例 + 个人所得税税率表一（综合所得）",
+      "summary": "本产品按【年度汇算清缴】口径测算：劳务报酬收入额按减除20%费用（每次收入不超4000元的按800元减除，见61号公告第八条）后并入综合所得，减除费用按5000元/月累计，适用税率表一（3%-45%）。注意：若平台成为扣缴义务人，真实预扣预缴应改用61号公告附件2【预扣率表二】（20%/30%/40%，速算扣除0/2000/7000）按次计算，与本口径差异可能很大，本结果不代表平台应扣金额",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2019-01-01",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第707号；国家税务总局公告2018年第61号",
+      "confidence": "official",
+      "city": "shanwei",
+      "tags": [
+        "溯源",
+        "汕尾"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/"
+        }
+      ]
+    },
+    {
+      "id": "src-shanwei-taxPlatform",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "互联网平台企业涉税信息报送规定",
+      "summary": "关键限制：官方解读明确在互联网平台内从事配送、运输、家政等便民劳务活动的从业人员，其收入信息免予报送。骑手不属该规定的报送/代扣范围",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-10-01 首次报送",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第810号",
+      "confidence": "official",
+      "city": "shanwei",
+      "tags": [
+        "溯源",
+        "汕尾"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202506/t20250624_1121806.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-shanwei-soleVat",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于增值税法施行后增值税优惠政策衔接事项的公告",
+      "summary": "第三条(六)6：小规模纳税人发生除销售、出租不动产或转让土地使用权之外的增值税应税交易，依照3%征收率减按1%征收率征收增值税。第一条：以一个月为计税期间的，起征点为月销售额10万元。本产品的1%指增值税优惠税率，与个人所得税无关",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "财政部、国家税务总局",
+        "生效：2026-01-01 至 2027-12-31",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "财政部 税务总局公告2026年第10号",
+      "confidence": "official",
+      "city": "shanwei",
+      "tags": [
+        "溯源",
+        "汕尾"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html"
+        }
+      ]
+    },
+    {
+      "id": "src-shanwei-soleItr",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "国家税务总局汕尾市税务局关于个人所得税行业所得率有关问题的公告",
+      "summary": "汕尾市个人所得税行业所得率（税款所属期 2026-01-01 起适用）：交通运输业 6%、制造业 6%、批发零售和贸易业 6%、建筑业 8%、服务业 10%、娱乐业 20%、其他 10%。本规则按「交通运输业」口径取 6%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "国家税务总局汕尾市税务局公告 2025 年第 2 号",
+      "confidence": "official",
+      "city": "shanwei",
+      "tags": [
+        "溯源",
+        "汕尾"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/gfxwjsws/2026-03/05/content_2b73255e97a240fe98d601d7747ccecb.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-shanwei-income",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "平台接单计价规则（起步价/距离费率/时段与天气补贴/冲单奖）",
+      "summary": "现行 5 元/单、1.2 元/公里、时段补贴 1.25 倍、雨天 1.35 倍、节假日 1.6 倍等为通用占位假设，未回溯平台最新计价规则，不可引用；请用「我的收入」按自己 APP 流水覆盖，覆盖后无效项会被排除。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "登记于 2026-12-25"
+      ],
+      "confidence": "unverified",
+      "city": "shanwei",
+      "tags": [
+        "溯源",
+        "汕尾"
+      ],
+      "links": []
+    },
+    {
+      "id": "src-shanwei-minimumWage",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省人民政府关于调整我省最低工资标准的通知",
+      "summary": "汕尾市执行广东省最低工资标准三类：月最低工资 2040 元、非全日制小时最低工资 20.2 元；2026-09-01 起执行（粤府函〔2026〕188号）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤府函〔2026〕188号",
+      "confidence": "official",
+      "city": "shanwei",
+      "tags": [
+        "溯源",
+        "汕尾"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/gkmlpt/content/4/4942/mpost_4942224.html"
+        }
+      ]
+    },
+    {
+      "id": "src-shanwei-retirement",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知",
+      "summary": "《关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知》（粤人社发〔2025〕32号）：广东省（不含深圳）企业职工基本养老保险基本养老金计发基数 2025 年为 9493 元/月；深圳另行公布，2025 年为 11293 元/月。2026 年计发基数尚未公布，本城以 9493 元/月作为最新可引用值，退休测算结果按 2025 基数水平估算。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2025〕32号",
+      "confidence": "official",
+      "city": "shanwei",
+      "tags": [
+        "溯源",
+        "汕尾"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/post_4789618.html"
+        }
+      ]
+    },
+    {
+      "id": "src-jiangmen-pension",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知",
+      "summary": "广东省人社厅等三部门《关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知》（粤人社发〔2026〕24号）：2026-01-01 起全省（含深圳）企业职工基本养老保险缴费基数下限统一为 5510 元/月，不再按片区划分；2026-07-01 起下限调整为 5521 元、上限调整为 27603 元/月。文件明确以全省全口径城镇单位就业人员平均工资核定，未再按片区单列，故本城 2026 年下半年起按 5521–27603 元/月测算；灵活就业人员缴费比例 20%（12% 记入统筹、8% 记入个人账户）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01；2026-07-01 起执行 5521–27603 元",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2026〕24号",
+      "confidence": "official",
+      "city": "jiangmen",
+      "tags": [
+        "溯源",
+        "江门"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-jiangmen-pensionRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省灵活就业人员参加企业职工基本养老保险办法",
+      "summary": "《广东省灵活就业人员参加企业职工基本养老保险办法》（粤人社规〔2026〕14号，2026-05-01 施行）：本省户籍或符合条件的灵活就业人员可在就业地/户籍地自愿参保，缴费基数在上年度全省全口径城镇单位就业人员月平均工资的 60%–300% 区间内自选。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-05-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社规〔2026〕14号",
+      "confidence": "official",
+      "city": "jiangmen",
+      "tags": [
+        "溯源",
+        "江门"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.sz.gov.cn/szsi/sbjxxgk/zcfggfxwj/zcfg/sbzs/content/post_12855003.html"
+        }
+      ]
+    },
+    {
+      "id": "src-jiangmen-medical",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "江门市医疗保障局关于公布2026年度江门市职工基本医疗保险（含生育保险）缴费标准的通知",
+      "summary": "2026 年度江门市职工基本医疗保险（含生育保险）缴费基数下限 4280 元/月、上限 21399 元/月；灵活就业人员按 7.5% 缴纳。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "江医保发〔2025〕98号",
+      "confidence": "official",
+      "city": "jiangmen",
+      "tags": [
+        "溯源",
+        "江门"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.jiangmen.gov.cn/bmpd/jmsylbzj/zwgk/zcfg/bjwj/content/post_3413909.html"
+        }
+      ]
+    },
+    {
+      "id": "src-jiangmen-medicalRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "江门市 2026 年度职工基本医疗保险（含生育保险）缴费标准通知",
+      "summary": "2026 年度江门市灵活就业人员（含无雇工个体工商户）职工医保费率 7.5%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "江医保发〔2025〕98号",
+      "confidence": "official",
+      "city": "jiangmen",
+      "tags": [
+        "溯源",
+        "江门"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.jiangmen.gov.cn/bmpd/jmsylbzj/zwgk/zcfg/bjwj/content/post_3413909.html"
+        }
+      ]
+    },
+    {
+      "id": "src-jiangmen-tax",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "中华人民共和国个人所得税法实施条例 + 个人所得税税率表一（综合所得）",
+      "summary": "本产品按【年度汇算清缴】口径测算：劳务报酬收入额按减除20%费用（每次收入不超4000元的按800元减除，见61号公告第八条）后并入综合所得，减除费用按5000元/月累计，适用税率表一（3%-45%）。注意：若平台成为扣缴义务人，真实预扣预缴应改用61号公告附件2【预扣率表二】（20%/30%/40%，速算扣除0/2000/7000）按次计算，与本口径差异可能很大，本结果不代表平台应扣金额",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2019-01-01",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第707号；国家税务总局公告2018年第61号",
+      "confidence": "official",
+      "city": "jiangmen",
+      "tags": [
+        "溯源",
+        "江门"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/"
+        }
+      ]
+    },
+    {
+      "id": "src-jiangmen-taxPlatform",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "互联网平台企业涉税信息报送规定",
+      "summary": "关键限制：官方解读明确在互联网平台内从事配送、运输、家政等便民劳务活动的从业人员，其收入信息免予报送。骑手不属该规定的报送/代扣范围",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-10-01 首次报送",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第810号",
+      "confidence": "official",
+      "city": "jiangmen",
+      "tags": [
+        "溯源",
+        "江门"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202506/t20250624_1121806.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-jiangmen-soleVat",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于增值税法施行后增值税优惠政策衔接事项的公告",
+      "summary": "第三条(六)6：小规模纳税人发生除销售、出租不动产或转让土地使用权之外的增值税应税交易，依照3%征收率减按1%征收率征收增值税。第一条：以一个月为计税期间的，起征点为月销售额10万元。本产品的1%指增值税优惠税率，与个人所得税无关",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "财政部、国家税务总局",
+        "生效：2026-01-01 至 2027-12-31",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "财政部 税务总局公告2026年第10号",
+      "confidence": "official",
+      "city": "jiangmen",
+      "tags": [
+        "溯源",
+        "江门"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html"
+        }
+      ]
+    },
+    {
+      "id": "src-jiangmen-soleItr",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "江门市地方税务局关于公布江门市个体工商户个人所得税行业所得率的公告",
+      "summary": "江门市个体工商户个人所得税行业所得率：交通运输业 10.5%；制造业 7%、批发零售 7%、建筑业 10%、饮食业 10%、服务业 10%、娱乐业 20%、其他 10%。本规则按「交通运输业」口径取 10.5%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2017-10-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "江门市地方税务局公告 2017 年第 2 号",
+      "confidence": "official",
+      "city": "jiangmen",
+      "tags": [
+        "溯源",
+        "江门"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/gfxwjjms/2017-11/28/content_a5f9a6563c0a431cab2a4a5e186b124c.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-jiangmen-income",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "平台接单计价规则（起步价/距离费率/时段与天气补贴/冲单奖）",
+      "summary": "现行 5 元/单、1.2 元/公里、时段补贴 1.25 倍、雨天 1.35 倍、节假日 1.6 倍等为通用占位假设，未回溯平台最新计价规则，不可引用；请用「我的收入」按自己 APP 流水覆盖，覆盖后无效项会被排除。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "登记于 2026-12-25"
+      ],
+      "confidence": "unverified",
+      "city": "jiangmen",
+      "tags": [
+        "溯源",
+        "江门"
+      ],
+      "links": []
+    },
+    {
+      "id": "src-jiangmen-minimumWage",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省人民政府关于调整我省最低工资标准的通知",
+      "summary": "江门市执行广东省最低工资标准三类：月最低工资 2040 元、非全日制小时最低工资 20.2 元；2026-09-01 起执行（粤府函〔2026〕188号）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤府函〔2026〕188号",
+      "confidence": "official",
+      "city": "jiangmen",
+      "tags": [
+        "溯源",
+        "江门"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/gkmlpt/content/4/4942/mpost_4942224.html"
+        }
+      ]
+    },
+    {
+      "id": "src-jiangmen-retirement",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知",
+      "summary": "《关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知》（粤人社发〔2025〕32号）：广东省（不含深圳）企业职工基本养老保险基本养老金计发基数 2025 年为 9493 元/月；深圳另行公布，2025 年为 11293 元/月。2026 年计发基数尚未公布，本城以 9493 元/月作为最新可引用值，退休测算结果按 2025 基数水平估算。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2025〕32号",
+      "confidence": "official",
+      "city": "jiangmen",
+      "tags": [
+        "溯源",
+        "江门"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/post_4789618.html"
+        }
+      ]
+    },
+    {
+      "id": "src-yangjiang-pension",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知",
+      "summary": "广东省人社厅等三部门《关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知》（粤人社发〔2026〕24号）：2026-01-01 起全省（含深圳）企业职工基本养老保险缴费基数下限统一为 5510 元/月，不再按片区划分；2026-07-01 起下限调整为 5521 元、上限调整为 27603 元/月。文件明确以全省全口径城镇单位就业人员平均工资核定，未再按片区单列，故本城 2026 年下半年起按 5521–27603 元/月测算；灵活就业人员缴费比例 20%（12% 记入统筹、8% 记入个人账户）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01；2026-07-01 起执行 5521–27603 元",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2026〕24号",
+      "confidence": "official",
+      "city": "yangjiang",
+      "tags": [
+        "溯源",
+        "阳江"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-yangjiang-pensionRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省灵活就业人员参加企业职工基本养老保险办法",
+      "summary": "《广东省灵活就业人员参加企业职工基本养老保险办法》（粤人社规〔2026〕14号，2026-05-01 施行）：本省户籍或符合条件的灵活就业人员可在就业地/户籍地自愿参保，缴费基数在上年度全省全口径城镇单位就业人员月平均工资的 60%–300% 区间内自选。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-05-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社规〔2026〕14号",
+      "confidence": "official",
+      "city": "yangjiang",
+      "tags": [
+        "溯源",
+        "阳江"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.sz.gov.cn/szsi/sbjxxgk/zcfggfxwj/zcfg/sbzs/content/post_12855003.html"
+        }
+      ]
+    },
+    {
+      "id": "src-yangjiang-medical",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "阳江市医疗保障局关于公布2026年度职工基本医疗保险（含生育保险）缴费基数上下限的通知",
+      "summary": "2026 年度阳江市职工基本医疗保险（含生育保险）缴费基数上限 20598 元/月、下限 4120 元/月；灵活就业人员按 7% 缴纳（单位 5% + 个人 2%，不缴生育保险）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "阳医保通〔2025〕35号",
+      "confidence": "official",
+      "city": "yangjiang",
+      "tags": [
+        "溯源",
+        "阳江"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "http://www.yangjiang.gov.cn/yjylbzj/gkmlpt/content/0/902/mpost_902675.html"
+        }
+      ]
+    },
+    {
+      "id": "src-yangjiang-medicalRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "阳江市 2026 年度职工医保待遇清单（含缴费费率表）",
+      "summary": "2026 年度阳江市灵活就业人员（含无雇工个体工商户）职工医保费率 7%，由「单位 5% + 个人 2%」口径推得；灵活就业人员不缴纳生育保险。如参保地另有规定，以参保地为准。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "confidence": "derived",
+      "city": "yangjiang",
+      "tags": [
+        "溯源",
+        "阳江"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.yangjiang.gov.cn/attachment/0/83/83359/925445.pdf"
+        }
+      ]
+    },
+    {
+      "id": "src-yangjiang-tax",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "中华人民共和国个人所得税法实施条例 + 个人所得税税率表一（综合所得）",
+      "summary": "本产品按【年度汇算清缴】口径测算：劳务报酬收入额按减除20%费用（每次收入不超4000元的按800元减除，见61号公告第八条）后并入综合所得，减除费用按5000元/月累计，适用税率表一（3%-45%）。注意：若平台成为扣缴义务人，真实预扣预缴应改用61号公告附件2【预扣率表二】（20%/30%/40%，速算扣除0/2000/7000）按次计算，与本口径差异可能很大，本结果不代表平台应扣金额",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2019-01-01",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第707号；国家税务总局公告2018年第61号",
+      "confidence": "official",
+      "city": "yangjiang",
+      "tags": [
+        "溯源",
+        "阳江"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/"
+        }
+      ]
+    },
+    {
+      "id": "src-yangjiang-taxPlatform",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "互联网平台企业涉税信息报送规定",
+      "summary": "关键限制：官方解读明确在互联网平台内从事配送、运输、家政等便民劳务活动的从业人员，其收入信息免予报送。骑手不属该规定的报送/代扣范围",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-10-01 首次报送",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第810号",
+      "confidence": "official",
+      "city": "yangjiang",
+      "tags": [
+        "溯源",
+        "阳江"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202506/t20250624_1121806.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-yangjiang-soleVat",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于增值税法施行后增值税优惠政策衔接事项的公告",
+      "summary": "第三条(六)6：小规模纳税人发生除销售、出租不动产或转让土地使用权之外的增值税应税交易，依照3%征收率减按1%征收率征收增值税。第一条：以一个月为计税期间的，起征点为月销售额10万元。本产品的1%指增值税优惠税率，与个人所得税无关",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "财政部、国家税务总局",
+        "生效：2026-01-01 至 2027-12-31",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "财政部 税务总局公告2026年第10号",
+      "confidence": "official",
+      "city": "yangjiang",
+      "tags": [
+        "溯源",
+        "阳江"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html"
+        }
+      ]
+    },
+    {
+      "id": "src-yangjiang-soleItr",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "阳江市地方税务局关于公布我市定期定额户个人所得税所得率的公告",
+      "summary": "阳江市定期定额户个人所得税所得率：交通运输业 10%；农林牧渔 7%、工业 7%、商业 7%、建筑业 12%、饮食业 12%、服务业 12%、娱乐业 22%、其他 12%。本规则按「交通运输业」口径取 10%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2014-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "阳江市地方税务局公告 2014 年第 2 号",
+      "confidence": "official",
+      "city": "yangjiang",
+      "tags": [
+        "溯源",
+        "阳江"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/sffgyjs/2018-07/05/content_8244b5ee96434c698324929e58320eb3.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-yangjiang-income",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "平台接单计价规则（起步价/距离费率/时段与天气补贴/冲单奖）",
+      "summary": "现行 5 元/单、1.2 元/公里、时段补贴 1.25 倍、雨天 1.35 倍、节假日 1.6 倍等为通用占位假设，未回溯平台最新计价规则，不可引用；请用「我的收入」按自己 APP 流水覆盖，覆盖后无效项会被排除。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "登记于 2026-12-25"
+      ],
+      "confidence": "unverified",
+      "city": "yangjiang",
+      "tags": [
+        "溯源",
+        "阳江"
+      ],
+      "links": []
+    },
+    {
+      "id": "src-yangjiang-minimumWage",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省人民政府关于调整我省最低工资标准的通知",
+      "summary": "阳江市执行广东省最低工资标准三类：月最低工资 2040 元、非全日制小时最低工资 20.2 元；2026-09-01 起执行（粤府函〔2026〕188号）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤府函〔2026〕188号",
+      "confidence": "official",
+      "city": "yangjiang",
+      "tags": [
+        "溯源",
+        "阳江"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/gkmlpt/content/4/4942/mpost_4942224.html"
+        }
+      ]
+    },
+    {
+      "id": "src-yangjiang-retirement",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知",
+      "summary": "《关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知》（粤人社发〔2025〕32号）：广东省（不含深圳）企业职工基本养老保险基本养老金计发基数 2025 年为 9493 元/月；深圳另行公布，2025 年为 11293 元/月。2026 年计发基数尚未公布，本城以 9493 元/月作为最新可引用值，退休测算结果按 2025 基数水平估算。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2025〕32号",
+      "confidence": "official",
+      "city": "yangjiang",
+      "tags": [
+        "溯源",
+        "阳江"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/post_4789618.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhanjiang-pension",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知",
+      "summary": "广东省人社厅等三部门《关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知》（粤人社发〔2026〕24号）：2026-01-01 起全省（含深圳）企业职工基本养老保险缴费基数下限统一为 5510 元/月，不再按片区划分；2026-07-01 起下限调整为 5521 元、上限调整为 27603 元/月。文件明确以全省全口径城镇单位就业人员平均工资核定，未再按片区单列，故本城 2026 年下半年起按 5521–27603 元/月测算；灵活就业人员缴费比例 20%（12% 记入统筹、8% 记入个人账户）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01；2026-07-01 起执行 5521–27603 元",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2026〕24号",
+      "confidence": "official",
+      "city": "zhanjiang",
+      "tags": [
+        "溯源",
+        "湛江"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-zhanjiang-pensionRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省灵活就业人员参加企业职工基本养老保险办法",
+      "summary": "《广东省灵活就业人员参加企业职工基本养老保险办法》（粤人社规〔2026〕14号，2026-05-01 施行）：本省户籍或符合条件的灵活就业人员可在就业地/户籍地自愿参保，缴费基数在上年度全省全口径城镇单位就业人员月平均工资的 60%–300% 区间内自选。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-05-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社规〔2026〕14号",
+      "confidence": "official",
+      "city": "zhanjiang",
+      "tags": [
+        "溯源",
+        "湛江"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.sz.gov.cn/szsi/sbjxxgk/zcfggfxwj/zcfg/sbzs/content/post_12855003.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhanjiang-medical",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "湛江市医疗保障局 国家税务总局湛江市税务局关于公布2026年度职工基本医疗保险缴费基数上下限的通知",
+      "summary": "2026 年度湛江市职工基本医疗保险缴费基数上限 22717 元/月、下限 4543 元/月；灵活就业人员按单建统筹 6.2% 缴纳，不建立个人账户。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "湛医保〔2025〕97号",
+      "confidence": "official",
+      "city": "zhanjiang",
+      "tags": [
+        "溯源",
+        "湛江"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.zhanjiang.gov.cn/zjsfw/bmdh/ybj/zfxxgk/bmwj/qtwj/content/mpost_2122988.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhanjiang-medicalRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "湛江市医疗保障局关于职工基本医疗保险缴费费率有关问题的通知（湛医保函〔2023〕441号）",
+      "summary": "湛江市灵活就业人员（含无雇工个体工商户）参加职工医保按单建统筹 6.2% 缴纳，不建立个人账户。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2023-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "湛医保函〔2023〕441号",
+      "confidence": "official",
+      "city": "zhanjiang",
+      "tags": [
+        "溯源",
+        "湛江"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.zhanjiang.gov.cn/zjsylbzj/gkmlpt/content/1/1850/post_1850994.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhanjiang-tax",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "中华人民共和国个人所得税法实施条例 + 个人所得税税率表一（综合所得）",
+      "summary": "本产品按【年度汇算清缴】口径测算：劳务报酬收入额按减除20%费用（每次收入不超4000元的按800元减除，见61号公告第八条）后并入综合所得，减除费用按5000元/月累计，适用税率表一（3%-45%）。注意：若平台成为扣缴义务人，真实预扣预缴应改用61号公告附件2【预扣率表二】（20%/30%/40%，速算扣除0/2000/7000）按次计算，与本口径差异可能很大，本结果不代表平台应扣金额",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2019-01-01",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第707号；国家税务总局公告2018年第61号",
+      "confidence": "official",
+      "city": "zhanjiang",
+      "tags": [
+        "溯源",
+        "湛江"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/"
+        }
+      ]
+    },
+    {
+      "id": "src-zhanjiang-taxPlatform",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "互联网平台企业涉税信息报送规定",
+      "summary": "关键限制：官方解读明确在互联网平台内从事配送、运输、家政等便民劳务活动的从业人员，其收入信息免予报送。骑手不属该规定的报送/代扣范围",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-10-01 首次报送",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第810号",
+      "confidence": "official",
+      "city": "zhanjiang",
+      "tags": [
+        "溯源",
+        "湛江"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202506/t20250624_1121806.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-zhanjiang-soleVat",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于增值税法施行后增值税优惠政策衔接事项的公告",
+      "summary": "第三条(六)6：小规模纳税人发生除销售、出租不动产或转让土地使用权之外的增值税应税交易，依照3%征收率减按1%征收率征收增值税。第一条：以一个月为计税期间的，起征点为月销售额10万元。本产品的1%指增值税优惠税率，与个人所得税无关",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "财政部、国家税务总局",
+        "生效：2026-01-01 至 2027-12-31",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "财政部 税务总局公告2026年第10号",
+      "confidence": "official",
+      "city": "zhanjiang",
+      "tags": [
+        "溯源",
+        "湛江"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhanjiang-soleItr",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "湛江市地方税务局关于发布我市个人所得税所得率的公告",
+      "summary": "湛江市个人所得税所得率表（适用于定期定额征收个体工商户）：交通运输业 10%、制造业 7%、批发零售 7%、建筑业 10%、饮食业 10%、服务业 10%、娱乐业 20%、中介服务 25%、其他 10%。本规则按「交通运输业」口径取 10%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2014-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "湛江市地方税务局公告 2014 年第 2 号",
+      "confidence": "official",
+      "city": "zhanjiang",
+      "tags": [
+        "溯源",
+        "湛江"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/sffgzjs/2018-07/05/content_53613fb3c2dd4e7a8cb5df56e1d14959.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-zhanjiang-income",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "平台接单计价规则（起步价/距离费率/时段与天气补贴/冲单奖）",
+      "summary": "现行 5 元/单、1.2 元/公里、时段补贴 1.25 倍、雨天 1.35 倍、节假日 1.6 倍等为通用占位假设，未回溯平台最新计价规则，不可引用；请用「我的收入」按自己 APP 流水覆盖，覆盖后无效项会被排除。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "登记于 2026-12-25"
+      ],
+      "confidence": "unverified",
+      "city": "zhanjiang",
+      "tags": [
+        "溯源",
+        "湛江"
+      ],
+      "links": []
+    },
+    {
+      "id": "src-zhanjiang-minimumWage",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省人民政府关于调整我省最低工资标准的通知",
+      "summary": "湛江市执行广东省最低工资标准三类：月最低工资 2040 元、非全日制小时最低工资 20.2 元；2026-09-01 起执行（粤府函〔2026〕188号）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤府函〔2026〕188号",
+      "confidence": "official",
+      "city": "zhanjiang",
+      "tags": [
+        "溯源",
+        "湛江"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/gkmlpt/content/4/4942/mpost_4942224.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhanjiang-retirement",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知",
+      "summary": "《关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知》（粤人社发〔2025〕32号）：广东省（不含深圳）企业职工基本养老保险基本养老金计发基数 2025 年为 9493 元/月；深圳另行公布，2025 年为 11293 元/月。2026 年计发基数尚未公布，本城以 9493 元/月作为最新可引用值，退休测算结果按 2025 基数水平估算。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2025〕32号",
+      "confidence": "official",
+      "city": "zhanjiang",
+      "tags": [
+        "溯源",
+        "湛江"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/post_4789618.html"
+        }
+      ]
+    },
+    {
+      "id": "src-maoming-pension",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知",
+      "summary": "广东省人社厅等三部门《关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知》（粤人社发〔2026〕24号）：2026-01-01 起全省（含深圳）企业职工基本养老保险缴费基数下限统一为 5510 元/月，不再按片区划分；2026-07-01 起下限调整为 5521 元、上限调整为 27603 元/月。文件明确以全省全口径城镇单位就业人员平均工资核定，未再按片区单列，故本城 2026 年下半年起按 5521–27603 元/月测算；灵活就业人员缴费比例 20%（12% 记入统筹、8% 记入个人账户）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01；2026-07-01 起执行 5521–27603 元",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2026〕24号",
+      "confidence": "official",
+      "city": "maoming",
+      "tags": [
+        "溯源",
+        "茂名"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-maoming-pensionRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省灵活就业人员参加企业职工基本养老保险办法",
+      "summary": "《广东省灵活就业人员参加企业职工基本养老保险办法》（粤人社规〔2026〕14号，2026-05-01 施行）：本省户籍或符合条件的灵活就业人员可在就业地/户籍地自愿参保，缴费基数在上年度全省全口径城镇单位就业人员月平均工资的 60%–300% 区间内自选。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-05-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社规〔2026〕14号",
+      "confidence": "official",
+      "city": "maoming",
+      "tags": [
+        "溯源",
+        "茂名"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.sz.gov.cn/szsi/sbjxxgk/zcfggfxwj/zcfg/sbzs/content/post_12855003.html"
+        }
+      ]
+    },
+    {
+      "id": "src-maoming-medical",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "茂名市医疗保障局 国家税务总局茂名市税务局关于公布2026年度职工基本医疗保险（含生育保险）缴费基数上下限的通知",
+      "summary": "2026 年度茂名市职工基本医疗保险（含生育保险）缴费基数上限 21795 元/月、下限 4359 元/月；灵活就业人员按 8.5% 缴纳。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "茂医保〔2025〕36号",
+      "confidence": "official",
+      "city": "maoming",
+      "tags": [
+        "溯源",
+        "茂名"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "http://www.maoming.gov.cn/mmylbzj/gkmlpt/content/1/1551/post_1551238.html"
+        }
+      ]
+    },
+    {
+      "id": "src-maoming-medicalRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "茂名市职工基本医疗保险实施办法及 2026 年度缴费基数通知",
+      "summary": "2026 年度茂名市灵活就业人员（含无雇工个体工商户）职工医保缴费费率 8.5%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "茂医保〔2025〕36号",
+      "confidence": "official",
+      "city": "maoming",
+      "tags": [
+        "溯源",
+        "茂名"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "http://www.maoming.gov.cn/gkmlpt/content/1/1461/mpost_1461368.html"
+        }
+      ]
+    },
+    {
+      "id": "src-maoming-tax",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "中华人民共和国个人所得税法实施条例 + 个人所得税税率表一（综合所得）",
+      "summary": "本产品按【年度汇算清缴】口径测算：劳务报酬收入额按减除20%费用（每次收入不超4000元的按800元减除，见61号公告第八条）后并入综合所得，减除费用按5000元/月累计，适用税率表一（3%-45%）。注意：若平台成为扣缴义务人，真实预扣预缴应改用61号公告附件2【预扣率表二】（20%/30%/40%，速算扣除0/2000/7000）按次计算，与本口径差异可能很大，本结果不代表平台应扣金额",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2019-01-01",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第707号；国家税务总局公告2018年第61号",
+      "confidence": "official",
+      "city": "maoming",
+      "tags": [
+        "溯源",
+        "茂名"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/"
+        }
+      ]
+    },
+    {
+      "id": "src-maoming-taxPlatform",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "互联网平台企业涉税信息报送规定",
+      "summary": "关键限制：官方解读明确在互联网平台内从事配送、运输、家政等便民劳务活动的从业人员，其收入信息免予报送。骑手不属该规定的报送/代扣范围",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-10-01 首次报送",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第810号",
+      "confidence": "official",
+      "city": "maoming",
+      "tags": [
+        "溯源",
+        "茂名"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202506/t20250624_1121806.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-maoming-soleVat",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于增值税法施行后增值税优惠政策衔接事项的公告",
+      "summary": "第三条(六)6：小规模纳税人发生除销售、出租不动产或转让土地使用权之外的增值税应税交易，依照3%征收率减按1%征收率征收增值税。第一条：以一个月为计税期间的，起征点为月销售额10万元。本产品的1%指增值税优惠税率，与个人所得税无关",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "财政部、国家税务总局",
+        "生效：2026-01-01 至 2027-12-31",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "财政部 税务总局公告2026年第10号",
+      "confidence": "official",
+      "city": "maoming",
+      "tags": [
+        "溯源",
+        "茂名"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html"
+        }
+      ]
+    },
+    {
+      "id": "src-maoming-soleItr",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "茂名市地方税务局关于定期定额户个人所得税所得率的公告",
+      "summary": "茂名市定期定额户个人所得税所得率：交通运输、仓储和邮政业 10%；制造业 7%、批发零售业 7%、建筑业 10%、饮食业 10%、娱乐业 22%、其他 12%。本规则按「交通运输业」口径取 10%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2014-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "茂名市地方税务局公告 2014 年第 1 号",
+      "confidence": "official",
+      "city": "maoming",
+      "tags": [
+        "溯源",
+        "茂名"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/sffgmms/2014-10/30/content_c22a8028d0e043449105d2fa72fefccf.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-maoming-income",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "平台接单计价规则（起步价/距离费率/时段与天气补贴/冲单奖）",
+      "summary": "现行 5 元/单、1.2 元/公里、时段补贴 1.25 倍、雨天 1.35 倍、节假日 1.6 倍等为通用占位假设，未回溯平台最新计价规则，不可引用；请用「我的收入」按自己 APP 流水覆盖，覆盖后无效项会被排除。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "登记于 2026-12-25"
+      ],
+      "confidence": "unverified",
+      "city": "maoming",
+      "tags": [
+        "溯源",
+        "茂名"
+      ],
+      "links": []
+    },
+    {
+      "id": "src-maoming-minimumWage",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省人民政府关于调整我省最低工资标准的通知",
+      "summary": "茂名市执行广东省最低工资标准三类：月最低工资 2040 元、非全日制小时最低工资 20.2 元；2026-09-01 起执行（粤府函〔2026〕188号）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤府函〔2026〕188号",
+      "confidence": "official",
+      "city": "maoming",
+      "tags": [
+        "溯源",
+        "茂名"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/gkmlpt/content/4/4942/mpost_4942224.html"
+        }
+      ]
+    },
+    {
+      "id": "src-maoming-retirement",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知",
+      "summary": "《关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知》（粤人社发〔2025〕32号）：广东省（不含深圳）企业职工基本养老保险基本养老金计发基数 2025 年为 9493 元/月；深圳另行公布，2025 年为 11293 元/月。2026 年计发基数尚未公布，本城以 9493 元/月作为最新可引用值，退休测算结果按 2025 基数水平估算。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2025〕32号",
+      "confidence": "official",
+      "city": "maoming",
+      "tags": [
+        "溯源",
+        "茂名"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/post_4789618.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhaoqing-pension",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知",
+      "summary": "广东省人社厅等三部门《关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知》（粤人社发〔2026〕24号）：2026-01-01 起全省（含深圳）企业职工基本养老保险缴费基数下限统一为 5510 元/月，不再按片区划分；2026-07-01 起下限调整为 5521 元、上限调整为 27603 元/月。文件明确以全省全口径城镇单位就业人员平均工资核定，未再按片区单列，故本城 2026 年下半年起按 5521–27603 元/月测算；灵活就业人员缴费比例 20%（12% 记入统筹、8% 记入个人账户）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01；2026-07-01 起执行 5521–27603 元",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2026〕24号",
+      "confidence": "official",
+      "city": "zhaoqing",
+      "tags": [
+        "溯源",
+        "肇庆"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-zhaoqing-pensionRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省灵活就业人员参加企业职工基本养老保险办法",
+      "summary": "《广东省灵活就业人员参加企业职工基本养老保险办法》（粤人社规〔2026〕14号，2026-05-01 施行）：本省户籍或符合条件的灵活就业人员可在就业地/户籍地自愿参保，缴费基数在上年度全省全口径城镇单位就业人员月平均工资的 60%–300% 区间内自选。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-05-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社规〔2026〕14号",
+      "confidence": "official",
+      "city": "zhaoqing",
+      "tags": [
+        "溯源",
+        "肇庆"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.sz.gov.cn/szsi/sbjxxgk/zcfggfxwj/zcfg/sbzs/content/post_12855003.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhaoqing-medical",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "肇庆市医疗保障局 国家税务总局肇庆市税务局关于公布2026年度职工基本医疗保险（含生育保险）缴费基数上下限的通知",
+      "summary": "2026 年度肇庆市职工基本医疗保险（含生育保险）缴费基数上限 22599 元/月、下限 4520 元/月；灵活就业人员按 7.5% 缴纳。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "肇医保发〔2025〕48号",
+      "confidence": "official",
+      "city": "zhaoqing",
+      "tags": [
+        "溯源",
+        "肇庆"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.zhaoqing.gov.cn/zqylj/gkmlpt/content/3/3192/post_3192158.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhaoqing-medicalRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "肇庆市职工基本医疗保险实施办法及 2026 年度缴费基数通知",
+      "summary": "2026 年度肇庆市灵活就业人员（含无雇工个体工商户）职工医保缴费费率 7.5%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "肇医保发〔2025〕48号",
+      "confidence": "official",
+      "city": "zhaoqing",
+      "tags": [
+        "溯源",
+        "肇庆"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.zhaoqing.gov.cn/gkmlpt/content/2/2746/post_2746917.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhaoqing-tax",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "中华人民共和国个人所得税法实施条例 + 个人所得税税率表一（综合所得）",
+      "summary": "本产品按【年度汇算清缴】口径测算：劳务报酬收入额按减除20%费用（每次收入不超4000元的按800元减除，见61号公告第八条）后并入综合所得，减除费用按5000元/月累计，适用税率表一（3%-45%）。注意：若平台成为扣缴义务人，真实预扣预缴应改用61号公告附件2【预扣率表二】（20%/30%/40%，速算扣除0/2000/7000）按次计算，与本口径差异可能很大，本结果不代表平台应扣金额",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2019-01-01",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第707号；国家税务总局公告2018年第61号",
+      "confidence": "official",
+      "city": "zhaoqing",
+      "tags": [
+        "溯源",
+        "肇庆"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/"
+        }
+      ]
+    },
+    {
+      "id": "src-zhaoqing-taxPlatform",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "互联网平台企业涉税信息报送规定",
+      "summary": "关键限制：官方解读明确在互联网平台内从事配送、运输、家政等便民劳务活动的从业人员，其收入信息免予报送。骑手不属该规定的报送/代扣范围",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-10-01 首次报送",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第810号",
+      "confidence": "official",
+      "city": "zhaoqing",
+      "tags": [
+        "溯源",
+        "肇庆"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202506/t20250624_1121806.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-zhaoqing-soleVat",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于增值税法施行后增值税优惠政策衔接事项的公告",
+      "summary": "第三条(六)6：小规模纳税人发生除销售、出租不动产或转让土地使用权之外的增值税应税交易，依照3%征收率减按1%征收率征收增值税。第一条：以一个月为计税期间的，起征点为月销售额10万元。本产品的1%指增值税优惠税率，与个人所得税无关",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "财政部、国家税务总局",
+        "生效：2026-01-01 至 2027-12-31",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "财政部 税务总局公告2026年第10号",
+      "confidence": "official",
+      "city": "zhaoqing",
+      "tags": [
+        "溯源",
+        "肇庆"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhaoqing-soleItr",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "肇庆市地方税务局关于定期定额户个人所得税所得率有关问题的公告（政策解读）",
+      "summary": "肇庆市定期定额户个人所得税所得率：交通运输业 10%；制造业 7%、批发零售 7%、建筑业 10%、饮食业 10%、服务业 10%、娱乐业 20%、其他 10%。本规则按「交通运输业」口径取 10%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2018-10-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "肇庆市地方税务局公告 2018 年第 6 号",
+      "confidence": "official",
+      "city": "zhaoqing",
+      "tags": [
+        "溯源",
+        "肇庆"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/zqsw_zcjd/2018-11/02/content_fe5b5ff2f9cb4b51addb889a3a8a6100.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-zhaoqing-income",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "平台接单计价规则（起步价/距离费率/时段与天气补贴/冲单奖）",
+      "summary": "现行 5 元/单、1.2 元/公里、时段补贴 1.25 倍、雨天 1.35 倍、节假日 1.6 倍等为通用占位假设，未回溯平台最新计价规则，不可引用；请用「我的收入」按自己 APP 流水覆盖，覆盖后无效项会被排除。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "登记于 2026-12-25"
+      ],
+      "confidence": "unverified",
+      "city": "zhaoqing",
+      "tags": [
+        "溯源",
+        "肇庆"
+      ],
+      "links": []
+    },
+    {
+      "id": "src-zhaoqing-minimumWage",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省人民政府关于调整我省最低工资标准的通知",
+      "summary": "肇庆市执行广东省最低工资标准三类：月最低工资 2040 元、非全日制小时最低工资 20.2 元；2026-09-01 起执行（粤府函〔2026〕188号）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤府函〔2026〕188号",
+      "confidence": "official",
+      "city": "zhaoqing",
+      "tags": [
+        "溯源",
+        "肇庆"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/gkmlpt/content/4/4942/mpost_4942224.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhaoqing-retirement",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知",
+      "summary": "《关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知》（粤人社发〔2025〕32号）：广东省（不含深圳）企业职工基本养老保险基本养老金计发基数 2025 年为 9493 元/月；深圳另行公布，2025 年为 11293 元/月。2026 年计发基数尚未公布，本城以 9493 元/月作为最新可引用值，退休测算结果按 2025 基数水平估算。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2025〕32号",
+      "confidence": "official",
+      "city": "zhaoqing",
+      "tags": [
+        "溯源",
+        "肇庆"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/post_4789618.html"
+        }
+      ]
+    },
+    {
+      "id": "src-qingyuan-pension",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知",
+      "summary": "广东省人社厅等三部门《关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知》（粤人社发〔2026〕24号）：2026-01-01 起全省（含深圳）企业职工基本养老保险缴费基数下限统一为 5510 元/月，不再按片区划分；2026-07-01 起下限调整为 5521 元、上限调整为 27603 元/月。文件明确以全省全口径城镇单位就业人员平均工资核定，未再按片区单列，故本城 2026 年下半年起按 5521–27603 元/月测算；灵活就业人员缴费比例 20%（12% 记入统筹、8% 记入个人账户）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01；2026-07-01 起执行 5521–27603 元",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2026〕24号",
+      "confidence": "official",
+      "city": "qingyuan",
+      "tags": [
+        "溯源",
+        "清远"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-qingyuan-pensionRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省灵活就业人员参加企业职工基本养老保险办法",
+      "summary": "《广东省灵活就业人员参加企业职工基本养老保险办法》（粤人社规〔2026〕14号，2026-05-01 施行）：本省户籍或符合条件的灵活就业人员可在就业地/户籍地自愿参保，缴费基数在上年度全省全口径城镇单位就业人员月平均工资的 60%–300% 区间内自选。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-05-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社规〔2026〕14号",
+      "confidence": "official",
+      "city": "qingyuan",
+      "tags": [
+        "溯源",
+        "清远"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.sz.gov.cn/szsi/sbjxxgk/zcfggfxwj/zcfg/sbzs/content/post_12855003.html"
+        }
+      ]
+    },
+    {
+      "id": "src-qingyuan-medical",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "清远市医疗保障局关于公布2026年度职工基本医疗保险（含生育保险）缴费基数上下限的通知",
+      "summary": "2026 年度清远市职工基本医疗保险（含生育保险）缴费基数上限 20787 元/月、下限 4157 元/月；灵活就业人员按 6.5% 缴纳。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "清医保待〔2025〕62号",
+      "confidence": "official",
+      "city": "qingyuan",
+      "tags": [
+        "溯源",
+        "清远"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.gdqy.gov.cn/channel/qysylbzj/tzgg/content/post_2085418.html"
+        }
+      ]
+    },
+    {
+      "id": "src-qingyuan-medicalRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "清远市 2026 年度职工基本医疗保险缴费基数上下限通知",
+      "summary": "2026 年度清远市灵活就业人员（含无雇工个体工商户）职工医保缴费费率 6.5%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "清医保待〔2025〕62号",
+      "confidence": "official",
+      "city": "qingyuan",
+      "tags": [
+        "溯源",
+        "清远"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.gdqy.gov.cn/channel/qysylbzj/tzgg/content/post_2085418.html"
+        }
+      ]
+    },
+    {
+      "id": "src-qingyuan-tax",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "中华人民共和国个人所得税法实施条例 + 个人所得税税率表一（综合所得）",
+      "summary": "本产品按【年度汇算清缴】口径测算：劳务报酬收入额按减除20%费用（每次收入不超4000元的按800元减除，见61号公告第八条）后并入综合所得，减除费用按5000元/月累计，适用税率表一（3%-45%）。注意：若平台成为扣缴义务人，真实预扣预缴应改用61号公告附件2【预扣率表二】（20%/30%/40%，速算扣除0/2000/7000）按次计算，与本口径差异可能很大，本结果不代表平台应扣金额",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2019-01-01",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第707号；国家税务总局公告2018年第61号",
+      "confidence": "official",
+      "city": "qingyuan",
+      "tags": [
+        "溯源",
+        "清远"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/"
+        }
+      ]
+    },
+    {
+      "id": "src-qingyuan-taxPlatform",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "互联网平台企业涉税信息报送规定",
+      "summary": "关键限制：官方解读明确在互联网平台内从事配送、运输、家政等便民劳务活动的从业人员，其收入信息免予报送。骑手不属该规定的报送/代扣范围",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-10-01 首次报送",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第810号",
+      "confidence": "official",
+      "city": "qingyuan",
+      "tags": [
+        "溯源",
+        "清远"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202506/t20250624_1121806.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-qingyuan-soleVat",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于增值税法施行后增值税优惠政策衔接事项的公告",
+      "summary": "第三条(六)6：小规模纳税人发生除销售、出租不动产或转让土地使用权之外的增值税应税交易，依照3%征收率减按1%征收率征收增值税。第一条：以一个月为计税期间的，起征点为月销售额10万元。本产品的1%指增值税优惠税率，与个人所得税无关",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "财政部、国家税务总局",
+        "生效：2026-01-01 至 2027-12-31",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "财政部 税务总局公告2026年第10号",
+      "confidence": "official",
+      "city": "qingyuan",
+      "tags": [
+        "溯源",
+        "清远"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html"
+        }
+      ]
+    },
+    {
+      "id": "src-qingyuan-soleItr",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "清远市地方税务局关于公布定期定额户个人所得税所得率的公告",
+      "summary": "清远市定期定额户个人所得税所得率：交通运输业 10%；制造业 7%、批发零售 7%、建筑业 10%、饮食业 10%、服务业 10%、娱乐业 20%、其他 10%。本规则按「交通运输业」口径取 10%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2014-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "清远市地方税务局公告 2014 年第 3 号",
+      "confidence": "official",
+      "city": "qingyuan",
+      "tags": [
+        "溯源",
+        "清远"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/gfxwjqys/2014-09/05/content_49adccd2f9854e3c8d0f200ab405ff7f.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-qingyuan-income",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "平台接单计价规则（起步价/距离费率/时段与天气补贴/冲单奖）",
+      "summary": "现行 5 元/单、1.2 元/公里、时段补贴 1.25 倍、雨天 1.35 倍、节假日 1.6 倍等为通用占位假设，未回溯平台最新计价规则，不可引用；请用「我的收入」按自己 APP 流水覆盖，覆盖后无效项会被排除。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "登记于 2026-12-25"
+      ],
+      "confidence": "unverified",
+      "city": "qingyuan",
+      "tags": [
+        "溯源",
+        "清远"
+      ],
+      "links": []
+    },
+    {
+      "id": "src-qingyuan-minimumWage",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省人民政府关于调整我省最低工资标准的通知",
+      "summary": "清远市执行广东省最低工资标准三类：月最低工资 2040 元、非全日制小时最低工资 20.2 元；2026-09-01 起执行（粤府函〔2026〕188号）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤府函〔2026〕188号",
+      "confidence": "official",
+      "city": "qingyuan",
+      "tags": [
+        "溯源",
+        "清远"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/gkmlpt/content/4/4942/mpost_4942224.html"
+        }
+      ]
+    },
+    {
+      "id": "src-qingyuan-retirement",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知",
+      "summary": "《关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知》（粤人社发〔2025〕32号）：广东省（不含深圳）企业职工基本养老保险基本养老金计发基数 2025 年为 9493 元/月；深圳另行公布，2025 年为 11293 元/月。2026 年计发基数尚未公布，本城以 9493 元/月作为最新可引用值，退休测算结果按 2025 基数水平估算。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2025〕32号",
+      "confidence": "official",
+      "city": "qingyuan",
+      "tags": [
+        "溯源",
+        "清远"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/post_4789618.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhongshan-pension",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知",
+      "summary": "广东省人社厅等三部门《关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知》（粤人社发〔2026〕24号）：2026-01-01 起全省（含深圳）企业职工基本养老保险缴费基数下限统一为 5510 元/月，不再按片区划分；2026-07-01 起下限调整为 5521 元、上限调整为 27603 元/月。文件明确以全省全口径城镇单位就业人员平均工资核定，未再按片区单列，故本城 2026 年下半年起按 5521–27603 元/月测算；灵活就业人员缴费比例 20%（12% 记入统筹、8% 记入个人账户）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01；2026-07-01 起执行 5521–27603 元",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2026〕24号",
+      "confidence": "official",
+      "city": "zhongshan",
+      "tags": [
+        "溯源",
+        "中山"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-zhongshan-pensionRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省灵活就业人员参加企业职工基本养老保险办法",
+      "summary": "《广东省灵活就业人员参加企业职工基本养老保险办法》（粤人社规〔2026〕14号，2026-05-01 施行）：本省户籍或符合条件的灵活就业人员可在就业地/户籍地自愿参保，缴费基数在上年度全省全口径城镇单位就业人员月平均工资的 60%–300% 区间内自选。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-05-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社规〔2026〕14号",
+      "confidence": "official",
+      "city": "zhongshan",
+      "tags": [
+        "溯源",
+        "中山"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.sz.gov.cn/szsi/sbjxxgk/zcfggfxwj/zcfg/sbzs/content/post_12855003.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhongshan-medical",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "中山市医疗保障局关于公布2026年12月起职工基本医疗保险缴费基数上下限的通知",
+      "summary": "自 2026-12-01 起中山市职工基本医疗保险缴费基数上限 21258 元/月、下限 4252 元/月；灵活就业人员统账结合费率 6.85% + 长期护理保险 0.3% = 7.15%。2026 年度前期为 4250–21250 元/月、7%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-12-01",
+        "核对于 2026-12-25"
+      ],
+      "confidence": "official",
+      "city": "zhongshan",
+      "tags": [
+        "溯源",
+        "中山"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "http://hsa.zs.gov.cn/zwgk/zcgw/qtwj/content/post_2660567.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhongshan-medicalRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "中山市医疗保障局关于公布2026年12月起职工医保缴费基数上下限的通知",
+      "summary": "2026-12-01 起灵活就业人员（含无雇工个体工商户）职工医保统账结合 6.85% + 长护 0.3% = 7.15%；本值为统账结合口径，单建统筹等其它档位请以中山市医保局最新公布为准。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-12-01",
+        "核对于 2026-12-25"
+      ],
+      "confidence": "derived",
+      "city": "zhongshan",
+      "tags": [
+        "溯源",
+        "中山"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "http://hsa.zs.gov.cn/zwgk/zcgw/qtwj/content/post_2660567.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhongshan-tax",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "中华人民共和国个人所得税法实施条例 + 个人所得税税率表一（综合所得）",
+      "summary": "本产品按【年度汇算清缴】口径测算：劳务报酬收入额按减除20%费用（每次收入不超4000元的按800元减除，见61号公告第八条）后并入综合所得，减除费用按5000元/月累计，适用税率表一（3%-45%）。注意：若平台成为扣缴义务人，真实预扣预缴应改用61号公告附件2【预扣率表二】（20%/30%/40%，速算扣除0/2000/7000）按次计算，与本口径差异可能很大，本结果不代表平台应扣金额",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2019-01-01",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第707号；国家税务总局公告2018年第61号",
+      "confidence": "official",
+      "city": "zhongshan",
+      "tags": [
+        "溯源",
+        "中山"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/"
+        }
+      ]
+    },
+    {
+      "id": "src-zhongshan-taxPlatform",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "互联网平台企业涉税信息报送规定",
+      "summary": "关键限制：官方解读明确在互联网平台内从事配送、运输、家政等便民劳务活动的从业人员，其收入信息免予报送。骑手不属该规定的报送/代扣范围",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-10-01 首次报送",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第810号",
+      "confidence": "official",
+      "city": "zhongshan",
+      "tags": [
+        "溯源",
+        "中山"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202506/t20250624_1121806.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-zhongshan-soleVat",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于增值税法施行后增值税优惠政策衔接事项的公告",
+      "summary": "第三条(六)6：小规模纳税人发生除销售、出租不动产或转让土地使用权之外的增值税应税交易，依照3%征收率减按1%征收率征收增值税。第一条：以一个月为计税期间的，起征点为月销售额10万元。本产品的1%指增值税优惠税率，与个人所得税无关",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "财政部、国家税务总局",
+        "生效：2026-01-01 至 2027-12-31",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "财政部 税务总局公告2026年第10号",
+      "confidence": "official",
+      "city": "zhongshan",
+      "tags": [
+        "溯源",
+        "中山"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhongshan-soleItr",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "国家税务总局中山市税务局关于个人所得税行业所得率和核定征收率有关问题的公告",
+      "summary": "中山市个人所得税行业所得率表：除娱乐业外，制造业、批发零售、交通运输业、服务业等行业 6%；娱乐业 20%；建筑业、其他行业 10%。本规则按「交通运输业」口径取 6%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2021-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "国家税务总局中山市税务局公告 2020 年第 3 号",
+      "confidence": "official",
+      "city": "zhongshan",
+      "tags": [
+        "溯源",
+        "中山"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/gfxwjzss/2020-12/31/content_afc33c3cc15e404b8acfb721e3667eb4.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-zhongshan-income",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "平台接单计价规则（起步价/距离费率/时段与天气补贴/冲单奖）",
+      "summary": "现行 5 元/单、1.2 元/公里、时段补贴 1.25 倍、雨天 1.35 倍、节假日 1.6 倍等为通用占位假设，未回溯平台最新计价规则，不可引用；请用「我的收入」按自己 APP 流水覆盖，覆盖后无效项会被排除。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "登记于 2026-12-25"
+      ],
+      "confidence": "unverified",
+      "city": "zhongshan",
+      "tags": [
+        "溯源",
+        "中山"
+      ],
+      "links": []
+    },
+    {
+      "id": "src-zhongshan-minimumWage",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省人民政府关于调整我省最低工资标准的通知",
+      "summary": "中山市执行广东省最低工资标准二类：月最低工资 2300 元、非全日制小时最低工资 21.9 元；2026-09-01 起执行（粤府函〔2026〕188号）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤府函〔2026〕188号",
+      "confidence": "official",
+      "city": "zhongshan",
+      "tags": [
+        "溯源",
+        "中山"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/gkmlpt/content/4/4942/mpost_4942224.html"
+        }
+      ]
+    },
+    {
+      "id": "src-zhongshan-retirement",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知",
+      "summary": "《关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知》（粤人社发〔2025〕32号）：广东省（不含深圳）企业职工基本养老保险基本养老金计发基数 2025 年为 9493 元/月；深圳另行公布，2025 年为 11293 元/月。2026 年计发基数尚未公布，本城以 9493 元/月作为最新可引用值，退休测算结果按 2025 基数水平估算。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2025〕32号",
+      "confidence": "official",
+      "city": "zhongshan",
+      "tags": [
+        "溯源",
+        "中山"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/post_4789618.html"
+        }
+      ]
+    },
+    {
+      "id": "src-chaozhou-pension",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知",
+      "summary": "广东省人社厅等三部门《关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知》（粤人社发〔2026〕24号）：2026-01-01 起全省（含深圳）企业职工基本养老保险缴费基数下限统一为 5510 元/月，不再按片区划分；2026-07-01 起下限调整为 5521 元、上限调整为 27603 元/月。文件明确以全省全口径城镇单位就业人员平均工资核定，未再按片区单列，故本城 2026 年下半年起按 5521–27603 元/月测算；灵活就业人员缴费比例 20%（12% 记入统筹、8% 记入个人账户）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01；2026-07-01 起执行 5521–27603 元",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2026〕24号",
+      "confidence": "official",
+      "city": "chaozhou",
+      "tags": [
+        "溯源",
+        "潮州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-chaozhou-pensionRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省灵活就业人员参加企业职工基本养老保险办法",
+      "summary": "《广东省灵活就业人员参加企业职工基本养老保险办法》（粤人社规〔2026〕14号，2026-05-01 施行）：本省户籍或符合条件的灵活就业人员可在就业地/户籍地自愿参保，缴费基数在上年度全省全口径城镇单位就业人员月平均工资的 60%–300% 区间内自选。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-05-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社规〔2026〕14号",
+      "confidence": "official",
+      "city": "chaozhou",
+      "tags": [
+        "溯源",
+        "潮州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.sz.gov.cn/szsi/sbjxxgk/zcfggfxwj/zcfg/sbzs/content/post_12855003.html"
+        }
+      ]
+    },
+    {
+      "id": "src-chaozhou-medical",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "潮州市医疗保障局关于公布2026年度职工基本医疗保险缴费基数上下限的通知",
+      "summary": "2026 年度潮州市职工基本医疗保险缴费基数上限 18816 元/月、下限 3763 元/月；灵活就业人员综合医保 8.4%（6.4% + 个人 2%）、单建住院 4.0%（3.5% + 0.5%）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "潮医保〔2025〕65号",
+      "confidence": "official",
+      "city": "chaozhou",
+      "tags": [
+        "溯源",
+        "潮州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.chaozhou.gov.cn/attachment/0/564/564450/3974047.pdf"
+        }
+      ]
+    },
+    {
+      "id": "src-chaozhou-medicalRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "潮州市医疗保障局关于明确灵活就业人员职工医保缴费费率的通知",
+      "summary": "2026 年度潮州市灵活就业人员（含无雇工个体工商户）职工医保：综合医保 6.4% + 2% = 8.4%，单建住院 3.5% + 0.5% = 4.0%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "潮医保〔2026〕30号",
+      "confidence": "official",
+      "city": "chaozhou",
+      "tags": [
+        "溯源",
+        "潮州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.chaozhou.gov.cn/attachment/0/571/571133/4002991.pdf"
+        }
+      ]
+    },
+    {
+      "id": "src-chaozhou-tax",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "中华人民共和国个人所得税法实施条例 + 个人所得税税率表一（综合所得）",
+      "summary": "本产品按【年度汇算清缴】口径测算：劳务报酬收入额按减除20%费用（每次收入不超4000元的按800元减除，见61号公告第八条）后并入综合所得，减除费用按5000元/月累计，适用税率表一（3%-45%）。注意：若平台成为扣缴义务人，真实预扣预缴应改用61号公告附件2【预扣率表二】（20%/30%/40%，速算扣除0/2000/7000）按次计算，与本口径差异可能很大，本结果不代表平台应扣金额",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2019-01-01",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第707号；国家税务总局公告2018年第61号",
+      "confidence": "official",
+      "city": "chaozhou",
+      "tags": [
+        "溯源",
+        "潮州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/"
+        }
+      ]
+    },
+    {
+      "id": "src-chaozhou-taxPlatform",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "互联网平台企业涉税信息报送规定",
+      "summary": "关键限制：官方解读明确在互联网平台内从事配送、运输、家政等便民劳务活动的从业人员，其收入信息免予报送。骑手不属该规定的报送/代扣范围",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-10-01 首次报送",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第810号",
+      "confidence": "official",
+      "city": "chaozhou",
+      "tags": [
+        "溯源",
+        "潮州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202506/t20250624_1121806.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-chaozhou-soleVat",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于增值税法施行后增值税优惠政策衔接事项的公告",
+      "summary": "第三条(六)6：小规模纳税人发生除销售、出租不动产或转让土地使用权之外的增值税应税交易，依照3%征收率减按1%征收率征收增值税。第一条：以一个月为计税期间的，起征点为月销售额10万元。本产品的1%指增值税优惠税率，与个人所得税无关",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "财政部、国家税务总局",
+        "生效：2026-01-01 至 2027-12-31",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "财政部 税务总局公告2026年第10号",
+      "confidence": "official",
+      "city": "chaozhou",
+      "tags": [
+        "溯源",
+        "潮州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html"
+        }
+      ]
+    },
+    {
+      "id": "src-chaozhou-soleItr",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "国家税务总局潮州市税务局关于调整个体工商户定期定额征收适用所得率的公告",
+      "summary": "潮州市个体工商户、个人独资（合伙）企业定期定额征收经营所得个人所得税：工业、交通运输业、商业 7%，娱乐业 20%，建筑业、饮食服务业、其他行业 10%。本规则按「交通运输业」口径取 7%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2021-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "国家税务总局潮州市税务局公告〔2020〕3 号",
+      "confidence": "official",
+      "city": "chaozhou",
+      "tags": [
+        "溯源",
+        "潮州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfgczs/2020-12/30/content_6f27d918fa4940e0a345ff03e7131e95.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-chaozhou-income",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "平台接单计价规则（起步价/距离费率/时段与天气补贴/冲单奖）",
+      "summary": "现行 5 元/单、1.2 元/公里、时段补贴 1.25 倍、雨天 1.35 倍、节假日 1.6 倍等为通用占位假设，未回溯平台最新计价规则，不可引用；请用「我的收入」按自己 APP 流水覆盖，覆盖后无效项会被排除。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "登记于 2026-12-25"
+      ],
+      "confidence": "unverified",
+      "city": "chaozhou",
+      "tags": [
+        "溯源",
+        "潮州"
+      ],
+      "links": []
+    },
+    {
+      "id": "src-chaozhou-minimumWage",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省人民政府关于调整我省最低工资标准的通知",
+      "summary": "潮州市执行广东省最低工资标准三类：月最低工资 2040 元、非全日制小时最低工资 20.2 元；2026-09-01 起执行（粤府函〔2026〕188号）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤府函〔2026〕188号",
+      "confidence": "official",
+      "city": "chaozhou",
+      "tags": [
+        "溯源",
+        "潮州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/gkmlpt/content/4/4942/mpost_4942224.html"
+        }
+      ]
+    },
+    {
+      "id": "src-chaozhou-retirement",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知",
+      "summary": "《关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知》（粤人社发〔2025〕32号）：广东省（不含深圳）企业职工基本养老保险基本养老金计发基数 2025 年为 9493 元/月；深圳另行公布，2025 年为 11293 元/月。2026 年计发基数尚未公布，本城以 9493 元/月作为最新可引用值，退休测算结果按 2025 基数水平估算。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2025〕32号",
+      "confidence": "official",
+      "city": "chaozhou",
+      "tags": [
+        "溯源",
+        "潮州"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/post_4789618.html"
+        }
+      ]
+    },
+    {
+      "id": "src-jieyang-pension",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知",
+      "summary": "广东省人社厅等三部门《关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知》（粤人社发〔2026〕24号）：2026-01-01 起全省（含深圳）企业职工基本养老保险缴费基数下限统一为 5510 元/月，不再按片区划分；2026-07-01 起下限调整为 5521 元、上限调整为 27603 元/月。文件明确以全省全口径城镇单位就业人员平均工资核定，未再按片区单列，故本城 2026 年下半年起按 5521–27603 元/月测算；灵活就业人员缴费比例 20%（12% 记入统筹、8% 记入个人账户）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01；2026-07-01 起执行 5521–27603 元",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2026〕24号",
+      "confidence": "official",
+      "city": "jieyang",
+      "tags": [
+        "溯源",
+        "揭阳"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-jieyang-pensionRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省灵活就业人员参加企业职工基本养老保险办法",
+      "summary": "《广东省灵活就业人员参加企业职工基本养老保险办法》（粤人社规〔2026〕14号，2026-05-01 施行）：本省户籍或符合条件的灵活就业人员可在就业地/户籍地自愿参保，缴费基数在上年度全省全口径城镇单位就业人员月平均工资的 60%–300% 区间内自选。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-05-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社规〔2026〕14号",
+      "confidence": "official",
+      "city": "jieyang",
+      "tags": [
+        "溯源",
+        "揭阳"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.sz.gov.cn/szsi/sbjxxgk/zcfggfxwj/zcfg/sbzs/content/post_12855003.html"
+        }
+      ]
+    },
+    {
+      "id": "src-jieyang-medical",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "揭阳市医疗保障局 国家税务总局揭阳市税务局关于公布2026年度职工基本医疗保险（含生育保险）缴费基数上下限的通知",
+      "summary": "2026 年度揭阳市职工基本医疗保险（含生育保险）缴费基数上限 18636 元/月、下限 3727 元/月；灵活就业人员按 8% 缴纳（设个人账户 2%）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "揭医保〔2025〕67号",
+      "confidence": "official",
+      "city": "jieyang",
+      "tags": [
+        "溯源",
+        "揭阳"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "http://www.jieyang.gov.cn/jyybj/gkmlpt/content/0/982/mpost_982242.html"
+        }
+      ]
+    },
+    {
+      "id": "src-jieyang-medicalRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "揭阳市职工基本医疗保险实施办法及 2026 年度缴费基数通知",
+      "summary": "2026 年度揭阳市灵活就业人员（含无雇工个体工商户）职工医保缴费费率 8%，其中 2% 记入个人账户。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "揭医保〔2025〕67号",
+      "confidence": "official",
+      "city": "jieyang",
+      "tags": [
+        "溯源",
+        "揭阳"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "http://www.jieyang.gov.cn/zwgk/jcxxgk/fggw/bmwj/content/post_704935.html"
+        }
+      ]
+    },
+    {
+      "id": "src-jieyang-tax",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "中华人民共和国个人所得税法实施条例 + 个人所得税税率表一（综合所得）",
+      "summary": "本产品按【年度汇算清缴】口径测算：劳务报酬收入额按减除20%费用（每次收入不超4000元的按800元减除，见61号公告第八条）后并入综合所得，减除费用按5000元/月累计，适用税率表一（3%-45%）。注意：若平台成为扣缴义务人，真实预扣预缴应改用61号公告附件2【预扣率表二】（20%/30%/40%，速算扣除0/2000/7000）按次计算，与本口径差异可能很大，本结果不代表平台应扣金额",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2019-01-01",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第707号；国家税务总局公告2018年第61号",
+      "confidence": "official",
+      "city": "jieyang",
+      "tags": [
+        "溯源",
+        "揭阳"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/"
+        }
+      ]
+    },
+    {
+      "id": "src-jieyang-taxPlatform",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "互联网平台企业涉税信息报送规定",
+      "summary": "关键限制：官方解读明确在互联网平台内从事配送、运输、家政等便民劳务活动的从业人员，其收入信息免予报送。骑手不属该规定的报送/代扣范围",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-10-01 首次报送",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第810号",
+      "confidence": "official",
+      "city": "jieyang",
+      "tags": [
+        "溯源",
+        "揭阳"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202506/t20250624_1121806.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-jieyang-soleVat",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于增值税法施行后增值税优惠政策衔接事项的公告",
+      "summary": "第三条(六)6：小规模纳税人发生除销售、出租不动产或转让土地使用权之外的增值税应税交易，依照3%征收率减按1%征收率征收增值税。第一条：以一个月为计税期间的，起征点为月销售额10万元。本产品的1%指增值税优惠税率，与个人所得税无关",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "财政部、国家税务总局",
+        "生效：2026-01-01 至 2027-12-31",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "财政部 税务总局公告2026年第10号",
+      "confidence": "official",
+      "city": "jieyang",
+      "tags": [
+        "溯源",
+        "揭阳"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html"
+        }
+      ]
+    },
+    {
+      "id": "src-jieyang-soleItr",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "国家税务总局揭阳市税务局关于个人所得税行业所得率和核定征收率有关问题的公告",
+      "summary": "揭阳市个人所得税行业所得率表：交通运输业 7%；制造业 5%、批发零售 5%、建筑业 8%、服务业 7%、娱乐业 20%、其他 10%。本规则按「交通运输业」口径取 7%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-12-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "国家税务总局揭阳市税务局公告 2025 年第 4 号",
+      "confidence": "official",
+      "city": "jieyang",
+      "tags": [
+        "溯源",
+        "揭阳"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/sffgjys/2025-11/27/293e1e05ba9242f79c3dda42cbd38f14/files/70036e074e6e452b9d2845c1c3dcc5de.pdf"
+        }
+      ]
+    },
+    {
+      "id": "src-jieyang-income",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "平台接单计价规则（起步价/距离费率/时段与天气补贴/冲单奖）",
+      "summary": "现行 5 元/单、1.2 元/公里、时段补贴 1.25 倍、雨天 1.35 倍、节假日 1.6 倍等为通用占位假设，未回溯平台最新计价规则，不可引用；请用「我的收入」按自己 APP 流水覆盖，覆盖后无效项会被排除。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "登记于 2026-12-25"
+      ],
+      "confidence": "unverified",
+      "city": "jieyang",
+      "tags": [
+        "溯源",
+        "揭阳"
+      ],
+      "links": []
+    },
+    {
+      "id": "src-jieyang-minimumWage",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省人民政府关于调整我省最低工资标准的通知",
+      "summary": "揭阳市执行广东省最低工资标准三类：月最低工资 2040 元、非全日制小时最低工资 20.2 元；2026-09-01 起执行（粤府函〔2026〕188号）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤府函〔2026〕188号",
+      "confidence": "official",
+      "city": "jieyang",
+      "tags": [
+        "溯源",
+        "揭阳"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/gkmlpt/content/4/4942/mpost_4942224.html"
+        }
+      ]
+    },
+    {
+      "id": "src-jieyang-retirement",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知",
+      "summary": "《关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知》（粤人社发〔2025〕32号）：广东省（不含深圳）企业职工基本养老保险基本养老金计发基数 2025 年为 9493 元/月；深圳另行公布，2025 年为 11293 元/月。2026 年计发基数尚未公布，本城以 9493 元/月作为最新可引用值，退休测算结果按 2025 基数水平估算。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2025〕32号",
+      "confidence": "official",
+      "city": "jieyang",
+      "tags": [
+        "溯源",
+        "揭阳"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/post_4789618.html"
+        }
+      ]
+    },
+    {
+      "id": "src-yunfu-pension",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知",
+      "summary": "广东省人社厅等三部门《关于公布2026年职工基本养老保险缴费基数上下限有关问题的通知》（粤人社发〔2026〕24号）：2026-01-01 起全省（含深圳）企业职工基本养老保险缴费基数下限统一为 5510 元/月，不再按片区划分；2026-07-01 起下限调整为 5521 元、上限调整为 27603 元/月。文件明确以全省全口径城镇单位就业人员平均工资核定，未再按片区单列，故本城 2026 年下半年起按 5521–27603 元/月测算；灵活就业人员缴费比例 20%（12% 记入统筹、8% 记入个人账户）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01；2026-07-01 起执行 5521–27603 元",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2026〕24号",
+      "confidence": "official",
+      "city": "yunfu",
+      "tags": [
+        "溯源",
+        "云浮"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-yunfu-pensionRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省灵活就业人员参加企业职工基本养老保险办法",
+      "summary": "《广东省灵活就业人员参加企业职工基本养老保险办法》（粤人社规〔2026〕14号，2026-05-01 施行）：本省户籍或符合条件的灵活就业人员可在就业地/户籍地自愿参保，缴费基数在上年度全省全口径城镇单位就业人员月平均工资的 60%–300% 区间内自选。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-05-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社规〔2026〕14号",
+      "confidence": "official",
+      "city": "yunfu",
+      "tags": [
+        "溯源",
+        "云浮"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.sz.gov.cn/szsi/sbjxxgk/zcfggfxwj/zcfg/sbzs/content/post_12855003.html"
+        }
+      ]
+    },
+    {
+      "id": "src-yunfu-medical",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "云浮市医疗保障局关于公布2026年度职工基本医疗保险（含生育保险）缴费基数上下限的通知",
+      "summary": "2026 年度云浮市职工基本医疗保险（含生育保险）缴费基数上限 22704 元/月、下限 4541 元/月；灵活就业人员按 8% 缴纳。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "云医保〔2025〕32号",
+      "confidence": "official",
+      "city": "yunfu",
+      "tags": [
+        "溯源",
+        "云浮"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.yunfu.gov.cn/yfybj/gkmlpt/content/1/1968/post_1968662.html"
+        }
+      ]
+    },
+    {
+      "id": "src-yunfu-medicalRate",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "云浮市医疗保障局关于恢复职工基本医疗保险缴费费率的通知",
+      "summary": "云浮市灵活就业人员（含无雇工个体工商户）职工医保缴费费率恢复为 8%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-01-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "云医保〔2025〕30号",
+      "confidence": "official",
+      "city": "yunfu",
+      "tags": [
+        "溯源",
+        "云浮"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.yunfu.gov.cn/yfybj/gkmlpt/content/1/1966/mpost_1966837.html"
+        }
+      ]
+    },
+    {
+      "id": "src-yunfu-tax",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "中华人民共和国个人所得税法实施条例 + 个人所得税税率表一（综合所得）",
+      "summary": "本产品按【年度汇算清缴】口径测算：劳务报酬收入额按减除20%费用（每次收入不超4000元的按800元减除，见61号公告第八条）后并入综合所得，减除费用按5000元/月累计，适用税率表一（3%-45%）。注意：若平台成为扣缴义务人，真实预扣预缴应改用61号公告附件2【预扣率表二】（20%/30%/40%，速算扣除0/2000/7000）按次计算，与本口径差异可能很大，本结果不代表平台应扣金额",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2019-01-01",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第707号；国家税务总局公告2018年第61号",
+      "confidence": "official",
+      "city": "yunfu",
+      "tags": [
+        "溯源",
+        "云浮"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/"
+        }
+      ]
+    },
+    {
+      "id": "src-yunfu-taxPlatform",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "互联网平台企业涉税信息报送规定",
+      "summary": "关键限制：官方解读明确在互联网平台内从事配送、运输、家政等便民劳务活动的从业人员，其收入信息免予报送。骑手不属该规定的报送/代扣范围",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-10-01 首次报送",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "国务院令第810号",
+      "confidence": "official",
+      "city": "yunfu",
+      "tags": [
+        "溯源",
+        "云浮"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202506/t20250624_1121806.shtml"
+        }
+      ]
+    },
+    {
+      "id": "src-yunfu-soleVat",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于增值税法施行后增值税优惠政策衔接事项的公告",
+      "summary": "第三条(六)6：小规模纳税人发生除销售、出租不动产或转让土地使用权之外的增值税应税交易，依照3%征收率减按1%征收率征收增值税。第一条：以一个月为计税期间的，起征点为月销售额10万元。本产品的1%指增值税优惠税率，与个人所得税无关",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "财政部、国家税务总局",
+        "生效：2026-01-01 至 2027-12-31",
+        "核对于 2026-10-12"
+      ],
+      "docNo": "财政部 税务总局公告2026年第10号",
+      "confidence": "official",
+      "city": "yunfu",
+      "tags": [
+        "溯源",
+        "云浮"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html"
+        }
+      ]
+    },
+    {
+      "id": "src-yunfu-soleItr",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "国家税务总局云浮市税务局关于个人所得税行业所得率的公告",
+      "summary": "云浮市个人所得税行业所得率表：交通运输业 7%；制造业 5%、批发零售 5%、建筑业 8%、服务业 7%、娱乐业 20%、其他 10%。本规则按「交通运输业」口径取 7%。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2025-12-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "国家税务总局云浮市税务局公告 2025 年第 6 号",
+      "confidence": "official",
+      "city": "yunfu",
+      "tags": [
+        "溯源",
+        "云浮"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/gfxwjyfs/2025-11/28/7d19d85577684f769e407fc0915c03fa/files/673dcce0efa443789fdafa8211c1d2ed.pdf"
+        }
+      ]
+    },
+    {
+      "id": "src-yunfu-income",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "平台接单计价规则（起步价/距离费率/时段与天气补贴/冲单奖）",
+      "summary": "现行 5 元/单、1.2 元/公里、时段补贴 1.25 倍、雨天 1.35 倍、节假日 1.6 倍等为通用占位假设，未回溯平台最新计价规则，不可引用；请用「我的收入」按自己 APP 流水覆盖，覆盖后无效项会被排除。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "登记于 2026-12-25"
+      ],
+      "confidence": "unverified",
+      "city": "yunfu",
+      "tags": [
+        "溯源",
+        "云浮"
+      ],
+      "links": []
+    },
+    {
+      "id": "src-yunfu-minimumWage",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "广东省人民政府关于调整我省最低工资标准的通知",
+      "summary": "云浮市执行广东省最低工资标准三类：月最低工资 2040 元、非全日制小时最低工资 20.2 元；2026-09-01 起执行（粤府函〔2026〕188号）。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "生效：2026-09-01",
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤府函〔2026〕188号",
+      "confidence": "official",
+      "city": "yunfu",
+      "tags": [
+        "溯源",
+        "云浮"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/gkmlpt/content/4/4942/mpost_4942224.html"
+        }
+      ]
+    },
+    {
+      "id": "src-yunfu-retirement",
+      "type": "source",
+      "category": "本城规则溯源",
+      "title": "关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知",
+      "summary": "《关于公布2025年职工基本养老保险缴费基数上下限和基本养老金计发基数有关问题的通知》（粤人社发〔2025〕32号）：广东省（不含深圳）企业职工基本养老保险基本养老金计发基数 2025 年为 9493 元/月；深圳另行公布，2025 年为 11293 元/月。2026 年计发基数尚未公布，本城以 9493 元/月作为最新可引用值，退休测算结果按 2025 基数水平估算。",
+      "keyPoints": [],
+      "numbers": [],
+      "steps": [],
+      "notes": [
+        "核对于 2026-12-25"
+      ],
+      "docNo": "粤人社发〔2025〕32号",
+      "confidence": "official",
+      "city": "yunfu",
+      "tags": [
+        "溯源",
+        "云浮"
+      ],
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/post_4789618.html"
         }
       ]
     },

@@ -142,7 +142,7 @@ const monthlyItems = computed(() => comp.value?.items.filter(i => i.period === '
 const monthlyTotal = computed(() => monthlyItems.value.reduce((s, i) => s + i.amount, 0))
 
 /**
- * 文书城市跟随当前测算城市（全国 34 城 + 省内补充），不再写死 6 城。
+ * 文书城市跟随当前测算城市（全国 52 城 + 省内补充），不再写死 6 城。
  * 补偿金额是按测算城市的社保基数/最低工资封顶的，文书城市与测算城市不一致时
  * 必须显式提示重新测算，否则提交的金额与所写城市对不上。
  */

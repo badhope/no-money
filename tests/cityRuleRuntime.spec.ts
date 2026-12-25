@@ -14,9 +14,9 @@ describe('城市规则运行时校验与时效提示', () => {
   beforeEach(() => { setActivePinia(createPinia()); vi.useFakeTimers(); vi.setSystemTime(new Date('2028-01-01T00:00:00Z')) })
   afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals() })
 
-  it('全部 34 城原始规则均可加载', async () => {
+  it('全部 52 城原始规则均可加载', async () => {
     const files = readdirSync('public/rules').filter(f => f.endsWith('.json'))
-    expect(files).toHaveLength(34)
+    expect(files).toHaveLength(52)
     const store = useMainStore()
     for (const file of files) {
       const data = JSON.parse(readFileSync(`public/rules/${file}`, 'utf8'))

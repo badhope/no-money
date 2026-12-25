@@ -15,7 +15,7 @@ export const router = createRouter({
     { path: '/planning', name: 'Planning', component: () => import('../views/PlanningView.vue'), meta: { title: PAGE_TITLES.planning } },
     { path: '/rights', name: 'Rights', component: () => import('../views/RightsView.vue'), meta: { title: PAGE_TITLES.rights } },
     { path: '/policy', name: 'Policy', component: () => import('../views/PolicyView.vue'), meta: { title: PAGE_TITLES.policy } },
-    // 数据管理后台：统计 34 城规则覆盖率并跑一致性检查。
+    // 数据管理后台：统计 52 城规则覆盖率并跑一致性检查。
     // 不做登录：它管理的是公开只读的规则文件，没有需要保护的私有数据。
     { path: '/admin', name: 'Admin', component: () => import('../views/AdminView.vue'), meta: { title: PAGE_TITLES.admin } },
     // 数据核验对账页：面向用户的"这个数能不能信"，与 /admin 的治理视角互补

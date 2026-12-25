@@ -37,7 +37,7 @@ describe('provinceOf：城市标识 → 省份', () => {
     expect(provinceOf(null)).toBeNull()
   })
 
-  it('注册表里 34 城都能映射到省份，且与注册表自身 province 字段一致', () => {
+  it('注册表里 52 城都能映射到省份，且与注册表自身 province 字段一致', () => {
     for (const c of CITY_REGISTRY) {
       expect(provinceOf(c.value), `${c.label} 映射失败`).toBe(c.province)
       expect(provinceOf(c.label)).toBe(c.province)

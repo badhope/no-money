@@ -232,7 +232,7 @@ describe('3.8.8 医保遗留口径回归', () => {
     return hit.rule
   }
 
-  it('34 城医保费率不再有 unverified', () => {
+  it('52 城医保费率不再有 unverified', () => {
     for (const { file, rule } of RULES) {
       expect(rule.sources.medicalRate.confidence, `${file} 医保费率仍为 unverified`).not.toBe('unverified')
     }
@@ -322,10 +322,10 @@ describe('3.8.9 八城计发基数复核回归', () => {
     }
   })
 
-  it('34 城计发基数置信度为 27 official / 7 derived / 0 unverified', () => {
+  it('52 城计发基数置信度为 45 official / 7 derived / 0 unverified', () => {
     const counts = { official: 0, derived: 0, unverified: 0 }
     for (const { rule } of RULES) counts[rule.sources.retirement.confidence]++
-    expect(counts).toEqual({ official: 27, derived: 7, unverified: 0 })
+    expect(counts).toEqual({ official: 45, derived: 7, unverified: 0 })
   })
 
   it('郑州已把 73 号文号页换上，但附件错配仍不足以升 official', () => {

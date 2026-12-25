@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
+import { CITY_REGISTRY } from '../src/data/cities'
 import {
   CITY_CHANNELS,
   CITY_SERVICE_LABELS,
@@ -9,14 +10,17 @@ import {
   resolveServiceChannel,
 } from '../src/data/cityChannels'
 
-const TARGET_CITIES = ['beijing', 'shanghai', 'guangzhou', 'shenzhen', 'chengdu', 'chongqing', 'wuhan', 'xian', 'zhengzhou', 'hangzhou']
+const BASE_CITIES = ['beijing', 'shanghai', 'guangzhou', 'shenzhen', 'chengdu', 'chongqing', 'wuhan', 'xian', 'zhengzhou', 'hangzhou']
+const GD_CITIES = CITY_REGISTRY.filter(c => c.province === '广东').map(c => c.value)
+const TARGET_CITIES = [...new Set([...BASE_CITIES, ...GD_CITIES])]
 
-const OFFICIAL_HOST = /(\.gov\.cn|^shzfgjj\.cn|^www\.shzfgjj\.cn|^cqgjj\.cn|^www\.cqgjj\.cn)$/
+const OFFICIAL_HOST = /(\.gov\.cn|^shzfgjj\.cn|^www\.shzfgjj\.cn|^cqgjj\.cn|^www\.cqgjj\.cn|^zqgjj\.net|^yjgjj\.cn|^www\.yjgjj\.cn|^jygjj\.cn|^www\.jygjj\.cn)$/
 
-describe('10 城本地官方入口', () => {
-  it('恰好覆盖 3.6.0 的 10 个深核城市', () => {
+describe('29 城本地官方入口（广东 21 市 + 8 个原深核城市）', () => {
+  it('恰好覆盖 29 个深核城市', () => {
     expect(CITY_CHANNELS.map((c) => c.city).sort()).toEqual([...TARGET_CITIES].sort())
-    expect(new Set(CITY_CHANNELS.map((c) => c.city)).size).toBe(10)
+    expect(TARGET_CITIES).toHaveLength(29)
+    expect(new Set(CITY_CHANNELS.map((c) => c.city)).size).toBe(29)
   })
 
   it('每城四类入口齐全，名称、地址、核验日期都不空', () => {
@@ -79,10 +83,10 @@ describe('统一省市入口解析', () => {
     }
   })
 
-  it('未深核但有省级数据的城市回退省级，不编市级链接', () => {
-    const resolved = resolveServiceChannel('佛山市')
+  it('未深核但有省级数据的省份回退省级，不编市级链接', () => {
+    const resolved = resolveServiceChannel('江苏')
     expect(resolved?.level).toBe('province')
-    expect(resolved?.province).toBe('广东')
+    expect(resolved?.province).toBe('江苏')
     expect(resolved?.services.social.url).toMatch(/^https?:\/\//)
     expect(resolved?.services.housing.url, '公积金没有省级直达就不给链接').toBe('')
     expect(resolved?.services.housing.note).toContain('12329')

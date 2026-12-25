@@ -16,7 +16,7 @@ No Money turns those questions into a short, ordered list. It tells you what to 
 
 ## Download
 
-Windows 10 / 11 · x64 · v0.1.6
+Windows 10 / 11 · x64 · v0.1.7
 
 - [NSIS installer](https://github.com/badhope/no-money/releases/download/v0.1.6/NoMoney_0.1.6_x64-setup.exe) · 2.9 MB
 - [MSI installer](https://github.com/badhope/no-money/releases/download/v0.1.6/NoMoney_0.1.6_x64_zh-CN.msi) · 3.8 MB
@@ -77,7 +77,9 @@ Policy data is not presented as a finished truth. Every field carries a confiden
 
 Platform per-order pay is always unverified because it is a commercial rate, not a published policy. Enter your own rate to get a useful result.
 
-The monthly freshness check fails when a source is older than a year, and opens an issue with the failing cities and fields. It is a maintenance alarm, not a claim that the policy is still current.
+Coverage: 52 cities. All 21 prefecture-level cities in Guangdong are now complete: nine policy parameters per city (pension base and rules, medical base and rate, income-tax table, minimum wage, pension benefit base, sole-proprietor VAT and assessed income rate) are backed by official sources or derived from official figures, with zero pending items; all four local service channels (social insurance, medical insurance, housing fund, employment) are filled for every Guangdong city.
+
+The monthly freshness check fails when a source is older than a year and opens an issue with the failing cities and fields. A daily source watch also fetches the 344 official URLs registered in rules, policies and service channels, hashes the normalised page text and opens an issue when a page changes; a human reviews the original before any number is updated. These are maintenance alarms, not a claim that the policy is current in real time. The assistant answers from the local knowledge base and rule files only and does not query the latest policy online.
 
 ## Privacy
 

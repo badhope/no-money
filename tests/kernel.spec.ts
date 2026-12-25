@@ -65,13 +65,13 @@ describe('计算内核', () => {
     expect(fields).toContain('计价单价/补贴')
   })
 
-  it('34 座城市全部可计算且结果有限', async () => {
+  it('52 座城市全部可计算且结果有限', async () => {
     const { readdirSync } = await import('node:fs')
     const cities = readdirSync('public/rules')
       .filter((f) => f.endsWith('.json'))
       .map((f) => f.replace('.json', ''))
 
-    expect(cities.length).toBe(34)
+    expect(cities.length).toBe(52)
 
     for (const city of cities) {
       const r = await calculate({ city }, loadRule)

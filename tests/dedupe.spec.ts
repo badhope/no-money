@@ -43,13 +43,13 @@ describe('0.0.42 去重', () => {
     expect(counts).toEqual({ total: 4, official: 1, derived: 1, unverified: 2 })
   })
 
-  it('34 城加载提示只有一套文案：索引回退与缺失城都要交代', () => {
+  it('52 城加载提示只有一套文案：索引回退与缺失城都要交代', () => {
     expect(cityRuleLoadNotice({
       ids: ['guangzhou'],
       rules: [],
       missing: ['shenzhen'],
       usedRegistryFallback: true,
-    })).toContain('回退到内置 34 城注册表')
+    })).toContain('回退到内置 52 城注册表')
   })
 
   it('scenarios 直接复用 comparison.scenarios，不再对同一批输入跑第二遍', () => {
@@ -63,7 +63,7 @@ describe('0.0.42 去重', () => {
 
   it('CLI/API/MCP 的规则清单与缺失城市文案同源', async () => {
     const cities = listRuleCities('public/rules')
-    expect(cities).toHaveLength(34)
+    expect(cities).toHaveLength(52)
     expect(cities.map((c) => c.id)).toEqual([...cities.map((c) => c.id)].sort((a, b) => a.localeCompare(b)))
     await expect(createNodeRuleLoader('public/rules')('not-a-city')).rejects.toThrow('未收录城市')
   })
@@ -98,7 +98,7 @@ describe('0.0.43 删除旧引擎与小单元去重', () => {
     expect(retire).toMatch(/adaptRetirementRule/)
   })
 
-  it('/policy、/admin、/audit 共用同一套 34 城加载状态机', () => {
+  it('/policy、/admin、/audit 共用同一套 52 城加载状态机', () => {
     for (const file of ['src/views/PolicyView.vue', 'src/views/AdminView.vue', 'src/views/AuditView.vue']) {
       const src = readFileSync(file, 'utf8')
       expect(src, `${file} 必须使用 useCityRules`).toMatch(/useCityRules/)

@@ -45,7 +45,7 @@ describe('HTTP API', () => {
     expect(res.status).toBe(200)
     const body = await res.json()
     expect(body.status).toBe('ok')
-    expect(body.cities).toBe(34)
+    expect(body.cities).toBe(52)
   })
 
   it('GET /openapi.json 是合法 OpenAPI 3.1 文档', async () => {
@@ -55,10 +55,10 @@ describe('HTTP API', () => {
     expect(Object.keys(spec.paths)).toContain('/api/calculate')
   })
 
-  it('GET /api/cities 返回 34 个城市', async () => {
+  it('GET /api/cities 返回 52 个城市', async () => {
     const res = await fetch(`${BASE}/api/cities`)
     const cities = await res.json()
-    expect(cities).toHaveLength(34)
+    expect(cities).toHaveLength(52)
     expect(cities[0]).toHaveProperty('id')
     expect(cities[0]).toHaveProperty('name')
   })

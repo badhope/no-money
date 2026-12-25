@@ -26,6 +26,7 @@
           </span>
         </div>
 
+        <p class="chat-kb-note">知识截止：本地知识库（最近更新 2026-12-25），不联网查询最新政策；最新口径请点开官方原文核对。</p>
         <p v-if="prefilled" class="chat-context" role="status">已带入当前清单，确认后点发送；可先改。</p>
         <n-divider style="margin:6px 0" />
 
@@ -354,6 +355,7 @@ function saveAndClose() {
 .chat-body::-webkit-scrollbar-track { background: transparent; }
 .chat-body::-webkit-scrollbar-thumb { background: var(--color-border-primary); border-radius: 2px; }
 
+.chat-kb-note { margin: 2px 0 0; font-size: 11px; line-height: 1.6; color: var(--color-text-tertiary); }
 .chat-context {
   margin: 0; padding: 5px 16px 0; font-size: 11px; line-height: 1.5; color: var(--color-text-brand);
 }

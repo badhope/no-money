@@ -1,11 +1,11 @@
 /**
- * 34 城规则的唯一加载与统计入口。
+ * 52 城规则的唯一加载与统计入口。
  *
  * /admin 和 /audit 以前各自 fetch city-index.json，各自维护一份 fallback 城市列表，
  * 结果一份是 38 个 id（含 4 个错误的旧别名），另一份只有 8 个。索引文件缺失时，
  * 两个页面的城市数量与覆盖率分母就会漂移。这里把加载、兜底和统计收到一处：
  *
- * - 索引完整（正好覆盖 CITY_REGISTRY 的 34 城）才用索引，否则回退到注册表；
+ * - 索引完整（正好覆盖 CITY_REGISTRY 的 52 城）才用索引，否则回退到注册表；
  * - 所有页面共用同一套“全库条目 / 7 项核心字段”统计；
  * - 每个覆盖率都带分子、分母、百分比，页面上不再出现没有分母说明的“官方覆盖率”。
  */
@@ -69,7 +69,7 @@ export interface CityRuleSummary {
   }
   /** 全库溯源条目（每城 10–12 条），用于 /admin 的置信度分布 */
   sourceCoverage: Coverage
-  /** 34 城 × 7 项核心字段，用于 /audit 的矩阵 */
+  /** 52 城 × 7 项核心字段，用于 /audit 的矩阵 */
   coreCoverage: Coverage
 }
 
@@ -81,7 +81,7 @@ export interface CityRuleLoadResult {
 }
 
 /**
- * 34 城加载结果的一句人话提示。
+ * 52 城加载结果的一句人话提示。
  *
  * /admin、/audit、/policy 三处都需要同一句：索引是否回退、哪些城市缺文件。
  * 之前每页各拼一遍，措辞和缺失城的展示方式容易漂移；这里作为唯一文案来源。
@@ -90,7 +90,7 @@ export function cityRuleLoadNotice(result: CityRuleLoadResult | null | undefined
   if (!result) return ''
   const parts: string[] = []
   if (result.usedRegistryFallback) {
-    parts.push('城市索引不可用或不完整，已回退到内置 34 城注册表')
+    parts.push(`城市索引不可用或不完整，已回退到内置 ${CITY_FALLBACK_IDS.length} 城注册表`)
   }
   if (result.missing.length) {
     parts.push(`${result.missing.length} 城规则读取失败：${result.missing.join('、')}`)
@@ -138,7 +138,7 @@ async function loadCityRuleIds(
       if (isCompleteIndex(ids)) return { ids, usedRegistryFallback: false }
     }
   } catch {
-    /* 索引读取失败不是致命错误：注册表里本来就有完整的 34 城 */
+    /* 索引读取失败不是致命错误：注册表里本来就有完整的 52 城 */
   }
   return { ids: [...CITY_FALLBACK_IDS], usedRegistryFallback: true }
 }

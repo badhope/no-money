@@ -5,7 +5,7 @@
  * 这不是单元测试的替代品，而是"上线前一次跑完全部关键断言"的守门脚本。
  * 单测关注公式细节，E2E 关注界面交互，这个脚本关注**跨切面的一致性**：
  *   - 四端（Web/CLI/API/MCP）算出的数是否一致
- *   - 34 城数据是否完整、可算、来源标注齐全
+ *   - 52 城数据是否完整、可算、来源标注齐全
  *   - 打包体积是否失控
  *   - 关键文件是否齐全（法律、部署、文档）
  *   - 是否有意外提交的敏感文件或大文件
@@ -22,6 +22,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { calculate } from '../src/kernel/calculate.js'
 import type { CityRule } from '../src/types/index.js'
+import { CITY_REGISTRY } from '../src/data/cities'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const quick = process.argv.includes('--quick')
@@ -129,15 +130,15 @@ function checkNoHardcodedVersion() {
   }
 }
 
-// ---------- 3. 34 城数据完整且可算 ----------
+// ---------- 3. 城市规则数据完整且可算 ----------
 async function checkCities() {
   const rulesDir = join(ROOT, 'public', 'rules')
   const files = readdirSync(rulesDir).filter((f) => f.endsWith('.json'))
 
-  if (files.length !== 34) {
-    fail('城市数量', `期望 34 座，实际 ${files.length} 座`)
+  if (files.length !== CITY_REGISTRY.length) {
+    fail('城市数量', `期望 ${CITY_REGISTRY.length} 座，实际 ${files.length} 座`)
   } else {
-    pass('城市数量', '34 座')
+    pass('城市数量', `${files.length} 座`)
   }
 
   const loadRule = async (city: string) =>

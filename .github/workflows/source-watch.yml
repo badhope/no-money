@@ -1,0 +1,105 @@
+name: Source watch
+
+on:
+  schedule:
+    # 每日 01:00 UTC（北京 09:00）巡检官方来源页面是否变化。
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: source-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Official source watch
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Watch official source pages
+        id: watch
+        continue-on-error: true
+        run: npm run watch:sources
+
+      - name: Upload watch status
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-watch-status
+          path: public/data/source-watch-status.json
+
+      # 把最近巡检状态写回仓库，应用「数据溯源」与下一版构建直接读取。
+      - name: Commit watch status
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/source-watch-status.json
+          if git diff --cached --quiet; then
+            echo "巡检状态无变化，无需提交"
+          else
+            git commit -m "chore(data): 更新官方来源巡检状态 [skip ci]"
+            git push
+          fi
+
+      - name: Open or update source-change issue
+        if: steps.watch.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const fs = require('fs');
+            let status = null;
+            try {
+              status = JSON.parse(fs.readFileSync('public/data/source-watch-status.json', 'utf8'));
+            } catch {}
+            const changes = status?.changes ?? [];
+            const title = '[数据源变化] 官方来源页面内容变化';
+            const lines = changes.length
+              ? changes.map(c => `- ${c.label}：${c.url}`).join('\n')
+              : '- 巡检进程失败，但未读到 changes，请查看 job 日志与 artifact。';
+            const body = [
+              '每日官方来源巡检发现页面正文发生变化。**这不等于政策一定改了，也不等于新数值已知**，需要人工打开原文复核后再更新规则。',
+              '',
+              '### 变化来源',
+              lines,
+              '',
+              '### 复核步骤',
+              '1. 打开上面的官方原文，确认是政策调整、页面改版还是纯动态元素；',
+              '2. 若政策数值变化：更新对应 `public/rules/*.json` 或 `src/data/policies.ts`，同步 `retrievedAt` 与 `note`，跑 `npm run check`；',
+              '3. 人工确认后运行 `npm run watch:sources -- --update` 刷新基线并提交；',
+              '4. 若只是页面改版 / 无效变化，也执行第 3 步并在提交说明里注明。',
+              '',
+              `巡检时间：${status?.checkedAt ?? '未知'}；正常 ${status?.ok ?? '?'}/${status?.total ?? '?'}，暂不可达 ${status?.unreachable ?? '?'}。`,
+              '',
+              `运行：${process.env.GITHUB_SERVER_URL}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+            ].join('\n');
+            const { owner, repo } = context.repo;
+            const open = await github.rest.issues.listForRepo({ owner, repo, state: 'open', per_page: 30 });
+            const existing = open.data.find(issue => issue.title === title);
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: existing.number,
+                body: `再次发现变化（${new Date().toISOString()}）\n\n${body}`,
+              });
+              core.info(`Updated issue #${existing.number}`);
+            } else {
+              const created = await github.rest.issues.create({ owner, repo, title, body });
+              core.info(`Created issue #${created.data.number}`);
+            }

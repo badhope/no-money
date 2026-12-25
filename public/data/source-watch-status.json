@@ -1,0 +1,258 @@
+{
+  "checkedAt": "2026-12-25T05:55:54.822Z",
+  "total": 344,
+  "ok": 294,
+  "changed": 0,
+  "unreachable": 50,
+  "changes": [],
+  "unreachableTargets": [
+    {
+      "url": "https://cdhrss.chengdu.gov.cn/",
+      "label": "成都·社会保险",
+      "httpStatus": 412
+    },
+    {
+      "url": "https://cdyb.chengdu.gov.cn/ylbzj/",
+      "label": "成都·医疗保险",
+      "httpStatus": 412
+    },
+    {
+      "url": "https://cdzfgjj.chengdu.gov.cn/",
+      "label": "成都·住房公积金",
+      "httpStatus": 412
+    },
+    {
+      "url": "https://cdyb.chengdu.gov.cn/gkml/qtwj/1550450279336378368.shtml",
+      "label": "成都·medical",
+      "httpStatus": 412
+    },
+    {
+      "url": "https://www.pidu.gov.cn/pidu/c125819/2026-09/23/content_65c2672b5fc040feb870bf1811da68a3.shtml",
+      "label": "成都·medicalRate",
+      "httpStatus": 412
+    },
+    {
+      "url": "https://m12333.cn/policy/pdkif.html",
+      "label": "成都·retirement",
+      "httpStatus": 412
+    },
+    {
+      "url": "https://www.chinalawyer.co/blog/wenshu-7ecb063a49f2/",
+      "label": "重庆·retirement",
+      "httpStatus": 400
+    },
+    {
+      "url": "https://rst.gansu.gov.cn/",
+      "label": "甘肃·甘肃省人力资源和社会保障厅",
+      "httpStatus": 412
+    },
+    {
+      "url": "https://guangdong.chinatax.gov.cn/gdsw/gzsw_nsfw_szsbfywblzy_blzy/",
+      "label": "广州·medicalBase",
+      "httpStatus": 404
+    },
+    {
+      "url": "https://www.harbin.gov.cn/haerbin/c108373/202306/c01_734453.shtml",
+      "label": "哈尔滨·medical",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://www.harbin.gov.cn/haerbin/c108371/202301/c01_733972.shtml",
+      "label": "哈尔滨·medicalRate",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://hrss.hlj.gov.cn/hrss/c116755/202603/31920862/files/2026%E5%B9%B4%E5%BA%A6%E5%85%A8%E7%9C%81%E5%9F%BA%E6%9C%AC%E5%85%BB%E8%80%81%E4%BF%9D%E9%99%A9%E4%BD%BF%E7%94%A8%E5%B7%A5%E8%B5%84%E5%9F%BA%E6%95%B0.pdf",
+      "label": "哈尔滨·pension",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://ybj.hefei.gov.cn/bshd/dwzskx/zgyb/15624171.html",
+      "label": "合肥·medical",
+      "httpStatus": 521
+    },
+    {
+      "url": "http://www.heyuan.gov.cn/hysrsj/",
+      "label": "河源·社会保险",
+      "httpStatus": 403
+    },
+    {
+      "url": "http://www.heyuan.gov.cn/hysylbzj/",
+      "label": "河源·医疗保险",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://www.heyuan.gov.cn/hd/hys12345/web/kmDetail.html?id=39480",
+      "label": "河源·medicalRate",
+      "httpStatus": 503
+    },
+    {
+      "url": "https://hrss.hlj.gov.cn/",
+      "label": "黑龙江·黑龙江省人力资源和社会保障厅",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://rst.hunan.gov.cn/",
+      "label": "湖南·湖南省人力资源和社会保障厅"
+    },
+    {
+      "url": "https://rst.jiangxi.gov.cn/",
+      "label": "江西·江西省人力资源和社会保障厅",
+      "httpStatus": 503
+    },
+    {
+      "url": "https://hrss.lasa.gov.cn/rsj/xxyw/202609/f4ff9e663eea434393afd44f3d85c9c8.shtml",
+      "label": "拉萨·medical",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://ggfw.ylbzj.xizang.gov.cn/news/zwgk/zcwj/202409/P020240914458895737965.pdf",
+      "label": "拉萨·medicalRate",
+      "httpStatus": 508
+    },
+    {
+      "url": "https://www.xizang.gov.cn/zwgk/xxfb/zbwj/202509/W020250928611933568563.pdf",
+      "label": "拉萨·minimumWage",
+      "httpStatus": 508
+    },
+    {
+      "url": "https://hrss.xizang.gov.cn/xwzx/tzgg/202609/t20260914_558610.html",
+      "label": "拉萨·pension",
+      "httpStatus": 503
+    },
+    {
+      "url": "http://www.gs.gov.cn/art/c103795/2026h/774/202601/174271055.shtml",
+      "label": "兰州·minimumWage",
+      "httpStatus": 412
+    },
+    {
+      "url": "http://www.maoming.gov.cn/mmylbzj/",
+      "label": "茂名·医疗保险",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://www.meizhou.gov.cn/zwgk/zfjg/srlzyhshbzj/",
+      "label": "梅州·社会保险",
+      "httpStatus": 521
+    },
+    {
+      "url": "https://www.meizhou.gov.cn/zwgk/zfjg/sylbzj/",
+      "label": "梅州·医疗保险",
+      "httpStatus": 521
+    },
+    {
+      "url": "https://www.meizhou.gov.cn/zwgk/zfjg/sgjjzx/",
+      "label": "梅州·住房公积金",
+      "httpStatus": 521
+    },
+    {
+      "url": "https://www.meizhou.gov.cn/mzsybj/gkmlpt/content/2/2846/mpost_2846318.html",
+      "label": "梅州·medical",
+      "httpStatus": 521
+    },
+    {
+      "url": "https://jiangxi.gov.cn/jxsrmzf/szfbg100/pc/content/content_1992850074916360192.html",
+      "label": "南昌·minimumWage",
+      "httpStatus": 503
+    },
+    {
+      "url": "https://rst.jiangxi.gov.cn/jxsrlzyhshbzt/col/col47810/content/content_2108841302217523200.html",
+      "label": "南昌·pension",
+      "httpStatus": 503
+    },
+    {
+      "url": "https://rst.jiangxi.gov.cn/jxsrlzyhshbzt/col/col54443/content/content_1970060182248210432.html",
+      "label": "南昌·retirement",
+      "httpStatus": 503
+    },
+    {
+      "url": "http://www.gdqy.gov.cn/channel/srlzyhshbz/",
+      "label": "清远·社会保险",
+      "httpStatus": 412
+    },
+    {
+      "url": "http://www.gdqy.gov.cn/qyylbzj/",
+      "label": "清远·医疗保险",
+      "httpStatus": 405
+    },
+    {
+      "url": "http://www.gdqy.gov.cn/channel/qysgjj/",
+      "label": "清远·住房公积金",
+      "httpStatus": 405
+    },
+    {
+      "url": "https://www.gdqy.gov.cn/channel/qysylbzj/tzgg/content/post_2085418.html",
+      "label": "清远·medical",
+      "httpStatus": 405
+    },
+    {
+      "url": "https://www.shantou.gov.cn/stszjj/",
+      "label": "汕头·住房公积金",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://www.sg.gov.cn/sgylbzj/",
+      "label": "韶关·医疗保险",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://m12333.cn/qa/pedac.html",
+      "label": "太原·retirement",
+      "httpStatus": 412
+    },
+    {
+      "url": "https://hrss.xizang.gov.cn/",
+      "label": "西藏·西藏自治区人力资源和社会保障厅",
+      "httpStatus": 508
+    },
+    {
+      "url": "http://www.yangjiang.gov.cn/yjrsj/",
+      "label": "阳江·社会保险",
+      "httpStatus": 503
+    },
+    {
+      "url": "http://www.yangjiang.gov.cn/yjylbzj/",
+      "label": "阳江·医疗保险",
+      "httpStatus": 503
+    },
+    {
+      "url": "https://www.yunfu.gov.cn/yfybj/",
+      "label": "云浮·医疗保险",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://www.yunfu.gov.cn/yfgjj/",
+      "label": "云浮·住房公积金",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://www.zhanjiang.gov.cn/zjsylbzj/",
+      "label": "湛江·医疗保险",
+      "httpStatus": 404
+    },
+    {
+      "url": "https://xxgk.jl.gov.cn/PDFfile/202603/9453547.pdf",
+      "label": "长春·medical",
+      "httpStatus": 503
+    },
+    {
+      "url": "https://www.zhaoqing.gov.cn/zqylj/",
+      "label": "肇庆·医疗保险",
+      "httpStatus": 404
+    },
+    {
+      "url": "https://zqgjj.net/ish/",
+      "label": "肇庆·住房公积金",
+      "httpStatus": 503
+    },
+    {
+      "url": "https://www.zhuhai.gov.cn/ylbzj/",
+      "label": "珠海·医疗保险",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://gjj.zhuhai.gov.cn/",
+      "label": "珠海·住房公积金"
+    }
+  ]
+}

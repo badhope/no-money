@@ -1,0 +1,2117 @@
+{
+  "generatedAt": "2026-12-25T05:55:54.822Z",
+  "targets": {
+    "https://hrss.ah.gov.cn/": {
+      "hash": "70e9f545e5e81a779a4734d265b9d8f36e875cb56c173381865bc34e820dc8f9",
+      "label": "安徽·安徽省人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.ahzwfw.gov.cn/": {
+      "hash": "358c4e4944abb24dd9ae8a6c2e50f4dfb44f62205aca37f356e7b727b87e3c08",
+      "label": "安徽·安徽政务服务网 / 皖事通",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://banshi.beijing.gov.cn/": {
+      "hash": "ab3546eea499c11a1dee52de539646324bcbc8fd5a4340927568d2e72138fa43",
+      "label": "北京·北京市政务服务网 / 京通小程序",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rsj.beijing.gov.cn/": {
+      "hash": "c948bb8e1c612fba4fc1d48ad1ea60446b4fa6c4583cd3de2a24b381c0d87a8c",
+      "label": "北京·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://ybj.beijing.gov.cn/": {
+      "hash": "0d19321aedb0cd8b7cd241e0b61207b7bdbba6c15ba9a4657b86f281e345c63a",
+      "label": "北京·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://gjj.beijing.gov.cn/": {
+      "hash": "becb7221d33cb74f3862ec5bfbe28b78019e21b64f48ae014e6acc4e5bd4ae5c",
+      "label": "北京·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rsj.beijing.gov.cn/xxgk/2024zcwj/202507/t20250725_4158456.html": {
+      "hash": "b11e726a063ff58bd72b09acc26a6841465e2b12bce407bbf6a22c2ba9bcbc4d",
+      "label": "北京·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.beijing.gov.cn/zhengce/zcjd/202509/t20250918_4205122.html": {
+      "hash": "0e0b8888934e932fa93fcdde3cd40801e2c542921acb2e863afb0d1e5c346c08",
+      "label": "北京·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rsj.beijing.gov.cn/xxgk/2024zcwj/202511/t20251107_4265291.html": {
+      "hash": "d7d12919ccf280b2ebc8ac120c88364b4bc05eb3aa5f3b5f8b8cf6fc42a99590",
+      "label": "北京·retirement",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html": {
+      "hash": "2ba1e2a0958350d8a838b9b5da58ac5f5a3f51965f6dc3806710b001708f8678",
+      "label": "北京·soleVat",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://fgk.chinatax.gov.cn/": {
+      "hash": "c5f3a8a6c101809c1a83a93046fb9170225a355a0677c9e910f3ab0eb230e417",
+      "label": "北京·tax",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.chaozhou.gov.cn/zwgk/szfgz/srlzy/": {
+      "hash": "8c9be40cf50b5f7dae92a2aca8488e7c6ef6519ad9e6eae8213128767d73bf72",
+      "label": "潮州·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.chaozhou.gov.cn/zwgk/szfgz/sylbz/": {
+      "hash": "ad0dc2f1dacb519602e3fdae5b54a77ffa94f2d43c9ca65a1bc7967609113a8b",
+      "label": "潮州·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.chaozhou.gov.cn/zwgk/szsydw/szfgjj/index.html": {
+      "hash": "e6999f16f89740c2a37297d8e5cd07485a84fc46b5ca2146f0906d56b19061b4",
+      "label": "潮州·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.chaozhou.gov.cn/attachment/0/564/564450/3974047.pdf": {
+      "hash": "5eee098703220a0084cab1a1ac7fde7810d06329b8fb427e279ddb361a14c98d",
+      "label": "潮州·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.chaozhou.gov.cn/attachment/0/571/571133/4002991.pdf": {
+      "hash": "32a26801da396c589f5b5274b993f68615069190af97838d90ffc5a8da4f3db6",
+      "label": "潮州·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.gd.gov.cn/gkmlpt/content/4/4942/mpost_4942224.html": {
+      "hash": "fac3fa9b3f1493ef611c2b82a59ac6fddcbe3b4abef87d0d6cb6b53ffa69f1cb",
+      "label": "潮州·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2026-10/08/content_b40dcb7bf605411fbb12e0f81281dc6b.shtml": {
+      "hash": "8830e8a264d7b79bfa711b3d5103f3951aa113e8b9d701e912270e8f3f489865",
+      "label": "潮州·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.sz.gov.cn/szsi/sbjxxgk/zcfggfxwj/zcfg/sbzs/content/post_12855003.html": {
+      "hash": "504899026651ba5bed00672d0a836c8c35b315d8e550922bf8e83314ddf169a4",
+      "label": "潮州·pensionRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/qtwj/shbz/content/post_4789618.html": {
+      "hash": "4967e236a903303e062ab64c5149fc290c96421ad8e9001b097da744f7318bfe",
+      "label": "潮州·retirement",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/ssfgczs/2020-12/30/content_6f27d918fa4940e0a345ff03e7131e95.shtml": {
+      "hash": "be1e1fe51724d438647f4c9c17fd2b682466935db008f23f4c08c3321d35e1ad",
+      "label": "潮州·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.mee.gov.cn/zcwj/gwywj/202506/t20250624_1121806.shtml": {
+      "hash": "d8e374bc817cd064835ca9eb37476312d505ea911120a9909ec66b22abcb86c6",
+      "label": "潮州·taxPlatform",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://cdhrss.chengdu.gov.cn/": {
+      "hash": null,
+      "label": "成都·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "",
+      "httpStatus": 412
+    },
+    "https://cdyb.chengdu.gov.cn/ylbzj/": {
+      "hash": null,
+      "label": "成都·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "",
+      "httpStatus": 412
+    },
+    "https://cdzfgjj.chengdu.gov.cn/": {
+      "hash": null,
+      "label": "成都·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "",
+      "httpStatus": 412
+    },
+    "https://cdyb.chengdu.gov.cn/gkml/qtwj/1550450279336378368.shtml": {
+      "hash": null,
+      "label": "成都·medical",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 412
+    },
+    "https://www.pidu.gov.cn/pidu/c125819/2026-09/23/content_65c2672b5fc040feb870bf1811da68a3.shtml": {
+      "hash": null,
+      "label": "成都·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 412
+    },
+    "https://www.sc.gov.cn/10462/zfwjts/2025/1/2/60841bcf38d844fb80ad1ea0b2d74e24.shtml": {
+      "hash": "885ee7b19fa4ea481ebad4510ca12ce763e5b4915ab459cf7ee3dd96a7b3a673",
+      "label": "成都·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.sc.gov.cn/rst/gsgg/2026/9/7/8b8edb37d4cd43ed995a0055f46b7705.shtml": {
+      "hash": "030dec376028d2d6f23821fa10d653925e8a5cc39213ca37ff8ac5f8a1b6fdb9",
+      "label": "成都·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://m12333.cn/policy/pdkif.html": {
+      "hash": null,
+      "label": "成都·retirement",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 412
+    },
+    "https://zwfw.cq.gov.cn/": {
+      "hash": "3cf1829074426985adfcd86ded98b723f8b3a98b3b7c97bbaa228f41446f007b",
+      "label": "重庆·重庆政务服务网 / 渝快办",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rlsbj.cq.gov.cn/": {
+      "hash": "7a84561628f9da1c4554ecae2fff8a6a1029bd06488cc45b68e27d78de6b9682",
+      "label": "重庆·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://ylbzj.cq.gov.cn/": {
+      "hash": "d3379c75ec30b7bc09f4e1a6a5bfa59e2fee362c7fa1f019c4766b3a9e8f8a17",
+      "label": "重庆·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.cqgjj.cn/": {
+      "hash": "980d5cb483053556f395e51308cf232c6bd2eda78737396f56097cbfd18a2c5d",
+      "label": "重庆·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://ylbzj.cq.gov.cn/zwgk_535/zfxxgkml/zcwj_291934/gfxwj/202512/t20251218_15255273.html": {
+      "hash": "4ba4f7d570fe8b82df46dc6368ee12c71e1718bedd13a3b55e90dc3bafc0d4bc",
+      "label": "重庆·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://cq.gov.cn/ywdt/zwhd/bmdt/202601/t20260105_15289547.html": {
+      "hash": "e7d5a0c7567b9a7f9b194735e441f80b9ffa535500f191a036cd07e265f90bb4",
+      "label": "重庆·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rlsbj.cq.gov.cn/zczxwdk/ywfl/ldgx_1/202501/t20250102_14041562.html": {
+      "hash": "c77c109954b801e5a5bdc66fab33c72ffe1b7ac0bd160c743aa327f0cb10026a",
+      "label": "重庆·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rlsbj.cq.gov.cn/zwgk_182/zfxxgkml/zcwj_145360/jfxzgfxwj/202609/t20260917_16091209.html": {
+      "hash": "1bf30e48dd8945f9c64bbfb34b231954b5d0b950b54d1f76b152f66804e2b78a",
+      "label": "重庆·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.chinalawyer.co/blog/wenshu-7ecb063a49f2/": {
+      "hash": null,
+      "label": "重庆·retirement",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 400
+    },
+    "http://dghrss.dg.gov.cn/": {
+      "hash": "f3c5fb06bd755b8fe8c8f99a60df14092563f878899f5002e8108367e791fee6",
+      "label": "东莞·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.dg.gov.cn/ylbzj/index.html": {
+      "hash": "9af9e42b76891057add4e54ccc2c764f7bdefa148de75c0e62ddca94245a826f",
+      "label": "东莞·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://dggjj.dg.gov.cn/": {
+      "hash": "8e4bb20bce7b73d8ea78ba191a2994a259acdc394489495a7785cd0f31957eeb",
+      "label": "东莞·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.dg.gov.cn/zwgk/zfxxgkml/sylbzj/content/post_4481570.html": {
+      "hash": "c270332d95e5b77ccd54538d2af301bba2bc55597fdbb87870dc073174e5f56e",
+      "label": "东莞·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.dg.gov.cn/zwgk/zfxxgkml/szfbgs/zcwj/gfxwj/content/post_4554768.html": {
+      "hash": "2bea8da2bfea876c7fa7f19d9a47d6837307f262630c91e203d6ea330b51324f",
+      "label": "东莞·medicalTierRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/ssfgdgs/2022-12/28/content_37d914a242104a679c2b9b7fb0d033a1.shtml": {
+      "hash": "e9e40e22dc895f43f38c3cd9e78435628be348e59ce0766ccc1a1e2fae217cac",
+      "label": "东莞·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194838/content.html": {
+      "hash": "d3a8fb004049e98de7252ecfa4067a782544e6f7926ab6c34bbd07eb8ab3f7b1",
+      "label": "东莞·tax",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.foshan.gov.cn/": {
+      "hash": "77f3d88361cf28dfa05ffbd0eb5448be236e2de51db0fef8a907ddeea15956b9",
+      "label": "佛山·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.foshan.gov.cn/gzjg/fsylbzj/": {
+      "hash": "0cbce7d1c21d75e31b4998c497bcab2b19cf9d8c2a8b11ea42664679c7fcff12",
+      "label": "佛山·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://fsgjj.foshan.gov.cn/": {
+      "hash": "2cc9dc28965648a2ce7ed848eba80ccb704946badf56f367f5d64522ca4014f7",
+      "label": "佛山·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.foshan.gov.cn/gzjg/fsylbzj/zwdt/tzgg/content/post_6929067.html": {
+      "hash": "94ea39191b81e45ea25192813dd2173c5bb13a8866551470c71910cef6224153",
+      "label": "佛山·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/fssw_gkwj/2024-09/14/content_89139612f00847b38684fe1238cfd9e6.shtml": {
+      "hash": "866925ae32924dfd33cd6a3754b2324187ece39871a96bbc6de55ec922fa7b7f",
+      "label": "佛山·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.fujian.gov.cn/": {
+      "hash": "23282f6a22354458504bbe1c27d4fb7156411e46dae6fa706d577ed85087235a",
+      "label": "福建·福建省人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://zwfw.fujian.gov.cn/": {
+      "hash": "6335f7ecb32abcd826806140ec13e4577c7d502f6609c671077d5f5c2393a9d2",
+      "label": "福建·福建政务服务网 / 闽政通",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://ybj.fujian.gov.cn/zfxxgkzl/fdzdgknr/qtyzdgkzfxx/202606/t20260629_7168980.htm": {
+      "hash": "41565bca93902655ea96b37d72b03b3ebca82c3344eefad2115336edf34a22c1",
+      "label": "福州·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.fuzhou.gov.cn/zgfzzt/ylws/ybzchb/202512/P020251208613428631915.pdf": {
+      "hash": "59cf4fa61bb1a0c8bca66cd11a9b90e8a9c04da8db7e7af3fa0605ec012b001c",
+      "label": "福州·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.fujian.gov.cn/zw/zfxxgk/zfxxgkml/zyywgz/jycj/202501/t20250127_6710184.htm": {
+      "hash": "b64c5d44ec1d6f3d3bf63353c38b32be70386c2dfb379803b11f6be0ef147d4d",
+      "label": "福州·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sbhm/zxsl/zcfg/202610/t20261008_7221778.htm": {
+      "hash": "ee6fa9decfed825c33613798370c211cdda0d6c0d9f25a4245661a84c8541a34",
+      "label": "福州·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.fujian.gov.cn/zw/zfxxgk/zfxxgkml/zyywgz/ldgx/202611/t20261117_7250820.htm": {
+      "hash": "b279c2d671a7f68c7c0ac457b4a431fb26f18007dc179440ee3b6a3a5ec09d3a",
+      "label": "福州·retirement",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.gansu.gov.cn/": {
+      "hash": null,
+      "label": "甘肃·甘肃省人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "",
+      "httpStatus": 412
+    },
+    "https://zwfw.gansu.gov.cn/": {
+      "hash": "6ade49723bffdbb01f517f46d6590d611b3faf855ac3e51748a44c5beb0a58d3",
+      "label": "甘肃·甘肃政务服务网 / 甘快办",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://ggfw.hrss.gd.gov.cn/": {
+      "hash": "0243067005256a1d3d16f1b4aeca49f99d5f52859ae5e123c1299c12cd20c0ef",
+      "label": "广东·广东省人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.gdzwfw.gov.cn/portal/index": {
+      "hash": "30952b9e1d91830ba2aa60dc9be90c54845b53b54e35aad31cef7607a9f4c2bb",
+      "label": "广东·广东政务服务网 / 粤省事 / 粤税通",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://zwfw.gxzf.gov.cn/": {
+      "hash": "b63f9c08dbcc719c1f99e7e0bef1acb7d5ba17d4dc75a218ba8b5f5adbc43b56",
+      "label": "广西·广西政务服务网 / 桂建通",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://rst.gxzf.gov.cn/": {
+      "hash": "4c70541be36267124da26d76b954031821dbaab202d6562a9c94ec4ecf445477",
+      "label": "广西·广西壮族自治区人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rsj.gz.gov.cn/": {
+      "hash": "ba9025008240f789c82d17e8b72274306845b57921186fc5837288a7cba45cb7",
+      "label": "广州·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.gz.gov.cn/gzsylbzj/": {
+      "hash": "fdd8c17ce2f5a0e7092fbc80770e60397689b0a3abdb447bc5f112723e648ff7",
+      "label": "广州·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://gjj.gz.gov.cn/": {
+      "hash": "5b37c972a09232ce55411857b21fd547a362e2a2043062dd26fa53f86c3de5dd",
+      "label": "广州·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.gz.gov.cn/gzybj/gkmlpt/content/11/11029/post_11029015.html": {
+      "hash": "01912828cbb13dc253f62276632977574dd5361649006875b072fb995aab1217",
+      "label": "广州·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/gzsw_nsfw_szsbfywblzy_blzy/": {
+      "hash": null,
+      "label": "广州·medicalBase",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 404
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/sffggzs/2019-03/26/content_ce09c4aec7df4879bb2829e4c023b742.shtml": {
+      "hash": "8c27b0585dbccacbbddc293b5a11568f6edbfd99f4f77a7f8514f534c7bfbb5e",
+      "label": "广州·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://ybj.guiyang.gov.cn/ybxw/tzgg/202607/t20260729_90673062.html": {
+      "hash": "ee02cb984c59d62127098ce62c3845d9f4069b4fdb317a408e0823a9c7d2b744",
+      "label": "贵阳·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.guizhou.gov.cn/zwgk/gzhgfxwjsjk/gfxwjsjk/202502/t20250210_86743960.html": {
+      "hash": "498335e19b20947d5453e071703db82c2dc2577cc70ec3ea624e0c90f52eb577",
+      "label": "贵阳·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.guizhou.gov.cn/zwgk/zdlyxx/jgsydwylbxzdgg/202607/t20260714_90621072.html": {
+      "hash": "37a894035318a2ebb95de3dbbb96abc99d7c4c6822ca7484c1f03406847bf4bd",
+      "label": "贵阳·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.guizhou.gov.cn/home/rdgz/202607/t20260731_90679553.html": {
+      "hash": "7b0b1f0193f03b0348cdbb8bfefc2646f380bf92a926e7108f634ff5286c3d4b",
+      "label": "贵阳·retirement",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.guizhou.gov.cn/": {
+      "hash": "6d08f538611cd10ccc2fba6971ef5028639ae7da4aeb9ab8fc1df266094126b1",
+      "label": "贵州·贵州省人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.harbin.gov.cn/haerbin/c108373/202306/c01_734453.shtml": {
+      "hash": null,
+      "label": "哈尔滨·medical",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 403
+    },
+    "https://www.harbin.gov.cn/haerbin/c108371/202301/c01_733972.shtml": {
+      "hash": null,
+      "label": "哈尔滨·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 403
+    },
+    "https://www.hlj.gov.cn/hljzqc/c100117/202511/c00_31892338.shtml": {
+      "hash": "43665dfc8a8184c952479ae9f94d7c74cad19a53171ad51cbf54101e63ac42ac",
+      "label": "哈尔滨·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.hlj.gov.cn/hrss/c116755/202603/31920862/files/2026%E5%B9%B4%E5%BA%A6%E5%85%A8%E7%9C%81%E5%9F%BA%E6%9C%AC%E5%85%BB%E8%80%81%E4%BF%9D%E9%99%A9%E4%BD%BF%E7%94%A8%E5%B7%A5%E8%B5%84%E5%9F%BA%E6%95%B0.pdf": {
+      "hash": null,
+      "label": "哈尔滨·pension",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 403
+    },
+    "https://12345.hainan.gov.cn/hnwsbsdt/hnwebsite/pages/default/appeal_details?guid=f4d2efa1-84ed-4cb7-8544-e06ba95e84a3": {
+      "hash": "f446dd5d5a83a8809f10bc4b2af7bb862837afb89d31c488899729cebfe36f42",
+      "label": "海口·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://ybj.haikou.gov.cn/hksybj/zcwd/202511/2a9959bae4064d36b51f38fe847c4247.shtml": {
+      "hash": "9bd26da8c9a437934f7fb629db1cbca9580479bd1d52f9ace47509c7b92e89a0",
+      "label": "海口·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.hainan.gov.cn/hrss/gfxwj/202512/1a1839cbafe44deeb817729205656c47.shtml": {
+      "hash": "a95b070a31d9404823354c11513535963e5b3306b6f33c29e196c412354a6e83",
+      "label": "海口·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.hainan.gov.cn/hrss/0503/202610/efba4207598e47908b632e2d6bc4577c.shtml": {
+      "hash": "29829649015a3784839080eebb1a04d33015941fa22bee54744175c4e7697864",
+      "label": "海口·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.hainan.gov.cn/hrss/0503/202509/802b311fa8cd4218821074e1ae087a86.shtml?ddtab=true": {
+      "hash": "f63dc339797b412d6e8912f83335ee33d88eef36898dae456fb0db0d62e00ad0",
+      "label": "海口·retirement",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.hainan.gov.cn/": {
+      "hash": "104bc022e4482e2d8cb6495d6b1cf08c42f09cce501c584e2ef03a255428f89d",
+      "label": "海南·海南省人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.hainan.gov.cn/": {
+      "hash": "ede82460b3d53549d00e09cbb50684b2d891cb5434ac3d0dac39c11dcfbb0e5b",
+      "label": "海南·海南政务服务网 / 海易办",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.hangzhou.gov.cn/": {
+      "hash": "0d105fcfafe982320ffe1bd7ca380d096468b65fe9381eb5bf8d76d3ceb21ff2",
+      "label": "杭州·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.hangzhou.gov.cn/col/col1229460765/index.html": {
+      "hash": "c7373da50b545a73871afbba5d169e62b364b94b2eb7cb48b5fb60351f16f220",
+      "label": "杭州·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://gjj.hangzhou.gov.cn/": {
+      "hash": "6d8f4dbf2f74fce6f9e130513c5fb9cb3732fcae218c9e48310bdd5897b62fc8",
+      "label": "杭州·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://m.thepaper.cn/newsDetail_forward_32364333": {
+      "hash": "0b3249ce6caf75bf54d104850d135d8e9cdd9360ddaca077cec8b6ed006b5fcb",
+      "label": "杭州·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.hangzhou.gov.cn/col/col1229051171/xszfwj/art/2025/art_be0c5ecb219a497491621830b71bc2c8.html": {
+      "hash": "d3e6c13d4aeecae09f48873f26a7db3a4316164f06fcdba4c52dee628516fab9",
+      "label": "杭州·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.hangzhou.gov.cn/col/col1229506256/art/2026/art_d999b9f323cf4f7ca39e869a75049a02.html": {
+      "hash": "121ee8e5236912579acba74a56f4b286e872e86167b117755c72febf65f6911a",
+      "label": "杭州·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rlsbt.zj.gov.cn/col/col1229506773/art/2026/art_2b4555c11a034b9e874038cbff2f84fb.html": {
+      "hash": "fc0d30bbf9a63048d059a2a0d2e3a422b5f7546f9bdb6df76938568893a52681",
+      "label": "杭州·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://rlsbt.zj.gov.cn/col/col1229101513/art/2026/art_e8b496ab59834390884b8d375cff1651.html": {
+      "hash": "22d914d137ea5694562975f94af93a6afcce1ebe160d44b318fabe752bfeee8a",
+      "label": "杭州·retirement",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://ybj.hefei.gov.cn/bshd/dwzskx/zgyb/15624171.html": {
+      "hash": null,
+      "label": "合肥·medical",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 521
+    },
+    "https://wjw.ah.gov.cn/group4/M00/05/76/wKg862SmeDWAAmxCAALovolVxFA926.pdf": {
+      "hash": "13be4268936ce3f48af2c3102eef2e135000b60670adfcceb9b3a3cd60e03dde",
+      "label": "合肥·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.ah.gov.cn/public/1681/565519091.html": {
+      "hash": "cfd24dac9b3de07d6f9518f8d4b3528b17768e88829f75b308334fa848e7c224",
+      "label": "合肥·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.ah.gov.cn/public/6595721/80812238.html": {
+      "hash": "ae81bec465c62aa7f5872db749886b3d78b8fe36012cc42035639d915e4ff7fd",
+      "label": "合肥·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.ah.gov.cn/public/6595721/80776356.html": {
+      "hash": "73b7018bb9477764f7e72d16fa8296cebc28cdb1390ab9b380012c364713ab91",
+      "label": "合肥·retirement",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.hebei.gov.cn/": {
+      "hash": "a1d364944a7750d4ca92c05388af3cd76944bf6855cb1313b2c97892cfcbb208",
+      "label": "河北·河北省人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.hebei.gov.cn/index.html": {
+      "hash": "a1d364944a7750d4ca92c05388af3cd76944bf6855cb1313b2c97892cfcbb208",
+      "label": "河北·河北政务服务网 / 冀时办",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.henan.gov.cn/": {
+      "hash": "dad2853016f4d93c9cf23a6524d50c985dda8340cc7f97dbb10b46ddb126b382",
+      "label": "河南·河南省人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.hnzwfw.gov.cn/": {
+      "hash": "11c625949faed82830735231fb78a88bcea40fc3f14bad226d9c84c539c1f143",
+      "label": "河南·河南政务服务网 / 豫事办",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://www.heyuan.gov.cn/hysrsj/": {
+      "hash": null,
+      "label": "河源·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "",
+      "httpStatus": 403
+    },
+    "http://www.heyuan.gov.cn/hysylbzj/": {
+      "hash": null,
+      "label": "河源·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "",
+      "httpStatus": 403
+    },
+    "http://www.heyuan.gov.cn/bmjy/hyszfgjjglzx/": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "河源·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://www.heyuan.gov.cn/hysylbzj/gkmlpt/content/0/678/post_678017.html": {
+      "hash": "4c564483a1b2f5af37053c827d17a70ee93666e8ecb40c976d6a9a54018de63d",
+      "label": "河源·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.heyuan.gov.cn/hd/hys12345/web/kmDetail.html?id=39480": {
+      "hash": null,
+      "label": "河源·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 503
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/gfxwjhys/2023-01/16/content_fa7bf17f4fa44436a2a5619eefd9f3f9.shtml": {
+      "hash": "c53bbb6542d49d01faf0af3b0f9de9bbb9dfa3124e2653df637d03355de6f7d0",
+      "label": "河源·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.hlj.gov.cn/": {
+      "hash": null,
+      "label": "黑龙江·黑龙江省人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "",
+      "httpStatus": 403
+    },
+    "https://zwfw.hlj.gov.cn/": {
+      "hash": "2ff5d5af72753375f57008c97b2d29b9acc0f42d6cd348ce17231c329ff47832",
+      "label": "黑龙江·黑龙江政务服务网 / 全省事",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://neimenggu.chinatax.gov.cn/nmgzzqswj/msxxgkml_19393/mzlsswj/202608/t20260818_896746.html": {
+      "hash": "12d97822b87da053f0fc918d354526cf2ca64a26509f4947be8c3ba3d17b8fd5",
+      "label": "呼和浩特·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://ybj.huhhot.gov.cn/hdjl_0/cjwt/czzg/202507/t20250717_1912597.html": {
+      "hash": "dfe07efb8f2ffdacfe332904ae4b5e23ca66ccf76c95d985f452d7d5c11204b8",
+      "label": "呼和浩特·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://www.huhhot.gov.cn/ztzl/lqhmzczq/hmzq/zzjzc1/202603/t20260306_1981094.html": {
+      "hash": "70657faf7c958f2ce1febb4efb4a557b9bb9467294972bb9654cadf73ac5cde0",
+      "label": "呼和浩特·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rsj.xlgl.gov.cn/rsj/xwdt9/ttxw/2026090308400372441/index.shtml": {
+      "hash": "3da3c33bca10699aa851007ea9338b19ef8e1f57cc9516a8ec0bcd642d26f9dd",
+      "label": "呼和浩特·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.hubei.gov.cn/": {
+      "hash": "664560e26c2b7a4627efbcb2cf1a91ade7336686026c266e301975ef22598f9f",
+      "label": "湖北·湖北省人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://zwfw.hubei.gov.cn/": {
+      "hash": "d45934b4af647480778160f475b11fa03ea213d1111a475270f4035035eefc8c",
+      "label": "湖北·湖北政务服务网 / 鄂汇办",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.hunan.gov.cn/": {
+      "hash": null,
+      "label": "湖南·湖南省人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": ""
+    },
+    "https://zwfw-new.hunan.gov.cn/": {
+      "hash": "0df42a6d3d16e0e18250ff2b96db0556ce4acb935fccf056e46b67eba89b326b",
+      "label": "湖南·湖南政务服务网 / 湘易办",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://rsj.huizhou.gov.cn/": {
+      "hash": "c1a2efb8fa64ded97ca7f1f2773f43dcd70244402e2aa0d9c07a66aaa12a8bf0",
+      "label": "惠州·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.huizhou.gov.cn/bmpd/hzsylbzj/": {
+      "hash": "10657fde7416b80442919fa1222376f53486b0019ab728fa34c00a298f3ecce3",
+      "label": "惠州·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://hzgjj.huizhou.gov.cn/": {
+      "hash": "19ea1cdbd7098d9773f6896c405efd6f9523c61b39eff908aa2c91dabc06fd52",
+      "label": "惠州·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.huizhou.gov.cn/hzhsa/gkmlpt/content/5/5906/post_5906750.html": {
+      "hash": "dbee2796f691c2edee5744cee3e231f8c33211d238d43870833be56a61eba994",
+      "label": "惠州·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/hzsw_zcjd/2014-11/07/content_cad27d5796ce49e7855778e0d5346547.shtml": {
+      "hash": "f45903e473f83066263c5fcf7e395bb3d833968d2e69a4bbbfaf6de6c0606436",
+      "label": "惠州·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.jl.gov.cn/": {
+      "hash": "1d51cc65a1ad4cc977cc16e85bff3cf2895ffb02549884153cf6be9bf6fbc4bb",
+      "label": "吉林·吉林省人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://zwfw.jl.gov.cn/": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "吉林·吉林政务服务网 / 吉事办",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://ybj.jinan.gov.cn/col/col116777/art/2026/art_d23ae2576b954cefa27abf820b467a04.html": {
+      "hash": "318ec604b6d64f868c34c6c0b7c0417780da633db6ae819879479d2b518b2e6e",
+      "label": "济南·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.jinan.gov.cn/col/col118356/art/2026/art_0b1409de14e848bcb2cb12fdad1440a0.html": {
+      "hash": "099ceb8b8283fe22a367ddfbcfa7aebe136c2ac1359db00fe145143b98609ee2",
+      "label": "济南·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://hrss.shandong.gov.cn/articles/ch00378/202608/b997b4b3-8f32-49a3-b622-b3b74bfd8bf9.shtml": {
+      "hash": "a13511603e8dc6dfaae7c622392a324e09443b5ed07f627b85f0b828ec209ebd",
+      "label": "济南·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://hrss.shandong.gov.cn/articles/ch00378/202510/1e743c80-1abf-47a8-b62a-db2518c0820b.shtml": {
+      "hash": "39fea7da92c4027e7f5dfa024ee0b98e573351215209241b263e823a53418ca2",
+      "label": "济南·retirement",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.jiangmen.gov.cn/bmpd/jmsrlzyhshbzj/": {
+      "hash": "ceaa32fff97cd12f33efd478c0c32603a92cc60c8ccdb5bafb7047dd402d8ddb",
+      "label": "江门·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.jiangmen.gov.cn/bmpd/jmsylbzj/": {
+      "hash": "ad454f62758e84ed1a49160003e552dd17faebf84e2a5363e2948aab6d820440",
+      "label": "江门·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.jiangmen.gov.cn/bmpd/jmszfhcxjsj/": {
+      "hash": "2c6f0c2a06a5d32de583652cef50b394eb0524b51e8f3cf87ab5408fd81b5c34",
+      "label": "江门·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.jiangmen.gov.cn/bmpd/jmsylbzj/zwgk/zcfg/bjwj/content/post_3413909.html": {
+      "hash": "f340e0ff9d57134e0c730f5a5cafacf0794465574b822e1b9d9379248fb69831",
+      "label": "江门·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/gfxwjjms/2017-11/28/content_a5f9a6563c0a431cab2a4a5e186b124c.shtml": {
+      "hash": "730f0340412a9d1afd57e711a6ba94e20add98263daaa456829d2b2581ed382c",
+      "label": "江门·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://jshrss.jiangsu.gov.cn/": {
+      "hash": "f7ffcbdedc1d19c7816f55cff2c6ba15e101c9f263c17b4124d9436961b310ae",
+      "label": "江苏·江苏省人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.jszwfw.gov.cn/": {
+      "hash": "1dbb7dec62f1bba204fcd7337bd8b2ac0fc81b6889503933d4a7ba8456d0d309",
+      "label": "江苏·江苏政务服务网 / 苏服办",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.jiangxi.gov.cn/": {
+      "hash": null,
+      "label": "江西·江西省人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "",
+      "httpStatus": 503
+    },
+    "https://www.jxzwfww.gov.cn/": {
+      "hash": "3c2f8c5d421358ed3b18322c9e613914ea3764aee128300575605368970b699a",
+      "label": "江西·江西政务服务网 / 赣服通",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://www.jieyang.gov.cn/rsj/": {
+      "hash": "ca1aaffa061617f3b6a0dfd39ca98e3a2c89f18454d224dd6d1ec2d2c3036138",
+      "label": "揭阳·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://www.jieyang.gov.cn/ylbz/": {
+      "hash": "11da3931216881feacc86938ecbc433ef5a737aaec6ba4643ed6c4ddcfd2b653",
+      "label": "揭阳·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.jygjj.cn/jyweb/website/index.html": {
+      "hash": "bc743db5931d51cc1d9bfdd9c2095d6571d369a66459af35d71d5ae79dd1d3f5",
+      "label": "揭阳·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://www.jieyang.gov.cn/jyybj/gkmlpt/content/0/982/mpost_982242.html": {
+      "hash": "75075c28fe975a1184c5f27b8895eae66953056967b4aec9aa4fff69993b3e32",
+      "label": "揭阳·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://www.jieyang.gov.cn/zwgk/jcxxgk/fggw/bmwj/content/post_704935.html": {
+      "hash": "b3de93bb621ea0579ce669cb924b0e3c2bf114ae5767764136f54295574b0e6e",
+      "label": "揭阳·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/sffgjys/2025-11/27/293e1e05ba9242f79c3dda42cbd38f14/files/70036e074e6e452b9d2845c1c3dcc5de.pdf": {
+      "hash": "18254d31dd93c81fcf6daa5713e78cedc3f8101d3fa44fa74627b8e037aee28e",
+      "label": "揭阳·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://ybj.km.gov.cn/c/2023-05-23/4733865.shtml": {
+      "hash": "7d184409ce880b6d7702314f3b68af08f9a9f6d64898129c8dc5cf6e41e9398e",
+      "label": "昆明·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://zwfw.hrss.yn.gov.cn/jyj/NewsView.aspx?ClassID=1079&NewsID=65808": {
+      "hash": "373bad01491c06899b09817878b0000e79e6b2aceac436b6137c0d068fb7a617",
+      "label": "昆明·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://zwfw.hrss.yn.gov.cn/NewsView.aspx?ClassID=552&NewsID=65761": {
+      "hash": "373bad01491c06899b09817878b0000e79e6b2aceac436b6137c0d068fb7a617",
+      "label": "昆明·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://lincang.gov.cn/zfxxgk_lcs_rsbzj/artview/1307/333576.html": {
+      "hash": "4f5e3487890c9a82adef7f48a7c4981ac8d86e653924660fa03b9fbb3faacc78",
+      "label": "昆明·retirement",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.lasa.gov.cn/rsj/xxyw/202609/f4ff9e663eea434393afd44f3d85c9c8.shtml": {
+      "hash": null,
+      "label": "拉萨·medical",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 403
+    },
+    "https://ggfw.ylbzj.xizang.gov.cn/news/zwgk/zcwj/202409/P020240914458895737965.pdf": {
+      "hash": null,
+      "label": "拉萨·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 508
+    },
+    "https://www.xizang.gov.cn/zwgk/xxfb/zbwj/202509/W020250928611933568563.pdf": {
+      "hash": null,
+      "label": "拉萨·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 508
+    },
+    "https://hrss.xizang.gov.cn/xwzx/tzgg/202609/t20260914_558610.html": {
+      "hash": null,
+      "label": "拉萨·pension",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 503
+    },
+    "https://www.lanzhou.gov.cn/art/2026/1/15/art_25668_1685265.html": {
+      "hash": "bf5577702164171dc217c8693b0844fdaf22b72b47a37e5a6d7703d4b85614f9",
+      "label": "兰州·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://ybj.lanzhou.gov.cn/art/2024/12/30/art_15083_1429283.html": {
+      "hash": "f35e91a5563e47bfd3fe0ed7dbd1505ec64e28f84918426df3f66e4f5114828d",
+      "label": "兰州·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://www.gs.gov.cn/art/c103795/2026h/774/202601/174271055.shtml": {
+      "hash": null,
+      "label": "兰州·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 412
+    },
+    "http://gansu.chinatax.gov.cn/art/2026/8/18/art_8549_4633.html": {
+      "hash": "ec9355e4b3fb4164dca04f09576f0ba20e34a2ad3d10386e4f5ca090de16169b",
+      "label": "兰州·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://timeline.sohu.com/news/kvOkp1UgRy": {
+      "hash": "2b39ac2474533a1855a7dc97c56d73dca30643edb3ba638cf9e5b1e0c2f15cd4",
+      "label": "兰州·retirement",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.ln.gov.cn/": {
+      "hash": "8bec54e0413a0d3d582526bc70b29ab1fa81179f1147f16d8bce8acf971c8b2d",
+      "label": "辽宁·辽宁省人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://mmrs.maoming.gov.cn/": {
+      "hash": "2e76dbaae0527c21ed1eca791e4b198c7ac84902bfd47597798ad6c6a4fc62d7",
+      "label": "茂名·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://www.maoming.gov.cn/mmylbzj/": {
+      "hash": null,
+      "label": "茂名·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "",
+      "httpStatus": 403
+    },
+    "http://www.maoming.gov.cn/mmzfgjj/": {
+      "hash": "3a6d2c3fe766122fa2f06579b4f6a322db9cd419197fd31004a22ba81236002b",
+      "label": "茂名·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://www.maoming.gov.cn/mmylbzj/gkmlpt/content/1/1551/post_1551238.html": {
+      "hash": "1c2269b4200c32448007995739106bb01e22091109a6f8e230cdef2d96ca401c",
+      "label": "茂名·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://www.maoming.gov.cn/gkmlpt/content/1/1461/mpost_1461368.html": {
+      "hash": "bca2c3e78c059f6025c5b6c616fcebd8530bc0c2ea0a564724f16ab8f9911b7d",
+      "label": "茂名·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/sffgmms/2014-10/30/content_c22a8028d0e043449105d2fa72fefccf.shtml": {
+      "hash": "278df909f30cd48f40c2750472a3e0343bec3319030398732c950696e4625176",
+      "label": "茂名·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.meizhou.gov.cn/zwgk/zfjg/srlzyhshbzj/": {
+      "hash": null,
+      "label": "梅州·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "",
+      "httpStatus": 521
+    },
+    "https://www.meizhou.gov.cn/zwgk/zfjg/sylbzj/": {
+      "hash": null,
+      "label": "梅州·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "",
+      "httpStatus": 521
+    },
+    "https://www.meizhou.gov.cn/zwgk/zfjg/sgjjzx/": {
+      "hash": null,
+      "label": "梅州·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "",
+      "httpStatus": 521
+    },
+    "https://www.meizhou.gov.cn/mzsybj/gkmlpt/content/2/2846/mpost_2846318.html": {
+      "hash": null,
+      "label": "梅州·medical",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 521
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/gfxwjmzs/2025-03/24/content_2058eb40874147be9774f43b1c0b997f.shtml": {
+      "hash": "a5f072a0a3374d8a69404bf9ed9ffe48f470130c1750e333cadab0dca6f339f7",
+      "label": "梅州·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://ybj.nc.gov.cn/ncylbzj/lzyj/202607/cd8a02b5d1214c67ac925b67e41a0669.shtml": {
+      "hash": "4e83e1f2a0f668b13acaa6a7be500e1abb4a700b89c4d19234a625f19bdb20d2",
+      "label": "南昌·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://jiangxi.gov.cn/jxsrmzf/szfbg100/pc/content/content_1992850074916360192.html": {
+      "hash": null,
+      "label": "南昌·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 503
+    },
+    "https://rst.jiangxi.gov.cn/jxsrlzyhshbzt/col/col47810/content/content_2108841302217523200.html": {
+      "hash": null,
+      "label": "南昌·pension",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 503
+    },
+    "https://rst.jiangxi.gov.cn/jxsrlzyhshbzt/col/col54443/content/content_1970060182248210432.html": {
+      "hash": null,
+      "label": "南昌·retirement",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 503
+    },
+    "https://rsj.nanjing.gov.cn/njsrlzyhshbzj/202610/t20261020_6022036.html": {
+      "hash": "8a9e58730b9d2e349e53c104625602f34f105c4dcaaf4c7c5b24677716ee2fd0",
+      "label": "南京·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rsj.nanjing.gov.cn/njsrlzyhshbzj/202512/P020251231623041068023.pdf": {
+      "hash": "4b2c9af72d991b8643f4266eaa187ca822576d1fbe47baaefea6fb3e672045e0",
+      "label": "南京·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://jshrss.jiangsu.gov.cn/art/2026/10/8/art_78497_11838875.html": {
+      "hash": "d83f4bc78890cd66ed2053ab66c919347088ac88820faaf22760f9724a540a7a",
+      "label": "南京·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://www.jinhu.gov.cn/col/1387_142711/index.html": {
+      "hash": "0e2710bb6432692301c9da5c57872b77e0d6094610e32925ee1114b3ede6b3c9",
+      "label": "南京·retirement",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://guangxi.chinatax.gov.cn/xxgk/tzgg/202609/t20260921_440353.html": {
+      "hash": "8f10a3c5ee3f7f1106a75a9a0e1e240af1bc90bde27d8abb4a26e072f002965c",
+      "label": "南宁·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.nanning.gov.cn/zwgk/fdzdgknr/jytajg/rdjy/t6674877.html": {
+      "hash": "285789cc94b82bd2a75abb376d3cb84acd3724eeb1af07519f322904125fc735",
+      "label": "南宁·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://rst.gxzf.gov.cn/zwgk/xxgkzcfg/gxflfg/t21253194.shtml": {
+      "hash": "3bf39d6ec65bb1299419c198b3ca9666834ab9cd431f23b8124d5c18ee710493",
+      "label": "南宁·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://rst.gxzf.gov.cn/zwgk/xxgkzcfg/fgfxlm/t28152939.shtml": {
+      "hash": "18109111f4c04dcbc33e3d66f5c78660fdb27c61ae16b8c21830e1e6579581c4",
+      "label": "南宁·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://rst.gxzf.gov.cn/zwgk/xxgkzcfg/fgfxlm/t25993557.shtml": {
+      "hash": "88c5f1ef43e98d31ecb9fbb58610053144f779c8cd6ea251941ece216a3e07ab",
+      "label": "南宁·retirement",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.nmg.gov.cn/": {
+      "hash": "e167989e246ed4106cd190e17727ecfb6818965789dcbb3118245d81ba04e83a",
+      "label": "内蒙古·内蒙古自治区人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.nx.gov.cn/": {
+      "hash": "278673e203484cb0dcbf4377d11f1ea36a4c25cfccc5acb54cc78a41e15936e5",
+      "label": "宁夏·宁夏回族自治区人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.qinghai.gov.cn/": {
+      "hash": "3b1f25d4559e602137c15ec9df7ab80d01f415c447372ed5ae678cc579cd86c3",
+      "label": "青海·青海省人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://zwfw.qinghai.gov.cn/": {
+      "hash": "af58ce988d343c78ef03a23cb9480f6bb4517057ab9e115c78c6d3179c2ef31f",
+      "label": "青海·青海政务服务网 / 青海人社",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://www.gdqy.gov.cn/channel/srlzyhshbz/": {
+      "hash": null,
+      "label": "清远·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "",
+      "httpStatus": 412
+    },
+    "http://www.gdqy.gov.cn/qyylbzj/": {
+      "hash": null,
+      "label": "清远·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "",
+      "httpStatus": 405
+    },
+    "http://www.gdqy.gov.cn/channel/qysgjj/": {
+      "hash": null,
+      "label": "清远·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "",
+      "httpStatus": 405
+    },
+    "https://www.gdqy.gov.cn/channel/qysylbzj/tzgg/content/post_2085418.html": {
+      "hash": null,
+      "label": "清远·medical",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 405
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/gfxwjqys/2014-09/05/content_49adccd2f9854e3c8d0f200ab405ff7f.shtml": {
+      "hash": "32681164182bde226915774fa29e1b85075944b7256d1f9f868bc79a06d93564",
+      "label": "清远·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.shandong.gov.cn/": {
+      "hash": "ef868affcba9b80fefecb2dfd63a21dd0f288c350b82649a30b9737dd93373ef",
+      "label": "山东·山东省人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://zwfw.sd.gov.cn/": {
+      "hash": "4ffc9096bd92ff46abdc01309a50d3577c0e7b08c0044ede4cd42b788fac417e",
+      "label": "山东·山东政务服务网 / 爱山东",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.shanxi.gov.cn/": {
+      "hash": "cc8fb9bb0acbdceebe8eb5bb9611290697aff81f90bb22e98fc670dc91be930b",
+      "label": "山西·山西省人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.shaanxi.gov.cn/": {
+      "hash": "186c7161af9fc5dd8c19f384da8dd311ef63c60c839921c18f249f3fe58f92a0",
+      "label": "陕西·陕西省人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://zwfw.shaanxi.gov.cn/": {
+      "hash": "6fd3c3fd82c1d560938b5eb6869d3c140f03c2590f5cc6fe39bd6ecace189f0d",
+      "label": "陕西·陕西政务服务网 / 秦务员",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.shantou.gov.cn/hrss/": {
+      "hash": "b625aef567d35bf2e172e6c3fe08cea9f18d20ccf10cb975dfcb178555f95503",
+      "label": "汕头·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.shantou.gov.cn/ylbzj/index.html": {
+      "hash": "a0d5e927c3817d3162e62bd3593bcb2adae517402444896c7b45906a7daf781d",
+      "label": "汕头·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.shantou.gov.cn/stszjj/": {
+      "hash": null,
+      "label": "汕头·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "",
+      "httpStatus": 403
+    },
+    "https://www.shantou.gov.cn/stsylbzj/gkmlpt/content/2/2497/post_2497259.html": {
+      "hash": "25902c2feff6ba4fe0fe4b87db067d08285248728aaacfb173b5491ce7e977dd",
+      "label": "汕头·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/sffgsts/2021-12/24/content_fcd96b541f9346828c7f5dba5a3ce728.shtml": {
+      "hash": "8d1b707e870d4ea5c8838ef02047479e5f52ea5e0816e0ad9bebd4f5b2a4cf28",
+      "label": "汕头·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://www.shanwei.gov.cn/swrsj/": {
+      "hash": "a55d516c2891633ac900e31cc5020cd7780a7ef5f6018a459bc1ac6357efacd1",
+      "label": "汕尾·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.shanwei.gov.cn/swybj/": {
+      "hash": "c8e70503877d89cda423a0a0570024e12cb01f2b5e245242c9333aaa29675251",
+      "label": "汕尾·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.shanwei.gov.cn/swzfjs/": {
+      "hash": "04672278b77c9038290b71a77c6d19b565bf4ca51558034db212610595a54630",
+      "label": "汕尾·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.shanwei.gov.cn/swsybj/gkmlpt/content/1/1208/post_1208052.html": {
+      "hash": "fba44619778913a5522f23e2de72df5dd8f613cef1c53663669d38d52b8ecfd0",
+      "label": "汕尾·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.shanwei.gov.cn/swybj/zwgk/zc/bmgfxwj/content/post_1215758.html": {
+      "hash": "431cc53d6ad4143b8bf252fe3de3825e4a7c1d34c701da49c208d5c7c50b49ca",
+      "label": "汕尾·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/gfxwjsws/2026-03/05/content_2b73255e97a240fe98d601d7747ccecb.shtml": {
+      "hash": "2ee4a08b2c0b33e3250fe56475c9fea076e8c7a3495d7a48c95a423115fe2d64",
+      "label": "汕尾·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://zwdt.sh.gov.cn/": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "上海·上海一网通办 / 随申办",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rsj.sh.gov.cn/": {
+      "hash": "48e1a4ed6a828c7e8f81434390ef8026b6126a3e23228c3098c2ae79cf4a6511",
+      "label": "上海·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://ybj.sh.gov.cn/": {
+      "hash": "0fef12ab42cabf7e6bab58f5169bfa3d86af4ad4678a2e8c250d48c16f091c39",
+      "label": "上海·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.shzfgjj.cn/": {
+      "hash": "a07346b903bc6fc946ca4c32b39c4e4db026f12df1c9c4d615b5eff112a8948f",
+      "label": "上海·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://ybj.sh.gov.cn/gfxwj/20260313/921e047144694b61b6df8ca0c5ef2cfc.html": {
+      "hash": "e68cd91f5479feb8dd9e718f51ff928aeb7f1982df972760a55533f2cebbe01e",
+      "label": "上海·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.shanghai.gov.cn/gwk/search/content/t0035_1434097": {
+      "hash": "653588743efb33cb7b9ae8ff818900167f2b03b6665f4d356f4b0c7405153276",
+      "label": "上海·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rsj.sh.gov.cn/tgsgg_17341/20260818/t0035_1443203.html": {
+      "hash": "b86fa187b75cede1db20dbf163528d9ce808847f7056bf96a974200ac0aac802",
+      "label": "上海·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.sg.gov.cn/bmpdlm/rlzyhshbzj/": {
+      "hash": "a00768ab2255b439abeacfdf3b64c57ee921f289b781f7af16a2718d0be9ea9b",
+      "label": "韶关·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.sg.gov.cn/sgylbzj/": {
+      "hash": null,
+      "label": "韶关·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "",
+      "httpStatus": 403
+    },
+    "http://gjj.sg.gov.cn/": {
+      "hash": "f4e71c6051db0c6ab91f326bdfedc226561aee5d999016421b2cc09984ddb328",
+      "label": "韶关·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://wx.12345.sg.gov.cn/201904/page/order/detail.html?formId=2a9e28943e1136d47ee590103175920f": {
+      "hash": "0dd3531fb343b011b25828e851adc0df988c64dd2d712753129e1bfe22a6f6fc",
+      "label": "韶关·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.sg.gov.cn/zfxxgkml/content/post_2901774.html": {
+      "hash": "ee80df9eb53e93af572d260ebee28c8349ac78b83de1d549209043b8f2725b2d",
+      "label": "韶关·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/sffgsgs/2014-11/04/content_21d894d6bd094e328f95b4bb1f4803c5.shtml": {
+      "hash": "7f4d7214b20e147c0b7670b7f3924a63340b861b90a6c8add6a7c1ba50e80909",
+      "label": "韶关·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.sz.gov.cn/": {
+      "hash": "4e5b32271d3703a0eaf57a22ed8e14c728bdcc52585462bcae7b17d5e18a188a",
+      "label": "深圳·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hsa.sz.gov.cn/": {
+      "hash": "8e29b69a37ac9c69d9898b1a25b33c9d5b951360b12bc9af47e7f00ae203778a",
+      "label": "深圳·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://zjj.sz.gov.cn/ztfw/zfgjj/": {
+      "hash": "9fd9476554eb263bd3cdf0629dfdbb0861081488818a90438f53541c3b68c1b3",
+      "label": "深圳·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hsa.sz.gov.cn/xwzx/tzgg/content/post_12567884.html": {
+      "hash": "b7173f6bec6587789fd82a8965868839922080dc02837cc50d55ade2b3fc8f34",
+      "label": "深圳·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.sz.gov.cn/zmhd/cjwt/cjwt/shbz/content/post_12493488.html": {
+      "hash": "59528be42992e36f16744061411316c9ecc586a913594b7c196a3a3118a74761",
+      "label": "深圳·retirement",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://shenzhen.chinatax.gov.cn/sztax/zcwj/zcfgk/dfzcfgk/202010/6af1cff6e7414b92895b1be88e261ee0.shtml": {
+      "hash": "084e093e5590d44629775ddfb9454853a7ea9bb340de2bc6df3a88b9ec345045",
+      "label": "深圳·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://ybj.shenyang.gov.cn/dtyw/202511/t20251125_4943229.html": {
+      "hash": "2bcbacb306cc71e37114a8240a4f74bc074115ac97d7219410efb0e8143b7703",
+      "label": "沈阳·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.ln.gov.cn/eportal/ui?pageId=ab4555d39b8b4d06a3c48b4319b3801e&msgDataId=d34a55c1808146d8970979a847e08397": {
+      "hash": "6e268c908093b80f1d1917566bcd6b2897f90552c63ca3fdfa4c3aa32687531c",
+      "label": "沈阳·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.ln.gov.cn/rst/zfxx/fdzdgknr/lzyj/rstgfxwj/lrs/2026083110175583355/index.shtml": {
+      "hash": "5564f1a6d3be3a633968343aacd82b334e3126231fd605618459695d71352ac0",
+      "label": "沈阳·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.ln.gov.cn/rst/zxzx/gsgg/2025092012232024861/index.shtml": {
+      "hash": "8a520855027411bee03c2c4850eaeacc25c510730d974deae5b14543db45b1a3",
+      "label": "沈阳·retirement",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.sjz.gov.cn/zmhd/zfxxdetail.jsp?id=585474": {
+      "hash": "426422a88abba2730d31da037273e745cd56c3bc0245d52184731767e9eebb36",
+      "label": "石家庄·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://ylbzj.sjz.gov.cn/columns/9db1ba83-c984-456a-898a-5f3ee9fe1f63/202508/28/8a8fc3ca-d991-4a6e-8db7-85b55fe9585f.html": {
+      "hash": "0e17b9710e766bdd5831c3007d1fb22a3a43c7ec50ddd9227bb34712fd631a82",
+      "label": "石家庄·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.hebei.gov.cn/rsmh_file/subjectPictures/20240201/fe0af8e2-7c75-4489-b9e3-fb0e22e9a1ea10_%E6%94%BF%E5%8A%A1%E5%85%AC%E5%BC%80-10_%E6%94%BF%E5%8A%A1%E5%85%AC%E5%BC%80/index.html?column=1458&article=1764833880991b04": {
+      "hash": "d8a2bc292957944f8d2abc99cb09e34ab309929b9ff14100ea9aeaa322b5f87d",
+      "label": "石家庄·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://www.zunhua.gov.cn/zunhua/zunhuashebaofuwu/20260716/1211632648.html": {
+      "hash": "8b9b415e37affe9ad2d4bbfe66254575553fb1ba9ab5936212bd165cd9097322",
+      "label": "石家庄·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.hebei.gov.cn/pageWarp?isId=1758250097248vuk&id=1": {
+      "hash": "a1d364944a7750d4ca92c05388af3cd76944bf6855cb1313b2c97892cfcbb208",
+      "label": "石家庄·retirement",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.sc.gov.cn/": {
+      "hash": "9009f45d2288df4e54b295fae14f8401c4f932fe48bac848b020c74624a361d3",
+      "label": "四川·四川省人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.sczwfw.gov.cn/": {
+      "hash": "84f9d10bed53ebb5c651743d98a37a649d6e47804b657bca4b6798d247eab580",
+      "label": "四川·四川政务服务网 / 天府通办",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://jshrss.jiangsu.gov.cn/art/2026/10/8/art_77277_11838872.html": {
+      "hash": "d5f060510be354cb7ef59d85187d37ae45a7d41928f8bb3b8ce4d18855c82a0c",
+      "label": "苏州·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://static.ciicbj.cn/hrlib/kb/template/2024/01/05/94ee5a52697d4f4697f7aabb453bffed.pdf": {
+      "hash": "5e70c0a70440b00024d23e4371131d8d0266fb5fb0f2b989b8ad41f0767a0b33",
+      "label": "苏州·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://jshrss.jiangsu.gov.cn/art/2025/12/29/art_77263_11701076.html": {
+      "hash": "069bfa465f116b3bc2d71ed69fb1d5201c8c7c1b41e9787c1835c54424f31f0b",
+      "label": "苏州·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://shanxi.chinatax.gov.cn/web/detail/sx-11400-522-1824057": {
+      "hash": "9796a1706ac549abd5e14839f73c517ca3081d9108818c4d37e5f50cd393e2df",
+      "label": "太原·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://www.sx.xinhuanet.com/20260707/810aa181c7a1448998a23963923f2810/c.html": {
+      "hash": "69770d01d3c33e57c59af4cdb59494a02479701bb7bf03752516d55e96b2d23a",
+      "label": "太原·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.shanxi.gov.cn/zcwjk/bgtwj/202608/t20260817_10201204.shtml": {
+      "hash": "5c96ddfc4f6af261fcccf20e85e8584b43cb9d923ee886abfe926c04b66e739b",
+      "label": "太原·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.shanxi.gov.cn/zwyw/tzgg/202608/t20260826_10207826.shtml": {
+      "hash": "bdce04097286efa7ee5bfe66e1f6bcf856eec362488a826f78c36650302b1261",
+      "label": "太原·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://m12333.cn/qa/pedac.html": {
+      "hash": null,
+      "label": "太原·retirement",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 412
+    },
+    "https://hrss.tj.gov.cn/": {
+      "hash": "fea67379f9a192678be545e66e3d0b85c0487513d0b97f70403fbb149a872fbd",
+      "label": "天津·天津市人力资源和社会保障局",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://zwfw.tj.gov.cn/": {
+      "hash": "e00fea1856725a1deec9a7ad6ab05d7a06d30d5f28e5c03c5f4778a8d1b220bb",
+      "label": "天津·天津政务服务网 / 津心办",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zxwjnew/202608/t20260821_7356685.html": {
+      "hash": "b41c385982461fe14f10707029e5a9466317fc595925258a7514898a9c8c80f1",
+      "label": "天津·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://ylbz.tj.gov.cn/xxgk/zcfg/ybjwj/202602/t20260226_7251126.html": {
+      "hash": "88135181766dd78f8eb87d4c04870a088ccb7763b816c7ca0210f92e89796acc",
+      "label": "天津·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zxwjnew/202509/t20250908_7127617.html": {
+      "hash": "d953b22c51c07d1362a372f7e24ae917e2635407f0309fb73da435a5f694b39b",
+      "label": "天津·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zcjdnew/202608/t20260821_7356728.html": {
+      "hash": "a09303e1b9ac9f39ff0d26470edfe837829df0e0c2369def082d6cfd58b001d7",
+      "label": "天津·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zcjdnew/202511/t20251117_7179567.html": {
+      "hash": "2f699bd59839e75a7dd98c78b3c5c103e13a188c8c7d72ee42840ddc69914fc8",
+      "label": "天津·retirement",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.wlmq.gov.cn/wlmqs/c119367/202203/b8488bf76a314b0c93ec2150201a0595.shtml": {
+      "hash": "6251b827e803fa14fc80194c5eeafe4719775d63fb2c77787307ff28c96b76e3",
+      "label": "乌鲁木齐·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.xinjiang.gov.cn/xjrst/c112485/202608/cf9bc983a5924369baea2a94b737f1db.shtml": {
+      "hash": "a2eddf449fe29d4c018cd9f64fa6ad59052a075d161c72fcb4418c017d57b9d5",
+      "label": "乌鲁木齐·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.xinjiang.gov.cn/xjrst/c112734/202609/234e01d8b8b9404ca3c98c2cee384903.shtml": {
+      "hash": "d5283a7fe68a6b10eccdf5a2686628a2681711f7e5d930695718d61c1fb48da4",
+      "label": "乌鲁木齐·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rsj.wuhan.gov.cn/": {
+      "hash": "6d54a677e350c9568cbe81e8a51b76f8f2dbc484cae31a05fef3b97e8f3d066b",
+      "label": "武汉·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://ybj.wuhan.gov.cn/": {
+      "hash": "ca81d93f1b768321aed962295be31e4a661f7594fe6e991f52a5e024f9433419",
+      "label": "武汉·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://gjj.wuhan.gov.cn/": {
+      "hash": "b278c1f51a6eb4d2465ca35f1f76cddb46b17620b406a9fa61ccd39c0d02f8c1",
+      "label": "武汉·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/202610/t20261008_6027858.shtml": {
+      "hash": "380f096c0bf7086a7e86caf866347e06b10e6df309b52f52a5cacc0051d6995b",
+      "label": "武汉·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.wuhan.gov.cn/ztzl/ztfw/lhjyryjnsb/index.shtml": {
+      "hash": "07e89f66e8ef290b9d48d4d934e57dfa7bc2d4546ee0b6566854c04d627a133e",
+      "label": "武汉·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.hubei.gov.cn/zfwj/ezbf/202512/t20251226_5842830.shtml": {
+      "hash": "bf162bb0d1d5cdce19f7264d348e31d1c12bf83ac837d8c4176d23059cc5a6e0",
+      "label": "武汉·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/202509/t20250919_5775307.shtml": {
+      "hash": "25f71221b080d780732327a60e86957e389b3623c2e28552817626aab2861660",
+      "label": "武汉·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://xahrss.xa.gov.cn/": {
+      "hash": "2eb10df11c1c023058a504f9b7629d0bd3934f1d2a53f93d49cc44bac034e9bc",
+      "label": "西安·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://ybj.xa.gov.cn/": {
+      "hash": "ecb98047e51dc80840a50c3722d75828fec87068d5e5345248dcb0bfc0094e9b",
+      "label": "西安·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://zfgjj.xa.gov.cn/": {
+      "hash": "e873805f9b7b1f685d0fcb20834ec66caf02e0df97d94f2ddc7a068876d78734",
+      "label": "西安·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://xdz.xa.gov.cn/zwgk/jbmsbz/shbz/1990608250116059137.html": {
+      "hash": "1f39a6b0ece4d2fa54fc2d7704665a68e92398b1549465264dbe14fbcaa60ede",
+      "label": "西安·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://ybj.xa.gov.cn/web_files/ybj/file/2025/11/27/202511271552523919715.pdf": {
+      "hash": "3c38f42628ef67e04379b5b05cb3680be380f4cfe7881cf1dd0dd62bb2b25047",
+      "label": "西安·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.shaanxi.gov.cn/sy/tzgg/202601/t20260107_3603035.html": {
+      "hash": "aca76de3fa751d76b78cc1a5eaabaf2508641bd6912652166bec641fbad5adab",
+      "label": "西安·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.shaanxi.gov.cn/sy/tzgg/202608/t20260831_3672572.html": {
+      "hash": "6233f0f43cba9267b14efe898108bd774fbc3bc69f9fe6688344a890fee674aa",
+      "label": "西安·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://m.toutiao.com/group/7560574680369791507/": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "西安·retirement",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.xizang.gov.cn/": {
+      "hash": null,
+      "label": "西藏·西藏自治区人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "",
+      "httpStatus": 508
+    },
+    "https://www.xining.gov.cn/zwgk/zc/xzgfxwj/202606/t20260630_236295.html": {
+      "hash": "ac50c915857588599ea440f5e728fe1047db428d34ec67faa3400997e935b850",
+      "label": "西宁·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://xncz.gov.cn/info/3320/206530.htm": {
+      "hash": "d83921c1a6394a41e67439d9c54647535bc5132e9ec32271d11ea4378f4dffef",
+      "label": "西宁·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://qinghai.chinatax.gov.cn/web/zxtz/202609/cd4f979559a24cb3a577fe9b1bfefc6c.shtml": {
+      "hash": "7265e779625514cd56ab212e8a975a25e22378d82b4b20cd36583cf82801e5ff",
+      "label": "西宁·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://rst.qinghai.gov.cn/zxzx/tzgg/query/202611111104567548.html": {
+      "hash": "9aaedadd1a4400574ccabf872346220142f9b30a3a0c691861b0fbaadab29197",
+      "label": "西宁·retirement",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.xinjiang.gov.cn/": {
+      "hash": "aaf904f428b0f4f758376ac6052965f39013159e1a7c6b47ad5416c1df44358f",
+      "label": "新疆·新疆维吾尔自治区人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://zwfw.xinjiang.gov.cn/": {
+      "hash": "cae99998b8adceb31fb320f3d05ddbba6f8a6037200af8e40ae4726b7bbd9dde",
+      "label": "新疆·新疆政务服务网 / 新疆政务服务",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://www.yangjiang.gov.cn/yjrsj/": {
+      "hash": null,
+      "label": "阳江·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "",
+      "httpStatus": 503
+    },
+    "http://www.yangjiang.gov.cn/yjylbzj/": {
+      "hash": null,
+      "label": "阳江·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "",
+      "httpStatus": 503
+    },
+    "http://www.yjgjj.cn/": {
+      "hash": "11216c819bf8e03e6381673cbb63708caeb46ab2420eb8b8d01ec093b8f44aae",
+      "label": "阳江·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://www.yangjiang.gov.cn/yjylbzj/gkmlpt/content/0/902/mpost_902675.html": {
+      "hash": "4a41d93bb78a9b081f505cd4417442af218ff71ed27294a0fb681bde528793ae",
+      "label": "阳江·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.yangjiang.gov.cn/attachment/0/83/83359/925445.pdf": {
+      "hash": "248b6563af1c73e3d0022aa058ab671e9a79d22ffb65a5c5c1319c125dbd6baf",
+      "label": "阳江·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/sffgyjs/2018-07/05/content_8244b5ee96434c698324929e58320eb3.shtml": {
+      "hash": "4da2af17690490e3b6542cbbcbe3c50eb0f355b6ff40627ac0ce65b9e91cbd9e",
+      "label": "阳江·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://yinchuan.gov.cn/xxgk/bmxxgkml/szfbgt/xxgkml_1841/zfwj/yzf/201712/W020231114553653207545.pdf": {
+      "hash": "91ec4d6a459da4b7c84025578ac84b93dd00731097bebcdbbf046b62b3097789",
+      "label": "银川·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://yjs.nx.gov.cn/xxgk/zfxxgkml/zzqwj/202611/t20261110_5395727.html": {
+      "hash": "0c565e329b24f036208d8fa1826f4b29feddb7f3efba6796ab868713aa2f3e8a",
+      "label": "银川·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.nx.gov.cn/xxgk/zcj/zcfg/shbz/202608/t20260828_5325572.html": {
+      "hash": "186e7c11e9d6f2cac98cbec5f310877d74e059348b0cb8364fed4731e55df501",
+      "label": "银川·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.nx.gov.cn/xxgk/zcj/zcfg/shbz/202509/t20250921_5030586.html": {
+      "hash": "de31a8c6d8234ec666f29c5ce9463fa75a38b3e4fa3f86ae3a82bebce30d7c26",
+      "label": "银川·retirement",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.yunfu.gov.cn/rsj/": {
+      "hash": "8eb8e0f5adf3baf119dcebc9cd677b5b310b217a389f8eed43ff4f22476f1d9c",
+      "label": "云浮·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.yunfu.gov.cn/yfybj/": {
+      "hash": null,
+      "label": "云浮·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "",
+      "httpStatus": 403
+    },
+    "https://www.yunfu.gov.cn/yfgjj/": {
+      "hash": null,
+      "label": "云浮·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "",
+      "httpStatus": 403
+    },
+    "https://www.yunfu.gov.cn/yfybj/gkmlpt/content/1/1968/post_1968662.html": {
+      "hash": "c98f122ec3b7774d957b5abdc48466944ca5348c11947bab2db252059f165175",
+      "label": "云浮·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.yunfu.gov.cn/yfybj/gkmlpt/content/1/1966/mpost_1966837.html": {
+      "hash": "36622bfd0f705c83f3168a8e821711ba8fb818596565751460a0c8d7b4030e7a",
+      "label": "云浮·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/gfxwjyfs/2025-11/28/7d19d85577684f769e407fc0915c03fa/files/673dcce0efa443789fdafa8211c1d2ed.pdf": {
+      "hash": "56fb279f39f9540c6a6c7f6d859571251b3443b1deffcdfdf0cedee13bcc294b",
+      "label": "云浮·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.yn.gov.cn/": {
+      "hash": "0dda01ff3c66bd3000d834e59f7bce4f29f950f8d9b506b65896c04ce51350f6",
+      "label": "云南·云南省人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://zwfw.yn.gov.cn/": {
+      "hash": "c4de28d9e2b50f671a701c849a313ff35448a85e4c9d6dfdce95aaa45fb4b0a2",
+      "label": "云南·云南政务服务网 / 一部手机办事通",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.zhanjiang.gov.cn/rsj/": {
+      "hash": "bd57e185d2c662831e0434e7056fca2a3e4ec2fec560473e488c76c14016cf51",
+      "label": "湛江·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.zhanjiang.gov.cn/zjsylbzj/": {
+      "hash": null,
+      "label": "湛江·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "",
+      "httpStatus": 404
+    },
+    "https://www.zhanjiang.gov.cn/zfgjj/": {
+      "hash": "e0984b93aedce9123b8bfc723e8d417004714bceeeae4cafd1c88af050f04c6a",
+      "label": "湛江·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.zhanjiang.gov.cn/zjsfw/bmdh/ybj/zfxxgk/bmwj/qtwj/content/mpost_2122988.html": {
+      "hash": "51b6e8cd21c26543641f1f52049e75cbb082fde6b7bb16e3d0ee75981a4f4c2b",
+      "label": "湛江·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.zhanjiang.gov.cn/zjsylbzj/gkmlpt/content/1/1850/post_1850994.html": {
+      "hash": "0121d1be3618433dd4857f3ab14c4790fb74b87371c3f15763e3738187d8db59",
+      "label": "湛江·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/sffgzjs/2018-07/05/content_53613fb3c2dd4e7a8cb5df56e1d14959.shtml": {
+      "hash": "551fc4a800154178552241430026a10e7957903fcce0abab341c213e15380eaf",
+      "label": "湛江·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://xxgk.jl.gov.cn/PDFfile/202603/9453547.pdf": {
+      "hash": null,
+      "label": "长春·medical",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 503
+    },
+    "https://xxgk.jl.gov.cn/szf/gkml/202511/t20251126_9360748.html?from=szf": {
+      "hash": "6fa2efa751b3edff87260cd1ad950d688b9dd20a1c5bc4211d50dcf230a07711",
+      "label": "长春·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://xxgk.jl.gov.cn/zcbm/fgw_97992/xxgkmlqy/202609/t20260903_9698417.html": {
+      "hash": "a65688c55eaffdd191a443a2a192013af92262678850c6237f015c57d7195593",
+      "label": "长春·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://xxgk.jl.gov.cn/zcbm/fgw_97992/xxgkmlqy/202611/t20261102_9737144.html": {
+      "hash": "c93d76326ebf4c595c72900f3332672c33e830885592198e332eb0cf4a89019a",
+      "label": "长春·retirement",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://ybj.hunan.gov.cn/ybj/first113541/firstF/f3113607/202608/t20260821_34049019.html": {
+      "hash": "acaa60848d9c704a810eb7efe612566d9db54dd11a4b03a0fde8eee43da8fa14",
+      "label": "长沙·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://ybj.changsha.gov.cn/xxgk/dtyw/202609/t20260903_12542125.html": {
+      "hash": "52344eb9e62c0e5b9030656a2c37fa7cf436dd4c64f527f8becb867974c5ef5b",
+      "label": "长沙·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.hunan.gov.cn/rst/xxgk/zcfg/zxzc/202507/t20250730_33754136.html": {
+      "hash": "b8164bf99f0db9784befea550c69657535fcb17d5c76afc4e2359580fd764053",
+      "label": "长沙·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.hunan.gov.cn/rst/xxgk/zcfg/zxzc/202608/t20260822_34049202.html": {
+      "hash": "3957d25fdae49a4a11c45d920d592fe40611148d118f531d1eaaea745ce80e6c",
+      "label": "长沙·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rst.hunan.gov.cn/rst/xxgk/zcfg/zxzc/202509/t20250922_33809937.html": {
+      "hash": "84ac5a63d7a5a998f158132ed6475dede3eff45e332113379b85e85788e0719c",
+      "label": "长沙·retirement",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.zhaoqing.gov.cn/zqrsj/": {
+      "hash": "7541246409a1b46e97afa800330d5a5aa481e92639de257127decda653373a5a",
+      "label": "肇庆·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.zhaoqing.gov.cn/zqylj/": {
+      "hash": null,
+      "label": "肇庆·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "",
+      "httpStatus": 404
+    },
+    "https://zqgjj.net/ish/": {
+      "hash": null,
+      "label": "肇庆·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "",
+      "httpStatus": 503
+    },
+    "https://www.zhaoqing.gov.cn/zqylj/gkmlpt/content/3/3192/post_3192158.html": {
+      "hash": "bce7f8f8023e0c1935ffa343b200afe8f3748e1667b068f75d74b838d3a997dd",
+      "label": "肇庆·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.zhaoqing.gov.cn/gkmlpt/content/2/2746/post_2746917.html": {
+      "hash": "21ebfe2bac91b205f96d905e0f7e709df54caae4fd1711efde620f9d390b5fc3",
+      "label": "肇庆·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/zqsw_zcjd/2018-11/02/content_fe5b5ff2f9cb4b51addb889a3a8a6100.shtml": {
+      "hash": "723ef0c0c5e22d5e326077b2d10fa4f8ffedea2fbfb586980977b0a465faa618",
+      "label": "肇庆·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://rlsbt.zj.gov.cn/": {
+      "hash": "fb25962289e49d162b3adba7668c880817b8f036faee6bf5aea5f60916b4d694",
+      "label": "浙江·浙江省人力资源和社会保障厅",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://zwfw.zj.gov.cn/": {
+      "hash": "41157b2cd574d5b6901d7063aff9ed0347799d5ca91b5c3d2b70bb44fe9aefb5",
+      "label": "浙江·浙江政务服务网 / 浙里办",
+      "group": "province-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://zzrs.zhengzhou.gov.cn/": {
+      "hash": "fe3c7c15055b7443b2932d7c304cfb6774376c355882480c2b0841ed41488a22",
+      "label": "郑州·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://chs.zhengzhou.gov.cn/": {
+      "hash": "36035803247dd5b2ad9288b867a7d763d52a61c52ee5111c3d69ae4fefbe07cf",
+      "label": "郑州·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://zzgjj.zhengzhou.gov.cn/": {
+      "hash": "64dee2988b45d53e60201ed0160261a3c92894af030239d177fd5740376d554a",
+      "label": "郑州·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://m.zz.bendibao.com/live/139303.shtm": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "郑州·medicalRate",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.henan.gov.cn/2025/11-26/3267718.html": {
+      "hash": "f0e599341be1f7be982d869e987cf3f5c251f094d3019b85e97470a70ef85269",
+      "label": "郑州·minimumWage",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.henan.gov.cn/2026/10-10/3435886.html": {
+      "hash": "3fc889a56419293e1b03cf8322e34bf3d49cd0dd345a60bb7732cd2b4b570222",
+      "label": "郑州·pension",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.shangcai.gov.cn/ztzl/jczwgkbzhgfh/ly/sbly/shbxjfsb/202512/t20251205_672478.html": {
+      "hash": "bec5b935a3d3ddad2c52d631e902de4626a5d1fe2a208d5b2e4ef0e0c646f898",
+      "label": "郑州·retirement",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.gov.cn/zhengce/zhengceku/2018-12/22/content_5351181.htm": {
+      "hash": "50d273e65d0bf5e7ba65dff7264729b2fbf480fe07f6a9e8877bf917f16f2645",
+      "label": "政策·个人所得税专项附加扣除暂行办法",
+      "group": "policy",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.gov.cn/zhengce/zhengceku/2010-12/24/content_7254.htm": {
+      "hash": "203c319bceef098e3f58d099360ae6b9233ef19593168a063cb3f02738334d7c",
+      "label": "政策·工伤保险条例（2010 修订）",
+      "group": "policy",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/zjfg/2025-08/18/content_8a392a22eed04f0f9477c8ee5294cbeb.shtml": {
+      "hash": "13004b46b607f0f050abb8578147796d2950edef356fb62bf6a826d28d373457",
+      "label": "政策·关于扩大新就业形态人员职业伤害保障试点的通知",
+      "group": "policy",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hrss.sz.gov.cn/ztfw/xjyxtfwbzzt/xjyxtldzzcwj/content/post_10413952.html": {
+      "hash": "0c54cce4200781690741719d8e3569dd0bc0837cdab2325c3b9c0bdbbab86bba",
+      "label": "政策·关于维护新就业形态劳动者劳动保障权益的指导意见",
+      "group": "policy",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2018-09/29/content_aa1c5b79dea14f14b70cce002411b5e2.shtml": {
+      "hash": "683a11dc0d6bd788917933f841debf7624ea829672a02b6fba28bd0e82374a80",
+      "label": "政策·广东省个体工商户定期定额征收管理实施办法 / 核定征收行业所得率",
+      "group": "policy",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.gov.cn/zhengce/zhengceku/2008-03/28/content_7383.htm": {
+      "hash": "c96323243b3231d70a0bd32484f50c301d3e7f666196582be723e05fff26bb67",
+      "label": "政策·劳动保障监察条例",
+      "group": "policy",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/zcfg/gfxwj/202312/t20231218_511603.html": {
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "label": "政策·新就业形态劳动者休息和劳动报酬权益保障指引 / 劳动规则公示指引 / 权益维护服务指南",
+      "group": "policy",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.gov.cn/zhengce/zhengceku/2008-03/28/content_6636.htm": {
+      "hash": "ff2804062b0bce5ff3dd5aa9edc521ee6fa39d8e1420e24afbf77de834761542",
+      "label": "政策·职工带薪年休假条例",
+      "group": "policy",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://hrss.zs.gov.cn/": {
+      "hash": "9e80f6d9dcdf054481a81e632bdac139ae22cb91c4cc52d5c1f93ab55f90023a",
+      "label": "中山·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hsa.zs.gov.cn/": {
+      "hash": "1da257b7497856ef923ce769af7d2c960beb97a2957405d1131a49a20b53f2d1",
+      "label": "中山·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://zszfgjj.zs.gov.cn/": {
+      "hash": "747ec2e5a683f44483703b2f3b591402c1cb397e757f56f6bf5cf796e8ced558",
+      "label": "中山·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://hsa.zs.gov.cn/zwgk/zcgw/qtwj/content/post_2660567.html": {
+      "hash": "a8f35a33a8889f2b3c036a3ef259c0d4604b1b38f090ba556e9eac260e9faaf9",
+      "label": "中山·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/gfxwjzss/2020-12/31/content_afc33c3cc15e404b8acfb721e3667eb4.shtml": {
+      "hash": "07c1967941ec61ca72567f053d9e403899a6bfce08cf772a98a1f08c58330d6d",
+      "label": "中山·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://zhrsj.zhuhai.gov.cn/": {
+      "hash": "061b111806e741d4409cce3a097322cd2a624600ab79480e404be635d095d8fe",
+      "label": "珠海·社会保险",
+      "group": "city-channel",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.zhuhai.gov.cn/ylbzj/": {
+      "hash": null,
+      "label": "珠海·医疗保险",
+      "group": "city-channel",
+      "lastSeenAt": "",
+      "httpStatus": 403
+    },
+    "https://gjj.zhuhai.gov.cn/": {
+      "hash": null,
+      "label": "珠海·住房公积金",
+      "group": "city-channel",
+      "lastSeenAt": ""
+    },
+    "https://www.zhuhai.gov.cn/ylbzj/gkmlpt/content/3/3861/post_3861172.html": {
+      "hash": "b53b778bb14da6d6252b1da0f63c1de7d2023509938ca5b7ea8e4e9a92fe72b4",
+      "label": "珠海·medical",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://guangdong.chinatax.gov.cn/gdsw/gfxwjzhs/2025-12/01/d85bcee1ad214d13a099553f27bd23fa/files/40a94680fb1a4f44b6101077f3ab555d.pdf": {
+      "hash": "e4876f8dad4271a04cc922317003598abecc0c1e2bf315f9e43b88f1f0f2d651",
+      "label": "珠海·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    }
+  }
+}

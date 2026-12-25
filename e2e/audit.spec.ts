@@ -5,17 +5,17 @@ import { test, expect } from '@playwright/test'
  *
  * 这页的存在意义是"让用户判断能不能信这个数"。
  * 因此测的不是"页面能打开"，而是：
- *   1. 矩阵真的渲染出 34 城 × 7 字段
+ *   1. 矩阵真的渲染出 52 城 × 7 字段
  *   2. 覆盖率是算出来的真数字，不是写死的
  *   3. 未核实字段用黄色标注（视觉上必须与已核实可区分）
  */
 test.describe('数据核验对账', () => {
-  test('矩阵渲染 34 城 × 7 字段，且覆盖率来自真实统计', async ({ page }) => {
+  test('矩阵渲染 52 城 × 7 字段，且覆盖率来自真实统计', async ({ page }) => {
     await page.goto('/audit')
     await page.waitForTimeout(3500)
 
     const rows = page.locator('.matrix tbody tr')
-    await expect(rows).toHaveCount(34)
+    await expect(rows).toHaveCount(52)
 
     // 7 个字段列
     const headers = page.locator('.matrix thead th')
@@ -36,10 +36,10 @@ test.describe('数据核验对账', () => {
     expect(ratio).toBeGreaterThanOrEqual(0)
     expect(ratio).toBeLessThanOrEqual(100)
 
-    // 分母必须写在页面上：34 城 × 7 项核心字段 = 238 格
+    // 分母必须写在页面上：52 城 × 7 项核心字段 = 364 格
     await expect(
       page.locator('.metric', { hasText: '7 项核心字段官方率' }).locator('.metric-note'),
-    ).toHaveText('186 / 238 格')
+    ).toHaveText('291 / 364 格')
   })
 
   test('未核实字段有可区分的视觉标记，且带解释性 title', async ({ page }) => {
