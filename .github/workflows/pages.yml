@@ -20,7 +20,7 @@ concurrency:
 jobs:
   deploy:
     # One canonical site; other mirrors still run CI but skip Pages.
-    if: github.repository == 'Morningstar202604/no-money'
+    if: github.repository == 'badhope/no-money'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

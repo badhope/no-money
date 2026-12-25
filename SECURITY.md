@@ -9,8 +9,6 @@ Please **do not** open a public issue for security problems.
 Report privately via GitHub Security Advisories:
 
 - https://github.com/badhope/no-money/security/advisories/new
-- https://github.com/X33834/no-money/security/advisories/new
-- https://github.com/Morningstar202604/no-money/security/advisories/new
 
 Include: affected version, reproduction steps, and impact. We aim to respond within 7 days.
 

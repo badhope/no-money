@@ -4,7 +4,7 @@
 
 A plain-language guide to rights navigation and benefits for workers in China.
 
-[**English**](README.md) · [简体中文](README.zh-CN.md) · [官网](https://morningstar202604.github.io/no-money/)
+[**English**](README.md) · [简体中文](README.zh-CN.md) · [官网](https://badhope.github.io/no-money/)
 
 <img src="docs/screenshots/demo.gif" alt="Type a city name, press Enter, and the numbers update" width="720" />
 
@@ -18,8 +18,8 @@ No Money turns those questions into a short, ordered list. It tells you what to 
 
 Windows 10 / 11 · x64 · v0.1.2
 
-- [NSIS installer](https://github.com/Morningstar202604/no-money/releases/download/v0.1.2/NoMoney_0.1.2_x64-setup.exe) · 3.0 MB
-- [MSI installer](https://github.com/Morningstar202604/no-money/releases/download/v0.1.2/NoMoney_0.1.2_x64_zh-CN.msi) · 4.1 MB
+- [NSIS installer](https://github.com/badhope/no-money/releases/download/v0.1.2/NoMoney_0.1.2_x64-setup.exe) · 3.0 MB
+- [MSI installer](https://github.com/badhope/no-money/releases/download/v0.1.2/NoMoney_0.1.2_x64_zh-CN.msi) · 4.1 MB
 - Mirrors: [GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.2) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.2)
 
 The installers are unsigned. Windows SmartScreen may warn about an unknown publisher; check the SHA-256 in [`releases/0.1.2/README.md`](releases/0.1.2/README.md) before running.

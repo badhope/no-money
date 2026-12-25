@@ -4,7 +4,7 @@
 
 给中国劳动者的一份说人话的权益与办事指南。
 
-[English](README.md) · [**简体中文**](README.zh-CN.md) · [官网](https://morningstar202604.github.io/no-money/)
+[English](README.md) · [**简体中文**](README.zh-CN.md) · [官网](https://badhope.github.io/no-money/)
 
 <img src="docs/screenshots/demo.gif" alt="输入城市名，回车后数字随之更新" width="720" />
 
@@ -18,8 +18,8 @@
 
 Windows 10 / 11 · x64 · v0.1.2
 
-- [NSIS 安装包](https://github.com/Morningstar202604/no-money/releases/download/v0.1.2/NoMoney_0.1.2_x64-setup.exe) · 3.0 MB
-- [MSI 安装包](https://github.com/Morningstar202604/no-money/releases/download/v0.1.2/NoMoney_0.1.2_x64_zh-CN.msi) · 4.1 MB
+- [NSIS 安装包](https://github.com/badhope/no-money/releases/download/v0.1.2/NoMoney_0.1.2_x64-setup.exe) · 3.0 MB
+- [MSI 安装包](https://github.com/badhope/no-money/releases/download/v0.1.2/NoMoney_0.1.2_x64_zh-CN.msi) · 4.1 MB
 - 国内镜像：[GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.2) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.2)
 
 安装包未签名，Windows SmartScreen 可能提示“未知发布者”；运行前请先核对 [`releases/0.1.2/README.md`](releases/0.1.2/README.md) 里的 SHA-256。
