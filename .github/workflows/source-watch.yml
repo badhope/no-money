@@ -2,9 +2,15 @@ name: Source watch
 
 on:
   schedule:
-    # 每日 01:00 UTC（北京 09:00）巡检官方来源页面是否变化。
+    # 每日 01:00 UTC（北京 09:00）巡检规则库 / 政策库里的官方政策原文页是否变化。
     - cron: '0 1 * * *'
   workflow_dispatch:
+    inputs:
+      update_baseline:
+        description: '人工复核后刷新基线（不再把页面变化当作失败）'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -17,6 +23,7 @@ concurrency:
 jobs:
   watch:
     name: Official source watch
+    if: github.repository == 'badhope/no-money'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -30,31 +37,51 @@ jobs:
       - name: Install
         run: npm ci
 
+      # main 受保护分支不能直接推送；巡检基线与最新状态放在独立的 data-status 分支。
+      # 首次没有该分支时，下一步会以空状态运行并在本次建立基线。
+      - name: Prepare watch state
+        run: |
+          mkdir -p .watch-state
+          if git ls-remote --exit-code --heads origin data-status >/dev/null 2>&1; then
+            git fetch --depth=1 origin data-status
+            git show origin/data-status:source-watch.json > .watch-state/source-watch.json || true
+            git show origin/data-status:source-watch-status.json > .watch-state/source-watch-status.json || true
+          fi
+
       - name: Watch official source pages
         id: watch
         continue-on-error: true
-        run: npm run watch:sources
+        env:
+          WATCH_DATA_DIR: ${{ github.workspace }}/.watch-state
+        run: |
+          if [ "${{ inputs.update_baseline }}" = "true" ]; then
+            npm run watch:sources -- --update
+          else
+            npm run watch:sources
+          fi
 
       - name: Upload watch status
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: source-watch-status
-          path: public/data/source-watch-status.json
+          path: .watch-state/source-watch-status.json
 
-      # 把最近巡检状态写回仓库，应用「数据溯源」与下一版构建直接读取。
-      - name: Commit watch status
+      # 把最新状态（以及刷新后的基线）写到 data-status 分支，应用联网时直接读取 raw 文件。
+      - name: Publish watch state to data-status branch
         if: always()
         run: |
+          set -e
+          mkdir -p /tmp/watch-publish
+          if [ -f .watch-state/source-watch.json ]; then cp .watch-state/source-watch.json /tmp/watch-publish/; fi
+          if [ -f .watch-state/source-watch-status.json ]; then cp .watch-state/source-watch-status.json /tmp/watch-publish/; fi
+          cd /tmp/watch-publish
+          git init -q -b data-status
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/source-watch-status.json
-          if git diff --cached --quiet; then
-            echo "巡检状态无变化，无需提交"
-          else
-            git commit -m "chore(data): 更新官方来源巡检状态 [skip ci]"
-            git push
-          fi
+          git add -A
+          git commit -m "chore(data): 更新官方来源巡检状态 [skip ci]" || echo "状态无变化，无需提交"
+          git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data-status
 
       - name: Open or update source-change issue
         if: steps.watch.outcome == 'failure'
@@ -65,15 +92,17 @@ jobs:
             const fs = require('fs');
             let status = null;
             try {
-              status = JSON.parse(fs.readFileSync('public/data/source-watch-status.json', 'utf8'));
+              status = JSON.parse(fs.readFileSync('.watch-state/source-watch-status.json', 'utf8'));
             } catch {}
             const changes = status?.changes ?? [];
-            const title = '[数据源变化] 官方来源页面内容变化';
+            const title = '[数据源变化] 官方政策原文页面内容变化';
             const lines = changes.length
               ? changes.map(c => `- ${c.label}：${c.url}`).join('\n')
               : '- 巡检进程失败，但未读到 changes，请查看 job 日志与 artifact。';
             const body = [
-              '每日官方来源巡检发现页面正文发生变化。**这不等于政策一定改了，也不等于新数值已知**，需要人工打开原文复核后再更新规则。',
+              '每日官方来源巡检发现政策原文页面正文发生变化。**这不等于政策一定改了，也不等于新数值已知**，需要人工打开原文复核后再更新规则。',
+              '',
+              '巡检范围：规则库 / 政策库登记的政策原文页（204 个 URL）；办事首页不在此次 hash 巡检内。',
               '',
               '### 变化来源',
               lines,
@@ -81,7 +110,7 @@ jobs:
               '### 复核步骤',
               '1. 打开上面的官方原文，确认是政策调整、页面改版还是纯动态元素；',
               '2. 若政策数值变化：更新对应 `public/rules/*.json` 或 `src/data/policies.ts`，同步 `retrievedAt` 与 `note`，跑 `npm run check`；',
-              '3. 人工确认后运行 `npm run watch:sources -- --update` 刷新基线并提交；',
+              '3. 在 Actions 手动触发 Source watch 并勾选 `update_baseline`（或在本地 `npm run watch:sources -- --update` 后同步更新 data-status 分支）；',
               '4. 若只是页面改版 / 无效变化，也执行第 3 步并在提交说明里注明。',
               '',
               `巡检时间：${status?.checkedAt ?? '未知'}；正常 ${status?.ok ?? '?'}/${status?.total ?? '?'}，暂不可达 ${status?.unreachable ?? '?'}。`,

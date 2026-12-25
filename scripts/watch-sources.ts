@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 /**
- * 官方来源巡检：自动抓取规则库 / 政策库 / 办事入口里登记的官方 URL，
+ * 官方来源巡检：自动抓取规则库 / 政策库里登记的政策原文 URL，
  * 对正文做归一化 hash，与基线比较，发现「原文页面内容变了」就标出来。
  *
  * 它不能替人判断新政策怎么算，但能保证：
@@ -20,13 +20,13 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { CITY_REGISTRY } from '../src/data/cities'
-import { CITY_CHANNELS, CITY_SERVICE_LABELS, CITY_SERVICE_ORDER } from '../src/data/cityChannels'
-import { PROVINCE_CHANNELS } from '../src/data/provinceChannels'
 import { POLICIES } from '../src/data/policies'
 
 const ROOT = resolve(import.meta.dirname ?? '.', '..')
 const RULES_DIR = join(ROOT, 'public', 'rules')
-const DATA_DIR = join(ROOT, 'public', 'data')
+// 工作流把巡检状态放在 data-status 分支，通过 WATCH_DATA_DIR 指向本地检出的状态目录；
+// 本地手工运行默认读写 public/data。
+const DATA_DIR = process.env.WATCH_DATA_DIR ? resolve(process.env.WATCH_DATA_DIR) : join(ROOT, 'public', 'data')
 const BASELINE = join(DATA_DIR, 'source-watch.json')
 const STATUS = join(DATA_DIR, 'source-watch-status.json')
 const TIMEOUT_MS = 15_000
@@ -53,7 +53,7 @@ function sha256(text: string): string {
   return createHash('sha256').update(text).digest('hex')
 }
 
-interface Target { url: string; label: string; group: 'rule' | 'policy' | 'city-channel' | 'province-channel' }
+interface Target { url: string; label: string; group: 'rule' | 'policy' }
 interface BaselineEntry { hash: string | null; label: string; group: string; lastSeenAt: string; httpStatus?: number }
 interface Baseline { generatedAt: string; targets: Record<string, BaselineEntry> }
 interface WatchStatus {
@@ -91,15 +91,8 @@ function collectTargets(): Target[] {
   for (const policy of [...POLICIES.national, ...POLICIES.guangdong]) {
     add(policy.url, `政策·${policy.title}`, 'policy')
   }
-  for (const channel of CITY_CHANNELS) {
-    for (const key of CITY_SERVICE_ORDER) {
-      add(channel.services[key]?.url, `${channel.label}·${CITY_SERVICE_LABELS[key]}`, 'city-channel')
-    }
-  }
-  for (const pc of PROVINCE_CHANNELS) {
-    add(pc.portalUrl, `${pc.province}·${pc.portalName}`, 'province-channel')
-    add(pc.hrssUrl, `${pc.province}·${pc.hrssName}`, 'province-channel')
-  }
+  // 只盯政策原文与规则来源页。办事入口 / 政务服务首页有轮播图、访问量等动态内容，
+  // 每天会误报；它们靠月度新鲜度检查与人工复核维护，不进入正文 hash 巡检。
   return [...map.values()].sort((a, b) => a.label.localeCompare(b.label, 'zh-CN'))
 }
 
@@ -157,13 +150,15 @@ async function main() {
   const checkedAt = new Date().toISOString()
   const changes: WatchStatus['changes'] = []
   const unreachableTargets: WatchStatus['unreachableTargets'] = []
-  const nextTargets: Record<string, BaselineEntry> = { ...baseline.targets }
+  const nextTargets: Record<string, BaselineEntry> = {}
 
   for (const r of results) {
     const prev = baseline.targets[r.target.url]
     if (!r.ok) {
       unreachableTargets.push({ url: r.target.url, label: r.target.label, ...(r.httpStatus ? { httpStatus: r.httpStatus } : {}) })
-      if (!prev) {
+      if (prev) {
+        nextTargets[r.target.url] = { ...prev, label: r.target.label, group: r.target.group, ...(r.httpStatus ? { httpStatus: r.httpStatus } : {}) }
+      } else {
         nextTargets[r.target.url] = { hash: null, label: r.target.label, group: r.target.group, lastSeenAt: '', ...(r.httpStatus ? { httpStatus: r.httpStatus } : {}) }
       }
       continue

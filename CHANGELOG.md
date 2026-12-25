@@ -3,6 +3,21 @@
 All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 版本口径：`0.MINOR.PATCH` 三段式，默认只递增末段；架构/依赖边界级切换才升 MINOR；历史 `3.x` 标签保留。
 
+## [0.1.9] — 2026-12-25
+
+巡检落地版：修掉「344 含办事首页在 CI 环境误报 + main 受保护分支推不进去」两个真实问题。
+
+### Fixed
+
+- 巡检范围从 344 个（含 29 城四类入口 / 省级政务与人社首页）收窄为 **204 个政策原文 URL**（规则来源 196 + 政策库 8）：办事首页有轮播图、访问量等动态内容，GitHub runner 上每次都报 6 处假变化；排除后只盯真正承载政策数值的原文页。
+- `source-watch.yml` 不再尝试直推受保护的 `main`：巡检基线与最新状态写到独立 `data-status` 分支（首次自动初始化基线），每日 09:00 自动更新；`workflow_dispatch` 增加 `update_baseline` 选项，人工复核后可在 Actions 里刷新基线。
+- 应用联网读取改为：`source-watch-status.json` 取 `data-status` 分支、`update-log.json` 取 `main`；离线 / localhost / 超时 3.5 秒回退内置快照，并显示来源标签。
+- 基线合并改为只保留当前巡检目标（之前会把已移除的办事首页永久留在基线里），不可达条目保留旧 hash 不丢。
+
+### Tests
+
+- 巡检单测更新为 204 条基线（rule 196 / policy 8）；`typecheck`、`build`、`doctor`、`rights-navigation` E2E、`check` 沿用 0.1.7 结果并复跑本版门禁。
+
 ## [0.1.8] — 2026-12-25
 
 让「最近巡检状态」不再冻结在安装包里。

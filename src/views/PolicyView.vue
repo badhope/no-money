@@ -152,7 +152,7 @@
               </div>
             </div>
             <p class="desc ops-desc">
-              巡检每日 09:00（北京时间）自动跑一次：抓取规则库、政策库、办事入口里登记的官方 URL，比对正文 hash。发现变化会自动开 GitHub issue，<b>人工复核原文后才改规则</b>——它不是秒级实时，但不会再把旧数据假装成实时。
+              巡检每日 09:00（北京时间）自动跑一次：抓取规则库与政策库里的 204 个政策原文 URL，比对正文 hash（办事首页轮播不在巡检范围，避免误报）。发现变化会自动开 GitHub issue，<b>人工复核原文后才改规则</b>——它不是秒级实时，但不会再把旧数据假装成实时。
               <a class="pi-link" href="https://github.com/badhope/no-money/actions/workflows/source-watch.yml" target="_blank" rel="noopener noreferrer">手动触发一次巡检 ↗</a>
               <a class="pi-link" href="https://github.com/badhope/no-money/issues?q=is%3Aissue+is%3Aopen+%E6%95%B0%E6%8D%AE%E6%BA%90%E5%8F%98%E5%8C%96" target="_blank" rel="noopener noreferrer">查看数据变化 issue ↗</a>
             </p>
@@ -534,6 +534,14 @@ let opsLoaded = false
  * 回退到安装包内置快照。每日巡检 workflow 会把最新 status 提交回仓库，所以已安装
  * 的桌面端不需要重新发版也能看到最近一次巡检时间与更新日志。
  */
+const REMOTE_RAW = 'https://raw.githubusercontent.com/badhope/no-money'
+const REMOTE_PATHS: Record<string, string> = {
+  // 巡检状态由每日 workflow 写到不受保护的 data-status 分支
+  'source-watch-status.json': `${REMOTE_RAW}/data-status/source-watch-status.json`,
+  // 更新日志随版本发布在 main
+  'update-log.json': `${REMOTE_RAW}/main/public/data/update-log.json`,
+}
+
 async function loadJsonWithFallback<T>(name: string): Promise<{ data: T | null; remote: boolean }> {
   let local: T | null = null
   try {
@@ -542,11 +550,12 @@ async function loadJsonWithFallback<T>(name: string): Promise<{ data: T | null; 
   } catch { /* 内置快照缺失不阻塞 */ }
   const host = typeof location !== 'undefined' ? location.hostname : ''
   const online = typeof navigator === 'undefined' || navigator.onLine
-  if (host && host !== 'localhost' && host !== '127.0.0.1' && online) {
+  const remotePath = REMOTE_PATHS[name]
+  if (remotePath && host && host !== 'localhost' && host !== '127.0.0.1' && online) {
     try {
       const ctrl = new AbortController()
       const timer = setTimeout(() => ctrl.abort(), 3500)
-      const res = await fetch(`https://raw.githubusercontent.com/badhope/no-money/main/public/data/${name}?t=${Date.now()}`, { signal: ctrl.signal, cache: 'no-store' })
+      const res = await fetch(`${remotePath}?t=${Date.now()}`, { signal: ctrl.signal, cache: 'no-store' })
       clearTimeout(timer)
       if (res.ok) return { data: await res.json() as T, remote: true }
     } catch { /* 网络不可达时静默回退内置快照 */ }

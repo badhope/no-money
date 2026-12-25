@@ -12,15 +12,14 @@ describe('官方来源巡检', () => {
     expect(normalizeHtml('<p>2026 年标准：2,680 元</p>')).not.toBe(normalizeHtml('<p>2027 年标准：2,800 元</p>'))
   })
 
-  it('基线覆盖 300+ 官方 URL，巡检状态结构完整', () => {
+  it('基线覆盖 200+ 政策原文 URL，巡检状态结构完整', () => {
     const baseline = JSON.parse(readFileSync('public/data/source-watch.json', 'utf8')) as { generatedAt: string; targets: Record<string, { hash: string | null; label: string; group: string }> }
     const urls = Object.keys(baseline.targets)
-    expect(urls.length).toBeGreaterThan(300)
+    expect(urls.length).toBe(204)
     expect(baseline.generatedAt).toBeTruthy()
     const groups = new Set(Object.values(baseline.targets).map(t => t.group))
     expect(groups.has('rule')).toBe(true)
     expect(groups.has('policy')).toBe(true)
-    expect(groups.has('city-channel')).toBe(true)
 
     const status = JSON.parse(readFileSync('public/data/source-watch-status.json', 'utf8')) as { checkedAt: string; total: number; ok: number; changed: number; unreachable: number; changes: unknown[]; unreachableTargets: unknown[] }
     expect(status.total).toBe(urls.length)
