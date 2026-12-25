@@ -144,7 +144,7 @@ export const RIGHTS_TEMPLATES: RightsTemplate[] = [
       'guide-retire-age',
       'right-medical-cross-city',
     ],
-    note: '先查档案在哪：单位、人才中心或街道；档案缺失会直接影响视同缴费年限认定。',
+    note: '先查档案在哪：单位、人才中心或街道。档案丢了，以前没实际交钱、但国家认的那段工龄（视同缴费年限）就可能认不上。',
   },
   {
     key: 'wage-evidence',
