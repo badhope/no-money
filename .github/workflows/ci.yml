@@ -88,6 +88,11 @@ jobs:
       - name: Audit dependencies
         run: npm audit --registry=https://registry.npmjs.org --audit-level=high
 
+      # 对外链接（README / 官网 / SECURITY）逐个请求：仓库转入 badhope 后旧账号链接全部 404，
+      # 而 doctor 的「README 链接」只查仓库内相对 .md。离线归属守卫在 doctor，在线可达性在这里。
+      - name: External links reachable
+        run: npm run links:check
+
   e2e:
     name: Browser smoke test
     runs-on: ubuntu-latest

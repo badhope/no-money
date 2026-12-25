@@ -11,6 +11,7 @@
 |---|---:|---:|---:|---|
 | 2026-11-07 | 0 | 0 | 4 | 全部来自同一条 `deepmerge` 传递依赖 |
 | 2026-11-20 | 0 | 1 | 4 | Cargo 侧 `glib 0.18.5` 的迭代器健全性告警；无兼容修复路径 |
+| 2026-12-25 | 0 | 0 | 0 | overrides 升级 `minimatch 11.0.23` / `glob 14.0.9` / `ws 8.23.4` / `terser 5.51.4` 后 `npm audit` 清零；deepmerge 公告目前不再由 registry 报出，例外 1 留档待复查；例外 2（Cargo 侧 glib）仍有效 |
 
 ## 例外 1：deepmerge（GHSA-gcqx-w48m-w2h4）
 

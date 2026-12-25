@@ -346,6 +346,36 @@ function checkDocs() {
   else pass('README 链接', `${links.length} 个文档链接全部有效`)
 }
 
+// 对外链接的仓库归属：README / 官网 / SECURITY / Pages workflow 里的 GitHub 链接必须指向
+// 当前仓库 badhope/no-money。2026-12 仓库从旧账号转入 badhope 后外链全部 404，而上面的
+// 「README 链接」只校验仓库内相对 .md 路径——这里补一条离线守卫，在线可达性交给 links:check。
+const CANONICAL_OWNER = 'badhope'
+
+function checkExternalLinkOwnership() {
+  const files = [
+    'README.md',
+    'README.zh-CN.md',
+    'SECURITY.md',
+    'SECURITY.zh-CN.md',
+    'site/index.html',
+    '.github/workflows/pages.yml',
+  ]
+  const wrong: string[] = []
+  for (const rel of files) {
+    const p = join(ROOT, rel)
+    if (!existsSync(p)) continue
+    const text = readFileSync(p, 'utf8')
+    for (const m of text.matchAll(/github\.com\/([A-Za-z0-9_.-]+)\/no-money/g)) {
+      if (m[1].toLowerCase() !== CANONICAL_OWNER) wrong.push(`${rel}: ${m[0]}`)
+    }
+    for (const m of text.matchAll(/([A-Za-z0-9-]+)\.github\.io\/no-money/g)) {
+      if (m[1].toLowerCase() !== CANONICAL_OWNER) wrong.push(`${rel}: ${m[0]}`)
+    }
+  }
+  if (wrong.length) fail('外链归属', `仍指向旧账号：${[...new Set(wrong)].join('、')}`)
+  else pass('外链归属', `README / 官网 / SECURITY / Pages workflow 均指向 ${CANONICAL_OWNER}/no-money`)
+}
+
 function checkDataClaims() {
   const rulesDir = join(ROOT, 'public', 'rules')
   const files = readdirSync(rulesDir).filter((f) => f.endsWith('.json') && f !== 'index.json')
@@ -492,6 +522,7 @@ async function main() {
   checkA11y()
   checkSecurity()
   checkDocs()
+  checkExternalLinkOwnership()
   checkDataClaims()
   checkPositioning()
   checkPwa()

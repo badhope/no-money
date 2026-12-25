@@ -33,7 +33,8 @@ npm run verify:reality    # data reality check
 npm run kb:check          # knowledge base sync check
 npm run verify:entrypoints# CLI / API / MCP / Web share one kernel
 npm run build             # typecheck + production build
-npm run doctor            # cross-cutting health check (bundle, docs, PWA, data)
+npm run doctor            # cross-cutting health check (bundle, docs, links ownership, PWA, data)
+npm run links:check       # HTTP-check the 16 public URLs in README / SECURITY / site
 npm run test:e2e          # 152 Playwright tests (desktop + mobile)
 npm run cli -- --help     # CLI
 npm run mcp               # MCP server (stdio)
@@ -41,7 +42,8 @@ npm run api               # HTTP API (port 8787)
 ```
 
 All of `typecheck`, `typecheck:test`, `test`, `verify`, `verify:reality`, `kb:check`,
-`verify:entrypoints`, `build`, `doctor` must pass before a commit. CI runs the same commands.
+`verify:entrypoints`, `build`, `doctor` must pass before a commit. CI runs the same commands,
+plus `links:check` (external URLs in README / SECURITY / site must be reachable).
 
 ## Architecture
 
