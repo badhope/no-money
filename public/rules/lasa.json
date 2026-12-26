@@ -2,7 +2,7 @@
   "city": "lasa",
   "cityName": "拉萨",
   "year": 2026,
-  "lastCheckedAt": "2026-11-20",
+  "lastCheckedAt": "2026-12-26",
   "verified": false,
   "occupation": "delivery",
   "occupationName": "外卖骑手",
@@ -216,10 +216,10 @@
     },
     "soleItr": {
       "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "url": "",
-      "retrievedAt": "2026-10-27",
+      "url": "https://xizang.chinatax.gov.cn/art/2013/1/17/art_5736_192987.html",
+      "retrievedAt": "2026-12-26",
       "confidence": "unverified",
-      "note": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。"
+      "note": "西藏自治区 2012 年核定征收文件（藏财税〔2012〕26号）对交通运输等行业按「(应税收入－扣除额)×计征率」征收（交通运输计征率 1.2%），不是「收入×应税所得率」口径，无法直接折算为本字段；未检索到现行应税所得率公告。本字段 10% 为占位值，不可对外引用。"
     },
     "medicalRate": {
       "title": "关于进一步做好个体经济组织业主及其从业人员和灵活就业人员参加我区城镇职工基本医疗保险有关事宜的通知",

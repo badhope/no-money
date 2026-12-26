@@ -2,7 +2,7 @@
   "city": "wuhan",
   "cityName": "武汉",
   "year": 2026,
-  "lastCheckedAt": "2026-11-20",
+  "lastCheckedAt": "2026-12-26",
   "verified": false,
   "occupation": "delivery",
   "occupationName": "外卖骑手",
@@ -215,10 +215,10 @@
     },
     "soleItr": {
       "title": "经营所得核定征收（行业所得率法）",
-      "url": "",
-      "retrievedAt": "2026-10-14",
+      "url": "https://12366.chinatax.gov.cn/nszx/onlinemessage/detail?id=3a6451c41ba246f8b3e60749f942bb82",
+      "retrievedAt": "2026-12-26",
       "confidence": "unverified",
-      "note": "行业所得率各省分别核定；本文件 10% 为占位值，未回溯本市现行表。"
+      "note": "未检索到武汉市现行统一的经营所得核定应税所得率分行业公告；湖北税务 12366 答复引用财税〔2000〕91号的 5%–20% 幅度，并提示具体应由主管税务机关结合经营情况认定（2021-09-22）。本文件 10% 为占位值，不可对外引用。"
     },
     "medicalRate": {
       "title": "武汉市灵活就业人员缴纳社保",

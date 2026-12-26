@@ -2,7 +2,7 @@
   "city": "jinan",
   "cityName": "济南",
   "year": 2026,
-  "lastCheckedAt": "2026-11-20",
+  "lastCheckedAt": "2026-12-26",
   "verified": false,
   "occupation": "delivery",
   "occupationName": "外卖骑手",
@@ -231,10 +231,10 @@
     },
     "soleItr": {
       "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "url": "",
-      "retrievedAt": "2026-10-27",
+      "url": "https://12366.chinatax.gov.cn/nszx/onlinemessage/detail?id=a0bdd2bd648046b9bf28ada6917b6027",
+      "retrievedAt": "2026-12-26",
       "confidence": "unverified",
-      "note": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。"
+      "note": "未检索到济南市现行统一的经营所得核定应税所得率分行业公告；山东省税务局 12366 答复（2019-08-19）说明定期定额由主管税务机关按经营规模、地段、经营能力核定，并建议联系主管税务机关咨询。本文件 10% 为占位值，不可对外引用。"
     },
     "medicalRate": {
       "title": "济南职工基本医保缴费基数调整",

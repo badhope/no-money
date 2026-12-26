@@ -2,7 +2,7 @@
   "city": "zhengzhou",
   "cityName": "郑州",
   "year": 2026,
-  "lastCheckedAt": "2026-11-20",
+  "lastCheckedAt": "2026-12-26",
   "verified": false,
   "occupation": "delivery",
   "occupationName": "外卖骑手",
@@ -217,9 +217,9 @@
     "soleItr": {
       "title": "经营所得核定征收（行业所得率法）",
       "url": "",
-      "retrievedAt": "2026-10-14",
+      "retrievedAt": "2026-12-26",
       "confidence": "unverified",
-      "note": "行业所得率各省分别核定；本文件 10% 为占位值，未回溯本市现行表。"
+      "note": "原河南省税务局《关于经营所得征收个人所得税有关问题的通知》（豫税发〔2019〕122号，含成本费用率表）已被豫税发〔2019〕129号（2019-09-30）全文废止；未检索到郑州市现行有效的分行业应税所得率公告。本字段 10% 为占位值，不可对外引用。"
     },
     "medicalRate": {
       "title": "2026郑州灵活就业社保每月交多少钱（郑州市医疗保障中心口径）",

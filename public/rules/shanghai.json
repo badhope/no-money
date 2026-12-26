@@ -2,7 +2,7 @@
   "city": "shanghai",
   "cityName": "上海",
   "year": 2026,
-  "lastCheckedAt": "2026-11-20",
+  "lastCheckedAt": "2026-12-26",
   "verified": false,
   "occupation": "delivery",
   "occupationName": "外卖骑手",
@@ -215,10 +215,10 @@
     },
     "soleItr": {
       "title": "经营所得核定征收（行业所得率法）",
-      "url": "",
-      "retrievedAt": "2026-10-14",
+      "url": "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/200402/t288700.html",
+      "retrievedAt": "2026-12-26",
       "confidence": "unverified",
-      "note": "行业所得率各省分别核定；本文件 10% 为占位值，未回溯本市现行表。"
+      "note": "未检索到上海市现行统一的「经营所得核定应税所得率」分行业固定税率表。上海市税务局官网仍展示财税〔2000〕91号规定的幅度（工业、交通运输业、商业 5%–20%），由主管税务机关逐户核定；沈阳市税务局 2021 年答复亦说明「上海局目前对独资合伙企业的个人所得税征收方式也是依据上述文件执行」。本文件 10% 为占位值，不可对外引用，请向主管税务机关或 12366 确认。"
     },
     "medicalRate": {
       "title": "关于调整本市灵活就业人员职工基本医疗保险缴费费率的通知",

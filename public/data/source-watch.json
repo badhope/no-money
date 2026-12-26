@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T08:24:14.041Z",
+  "generatedAt": "2026-12-26T10:42:53.153Z",
   "targets": {
     "https://rsj.beijing.gov.cn/xxgk/2024zcwj/202507/t20250725_4158456.html": {
       "hash": "b11e726a063ff58bd72b09acc26a6841465e2b12bce407bbf6a22c2ba9bcbc4d",
@@ -118,6 +118,12 @@
       "lastSeenAt": "",
       "httpStatus": 412
     },
+    "https://sichuan.chinatax.gov.cn/art/2019/8/31/art_320_9814.html": {
+      "hash": "1874dabd320e32d8fd32e1ab3ef28f1791b343b70c490cd72f9409e8a09a6caa",
+      "label": "成都·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-26T10:42:53.153Z"
+    },
     "https://ylbzj.cq.gov.cn/zwgk_535/zfxxgkml/zcwj_291934/gfxwj/202512/t20251218_15255273.html": {
       "hash": "4ba4f7d570fe8b82df46dc6368ee12c71e1718bedd13a3b55e90dc3bafc0d4bc",
       "label": "重庆·medical",
@@ -146,13 +152,14 @@
       "hash": "790f1ce703da2c8850c79f4fcc63d4b95c8f3a5eff08149b9cc6b7c8416d15ed",
       "label": "重庆·retirement",
       "group": "rule",
-      "lastSeenAt": "2026-12-26T08:24:14.041Z"
+      "lastSeenAt": "2026-12-26T08:24:14.041Z",
+      "httpStatus": 400
     },
     "https://www.163.com/dy/article/HASSA7BV0538RDZX.html": {
-      "hash": "bdd1c838f7e73753a939d52462130e7cb150fa43c89a8aae85c3d976ad16e96d",
+      "hash": "ba0cc13fd13ef30f7e5952230306dcb80f04cd960212bf3fc2ee66f0274863c4",
       "label": "重庆·soleItr",
       "group": "rule",
-      "lastSeenAt": "2026-12-26T08:24:14.041Z"
+      "lastSeenAt": "2026-12-26T10:42:53.153Z"
     },
     "https://www.dg.gov.cn/zwgk/zfxxgkml/sylbzj/content/post_4481570.html": {
       "hash": "c270332d95e5b77ccd54538d2af301bba2bc55597fdbb87870dc073174e5f56e",
@@ -200,8 +207,7 @@
       "hash": "59cf4fa61bb1a0c8bca66cd11a9b90e8a9c04da8db7e7af3fa0605ec012b001c",
       "label": "福州·medicalRate",
       "group": "rule",
-      "lastSeenAt": "2026-12-25T05:55:54.822Z",
-      "httpStatus": 503
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
     },
     "https://rst.fujian.gov.cn/zw/zfxxgk/zfxxgkml/zyywgz/jycj/202501/t20250127_6710184.htm": {
       "hash": "b64c5d44ec1d6f3d3bf63353c38b32be70386c2dfb379803b11f6be0ef147d4d",
@@ -376,6 +382,12 @@
       "group": "rule",
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
     },
+    "https://12366.chinatax.gov.cn/nszx/onlinemessage/detail?id=eead0ebba5ab42dcaf5c6da9f7582bf4": {
+      "hash": "07ff146baa3ce0bb2987955fc0076b58471737cf845dd00a6e873295c4a270c0",
+      "label": "杭州·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-26T10:42:53.153Z"
+    },
     "https://ybj.hefei.gov.cn/bshd/dwzskx/zgyb/15624171.html": {
       "hash": null,
       "label": "合肥·medical",
@@ -499,6 +511,12 @@
       "group": "rule",
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
     },
+    "https://12366.chinatax.gov.cn/nszx/onlinemessage/detail?id=a0bdd2bd648046b9bf28ada6917b6027": {
+      "hash": "6a13d9dcdf432f7da7182b37642e61ce71186da64d74b37c837dc7661cfc8d8e",
+      "label": "济南·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-26T10:42:53.153Z"
+    },
     "https://www.jiangmen.gov.cn/bmpd/jmsylbzj/zwgk/zcfg/bjwj/content/post_3413909.html": {
       "hash": "f340e0ff9d57134e0c730f5a5cafacf0794465574b822e1b9d9379248fb69831",
       "label": "江门·medical",
@@ -587,6 +605,12 @@
       "group": "rule",
       "lastSeenAt": "",
       "httpStatus": 508
+    },
+    "https://xizang.chinatax.gov.cn/art/2013/1/17/art_5736_192987.html": {
+      "hash": "e4da76f51a26c2b412213d7956c0d0003975b0491f37a5cd61a1c97160269d5c",
+      "label": "拉萨·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-26T10:42:53.153Z"
     },
     "https://www.lanzhou.gov.cn/art/2026/1/15/art_25668_1685265.html": {
       "hash": "bf5577702164171dc217c8693b0844fdaf22b72b47a37e5a6d7703d4b85614f9",
@@ -816,6 +840,12 @@
       "group": "rule",
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
     },
+    "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/200402/t288700.html": {
+      "hash": "12f8bd0e1c41eddf4b52c382e5bcd74219be08b99e9fe5de793722f336e53321",
+      "label": "上海·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-26T10:42:53.153Z"
+    },
     "https://wx.12345.sg.gov.cn/201904/page/order/detail.html?formId=2a9e28943e1136d47ee590103175920f": {
       "hash": "0dd3531fb343b011b25828e851adc0df988c64dd2d712753129e1bfe22a6f6fc",
       "label": "韶关·medical",
@@ -844,7 +874,8 @@
       "hash": "59528be42992e36f16744061411316c9ecc586a913594b7c196a3a3118a74761",
       "label": "深圳·retirement",
       "group": "rule",
-      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+      "lastSeenAt": "2026-12-25T05:55:54.822Z",
+      "httpStatus": 503
     },
     "https://shenzhen.chinatax.gov.cn/sztax/zcwj/zcfgk/dfzcfgk/202010/6af1cff6e7414b92895b1be88e261ee0.shtml": {
       "hash": "084e093e5590d44629775ddfb9454853a7ea9bb340de2bc6df3a88b9ec345045",
@@ -875,6 +906,12 @@
       "label": "沈阳·retirement",
       "group": "rule",
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://liaoning.chinatax.gov.cn/art/2021/4/19/art_1902_60068.html": {
+      "hash": "dc690efced016a3ef0410275432551c15da3c4b3210eff0d9ca29dff78ad6637",
+      "label": "沈阳·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-26T10:42:53.153Z"
     },
     "https://www.sjz.gov.cn/zmhd/zfxxdetail.jsp?id=585474": {
       "hash": "426422a88abba2730d31da037273e745cd56c3bc0245d52184731767e9eebb36",
@@ -1046,6 +1083,12 @@
       "group": "rule",
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
     },
+    "https://12366.chinatax.gov.cn/nszx/onlinemessage/detail?id=3a6451c41ba246f8b3e60749f942bb82": {
+      "hash": "294a9e5defd4714dfafa221b0dd8575471a31a189d76856dfb002181f1516c91",
+      "label": "武汉·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-26T10:42:53.153Z"
+    },
     "https://xdz.xa.gov.cn/zwgk/jbmsbz/shbz/1990608250116059137.html": {
       "hash": "1f39a6b0ece4d2fa54fc2d7704665a68e92398b1549465264dbe14fbcaa60ede",
       "label": "西安·medical",
@@ -1108,10 +1151,10 @@
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
     },
     "https://www.shui5.cn/article/74/1332.html": {
-      "hash": "d5665679f4bd37f69ec6595c50b25a81e0aff075c74621e40520e044663c24b5",
+      "hash": "bf3adc31f4de9775c3f14bf651e904d1fb42b217d20d243f6212c378bd3d0a6d",
       "label": "西宁·soleItr",
       "group": "rule",
-      "lastSeenAt": "2026-12-26T08:24:14.041Z"
+      "lastSeenAt": "2026-12-26T10:42:53.153Z"
     },
     "http://www.yangjiang.gov.cn/yjylbzj/gkmlpt/content/0/902/mpost_902675.html": {
       "hash": "4a41d93bb78a9b081f505cd4417442af218ff71ed27294a0fb681bde528793ae",

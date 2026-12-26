@@ -2,7 +2,7 @@
   "city": "hangzhou",
   "cityName": "杭州",
   "year": 2026,
-  "lastCheckedAt": "2026-11-20",
+  "lastCheckedAt": "2026-12-26",
   "verified": false,
   "occupation": "delivery",
   "occupationName": "外卖骑手",
@@ -215,10 +215,10 @@
     },
     "soleItr": {
       "title": "经营所得核定征收（行业所得率法）",
-      "url": "",
-      "retrievedAt": "2026-10-14",
+      "url": "https://12366.chinatax.gov.cn/nszx/onlinemessage/detail?id=eead0ebba5ab42dcaf5c6da9f7582bf4",
+      "retrievedAt": "2026-12-26",
       "confidence": "unverified",
-      "note": "行业所得率各省分别核定；本文件 10% 为占位值，未回溯本市现行表。"
+      "note": "未检索到杭州市现行统一的经营所得核定应税所得率分行业公告；浙江省税务局官网仅见各区（上城、西湖、拱墅、临平等）定期定额公告，12366 答复明确核定征收应「携带相关资料联系主管税务机关进一步核实确认」。本文件 10% 为占位值，不可对外引用。"
     },
     "medicalRate": {
       "title": "杭州市基本医疗保障办法",

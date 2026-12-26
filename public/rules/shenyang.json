@@ -2,7 +2,7 @@
   "city": "shenyang",
   "cityName": "沈阳",
   "year": 2026,
-  "lastCheckedAt": "2026-11-20",
+  "lastCheckedAt": "2026-12-26",
   "verified": false,
   "occupation": "delivery",
   "occupationName": "外卖骑手",
@@ -214,10 +214,10 @@
     },
     "soleItr": {
       "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "url": "",
-      "retrievedAt": "2026-10-27",
+      "url": "http://liaoning.chinatax.gov.cn/art/2021/4/19/art_1902_60068.html",
+      "retrievedAt": "2026-12-26",
       "confidence": "unverified",
-      "note": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。"
+      "note": "未检索到沈阳市现行统一的经营所得核定应税所得率分行业公告；沈阳市税务局 2021 年人大建议答复说明个人独资/合伙企业核定依据财税〔2000〕91号，未给出统一固定所得率。旧「沈地税发〔2005〕7号」仅有城市 8%–20% 幅度，不能作为单值引用。本文件 10% 为占位值，不可对外引用。"
     },
     "medicalRate": {
       "title": "沈阳市灵活就业人员医保缴费标准",

@@ -167,6 +167,28 @@ test.describe('核心功能', () => {
     expect(normalized, '税后收入与独立核算不符').toContain(afterTax.toFixed(1))
   })
 
+  test('未核所得率城市可用手填所得率试算', async ({ page }) => {
+    await page.goto('/planning')
+    await dismissOnboarding(page)
+    await openSidebar(page)
+    await page.getByRole('button', { name: '在地图上选城市（全国）' }).click()
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
+    await dialog.getByText('上海', { exact: true }).first().click()
+    await page.waitForTimeout(700)
+    await page.getByText('看计算过程（增值税 + 经营所得个税）').click()
+    const input = page.locator('#itr-override-input')
+    await expect(input).toBeVisible()
+    await expect(page.getByText('待核定，不可估算')).toBeVisible()
+
+    await input.fill('5')
+    await expect(page.getByText('手填试算').first()).toBeVisible()
+    await expect(page.locator('.n-alert', { hasText: '按手填所得率试算' })).toBeVisible()
+
+    await page.getByRole('button', { name: '恢复本城口径' }).click()
+    await expect(page.getByText('待核定，不可估算')).toBeVisible()
+  })
+
   test('权益页区分可直接主张与条件项', async ({ page }) => {
     await page.goto('/rights?tab=compensation')
     await dismissOnboarding(page)

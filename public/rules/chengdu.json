@@ -2,7 +2,7 @@
   "city": "chengdu",
   "cityName": "成都",
   "year": 2026,
-  "lastCheckedAt": "2026-11-20",
+  "lastCheckedAt": "2026-12-26",
   "verified": false,
   "occupation": "delivery",
   "occupationName": "外卖骑手",
@@ -237,10 +237,10 @@
     },
     "soleItr": {
       "title": "经营所得核定征收（行业所得率法）",
-      "url": "",
-      "retrievedAt": "2026-10-14",
+      "url": "https://sichuan.chinatax.gov.cn/art/2019/8/31/art_320_9814.html",
+      "retrievedAt": "2026-12-26",
       "confidence": "unverified",
-      "note": "行业所得率各省分别核定；本文件 10% 为占位值，未回溯本市现行表。"
+      "note": "四川省税务局公告2019年第8号只规定核定征收管理，未给出分行业应税所得率；成都市税务局 2018 年第 10 号为个体工商户「附征率」（交通运输业 0.5%），不是应税所得率。未检索到成都市现行有效的分行业应税所得率公告。本字段 10% 为占位值，不可对外引用。"
     },
     "medicalRate": {
       "title": "2026年成都灵活就业人员医保缴费一览表",

@@ -261,6 +261,8 @@ const isMobile = ref(false)
 const showSidebar = computed(() => ['Dashboard', 'Scenario', 'Planning'].includes(String(route.name)))
 // 切到无参数栏的页面时，先收掉移动端抽屉遮罩，否则 aside 已移除、遮罩仍盖住整页
 watch(() => route.name, () => { mobileSidebarOpen.value = false })
+// 移动端在抽屉里选完城市后自动收起，直接看到重算结果，而不是留在被遮罩盖住的抽屉里
+watch(() => store.work.city, () => { mobileSidebarOpen.value = false })
 
 /** 命令面板开关：⌘K / Ctrl+K 唤起 */
 const paletteOpen = ref(false)

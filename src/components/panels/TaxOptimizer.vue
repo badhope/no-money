@@ -56,7 +56,7 @@
             <div class="t-row note"><span>增值税起征点：月 {{ soleRule?.vatThresholdMonthly?.toLocaleString() ?? '—' }} 元；未达则免征</span><span></span></div>
 
             <div class="t-row" style="margin-top:6px"><span><b>二、经营所得个人所得税</b></span><span></span></div>
-            <div class="t-row"><span>核定行业所得率 <SourceTag source-key="soleItr" /></span><b>{{ itrRatePct }}%<span v-if="!itrOfficial" class="warn-tag">{{ itrUsable ? '推算值' : '占位值' }}</span></b></div>
+            <div class="t-row"><span>{{ itrOverride ? '手填所得率（试算）' : '核定行业所得率' }} <SourceTag v-if="!itrOverride" source-key="soleItr" /></span><b>{{ itrRatePct }}%<span v-if="itrOverride" class="warn-tag">手填试算</span><span v-else-if="!itrOfficial" class="warn-tag">{{ itrUsable ? '推算值' : '占位值' }}</span></b></div>
             <template v-if="itrUsable">
               <div class="t-row"><span>核定应纳税所得额</span><b>¥{{ soleTaxable.toLocaleString() }}</b></div>
               <div class="t-row danger"><span>年度个人所得税</span><b>¥{{ itrTax.toLocaleString() }}</b></div>
@@ -67,14 +67,31 @@
             </div>
           </details>
 
+          <div class="itr-override">
+            <div class="itr-override-head">
+              <label for="itr-override-input">问到了本城 / 本行业的所得率？</label>
+              <div class="itr-override-field">
+                <input id="itr-override-input" v-model="manualItrInput" type="number" inputmode="decimal" min="0.1" max="50" step="0.1" placeholder="如 5" />
+                <span>%</span>
+                <button v-if="manualItrInput" type="button" @click="manualItrInput = ''">恢复本城口径</button>
+              </div>
+            </div>
+            <p>没查到统一税率时，可把 12366 或主管税务机关告知的所得率填进来试算；只在本机临时计算，不保存，也不作为申报依据。</p>
+            <p v-if="manualItrError" class="itr-override-error">请填 0.1–50 之间的数字（单位：%）。</p>
+          </div>
+
           <n-alert v-if="saving > 0" :type="itrOfficial ? 'success' : 'warning'" :show-icon="true" style="margin-top: 10px">
-            {{ itrOfficial ? '年节税' : '按推算口径，年节税' }}：¥{{ saving.toLocaleString() }}（较劳务报酬省 {{ savingRate }}%）
+            {{ itrOfficial ? '年节税' : itrOverride ? '按手填所得率试算，年节税' : '按推算口径，年节税' }}：¥{{ saving.toLocaleString() }}（较劳务报酬省 {{ savingRate }}%）
           </n-alert>
             <n-alert v-else type="warning" :show-icon="true" style="margin-top: 10px">
               <div>暂无法给出个体户的节税结论。</div>
               <div v-if="!itrUsable" style="margin-top:4px">
                 个税核定征收率<strong>因地区与行业而异</strong>，本产品尚未核到{{ store.rule?.cityName }}现行有效的行业所得率表，
                 因此不拿占位值替你算"能省多少"——那样得到的数字不可靠，真实所得率更高时结论可能反转。
+                可拨打 <strong>12366</strong> 或查看电子税务局「核定信息」，拿到所得率后填到上面的「所得率试算」里。
+              </div>
+              <div v-else-if="itrOverride" style="margin-top:4px">
+                按你手填的所得率试算，最终以主管税务机关认定为准。
               </div>
               <div v-else-if="!itrOfficial" style="margin-top:4px">
                 本城按公开文件口径推算，最终所得率以主管税务机关认定为准。
@@ -149,7 +166,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import type { EChartsCoreOption } from 'echarts/core'
 import { NCard, NGrid, NGi, NAlert, NSteps, NStep, NSelect } from 'naive-ui'
 import { useMainStore } from '../../stores/main'
@@ -165,9 +182,29 @@ import { yuanToCent } from '../../domain/shared/value-objects'
 
 const store = useMainStore()
 
+/** 个体户税负参数：增值税与个税是两个税种，取自规则文件而非页面硬编码 */
+const soleRule = computed(() => store.rule?.soleProprietorship)
+
+/** 手填所得率试算：未核到统一税率的城市，让用户拿到主管税务机关口径后能自己算。仅本机临时状态，不持久化。 */
+const manualItrInput = ref<string | number>('')
+const manualItrRaw = computed(() => String(manualItrInput.value ?? '').trim())
+watch(() => store.work.city, () => { manualItrInput.value = '' })
+const manualItrPct = computed(() => {
+  const raw = manualItrRaw.value
+  if (!raw) return null
+  const n = Number(raw)
+  return Number.isFinite(n) && n > 0 && n <= 50 ? n : null
+})
+const manualItrError = computed(() => manualItrRaw.value !== '' && manualItrPct.value === null)
+const itrOverride = computed(() => manualItrPct.value !== null)
+const itrRateUsed = computed(() => manualItrPct.value !== null ? manualItrPct.value / 100 : (soleRule.value?.itrIncomeRate ?? 0))
+
 // 税表来自城市规则文件；单位换算只发生在 adapter 边界，页面不碰分/元换算。
 const laborRule = computed(() => store.rule ? adaptLaborRule(store.rule.tax.laborRemuneration) : null)
-const soleDomainRule = computed(() => store.rule ? adaptSoleProprietorshipRule(store.rule.soleProprietorship) : null)
+const soleDomainRule = computed(() => {
+  if (!store.rule) return null
+  return adaptSoleProprietorshipRule({ ...store.rule.soleProprietorship, itrIncomeRate: itrRateUsed.value })
+})
 
 /** 劳务报酬年度汇算。返回 domain 结果，税额/税率/税后收入都从同一结果派生。 */
 function calcLabor(annualIncome: number): DomainTaxBreakdown | null {
@@ -191,9 +228,6 @@ function calcSole(annualTurnover: number): DomainTaxBreakdown | null {
 const extraAnnual = computed(() =>
   (store.personal.personalPensionAnnual ?? 0) + (store.personal.taxHealthInsuranceAnnual ?? 0))
 const monthlyDeduction = computed(() => store.personal.specialDeductionMonth + extraAnnual.value / 12)
-/** 个体户税负参数：增值税与个税是两个税种，取自规则文件而非页面硬编码 */
-const soleRule = computed(() => store.rule?.soleProprietorship)
-
 const labor = computed(() => {
   const s = store.scenarios[0]
   return s ? s.income.grossIncome * 12 : 0
@@ -232,7 +266,7 @@ const monthlyNetIfWithheld = computed(() => monthlyGross.value - withholdingMont
 const soleIncome = computed(() => labor.value)
 const monthlyTurnover = computed(() => soleIncome.value / 12)
 const vatRatePct = computed(() => ((soleRule.value?.vatRate ?? 0) * 100).toFixed(2).replace(/\.?0+$/, ''))
-const itrRatePct = computed(() => ((soleRule.value?.itrIncomeRate ?? 0) * 100).toFixed(2).replace(/\.?0+$/, ''))
+const itrRatePct = computed(() => (itrRateUsed.value * 100).toFixed(2).replace(/\.?0+$/, ''))
 
 /** 未达月起征点的免征增值税（财政部 税务总局公告2026年第10号第一条） */
 const aboveVatThreshold = computed(() => monthlyTurnover.value >= (soleRule.value?.vatThresholdMonthly ?? Infinity))
@@ -255,8 +289,8 @@ const afterSole = computed(() => soleIncome.value - soleTotalTax.value)
  * 因此未核到本城现行有效税率表之前，只展示增值税（该税率有国家层面统一文号），
  * 个税部分明确标注为不可估算，不参与节税比较。
  */
-const itrOfficial = computed(() => store.rule?.sources.soleItr?.confidence === 'official')
-const itrUsable = computed(() => store.rule?.sources.soleItr?.confidence === 'official' || store.rule?.sources.soleItr?.confidence === 'derived')
+const itrOfficial = computed(() => !itrOverride.value && store.rule?.sources.soleItr?.confidence === 'official')
+const itrUsable = computed(() => itrOverride.value || store.rule?.sources.soleItr?.confidence === 'official' || store.rule?.sources.soleItr?.confidence === 'derived')
 const saving = computed(() => (itrUsable.value ? Math.max(0, laborTax.value - soleTotalTax.value) : 0))
 const savingRate = computed(() => laborTax.value > 0 ? (saving.value / laborTax.value * 100).toFixed(0) : '0')
 
@@ -322,6 +356,29 @@ const taxCompareOption = computed<EChartsCoreOption>(() => {
   background: rgba(217,119,6,0.1); border: 1px solid rgba(217,119,6,0.25);
   border-radius: 3px; padding: 0 4px; letter-spacing: 0.3px;
 }
+
+.itr-override {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--color-border);
+  background: var(--color-bg-secondary);
+}
+.itr-override-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.itr-override-head label { font-size: 12px; font-weight: 600; color: var(--color-text-primary); }
+.itr-override-field { display: inline-flex; align-items: center; gap: 4px; }
+.itr-override-field input {
+  width: 76px; height: 30px; padding: 0 8px; font-size: 13px; text-align: right;
+  border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  background: var(--color-bg-primary); color: var(--color-text-primary);
+}
+.itr-override-field button {
+  height: 30px; padding: 0 8px; font-size: 11px; cursor: pointer;
+  border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  background: transparent; color: var(--color-text-secondary);
+}
+.itr-override p { margin: 6px 0 0; font-size: 11px; line-height: 1.6; color: var(--color-text-tertiary); }
+.itr-override p.itr-override-error { color: var(--color-text-danger); }
 
 .tax-guide-link {
   margin: 10px 0 0;

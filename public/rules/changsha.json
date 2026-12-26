@@ -2,7 +2,7 @@
   "city": "changsha",
   "cityName": "长沙",
   "year": 2026,
-  "lastCheckedAt": "2026-11-20",
+  "lastCheckedAt": "2026-12-26",
   "verified": false,
   "occupation": "delivery",
   "occupationName": "外卖骑手",
@@ -217,9 +217,9 @@
     "soleItr": {
       "title": "经营所得核定征收（行业所得率法）",
       "url": "",
-      "retrievedAt": "2026-10-14",
+      "retrievedAt": "2026-12-26",
       "confidence": "unverified",
-      "note": "行业所得率各省分别核定；本文件 10% 为占位值，未回溯本市现行表。"
+      "note": "原长沙「经营所得核定征收率」文件（长沙市税务局公告2018年第6号）已被《国家税务总局长沙市税务局公告2022年第1号》（2022-08-16）全文废止；未检索到现行有效的经营所得核定应税所得率分行业公告。本文件 10% 为占位值，不可对外引用，请向主管税务机关确认。"
     },
     "medicalRate": {
       "title": "长沙灵活就业人员医保缴费标准",

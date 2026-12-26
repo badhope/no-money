@@ -2,7 +2,7 @@
   "city": "taiyuan",
   "cityName": "太原",
   "year": 2026,
-  "lastCheckedAt": "2026-11-20",
+  "lastCheckedAt": "2026-12-26",
   "verified": false,
   "occupation": "delivery",
   "occupationName": "外卖骑手",
@@ -231,9 +231,9 @@
     "soleItr": {
       "title": "经营所得个人所得税核定征收（行业所得率法）",
       "url": "",
-      "retrievedAt": "2026-10-27",
+      "retrievedAt": "2026-12-26",
       "confidence": "unverified",
-      "note": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。"
+      "note": "未检索到太原市/山西省现行有效的经营所得核定应税所得率分行业公告；公开文件仅见旧定期定额附征率（交通运输业月额超 3 万按 1.5% 附征，属征收率而非应税所得率）。本文件 10% 为占位值，不可对外引用。"
     },
     "medicalRate": {
       "title": "太原灵活就业人员医保、生育保险缴费标准",

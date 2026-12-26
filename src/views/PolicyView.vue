@@ -221,7 +221,7 @@
               </div>
             </div>
             <p class="src-patrol-note">
-              每天 09:00 自动比对 {{ watchStatus?.total || 224 }} 个政策原文 URL，发现变化会开 issue，人工复核后才改规则；不是秒级实时，也不把旧数据说成实时。
+              每天 09:00 自动比对 {{ watchStatus?.total || 231 }} 个政策原文 URL，发现变化会开 issue，人工复核后才改规则；不是秒级实时，也不把旧数据说成实时。
               AI 助手只依据本地知识库（最近更新 {{ updateLog?.updatedAt || '2026-12-25' }}），不联网查最新政策。
             </p>
             <div v-if="watchStatus?.changes?.length" class="ops-changes">
