@@ -6,10 +6,15 @@ test.describe('毕业第一课：大学生第一次上班', () => {
     await page.goto('/start')
     await dismissOnboarding(page)
 
-    const banner = page.locator('.start-grad')
-    await expect(banner).toBeVisible()
-    await expect(banner).toContainText('毕业第一课')
-    await banner.getByRole('button', { name: /打开毕业第一课/ }).click()
+    const quick = page.locator('.start-role-quick')
+    await expect(quick).toBeVisible()
+    await expect(quick.locator('button')).toHaveCount(5)
+    const roles = page.locator('.start-roles')
+    await expect(roles).toBeVisible()
+    await expect(roles.locator('.start-role-card')).toHaveCount(5)
+    const graduateCard = roles.locator('.start-role-card').filter({ hasText: '刚毕业' })
+    await expect(graduateCard).toBeVisible()
+    await graduateCard.click()
 
     await expect(page).toHaveURL(/\/graduate/)
     await expect(page.getByText(/第一次走进社会/)).toBeVisible()
@@ -89,7 +94,7 @@ test.describe('毕业第一课：大学生第一次上班', () => {
     await expect(page.locator('.chat-panel textarea')).toHaveValue(/刚毕业的大学生/)
   })
 
-  test('怎么弄新增「入职」分类：8 条教程，可按原话搜到第一次交社保', async ({ page }) => {
+  test('怎么弄新增「入职」分类：10 条教程，可按原话搜到第一次交社保', async ({ page }) => {
     await page.goto('/guides')
     await dismissOnboarding(page)
 
@@ -98,7 +103,7 @@ test.describe('毕业第一课：大学生第一次上班', () => {
     await onboard.click()
     await expect(page).toHaveURL(/cat=onboard/)
     const cards = page.locator('.right-card')
-    await expect(cards).toHaveCount(8)
+    await expect(cards).toHaveCount(10)
     const cats = await cards.locator('.rc-cat').allTextContents()
     expect(cats.every((t) => t.includes('入职'))).toBe(true)
 

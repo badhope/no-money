@@ -16,13 +16,13 @@ No Money turns those questions into a short, ordered list. It tells you what to 
 
 ## Download
 
-Windows 10 / 11 · x64 · v0.1.22
+Windows 10 / 11 · x64 · v0.1.23
 
-- [NSIS installer](https://github.com/badhope/no-money/releases/download/v0.1.22/NoMoney_0.1.22_x64-setup.exe) · 3.06 MB
-- [MSI installer](https://github.com/badhope/no-money/releases/download/v0.1.22/NoMoney_0.1.22_x64_zh-CN.msi) · 4.03 MB
-- Mirrors: [GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.22) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.22)
+- [NSIS installer](https://github.com/badhope/no-money/releases/download/v0.1.23/NoMoney_0.1.23_x64-setup.exe) · 3.06 MB
+- [MSI installer](https://github.com/badhope/no-money/releases/download/v0.1.23/NoMoney_0.1.23_x64_zh-CN.msi) · 4.03 MB
+- Mirrors: [GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.23) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.23)
 
-The installers are unsigned. Windows SmartScreen may warn about an unknown publisher; check the SHA-256 in [`releases/0.1.22/README.md`](releases/0.1.22/README.md) before running.
+The installers are unsigned. Windows SmartScreen may warn about an unknown publisher; check the SHA-256 in [`releases/0.1.23/README.md`](releases/0.1.23/README.md) before running.
 
 ## Screenshots
 
@@ -36,7 +36,7 @@ The installers are unsigned. Windows SmartScreen may warn about an unknown publi
 
 ## What it helps with
 
-- **Find the next step.** Pick your city, identity, and situation, or open one of eight ready-made checklists; the first action is always highlighted.
+- **Find the next step.** Pick who you are first (five roles, each with its own first lesson), or use the 3-step wizard / eight ready-made checklists; the first action is always highlighted.
 - **Check what you may be owed.** Unpaid wages, injury, dismissal, unused leave, and other common disputes, with the legal basis shown.
 - **Understand the numbers.** Net income, effective hourly pay, income tax, pension contributions, and a new grad’s first year across probation and regular pay, with every assumption visible.
 - **Verify the source.** Each policy value is marked official, derived, or unverified. When a value is unverified, the result says so instead of pretending.
@@ -46,9 +46,9 @@ The installers are unsigned. Windows SmartScreen may warn about an unknown publi
 | Area | What it answers |
 |---|---|
 | **What to do** | A 3-step wizard and eight ready-made checklists, first action highlighted |
-| **Graduate first lesson** | For first-job graduates: 8 plain-language basics, a 6-step 13-item checklist, local official portals for 52 cities, and take-home / rights-prep tools |
+| **First lesson by role** | Pick who you are first: intern / new graduate / employed / freelance-gig / job seeker — each gets its own plain-language basics, checkable checklist, FAQs, 52-city official portals and tools; new-grad also has 8 basics + 6-step 13-item track |
 | **What to claim** | Benefits and rights, each with its legal basis and deadline |
-| **How to do it** | 29 step-by-step L2 guides in 9 categories, with materials and official entry; plain-language search such as “can I get unemployment benefits after being laid off?”, one-tap sharing of a guide, and whole-checklist forwarding as one message |
+| **How to do it** | 33 step-by-step L2 guides in 9 categories, with materials and official entry; plain-language search such as “can I get unemployment benefits after being laid off?”, one-tap sharing of a guide, and whole-checklist forwarding as one message |
 | **Run the numbers** | Take-home pay, effective hourly wage, tax and pension, plus a new-grad probation-to-regular first year |
 | **Ask** | Opens the assistant with your city and first checklist item prefilled |
 | **Policy & data** | Local insurance bases, minimum wage, tax rates, and every value's provenance |

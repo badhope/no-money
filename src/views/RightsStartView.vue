@@ -5,7 +5,7 @@
     <!-- 首屏：左边一句人话 + 主按钮，右边一张真实的清单样张（有保存清单时显示自己的） -->
     <section class="start-hero">
       <div class="start-hero-main">
-        <span class="start-kicker">写给骑手、工友和刚毕业的你 · 覆盖 {{ CITY_CHANNELS.length }} 城</span>
+        <span class="start-kicker">写给每一种刚开始打拼的你 · 覆盖 {{ CITY_CHANNELS.length }} 城</span>
         <h2 class="start-title">该拿的钱，<br>该办的事，<br><span class="start-title-mark">先问清楚。</span></h2>
         <p class="start-lead">查你能领的补贴、算真正到手的钱、找到本地官方入口。不注册、不填身份证，先弄清楚下一步做什么。</p>
         <div class="start-cta-row">
@@ -14,9 +14,15 @@
           </button>
           <button type="button" class="start-cta-secondary" @click="setEntry('benefits')">先看看能拿什么</button>
         </div>
-        <button type="button" class="start-grad-inline" @click="router.push('/graduate')">
-          <span aria-hidden="true">新</span> 刚毕业第一次工作？先看「毕业第一课」<em aria-hidden="true">→</em>
-        </button>
+        <div class="start-role-quick" role="group" aria-label="按身份直接进入第一课">
+          <span>先选你是谁：</span>
+          <button
+            v-for="role in ROLE_CARDS"
+            :key="`quick-${role.id}`"
+            type="button"
+            @click="router.push(roleRoute(role.id))"
+          >{{ role.quickLabel }}</button>
+        </div>
         <div class="start-trust" aria-label="数据与覆盖">
           <div class="start-trust-item"><b>{{ CITY_CHANNELS.length }}<em>城</em></b><span>本地官方入口</span></div>
           <div class="start-trust-item"><b>{{ RIGHTS_CATALOG.length }}<em>条</em></b><span>权益与办事条目</span></div>
@@ -127,16 +133,29 @@
       <p v-if="actionNote" class="start-mine-note" role="status">{{ actionNote }}</p>
     </section>
 
-    <section class="start-grad" aria-label="毕业第一课">
-      <div class="start-grad-seal" aria-hidden="true">新</div>
-      <div class="start-grad-copy">
-        <span class="start-grad-kicker">毕业第一课 · 写给第一次上班的你</span>
-        <h3>从离校到第一份工资，<em>该懂的都讲明白</em>。</h3>
-        <p>五险一金、劳动合同、医保、公积金、工资条、档案：8 个常识 + 6 步清单 + 52 城本地官方入口。</p>
+    <section class="start-roles" aria-label="按身份选第一课">
+      <div class="start-roles-head">
+        <div>
+          <span class="start-roles-kicker">先选你现在是谁</span>
+          <h3>五种身份，<em>五条不同的第一课</em>。</h3>
+        </div>
+        <span class="start-roles-note">点一张卡，直接给你对应的常识、清单和本地官方入口 ↓</span>
       </div>
-      <button type="button" class="start-grad-cta" @click="router.push('/graduate')">
-        打开毕业第一课 <span aria-hidden="true">→</span>
-      </button>
+      <div class="start-roles-grid">
+        <button
+          v-for="role in ROLE_CARDS"
+          :key="role.id"
+          type="button"
+          class="start-role-card"
+          :class="`role-${role.id}`"
+          @click="router.push(roleRoute(role.id))"
+        >
+          <span class="src-top"><em>{{ role.index }}</em><i>{{ role.badge }}</i></span>
+          <b>{{ role.cardTitle }}</b>
+          <span class="src-hint">{{ role.cardHint }}</span>
+          <span class="src-go">看我的第一课 →</span>
+        </button>
+      </div>
     </section>
 
     <div class="start-entries-head">
@@ -284,6 +303,7 @@ import { AlertTriangleIcon, ListChecksIcon, ShieldCheckIcon, WalletIcon } from '
 import { RIGHTS_ENTRIES, type RightsEntryKey } from '../data/rights/entries'
 import { RIGHTS_CATALOG, rightsForEntry, type RightsItem } from '../data/rights/catalog'
 import { GRADUATE_ITEM_IDS } from '../data/rights/graduate'
+import { ROLE_CARDS, roleRoute } from '../data/rights/roles'
 import { CITY_CHANNELS } from '../data/cityChannels'
 import { useRightsChecklistStore } from '../stores/rightsChecklist'
 import { useMainStore } from '../stores/main'
@@ -344,9 +364,17 @@ function heroItemTag(item: RightsItem, idx: number): string {
 const coveredL2Ids = new Set(
   RIGHTS_ENTRIES.flatMap(({ key }) => rightsForEntry(key).map((item) => item.id)),
 )
-const GRADUATE_ID_SET = new Set(GRADUATE_ITEM_IDS)
-// 毕业新人条目在「毕业第一课」专页成体系呈现，不在社保入口末尾堆成一大片卡片
-const extraL2 = RIGHTS_CATALOG.filter((item) => item.level === 'L2' && !coveredL2Ids.has(item.id) && !GRADUATE_ID_SET.has(item.id))
+const ROLE_HIDDEN_IDS = new Set([
+  ...GRADUATE_ITEM_IDS,
+  'right-intern-agreement',
+  'right-intern-safety',
+  'right-employed-social-check',
+  'right-overtime-pay',
+  'right-resignation',
+  'right-public-employment',
+])
+// 毕业新人/角色路线条目在各自专页成体系呈现，不在社保入口末尾堆成一大片卡片
+const extraL2 = RIGHTS_CATALOG.filter((item) => item.level === 'L2' && !coveredL2Ids.has(item.id) && !ROLE_HIDDEN_IDS.has(item.id))
 
 function readEntry(): EntryKey {
   const q = route.query.entry
@@ -993,46 +1021,63 @@ function clearReminders() {
   .start-float-note { transform: translateX(-146px) rotate(-1.2deg); font-size: 9.5px; }
 }
 
-.start-grad-inline {
-  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
-  margin-top: 10px; padding: 2px 0; border: 0; background: transparent; cursor: pointer;
-  color: var(--color-seal-text); font-family: inherit; font-size: 12.5px; font-weight: 700;
+/* v0.1.23 先选你现在是谁：首屏一行快捷身份 + 四入口前五张角色卡 */
+.start-role-quick {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 10px;
 }
-.start-grad-inline:hover { text-decoration: underline; text-underline-offset: 3px; }
-.start-grad-inline span {
-  display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px;
-  border-radius: 50%; background: var(--color-seal); color: var(--color-seal-ink); font-size: 10px; font-weight: 700;
+.start-role-quick > span { font-size: 11.5px; font-weight: 700; color: var(--color-text-tertiary); margin-right: 2px; }
+.start-role-quick button {
+  min-height: 30px; padding: 0 10px; border-radius: 99px; cursor: pointer;
+  border: 1px solid var(--color-border-secondary); background: var(--color-bg-primary);
+  color: var(--color-text-primary); font-family: inherit; font-size: 11.5px; font-weight: 600;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
 }
-.start-grad-inline em { font-style: normal; }
-/* v0.1.22 毕业第一课横幅：首页四入口之前，只占一条，不抢主流程 */
-.start-grad {
-  display: flex; align-items: center; gap: 16px;
-  padding: 14px 18px; border: 1px solid var(--color-border-primary); border-left: 4px solid var(--color-seal);
-  border-radius: 16px; background: linear-gradient(135deg, var(--color-bg-primary), var(--color-bg-secondary));
+.start-role-quick button:hover { border-color: var(--color-seal); background: var(--color-bg-secondary); color: var(--color-seal-text); }
+
+.start-roles {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 16px 18px 18px; border: 1px solid var(--color-border-primary); border-radius: 18px;
+  background: linear-gradient(150deg, var(--color-bg-primary), var(--color-bg-secondary));
   box-shadow: var(--shadow-card);
 }
-.start-grad-seal {
-  flex: none; width: 44px; height: 44px; border-radius: 50%;
-  display: inline-flex; align-items: center; justify-content: center;
-  background: var(--color-seal); color: var(--color-seal-ink);
-  font-family: var(--font-family-display); font-size: 20px; font-weight: 700;
-  box-shadow: 2px 2px 0 var(--color-seal-soft);
+.start-roles-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.start-roles-kicker { display: inline-flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 700; letter-spacing: 1.2px; color: var(--color-seal-text); }
+.start-roles-kicker::before { content: ''; width: 18px; height: 2px; background: var(--color-seal); }
+.start-roles-head h3 { margin: 3px 0 0; font-family: var(--font-family-display); font-size: 22px; line-height: 1.3; font-weight: 700; color: var(--color-text-primary); }
+.start-roles-head h3 em { font-style: normal; color: var(--color-seal); }
+.start-roles-note { flex: none; font-size: 11.5px; color: var(--color-text-tertiary); padding-bottom: 3px; }
+.start-roles-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
+.start-role-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 132px;
+  padding: 12px 12px 10px; text-align: left; cursor: pointer; color: var(--color-text-primary);
+  border: 1px solid var(--color-border-primary); border-radius: 14px; background: var(--color-bg-primary);
+  font-family: inherit; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
 }
-.start-grad-copy { flex: 1; min-width: 0; }
-.start-grad-kicker { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 1.1px; color: var(--color-seal-text); }
-.start-grad-copy h3 { margin: 3px 0 0; font-family: var(--font-family-display); font-size: 20px; line-height: 1.35; font-weight: 700; color: var(--color-text-primary); }
-.start-grad-copy h3 em { font-style: normal; color: var(--color-seal); }
-.start-grad-copy p { margin: 3px 0 0; font-size: 12px; line-height: 1.6; color: var(--color-text-secondary); }
-.start-grad-cta {
-  flex: none; min-height: 40px; padding: 0 16px; border-radius: 10px; cursor: pointer;
-  border: 1px solid var(--color-text-primary); background: var(--color-text-primary); color: var(--color-bg-primary);
-  font-family: inherit; font-size: 12.5px; font-weight: 700; white-space: nowrap;
-  transition: transform .15s ease, box-shadow .15s ease;
+.start-role-card:hover { transform: translateY(-2px); border-color: var(--color-seal); box-shadow: 0 8px 18px rgba(54, 44, 26, .08); }
+.src-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
+.src-top em { font-style: normal; font-family: var(--font-family-display); font-size: 13px; font-weight: 700; color: var(--color-seal-text); }
+.src-top i { font-style: normal; font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 99px; background: var(--color-bg-tertiary); color: var(--color-text-secondary); white-space: nowrap; }
+.start-role-card > b { font-family: var(--font-family-display); font-size: 16px; line-height: 1.38; font-weight: 700; }
+.src-hint { font-size: 11px; line-height: 1.55; color: var(--color-text-tertiary); }
+.src-go { margin-top: auto; padding-top: 5px; font-size: 11px; font-weight: 700; color: var(--color-text-brand); }
+.role-intern .src-top i { background: var(--color-alert-bg-info); color: var(--color-alert-text-info); }
+.role-new-grad .src-top i { background: var(--color-seal-soft); color: var(--color-seal-text); }
+.role-employed .src-top i { background: var(--color-primary-100); color: var(--color-text-brand); }
+.role-flex .src-top i { background: var(--color-warning-50); color: var(--color-warning-700); }
+.role-jobseeker .src-top i { background: var(--color-bg-tertiary); color: var(--color-text-secondary); }
+
+@media (max-width: 1080px) {
+  .start-roles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-.start-grad-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(24, 38, 31, .16); }
 @media (max-width: 767px) {
-  .start-grad { flex-wrap: wrap; gap: 10px 12px; padding: 13px 14px; }
-  .start-grad-copy h3 { font-size: 18px; }
-  .start-grad-cta { width: 100%; min-height: 42px; }
+  .start-roles { padding: 14px 13px; gap: 10px; }
+  .start-roles-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .start-roles-head h3 { font-size: 20px; }
+  .start-roles-note { padding-bottom: 0; }
+  .start-roles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .start-role-card { min-height: 122px; padding: 11px; }
+  .start-role-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .src-top { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .start-role-quick > span { width: 100%; }
 }
 </style>

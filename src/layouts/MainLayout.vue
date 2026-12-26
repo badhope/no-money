@@ -286,7 +286,7 @@ const paletteCommands = computed<Command[]>(() => [
   // 数据核验对账是"这个数能不能信"的入口，用户想查时找不到会很挫败。
   {
     id: 'nav-graduate', label: '毕业第一课', hint: '/graduate', kind: 'navigate' as const,
-    group: '页面', keywords: ['graduate', 'biye', '毕业', '大学生', '新人', '五险一金', '社保', '劳动合同'],
+    group: '页面', keywords: ['graduate', 'biye', '毕业', '大学生', '新人', '五险一金', '社保', '劳动合同', '实习', '在职', '灵活就业', '待业'],
     run: () => { router.push('/graduate') },
   },
   {

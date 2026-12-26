@@ -7,7 +7,7 @@ import { dismissOnboarding } from './helpers'
  * 只做粗粒度布局门禁，不追求跨机器像素级一致：
  *   - 桌面 4% 容差；移动端 DPR 2.75 + 字体回退，放宽到 6%
  *   - 向导截屏前主动把向导顶到固定导航下方，消除点击「下一步」后的滚动差异
- *   - 结构断言（4 个入口 / 4 种身份 / 无横向溢出）负责精确部分，
+ *   - 结构断言（4 个入口 / 6 种身份 / 无横向溢出）负责精确部分，
  *     截图负责「入口消失、卡片塌陷、整块空白」这类粗错
  */
 function pixelTolerance() {
@@ -60,7 +60,7 @@ test.describe('视觉回归：首页与向导', () => {
     await wizard.getByRole('button', { name: '下一步' }).click()
     const identity = wizard.getByRole('group', { name: '选择身份' })
     await expect(identity).toBeVisible()
-    await expect(identity.getByRole('button')).toHaveCount(4)
+    await expect(identity.getByRole('button')).toHaveCount(6)
     await expectNoHorizontalOverflow(page)
     await pinWizardBelowHeader(page, wizard)
     await expect(page).toHaveScreenshot('wizard-step-2.png', {

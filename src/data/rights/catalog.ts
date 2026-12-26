@@ -45,7 +45,7 @@ export const RIGHTS_CATEGORY_LABELS: Record<RightsCategory, string> = {
   trouble: '维权',
 }
 
-export type RightsAudience = 'all' | 'new' | 'flex'
+export type RightsAudience = 'all' | 'new' | 'flex' | 'intern' | 'jobseeker'
 export type RightsConfidence = 'official' | 'derived' | 'platform' | 'unverified'
 export type RightsLevel = 'L1' | 'L2'
 
@@ -74,7 +74,7 @@ export interface RightsItem {
   priority: number
 }
 
-export type RightsIdentity = 'employee' | 'flex' | 'new-grad' | 'unsure'
+export type RightsIdentity = 'employee' | 'flex' | 'new-grad' | 'intern' | 'jobseeker' | 'unsure'
 export type RightsSituation =
   | 'first-job'
   | 'social'
@@ -89,9 +89,11 @@ export type RightsSituation =
   | 'all'
 
 export const IDENTITY_OPTIONS: { value: RightsIdentity; label: string; hint: string }[] = [
-  { value: 'employee', label: '企业职工', hint: '有劳动合同、单位缴社保' },
-  { value: 'flex', label: '灵活就业', hint: '骑手、网约车、零工、个体' },
+  { value: 'intern', label: '实习生', hint: '在校实习、寒暑假实习' },
   { value: 'new-grad', label: '刚毕业/第一次工作', hint: '还在试用期或刚入职' },
+  { value: 'employee', label: '已就业/企业职工', hint: '有劳动合同、单位缴社保' },
+  { value: 'flex', label: '灵活就业', hint: '骑手、网约车、零工、个体' },
+  { value: 'jobseeker', label: '待业/找工作', hint: '离职空窗、找工作、领失业金' },
   { value: 'unsure', label: '不确定', hint: '先按“都要知道”给你列' },
 ]
 
@@ -775,7 +777,7 @@ const GRAD_RIGHTS: RightsItem[] = [
     id: 'right-grad-medical',
     category: 'medical',
     intent: 'both',
-    audience: ['new'],
+    audience: ['all', 'new'],
     title: '医保怎么用：社保卡、电子凭证与异地就医',
     oneLiner: '参保后去定点医院看病，刷社保卡或医保电子凭证直接结算；异地就医先在国家医保服务平台 APP 或当地医保 APP 备案。',
     whatToDo: [
@@ -800,8 +802,8 @@ const GRAD_RIGHTS: RightsItem[] = [
     id: 'right-grad-paycheck',
     category: 'tax',
     intent: 'both',
-    audience: ['new'],
-    title: '第一份工资条怎么看：应发、五险一金、个税、到手',
+    audience: ['all', 'new'],
+    title: '工资条怎么看：应发、五险一金、个税、到手',
     oneLiner: '到手 = 应发工资 − 个人社保 − 个人公积金 − 预扣个税；先核对应发和扣款，再核对银行到账，少发或扣款不明就留证据问清楚。',
     whatToDo: [
       '发薪日先看工资条：应发工资、绩效/提成/加班费、事假病假扣款是否与合同、考勤一致。',
@@ -825,7 +827,7 @@ const GRAD_RIGHTS: RightsItem[] = [
     id: 'right-grad-tax-app',
     category: 'tax',
     intent: 'get',
-    audience: ['new'],
+    audience: ['all', 'new'],
     title: '个税 App 专项附加扣除：租房、继续教育怎么填',
     oneLiner: '入职后下载“个人所得税”APP，按真实情况填住房租金、继续教育、赡养老人等专项附加扣除；次年 3–6 月汇算多退少补。',
     whatToDo: [
@@ -845,6 +847,88 @@ const GRAD_RIGHTS: RightsItem[] = [
     lastVerified: '2026-12-26',
     sourceTitle: '国家税务总局',
     priority: -5,
+  },
+]
+
+/**
+ * 角色路线（实习生 / 已就业 / 灵活就业 / 待业）的 L2 条目。
+ * 与毕业第一课共用同一套内容标准：步骤 ≥3、材料、时限、官方入口、依据。
+ */
+const ROLE_RIGHTS: RightsItem[] = [
+  {
+    id: 'right-intern-agreement',
+    category: 'onboard',
+    intent: 'both',
+    audience: ['intern'],
+    title: '实习协议怎么签：报酬、工时、意外险、留用条件',
+    oneLiner: '在校生实习通常不按劳动关系处理，但一定要签书面实习协议：岗位、时间、报酬、发薪日、意外险、留用条件写清楚，再开始干活。',
+    whatToDo: [
+      '先查实习单位：公司全名与公章是否一致，到国家企业信用信息公示系统查经营状态；付费内推、培训贷、押金直接拒绝。',
+      '签书面实习协议/学校三方实习协议：写清岗位、工作地点、实习起止时间、报酬标准与发薪日、食宿交通补贴、意外险、指导老师、留用条件。',
+      '按学校要求提交实习接收函/备案，确认有没有实习责任险或意外险；没有就自己买一份短期意外险。',
+      '每次发报酬核对金额与明细，保留协议、考勤、转账记录；想留用时提前问清转正流程，转正后另签劳动合同。',
+    ],
+    whatToGet: ['一份写清报酬与留用条件的实习协议', '实习期间的安全/保险确认', '转正时签劳动合同的依据'],
+    whereToGo: '学校就业/实习指导中心 / 实习单位 / 国家大学生就业服务平台',
+    officialUrl: 'https://www.ncss.cn/',
+    deadline: '实习开始前签协议；每次发报酬后核对',
+    materials: ['身份证', '学生证', '学校实习接收函/三方实习协议', '本人银行卡', '实习协议原件'],
+    caution: '在校生实习通常不建立劳动关系、不参加职工社保，具体按实际用工和当地认定；口头承诺“实习完转正”不算数；不交押金、不押证件、不签空白协议。',
+    confidence: 'official',
+    level: 'L2',
+    lastVerified: '2026-12-27',
+    sourceTitle: '国家大学生就业服务平台',
+    priority: -12,
+  },
+  {
+    id: 'right-intern-safety',
+    category: 'onboard',
+    intent: 'both',
+    audience: ['intern'],
+    title: '实习受伤、被欠报酬、被辞退：找谁、留什么证据',
+    oneLiner: '实习生出事先就医留票据，同时通知学校和单位；欠报酬/被辞退先找学校实习指导老师协调，再走 12333/12345/12348 或民事诉讼。',
+    whatToDo: [
+      '受伤：先就医并保留病历、诊断证明、费用票据；拍现场照片、记目击人、保存排班/考勤和与单位的沟通记录，当天通知学校和单位。',
+      '查单位有没有实习责任险/意外险；保险单号和理赔流程问 HR 或学校，必要时自己买的意外险也报案。',
+      '被欠报酬：保留协议、考勤、工作成果和催款聊天记录；先找学校实习指导老师/就业中心协调，协商不成打 12333、12345 或 12348 咨询。',
+      '被辞退/不给实习证明：要求书面说明；保留协议和实习记录；涉及收费内推、培训贷、押金，保留招聘截图、转账凭证并投诉/报警。',
+    ],
+    whatToGet: ['清楚的受伤/欠薪证据链', '学校与单位的处理记录', '保险理赔或后续维权依据'],
+    whereToGo: '学校实习指导老师 / 当地人社 12333 / 12345 / 法律援助 12348',
+    officialUrl: 'https://www.mohrss.gov.cn/',
+    deadline: '受伤/欠薪当天取证并通知学校；维权越早越好',
+    materials: ['实习协议', '考勤/排班/工作记录', '报酬转账/聊天记录', '就医票据与诊断证明', '保险单（如有）'],
+    caution: '实习生能否认定工伤取决于是否建立劳动关系；不能认定工伤也可按保险或侵权主张；私了签字前先咨询学校或 12348；不要删聊天记录。',
+    confidence: 'official',
+    level: 'L2',
+    lastVerified: '2026-12-27',
+    sourceTitle: '人力资源和社会保障部',
+    priority: -11,
+  },
+  {
+    id: 'right-employed-social-check',
+    category: 'social',
+    intent: 'do',
+    audience: ['all'],
+    title: '在职社保对账：缴费基数、漏缴、断缴怎么查',
+    oneLiner: '每年至少查一次养老、医疗、失业缴费记录：看单位有没有按你的实际工资档申报缴费基数、有没有漏缴；发现不对先留工资条和流水再找 HR。',
+    whatToDo: [
+      '打开国家社会保险公共服务平台/掌上12333/当地人社 APP，查最近 12 个月的养老、医疗、失业缴费记录与缴费基数（按你的工资档）。',
+      '拿工资条、银行流水和参保记录对账：单位有没有按实际工资申报、个人扣款和参保记录是否一致。',
+      '发现漏缴/少缴：先书面向 HR 核对并要求补缴；单位不处理，带合同、工资条、流水向当地社保经办/劳动监察反映或打 12333。',
+      '换城市工作：先在新城市参保，再通过国家社保平台申请养老保险关系转移；医保关系按当地医保 APP 接续。',
+    ],
+    whatToGet: ['完整的社保缴费记录', '发现漏缴/少缴时的补缴依据', '换城市时的转移依据'],
+    whereToGo: '国家社会保险公共服务平台 / 掌上12333 / 当地社保经办 / 12333',
+    officialUrl: 'https://si.12333.gov.cn/',
+    deadline: '每年查一次；换工作/发现漏缴时尽快处理',
+    materials: ['身份证', '劳动合同', '工资条与银行流水', '社保缴费记录'],
+    caution: '不要找第三方“挂靠代缴”；补缴政策各地不同；缴费基数（按工资档）影响养老/医保待遇，别只看每月扣得少不少。',
+    confidence: 'official',
+    level: 'L2',
+    lastVerified: '2026-12-27',
+    sourceTitle: '国家社会保险公共服务平台',
+    priority: -3,
   },
 ]
 
@@ -879,16 +963,22 @@ const L1_RIGHTS: RightsItem[] = [
     audience: ['all'],
     title: '加班费：先确认工时制，再留加班证据',
     oneLiner: '加班费要看工时制度、加班事实和工资基数；先留排班、打卡、派单、工作消息，不要只凭口头。',
-    whatToDo: ['确认单位实行标准工时、综合工时还是不定时工时', '保存排班/打卡/派单/工作消息，记录加班日期与时长'],
-    whatToGet: ['工作日、休息日、法定节假日加班费（符合条件，按法定标准）'],
+    whatToDo: [
+      '先确认单位实行标准工时、综合工时还是不定时工时：向 HR 要制度或审批/备案文件，别只听口头。',
+      '保存排班表、打卡/考勤、工作群消息、派单记录和工资条，按日期记录加班时长；考勤数据最好自己定期截图备份。',
+      '核对工资条有没有加班费、按什么基数算；标准工时下工作日加班、休息日加班、法定节假日加班按法定倍数主张。',
+      '先书面/可留痕向单位提出补发；协商不成向当地劳动监察投诉或 1 年内申请劳动仲裁。',
+    ],
+    whatToGet: ['工作日、休息日、法定节假日加班费（符合条件，按法定标准）', '加班事实的证据链'],
     whereToGo: '当地劳动监察 / 劳动仲裁院 / 12333',
-    officialUrl: 'https://www.mohrss.gov.cn/',
+    officialUrl: 'https://www.gov.cn/gongbao/content/2007/content_711013.htm',
     deadline: '在职期间尽早主张；离职后仲裁时效通常 1 年',
-    caution: '不定时工时不一定没有加班费，综合工时看周期总时长；先确认审批文件。',
+    materials: ['劳动合同', '考勤/排班/打卡记录', '加班工作消息或派单记录', '工资条与银行流水'],
+    caution: '不定时工时不一定没有加班费，综合工时看周期总时长；先确认审批文件；仅凭“领导没让打卡”不够，留好实际工作证据。',
     confidence: 'official',
-    level: 'L1',
-    lastVerified: '2026-11-19',
-    sourceTitle: '人力资源和社会保障部',
+    level: 'L2',
+    lastVerified: '2026-12-27',
+    sourceTitle: '中华人民共和国劳动合同法',
     priority: 121,
   },
   {
@@ -923,15 +1013,21 @@ const L1_RIGHTS: RightsItem[] = [
     audience: ['all'],
     title: '辞职/被迫解除：通知怎么写，补偿怎么主张',
     oneLiner: '主动辞职通常要提前 30 日书面通知（试用期 3 日）；被迫解除（欠薪、未缴社保等）可主张经济补偿，但理由和证据要写清。',
-    whatToDo: ['辞职用书面/可留痕方式，写清最后工作日并保留送达记录', '被迫解除先固定欠薪/未缴社保证据，再发解除通知'],
-    whatToGet: ['结清工资', '符合条件的经济补偿（以仲裁认定为准）'],
+    whatToDo: [
+      '主动辞职：提前 30 日（试用期提前 3 日）用书面/可留痕方式通知单位，写清最后工作日，保留送达记录（邮件/快递/签收）。',
+      '被迫解除（单位欠薪、未缴社保等）：先固定工资流水、社保记录、沟通记录等证据，再发书面解除通知并写明具体理由。',
+      '离职交接照做，但别签“个人原因”“自愿放弃补偿”等文件；结清未发工资、未休年假和报销。',
+      '要求单位出具解除/终止劳动合同证明并办理社保停保；协商不成 1 年内申请劳动仲裁或打 12348 咨询。',
+    ],
+    whatToGet: ['结清工资与未休年假待遇', '解除/终止劳动合同证明', '符合条件的经济补偿（每满 1 年按 1 个月工资口径，以仲裁认定为准）'],
     whereToGo: '当地劳动监察 / 仲裁院 / 12348',
     officialUrl: 'https://www.gov.cn/gongbao/content/2007/content_711013.htm',
     deadline: '解除后 1 年内申请仲裁；不要先签“个人原因”',
-    caution: '“个人原因辞职”通常拿不到经济补偿；被迫解除的理由要具体、有证据。',
+    materials: ['劳动合同', '辞职/解除通知与送达记录', '工资流水、社保记录、欠薪或未缴社保证据', '交接单与考勤记录'],
+    caution: '“个人原因辞职”通常拿不到经济补偿；被迫解除的理由要具体、有证据；先咨询 12348 再发通知更稳。',
     confidence: 'official',
-    level: 'L1',
-    lastVerified: '2026-11-19',
+    level: 'L2',
+    lastVerified: '2026-12-27',
     sourceTitle: '中华人民共和国劳动合同法',
     priority: 123,
   },
@@ -1113,15 +1209,21 @@ const L1_RIGHTS: RightsItem[] = [
     audience: ['all'],
     title: '公共就业服务：免费找工作、培训和招聘会',
     oneLiner: '找工作、免费培训、招聘会可去公共就业服务机构/人社 APP；先做失业登记或求职登记。',
-    whatToDo: ['到街道/社区人社窗口或人社 APP 做求职/失业登记', '查当地公共招聘网、招聘会和免费培训目录'],
-    whatToGet: ['免费职业介绍/招聘信息', '符合条件的培训/就业援助'],
+    whatToDo: [
+      '到街道/社区人社窗口、当地公共就业服务机构或掌上12333/人社 APP 做求职登记或失业登记。',
+      '查当地公共招聘网、人社公众号招聘会和免费职业技能培训目录，按指引报名。',
+      '参加招聘会/面试前核实单位信息；涉及收费培训、押金、内推费的先停下来。',
+      '符合条件可申请就业援助、职业技能提升补贴或失业金，具体条件问当地 12333。',
+    ],
+    whatToGet: ['免费职业介绍/招聘信息', '免费或补贴性技能培训', '符合条件的就业援助/失业金申领指引'],
     whereToGo: '当地公共就业服务机构 / 人社 APP / 12333',
     officialUrl: 'https://www.mohrss.gov.cn/',
-    deadline: '失业/换工作后尽快登记',
-    caution: '收费“内推/包就业”先查资质；公共就业服务不收费。',
+    deadline: '失业/换工作后尽快登记；失业金按当地时限申领',
+    materials: ['身份证', '解除/终止劳动合同证明（失业登记/失业金用）', '学历/技能证书（按需）', '本人银行卡'],
+    caution: '公共就业服务不收费；收费“内推/包就业/保录用”不要信；失业登记不等同于领失业金，需另行申领。',
     confidence: 'official',
-    level: 'L1',
-    lastVerified: '2026-11-19',
+    level: 'L2',
+    lastVerified: '2026-12-27',
     sourceTitle: '人力资源和社会保障部',
     priority: 133,
   },
@@ -1190,7 +1292,7 @@ const L1_RIGHTS: RightsItem[] = [
   },
 ]
 
-export const RIGHTS_CATALOG: RightsItem[] = [...GUIDE_RIGHTS, ...NEW_RIGHTS, ...GRAD_RIGHTS, ...L1_RIGHTS]
+export const RIGHTS_CATALOG: RightsItem[] = [...GUIDE_RIGHTS, ...NEW_RIGHTS, ...GRAD_RIGHTS, ...ROLE_RIGHTS, ...L1_RIGHTS]
 
 const SITUATION_CATEGORIES: Record<RightsSituation, RightsCategory[]> = {
   'first-job': ['onboard', 'social'],

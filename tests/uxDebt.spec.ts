@@ -85,7 +85,7 @@ describe('页面标题单一来源', () => {
     expect(router, '路由必须引用共享标题表').toContain("from './pageTitles'")
     expect(heading, '页面标题必须引用共享标题表').toContain("from '../app/pageTitles'")
     for (const key of [
-      'start', 'dashboard', 'employee', 'graduate', 'scenario', 'planning',
+      'start', 'dashboard', 'employee', 'graduate', 'path', 'scenario', 'planning',
       'rights', 'guides', 'policy', 'admin', 'audit', 'notfound',
     ] as const) {
       expect(titles, `pageTitles.ts 缺少 ${key}`).toContain(`${key}:`)

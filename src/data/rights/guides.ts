@@ -40,6 +40,30 @@ export interface GuideFilter {
  * 搜索只负责把原话落到条目，教程正文仍只维护在 RIGHTS_CATALOG。
  */
 export const GUIDE_SEARCH_PHRASES: Record<string, string[]> = {
+  'right-intern-agreement': [
+    '实习协议怎么签',
+    '实习有工资吗',
+    '实习要交社保吗',
+    '实习完能转正吗',
+  ],
+  'right-intern-safety': [
+    '实习受伤算工伤吗',
+    '实习被欠工资怎么办',
+    '实习被辞退怎么办',
+    '实习不给开证明',
+  ],
+  'right-employed-social-check': [
+    '社保缴费基数怎么查',
+    '公司按最低基数交社保',
+    '社保漏缴怎么办',
+    '在职怎么查社保记录',
+  ],
+  'right-public-employment': [
+    '公共就业服务在哪',
+    '免费找工作去哪',
+    '免费技能培训怎么报名',
+    '求职登记怎么办',
+  ],
   'guide-annual-leave': [
     '有年假吗',
     '没休完年假能要钱吗',

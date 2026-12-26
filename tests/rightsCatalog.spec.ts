@@ -40,13 +40,16 @@ const GRAD_NEW_IDS = [
 ]
 const GRAD_UPGRADED_IDS = ['right-probation', 'right-new-grad']
 const GRAD_IDS = [...GRAD_NEW_IDS, ...GRAD_UPGRADED_IDS]
+const ROLE_IDS = [
+  'right-intern-agreement',
+  'right-intern-safety',
+  'right-employed-social-check',
+]
 
-const L2_TARGET = 38
+const L2_TARGET = 44
 
 const L1_IDS = [
   'right-written-contract',
-  'right-overtime-pay',
-  'right-resignation',
   'right-sick-leave',
   'right-maternity-leave',
   'right-social-record',
@@ -56,7 +59,6 @@ const L1_IDS = [
   'right-legal-aid',
   'right-work-hours',
   'right-social-card',
-  'right-public-employment',
   'right-social-supplement',
   'right-survivor-benefits',
 ]
@@ -96,7 +98,7 @@ describe('权益内容层', () => {
   })
 
   it('新增的“能拿多少”只写政策框架，不写具体金额', () => {
-    for (const item of RIGHTS_CATALOG.filter((i) => NEW_IDS.includes(i.id) || L1_IDS.includes(i.id) || GRAD_NEW_IDS.includes(i.id))) {
+    for (const item of RIGHTS_CATALOG.filter((i) => NEW_IDS.includes(i.id) || L1_IDS.includes(i.id) || GRAD_NEW_IDS.includes(i.id) || ROLE_IDS.includes(i.id))) {
       for (const line of item.whatToGet) {
         expect(line, `${item.id} 不应出现具体金额`).not.toMatch(/[¥￥]\s?\d/)
         expect(line, `${item.id} 不应出现“每月补 X 元”式数字`).not.toMatch(/\d+\s*元/)
@@ -104,12 +106,13 @@ describe('权益内容层', () => {
     }
   })
 
-  it('38 条标为 L2：有步骤、材料、时限、官方入口和依据', () => {
+  it('44 条标为 L2：有步骤、材料、时限、官方入口和依据', () => {
     const l2 = RIGHTS_CATALOG.filter((i) => i.level === 'L2')
     expect(l2).toHaveLength(L2_TARGET)
     expect(new Set(NEW_IDS).size).toBe(20)
     for (const id of NEW_IDS) expect(l2.map((i) => i.id), id).toContain(id)
     for (const id of GRAD_IDS) expect(l2.map((i) => i.id), id).toContain(id)
+    for (const id of ROLE_IDS) expect(l2.map((i) => i.id), id).toContain(id)
     for (const item of l2) {
       expect(item.whatToDo.length, item.id).toBeGreaterThanOrEqual(3)
       expect(item.materials?.length, item.id).toBeGreaterThan(0)

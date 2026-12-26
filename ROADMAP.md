@@ -10,7 +10,7 @@ See [docs/VERSIONING.md](docs/VERSIONING.md) for the release rule.
 
 ## Where we are now
 
-**0.1.22** is the current baseline. The product direction is settled — a rights-navigation and
+**0.1.23** is the current baseline. The product direction is settled — a rights-navigation and
 public-service guide for workers — and the six-section navigation, standalone guide page,
 new-grad first-year mode, plain-language guide search, guide sharing, whole-checklist sharing,
 the checklist export/share edge fixes, a local phone-calendar reminder, four front-end
@@ -161,6 +161,18 @@ repository automation, the employee wage-slip slice, seven ready-made checklists
 content-review loop. Page-level deadline hints and a user-set `.ics` phone-calendar export exist, but there is no push service or account.
 
 ---
+
+## 0.1.23 — 按身份分流的第一课 (shipped 2026-12-27)
+
+**Goal: let people pick who they are on arrival, then hand them the matching basics, checklists and local portals.**
+
+- [x] Home hero quick identity chips (实习生 / 刚毕业 / 已就业 / 灵活就业 / 待业找工作) + five role cards before the four entries.
+- [x] New `/path` role guide page: intern (6 lessons / 4 steps / 5 items), employed (8 / 6 / 15), flex (6 / 5 / 11), jobseeker (6 / 4 / 9); each with route map, checkable checklist, export/print, 5 FAQs, 52-city local portals, national portals, hotlines and tools.
+- [x] Role switcher on `/graduate` and `/path`; `/graduate` stays the new-grad deep page.
+- [x] New L2 items `right-intern-agreement`, `right-intern-safety`, `right-employed-social-check`; upgraded `right-overtime-pay`, `right-resignation`, `right-public-employment` to L2 (44 L2 / 69 entries total).
+- [x] Wizard identity options expand to 6 (adds 实习生, 待业/找工作); choosing 实习生 pushes intern tutorials first.
+- [x] `/guides` now 9 categories / 33 L2 with search phrases for intern/employed/public-employment entries.
+- [x] Tests: new `tests/roles.spec.ts` (12) and `e2e/roles.spec.ts` (5 × desktop/mobile); 943 unit tests, 172 E2E, 4 visual baselines refreshed.
 
 ## 0.1.22 — 毕业第一课：给第一次上班的大学生 (shipped 2026-12-26)
 

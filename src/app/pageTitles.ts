@@ -10,6 +10,7 @@ export const PAGE_TITLES = {
   dashboard: '总览 — 月净收入与权益评分',
   employee: '企业职工 — 工资条算到手',
   graduate: '毕业第一课 — 大学生第一次上班办事指南',
+  path: '第一课 — 按身份选你的入门教程、清单和本地官方入口',
   scenario: '方案对比与收支明细',
   planning: '税务优化与养老规划',
   rights: '权益护航 — 补偿计算与文书',

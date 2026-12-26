@@ -12,6 +12,8 @@ export const router = createRouter({
     { path: '/employee', name: 'Employee', component: () => import('../views/EmployeeView.vue'), meta: { title: PAGE_TITLES.employee } },
     // 毕业第一课：给第一次上班的大学生；不占主导航第 7 个位置，首页横幅/向导模板/命令面板可达
     { path: '/graduate', name: 'Graduate', component: () => import('../views/GraduateView.vue'), meta: { title: PAGE_TITLES.graduate, nativeUi: true } },
+    // 按身份分流的第一课：实习生 / 已就业 / 灵活就业 / 待业；毕业第一课仍走 /graduate
+    { path: '/path', name: 'Path', component: () => import('../views/RolePathView.vue'), meta: { title: PAGE_TITLES.path, nativeUi: true } },
     { path: '/guides', name: 'Guides', component: () => import('../views/GuidesView.vue'), meta: { title: PAGE_TITLES.guides } },
     { path: '/scenario', name: 'Scenario', component: () => import('../views/ScenarioView.vue'), meta: { title: PAGE_TITLES.scenario } },
     { path: '/planning', name: 'Planning', component: () => import('../views/PlanningView.vue'), meta: { title: PAGE_TITLES.planning } },
