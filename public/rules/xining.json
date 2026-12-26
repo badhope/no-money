@@ -2,7 +2,7 @@
   "city": "xining",
   "cityName": "西宁",
   "year": 2026,
-  "lastCheckedAt": "2026-11-20",
+  "lastCheckedAt": "2026-12-26",
   "verified": false,
   "occupation": "delivery",
   "occupationName": "外卖骑手",
@@ -121,7 +121,7 @@
   "soleProprietorship": {
     "vatRate": 0.01,
     "vatThresholdMonthly": 100000,
-    "itrIncomeRate": 0.1,
+    "itrIncomeRate": 0.05,
     "itrDeductionMonthly": 5000,
     "bizTaxTable": [
       {
@@ -228,11 +228,13 @@
       "note": "小规模纳税人 3% 征收率减按 1%；月销售额 10 万元以下起征点免征（全国统一）。"
     },
     "soleItr": {
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "url": "",
-      "retrievedAt": "2026-10-27",
-      "confidence": "unverified",
-      "note": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。"
+      "title": "青海省地方税务局关于明确个人独资企业和合伙企业个人所得税应税所得率的公告（政策汇编）",
+      "url": "https://www.shui5.cn/article/74/1332.html",
+      "confidence": "derived",
+      "note": "政策汇编表：工业、交通运输业、商业 5%；建筑业、房地产开发业 7%；饮食服务业 7%；娱乐业 20%；其他行业 10%。另青海省税务局公告2019年第3号对核定征收个体工商户、个人独资（合伙）企业按收入 0.4% 核定征收率执行，与应税所得率口径并存，本规则按 5% 列示（推算口径），对外引用前请向主管税务机关确认。",
+      "retrievedAt": "2026-12-26",
+      "effectiveFrom": "2013-01-01",
+      "docNo": "青海省地方税务局公告2013年第2号"
     },
     "medicalRate": {
       "title": "西宁市推进职工医保省级统筹实施方案",

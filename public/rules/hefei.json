@@ -2,7 +2,7 @@
   "city": "hefei",
   "cityName": "合肥",
   "year": 2026,
-  "lastCheckedAt": "2026-11-20",
+  "lastCheckedAt": "2026-12-26",
   "verified": false,
   "occupation": "delivery",
   "occupationName": "外卖骑手",
@@ -107,7 +107,7 @@
   "soleProprietorship": {
     "vatRate": 0.01,
     "vatThresholdMonthly": 100000,
-    "itrIncomeRate": 0.1,
+    "itrIncomeRate": 0.06,
     "itrDeductionMonthly": 5000,
     "bizTaxTable": [
       {
@@ -213,11 +213,13 @@
       "note": "小规模纳税人 3% 征收率减按 1%；月销售额 10 万元以下起征点免征（全国统一）。"
     },
     "soleItr": {
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "url": "",
-      "retrievedAt": "2026-10-27",
-      "confidence": "unverified",
-      "note": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。"
+      "title": "国家税务总局合肥市税务局关于发布个人所得税核定征收应税所得率的公告",
+      "url": "https://www.baohe.gov.cn/group1/M00/46/CD/wKgEHmNYuc-ABoaFAAIDsm2p8p0850.pdf",
+      "confidence": "official",
+      "note": "个人所得税核定征收应税所得率：工业 5%；交通运输业 6%；商业 5%；修理修配业 7%；建筑安装业 6%；房地产开发业 15%；农林牧渔业 5%；娱乐业 16%；中介服务业 15%；饮食服务业 10%；医疗服务业 7%；社会办学业 7%；其他行业 8%。本规则按「交通运输业」口径取 6%。",
+      "retrievedAt": "2026-12-26",
+      "effectiveFrom": "2018-07-05",
+      "docNo": "国家税务总局合肥市税务局公告2018年第7号"
     },
     "medicalRate": {
       "title": "合肥市基本医疗保险办法",

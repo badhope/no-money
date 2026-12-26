@@ -2,7 +2,7 @@
   "city": "chongqing",
   "cityName": "重庆",
   "year": 2026,
-  "lastCheckedAt": "2026-11-20",
+  "lastCheckedAt": "2026-12-26",
   "verified": false,
   "occupation": "delivery",
   "occupationName": "外卖骑手",
@@ -121,7 +121,7 @@
   "soleProprietorship": {
     "vatRate": 0.01,
     "vatThresholdMonthly": 100000,
-    "itrIncomeRate": 0.1,
+    "itrIncomeRate": 0.05,
     "itrDeductionMonthly": 5000,
     "bizTaxTable": [
       {
@@ -228,11 +228,13 @@
       "note": "小规模纳税人 3% 减按 1%；月销售额 10 万元以下免征（全国统一）。"
     },
     "soleItr": {
-      "title": "经营所得核定征收（行业所得率法）",
-      "url": "",
-      "retrievedAt": "2026-10-14",
-      "confidence": "unverified",
-      "note": "行业所得率各省分别核定；本文件 10% 为占位值，未回溯本市现行表。"
+      "title": "国家税务总局重庆市税务局关于核定征收个人所得税有关问题的公告（官方公告全文转载）",
+      "url": "https://www.163.com/dy/article/HASSA7BV0538RDZX.html",
+      "confidence": "derived",
+      "note": "个人所得税核定应税所得率表：工业、交通运输业、商业 5%；建筑业、房地产开发业 7%；饮食服务业 7%；娱乐业 20%；其他行业 10%；定期定额附征率月经营收入 10 万元以下 0%、10 万元以上 1%。本规则按「交通运输业」口径取 5%（公告全文转载为推算口径，官方原文页未检索到）。",
+      "retrievedAt": "2026-12-26",
+      "effectiveFrom": "2022-10-01",
+      "docNo": "国家税务总局重庆市税务局公告2022年（自 2022-10-01 施行）"
     },
     "medicalRate": {
       "title": "重庆市2026年度灵活就业人员医保缴费指南",

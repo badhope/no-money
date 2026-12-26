@@ -2,7 +2,7 @@
   "city": "wulumuqi",
   "cityName": "乌鲁木齐",
   "year": 2026,
-  "lastCheckedAt": "2026-11-20",
+  "lastCheckedAt": "2026-12-26",
   "verified": false,
   "occupation": "delivery",
   "occupationName": "外卖骑手",
@@ -230,11 +230,13 @@
       "note": "小规模纳税人 3% 征收率减按 1%；月销售额 10 万元以下起征点免征（全国统一）。"
     },
     "soleItr": {
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "url": "",
-      "retrievedAt": "2026-10-27",
-      "confidence": "unverified",
-      "note": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。"
+      "title": "国家税务总局新疆维吾尔自治区税务局关于发布个人所得税核定征收应税所得率的公告",
+      "url": "https://xinjiang.chinatax.gov.cn/sszc/zxwj/202004/t20200401_64039.htm",
+      "confidence": "official",
+      "note": "全区取得经营所得的个体工商户、个人独资企业、合伙企业核定应税所得率：交通运输业、建筑业 10%；农林牧渔业 7%；工业、商业、服务业 10%；医疗、美容业 15%；娱乐业 20%；其他行业 12%。",
+      "retrievedAt": "2026-12-26",
+      "effectiveFrom": "2020-03-30",
+      "docNo": "新税公告〔2020〕第3号"
     },
     "medicalRate": {
       "title": "乌鲁木齐市职工基本医疗保险门诊共济保障实施细则",

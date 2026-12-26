@@ -16,13 +16,13 @@ describe('城市完整度账本', () => {
     expect(summary.guangdong.derivedParams).toBe(3)
   })
 
-  it('全国 52 城：21 城已核完，其余 31 城只缺个体户核定所得率', () => {
+  it('全国 52 城：42 城已核完，其余 10 城只缺个体户核定所得率', () => {
     expect(summary.totals.cities).toBe(52)
-    expect(summary.totals.complete).toBe(21)
-    expect(summary.totals.incomplete).toBe(31)
-    expect(summary.totals.unverifiedParams).toBe(31)
+    expect(summary.totals.complete).toBe(42)
+    expect(summary.totals.incomplete).toBe(10)
+    expect(summary.totals.unverifiedParams).toBe(10)
     const incomplete = summary.rows.filter(r => !r.complete)
-    expect(incomplete).toHaveLength(31)
+    expect(incomplete).toHaveLength(10)
     for (const row of incomplete) {
       expect(row.province).not.toBe('广东')
       expect(row.gaps).toEqual(['soleItr'])

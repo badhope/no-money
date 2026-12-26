@@ -35,13 +35,13 @@ function fetcherWithIndex(index: string[] | null, missingId?: string): CityRuleF
 }
 
 describe('52 城规则加载与统计', () => {
-  it('真实数据：541 条来源、405 条官方；7 项核心 291/364', () => {
+  it('真实数据：541 条来源、421 条官方；7 项核心 291/364', () => {
     expect(summary.totals.cities).toBe(52)
     expect(summary.totals.sources).toBe(541)
-    expect(summary.totals.official).toBe(405)
-    expect(summary.totals.derived).toBe(53)
-    expect(summary.totals.unverified).toBe(83)
-    expect(summary.sourceCoverage).toEqual({ numerator: 405, denominator: 541, percent: 75 })
+    expect(summary.totals.official).toBe(421)
+    expect(summary.totals.derived).toBe(58)
+    expect(summary.totals.unverified).toBe(62)
+    expect(summary.sourceCoverage).toEqual({ numerator: 421, denominator: 541, percent: 78 })
     expect(summary.totals.coreFields).toBe(364)
     expect(summary.totals.coreOfficial).toBe(291)
     expect(summary.coreCoverage).toEqual({ numerator: 291, denominator: 364, percent: 80 })

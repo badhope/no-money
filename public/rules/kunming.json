@@ -2,7 +2,7 @@
   "city": "kunming",
   "cityName": "昆明",
   "year": 2026,
-  "lastCheckedAt": "2026-11-20",
+  "lastCheckedAt": "2026-12-26",
   "verified": false,
   "occupation": "delivery",
   "occupationName": "外卖骑手",
@@ -124,7 +124,7 @@
   "soleProprietorship": {
     "vatRate": 0.01,
     "vatThresholdMonthly": 100000,
-    "itrIncomeRate": 0.1,
+    "itrIncomeRate": 0.05,
     "itrDeductionMonthly": 5000,
     "bizTaxTable": [
       {
@@ -229,11 +229,13 @@
       "note": "小规模纳税人 3% 征收率减按 1%；月销售额 10 万元以下起征点免征（全国统一）。"
     },
     "soleItr": {
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "url": "",
-      "retrievedAt": "2026-10-27",
-      "confidence": "unverified",
-      "note": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。"
+      "title": "关于《国家税务总局云南省税务局关于经营所得个人所得税核定征收有关事项的公告》的解读",
+      "url": "https://yunnan.chinatax.gov.cn/art/2019/6/20/art_3908_6130.html",
+      "confidence": "official",
+      "note": "附件2 个人所得税应税所得率表：采矿业 5%；制造业 5%；交通运输业 5%；批发和零售业 5%；餐饮业 7%；住宿业 10%；建筑业 7%；娱乐业 20%；其他行业 10%。本规则按「交通运输业」口径取 5%。",
+      "retrievedAt": "2026-12-26",
+      "effectiveFrom": "2019-01-01",
+      "docNo": "国家税务总局云南省税务局公告2019年第2号"
     },
     "medicalRate": {
       "title": "昆明市灵活就业人员医保缴费标准",

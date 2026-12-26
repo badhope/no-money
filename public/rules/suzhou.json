@@ -2,7 +2,7 @@
   "city": "suzhou",
   "cityName": "苏州",
   "year": 2026,
-  "lastCheckedAt": "2026-11-20",
+  "lastCheckedAt": "2026-12-26",
   "verified": false,
   "occupation": "delivery",
   "occupationName": "外卖骑手",
@@ -108,7 +108,7 @@
   "soleProprietorship": {
     "vatRate": 0.01,
     "vatThresholdMonthly": 100000,
-    "itrIncomeRate": 0.1,
+    "itrIncomeRate": 0.05,
     "itrDeductionMonthly": 5000,
     "bizTaxTable": [
       {
@@ -214,11 +214,13 @@
       "note": "小规模纳税人 3% 减按 1%；月销售额 10 万元以下免征（全国统一）。"
     },
     "soleItr": {
-      "title": "经营所得核定征收（行业所得率法）",
-      "url": "",
-      "retrievedAt": "2026-10-14",
-      "confidence": "unverified",
-      "note": "行业所得率各省分别核定；本文件 10% 为占位值，未回溯本市现行表。"
+      "title": "江苏省地方税务局关于明确若干税款征收标准的公告（第五条 个人所得税应税所得率）",
+      "url": "http://www.fcouncil.com/index.php/Home/server/lawdetail/ID/51190",
+      "confidence": "derived",
+      "note": "政策原文重录：财税〔2000〕91号第九条中个人独资企业和合伙企业应税所得率，江苏确定为工业、交通运输业、商业 5%；建筑业、房地产开发业 7%；饮食服务业 7%；娱乐业 20%；其他行业 10%。苏州按省级文件口径采用 5%（推算口径），请以主管税务机关认定为准。",
+      "retrievedAt": "2026-12-26",
+      "effectiveFrom": "2014-01-01",
+      "docNo": "苏地税规〔2013〕2号"
     },
     "medicalRate": {
       "title": "关于明确我市职工基本医疗保险缴费费率的通知",

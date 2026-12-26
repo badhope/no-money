@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T07:02:27.001Z",
+  "generatedAt": "2026-12-26T08:24:14.041Z",
   "targets": {
     "https://rsj.beijing.gov.cn/xxgk/2024zcwj/202507/t20250725_4158456.html": {
       "hash": "b11e726a063ff58bd72b09acc26a6841465e2b12bce407bbf6a22c2ba9bcbc4d",
@@ -18,6 +18,12 @@
       "label": "北京·retirement",
       "group": "rule",
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://czj.beijing.gov.cn/zwxx/tztg/202012/t20201231_2191165.html": {
+      "hash": "39dd0b60410ec01c56410cb89b9172fe499c961bb140b1bc3669d4bbb8a91a8f",
+      "label": "北京·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-26T08:24:14.041Z"
     },
     "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247434/content.html": {
       "hash": "2ba1e2a0958350d8a838b9b5da58ac5f5a3f51965f6dc3806710b001708f8678",
@@ -137,10 +143,16 @@
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
     },
     "https://www.chinalawyer.co/blog/wenshu-7ecb063a49f2/": {
-      "hash": "1a685bf39bd8eb071a6ac9360aa43fdc7707fce0c2fce6d8cc50bf0bcdf6b1b1",
+      "hash": "790f1ce703da2c8850c79f4fcc63d4b95c8f3a5eff08149b9cc6b7c8416d15ed",
       "label": "重庆·retirement",
       "group": "rule",
-      "lastSeenAt": "2026-12-25T07:00:56.793Z"
+      "lastSeenAt": "2026-12-26T08:24:14.041Z"
+    },
+    "https://www.163.com/dy/article/HASSA7BV0538RDZX.html": {
+      "hash": "bdd1c838f7e73753a939d52462130e7cb150fa43c89a8aae85c3d976ad16e96d",
+      "label": "重庆·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-26T08:24:14.041Z"
     },
     "https://www.dg.gov.cn/zwgk/zfxxgkml/sylbzj/content/post_4481570.html": {
       "hash": "c270332d95e5b77ccd54538d2af301bba2bc55597fdbb87870dc073174e5f56e",
@@ -188,7 +200,8 @@
       "hash": "59cf4fa61bb1a0c8bca66cd11a9b90e8a9c04da8db7e7af3fa0605ec012b001c",
       "label": "福州·medicalRate",
       "group": "rule",
-      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+      "lastSeenAt": "2026-12-25T05:55:54.822Z",
+      "httpStatus": 503
     },
     "https://rst.fujian.gov.cn/zw/zfxxgk/zfxxgkml/zyywgz/jycj/202501/t20250127_6710184.htm": {
       "hash": "b64c5d44ec1d6f3d3bf63353c38b32be70386c2dfb379803b11f6be0ef147d4d",
@@ -207,6 +220,13 @@
       "label": "福州·retirement",
       "group": "rule",
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://fujian.chinatax.gov.cn/fzsswj/zfxxgkzl/zfxxgkml/sszcfg/sszc_1004/201902/t20190201_303679.htm": {
+      "hash": null,
+      "label": "福州·soleItr",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 503
     },
     "https://www.gz.gov.cn/gzybj/gkmlpt/content/11/11029/post_11029015.html": {
       "hash": "01912828cbb13dc253f62276632977574dd5361649006875b072fb995aab1217",
@@ -251,6 +271,12 @@
       "group": "rule",
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
     },
+    "https://guizhou.chinatax.gov.cn/wjjb/zcfgk/szfl/qt/202203/t20220329_73171358.html": {
+      "hash": "cd507abfd275a6d7bce9bd85a0dc916a9381e007f38ce15484eea8aee6551b25",
+      "label": "贵阳·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-26T08:24:14.041Z"
+    },
     "https://www.harbin.gov.cn/haerbin/c108373/202306/c01_734453.shtml": {
       "hash": null,
       "label": "哈尔滨·medical",
@@ -277,6 +303,12 @@
       "group": "rule",
       "lastSeenAt": "",
       "httpStatus": 403
+    },
+    "http://heilongjiang.chinatax.gov.cn/art/2019/3/18/art_4912_147732.html": {
+      "hash": "7def8d286199ba1681a7ccad25eb7ad010c200e3c508676e1ff4965b1b65f686",
+      "label": "哈尔滨·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-26T08:24:14.041Z"
     },
     "https://12345.hainan.gov.cn/hnwsbsdt/hnwebsite/pages/default/appeal_details?guid=f4d2efa1-84ed-4cb7-8544-e06ba95e84a3": {
       "hash": "f446dd5d5a83a8809f10bc4b2af7bb862837afb89d31c488899729cebfe36f42",
@@ -307,6 +339,12 @@
       "label": "海口·retirement",
       "group": "rule",
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://hainan.chinatax.gov.cn/xxgk_6_1/31109005.html": {
+      "hash": "6e6e878c53b902dff255b8610232ddb491519108242f5ef296139476c1feef3a",
+      "label": "海口·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-26T08:24:14.041Z"
     },
     "https://m.thepaper.cn/newsDetail_forward_32364333": {
       "hash": "0b3249ce6caf75bf54d104850d135d8e9cdd9360ddaca077cec8b6ed006b5fcb",
@@ -369,6 +407,13 @@
       "group": "rule",
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
     },
+    "https://www.baohe.gov.cn/group1/M00/46/CD/wKgEHmNYuc-ABoaFAAIDsm2p8p0850.pdf": {
+      "hash": null,
+      "label": "合肥·soleItr",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 521
+    },
     "http://www.heyuan.gov.cn/hysylbzj/gkmlpt/content/0/678/post_678017.html": {
       "hash": "4c564483a1b2f5af37053c827d17a70ee93666e8ecb40c976d6a9a54018de63d",
       "label": "河源·medical",
@@ -411,6 +456,12 @@
       "label": "呼和浩特·pension",
       "group": "rule",
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://neimenggu.chinatax.gov.cn/nmgzzqswj/xxgkml/202412/t20241203_798384.html": {
+      "hash": "c13f4e3ca10c5a12f3411841c11b09c9a9d14262de92e25f7e26a4363dcd44e5",
+      "label": "呼和浩特·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-26T08:24:14.041Z"
     },
     "https://www.huizhou.gov.cn/hzhsa/gkmlpt/content/5/5906/post_5906750.html": {
       "hash": "dbee2796f691c2edee5744cee3e231f8c33211d238d43870833be56a61eba994",
@@ -502,6 +553,13 @@
       "group": "rule",
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
     },
+    "https://yunnan.chinatax.gov.cn/art/2019/6/20/art_3908_6130.html": {
+      "hash": null,
+      "label": "昆明·soleItr",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 503
+    },
     "https://hrss.lasa.gov.cn/rsj/xxyw/202609/f4ff9e663eea434393afd44f3d85c9c8.shtml": {
       "hash": null,
       "label": "拉萨·medical",
@@ -514,7 +572,7 @@
       "label": "拉萨·medicalRate",
       "group": "rule",
       "lastSeenAt": "",
-      "httpStatus": 502
+      "httpStatus": 508
     },
     "https://www.xizang.gov.cn/zwgk/xxfb/zbwj/202509/W020250928611933568563.pdf": {
       "hash": null,
@@ -560,6 +618,12 @@
       "label": "兰州·retirement",
       "group": "rule",
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://gansu.chinatax.gov.cn/art/2020/10/9/art_36_224275.html": {
+      "hash": "459fb87abe76a0c7a2235215ca60dfd99926b5ef617943f1124c994f9697fc20",
+      "label": "兰州·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-26T08:24:14.041Z"
     },
     "http://www.maoming.gov.cn/mmylbzj/gkmlpt/content/1/1551/post_1551238.html": {
       "hash": "1c2269b4200c32448007995739106bb01e22091109a6f8e230cdef2d96ca401c",
@@ -619,6 +683,12 @@
       "lastSeenAt": "",
       "httpStatus": 503
     },
+    "http://jiangxi.chinatax.gov.cn/art/2019/3/14/art_41564_21605.html": {
+      "hash": "c5f216a5ebb5b15008729ef07c152ba108ead697eec2fad68eaecf56a1dfde8c",
+      "label": "南昌·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-26T08:24:14.041Z"
+    },
     "https://rsj.nanjing.gov.cn/njsrlzyhshbzj/202610/t20261020_6022036.html": {
       "hash": "8a9e58730b9d2e349e53c104625602f34f105c4dcaaf4c7c5b24677716ee2fd0",
       "label": "南京·medical",
@@ -642,6 +712,12 @@
       "label": "南京·retirement",
       "group": "rule",
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://www.fcouncil.com/index.php/Home/server/lawdetail/ID/51190": {
+      "hash": "c2b6f7c3c6587c7eae5820336d080c6f67fb1fe3a5f78c578cfe8bf62f878b36",
+      "label": "南京·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-26T08:24:14.041Z"
     },
     "https://guangxi.chinatax.gov.cn/xxgk/tzgg/202609/t20260921_440353.html": {
       "hash": "8f10a3c5ee3f7f1106a75a9a0e1e240af1bc90bde27d8abb4a26e072f002965c",
@@ -672,6 +748,12 @@
       "label": "南宁·retirement",
       "group": "rule",
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://guangxi.chinatax.gov.cn/xxgk/tzgg/201812/t20181227_249318.html": {
+      "hash": "970b0c57748a5389e6cca0c5e9b017eee02f1473168ab3d15341ddf2f06e2a0b",
+      "label": "南宁·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-26T08:24:14.041Z"
     },
     "https://www.gdqy.gov.cn/channel/qysylbzj/tzgg/content/post_2085418.html": {
       "hash": null,
@@ -753,11 +835,10 @@
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
     },
     "https://hsa.sz.gov.cn/xwzx/tzgg/content/post_12567884.html": {
-      "hash": null,
+      "hash": "b7173f6bec6587789fd82a8965868839922080dc02837cc50d55ade2b3fc8f34",
       "label": "深圳·medical",
       "group": "rule",
-      "lastSeenAt": "",
-      "httpStatus": 503
+      "lastSeenAt": "2026-12-26T08:24:14.041Z"
     },
     "https://hrss.sz.gov.cn/zmhd/cjwt/cjwt/shbz/content/post_12493488.html": {
       "hash": "59528be42992e36f16744061411316c9ecc586a913594b7c196a3a3118a74761",
@@ -824,6 +905,12 @@
       "label": "石家庄·retirement",
       "group": "rule",
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://hebei.chinatax.gov.cn/hbsw/sszc/zxwj/202211/t20221109_3206397.html": {
+      "hash": "8e0134efb6bd1c7606aea4902cfe5ce635562bd98d6195bdbd31ffffc4eb6d5e",
+      "label": "石家庄·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-26T08:24:14.041Z"
     },
     "https://jshrss.jiangsu.gov.cn/art/2026/10/8/art_77277_11838872.html": {
       "hash": "d5f060510be354cb7ef59d85187d37ae45a7d41928f8bb3b8ce4d18855c82a0c",
@@ -904,6 +991,12 @@
       "group": "rule",
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
     },
+    "https://tianjin.chinatax.gov.cn/11200000000/0300/030005/20220415163414588.shtml": {
+      "hash": "b631bdff74c6c2f178b2bff5774c6e9ce6c40db0e2f2fade6b1d6c7acdc4a3d4",
+      "label": "天津·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-26T08:24:14.041Z"
+    },
     "https://www.wlmq.gov.cn/wlmqs/c119367/202203/b8488bf76a314b0c93ec2150201a0595.shtml": {
       "hash": "6251b827e803fa14fc80194c5eeafe4719775d63fb2c77787307ff28c96b76e3",
       "label": "乌鲁木齐·medicalRate",
@@ -922,6 +1015,13 @@
       "group": "rule",
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
     },
+    "https://xinjiang.chinatax.gov.cn/sszc/zxwj/202004/t20200401_64039.htm": {
+      "hash": null,
+      "label": "乌鲁木齐·soleItr",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 412
+    },
     "https://rst.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/202610/t20261008_6027858.shtml": {
       "hash": "380f096c0bf7086a7e86caf866347e06b10e6df309b52f52a5cacc0051d6995b",
       "label": "武汉·medical",
@@ -935,10 +1035,10 @@
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
     },
     "https://www.hubei.gov.cn/zfwj/ezbf/202512/t20251226_5842830.shtml": {
-      "hash": "bf162bb0d1d5cdce19f7264d348e31d1c12bf83ac837d8c4176d23059cc5a6e0",
+      "hash": "14c6e899ca1f1682c80960e4b524627d903e9dcb21ef5a85006911d3e2471622",
       "label": "武汉·minimumWage",
       "group": "rule",
-      "lastSeenAt": "2026-12-25T05:55:54.822Z"
+      "lastSeenAt": "2026-12-26T08:24:14.041Z"
     },
     "https://rst.hubei.gov.cn/zfxxgk/zc/qtzdgkwj/202509/t20250919_5775307.shtml": {
       "hash": "25f71221b080d780732327a60e86957e389b3623c2e28552817626aab2861660",
@@ -976,6 +1076,13 @@
       "group": "rule",
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
     },
+    "http://shaanxi.chinatax.gov.cn/jact/front/mailpubdetail.do?sysid=181&transactId=40266": {
+      "hash": null,
+      "label": "西安·soleItr",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 503
+    },
     "https://www.xining.gov.cn/zwgk/zc/xzgfxwj/202606/t20260630_236295.html": {
       "hash": "ac50c915857588599ea440f5e728fe1047db428d34ec67faa3400997e935b850",
       "label": "西宁·medicalRate",
@@ -999,6 +1106,12 @@
       "label": "西宁·retirement",
       "group": "rule",
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://www.shui5.cn/article/74/1332.html": {
+      "hash": "d5665679f4bd37f69ec6595c50b25a81e0aff075c74621e40520e044663c24b5",
+      "label": "西宁·soleItr",
+      "group": "rule",
+      "lastSeenAt": "2026-12-26T08:24:14.041Z"
     },
     "http://www.yangjiang.gov.cn/yjylbzj/gkmlpt/content/0/902/mpost_902675.html": {
       "hash": "4a41d93bb78a9b081f505cd4417442af218ff71ed27294a0fb681bde528793ae",
@@ -1041,6 +1154,13 @@
       "label": "银川·retirement",
       "group": "rule",
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "http://ningxia.chinatax.gov.cn/art/2019/7/25/art_10915_163963.html": {
+      "hash": null,
+      "label": "银川·soleItr",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 412
     },
     "https://www.yunfu.gov.cn/yfybj/gkmlpt/content/1/1968/post_1968662.html": {
       "hash": "c98f122ec3b7774d957b5abdc48466944ca5348c11947bab2db252059f165175",
@@ -1088,8 +1208,7 @@
       "hash": "6fa2efa751b3edff87260cd1ad950d688b9dd20a1c5bc4211d50dcf230a07711",
       "label": "长春·minimumWage",
       "group": "rule",
-      "lastSeenAt": "2026-12-25T05:55:54.822Z",
-      "httpStatus": 503
+      "lastSeenAt": "2026-12-25T05:55:54.822Z"
     },
     "https://xxgk.jl.gov.cn/zcbm/fgw_97992/xxgkmlqy/202609/t20260903_9698417.html": {
       "hash": "a65688c55eaffdd191a443a2a192013af92262678850c6237f015c57d7195593",
@@ -1102,6 +1221,13 @@
       "label": "长春·retirement",
       "group": "rule",
       "lastSeenAt": "2026-12-25T05:55:54.822Z"
+    },
+    "https://jilin.chinatax.gov.cn/art/2019/2/2/art_871_210561.html": {
+      "hash": null,
+      "label": "长春·soleItr",
+      "group": "rule",
+      "lastSeenAt": "",
+      "httpStatus": 412
     },
     "http://ybj.hunan.gov.cn/ybj/first113541/firstF/f3113607/202608/t20260821_34049019.html": {
       "hash": "acaa60848d9c704a810eb7efe612566d9db54dd11a4b03a0fde8eee43da8fa14",
@@ -1197,8 +1323,7 @@
       "hash": "0c54cce4200781690741719d8e3569dd0bc0837cdab2325c3b9c0bdbbab86bba",
       "label": "政策·关于维护新就业形态劳动者劳动保障权益的指导意见",
       "group": "policy",
-      "lastSeenAt": "2026-12-25T07:02:02.886Z",
-      "httpStatus": 503
+      "lastSeenAt": "2026-12-25T07:02:02.886Z"
     },
     "https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2018-09/29/content_aa1c5b79dea14f14b70cce002411b5e2.shtml": {
       "hash": "683a11dc0d6bd788917933f841debf7624ea829672a02b6fba28bd0e82374a80",

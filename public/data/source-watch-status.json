@@ -1,10 +1,23 @@
 {
-  "checkedAt": "2026-12-25T07:02:27.001Z",
-  "total": 204,
-  "ok": 181,
-  "changed": 0,
-  "unreachable": 23,
-  "changes": [],
+  "checkedAt": "2026-12-26T08:24:14.041Z",
+  "total": 224,
+  "ok": 195,
+  "changed": 2,
+  "unreachable": 29,
+  "changes": [
+    {
+      "url": "https://www.chinalawyer.co/blog/wenshu-7ecb063a49f2/",
+      "label": "重庆·retirement",
+      "before": "1a685bf39bd8eb071a6ac9360aa43fdc7707fce0c2fce6d8cc50bf0bcdf6b1b1",
+      "after": "790f1ce703da2c8850c79f4fcc63d4b95c8f3a5eff08149b9cc6b7c8416d15ed"
+    },
+    {
+      "url": "https://www.hubei.gov.cn/zfwj/ezbf/202512/t20251226_5842830.shtml",
+      "label": "武汉·minimumWage",
+      "before": "bf162bb0d1d5cdce19f7264d348e31d1c12bf83ac837d8c4176d23059cc5a6e0",
+      "after": "14c6e899ca1f1682c80960e4b524627d903e9dcb21ef5a85006911d3e2471622"
+    }
+  ],
   "unreachableTargets": [
     {
       "url": "https://cdyb.chengdu.gov.cn/gkml/qtwj/1550450279336378368.shtml",
@@ -20,6 +33,16 @@
       "url": "https://m12333.cn/policy/pdkif.html",
       "label": "成都·retirement",
       "httpStatus": 412
+    },
+    {
+      "url": "https://www.fuzhou.gov.cn/zgfzzt/ylws/ybzchb/202512/P020251208613428631915.pdf",
+      "label": "福州·medicalRate",
+      "httpStatus": 503
+    },
+    {
+      "url": "http://fujian.chinatax.gov.cn/fzsswj/zfxxgkzl/zfxxgkml/sszcfg/sszc_1004/201902/t20190201_303679.htm",
+      "label": "福州·soleItr",
+      "httpStatus": 503
     },
     {
       "url": "https://guangdong.chinatax.gov.cn/gdsw/gzsw_nsfw_szsbfywblzy_blzy/",
@@ -47,8 +70,22 @@
       "httpStatus": 521
     },
     {
+      "url": "https://www.baohe.gov.cn/group1/M00/46/CD/wKgEHmNYuc-ABoaFAAIDsm2p8p0850.pdf",
+      "label": "合肥·soleItr",
+      "httpStatus": 521
+    },
+    {
       "url": "https://www.heyuan.gov.cn/hd/hys12345/web/kmDetail.html?id=39480",
       "label": "河源·medicalRate",
+      "httpStatus": 503
+    },
+    {
+      "url": "https://neimenggu.chinatax.gov.cn/nmgzzqswj/msxxgkml_19393/mzlsswj/202608/t20260818_896746.html",
+      "label": "呼和浩特·medical"
+    },
+    {
+      "url": "https://yunnan.chinatax.gov.cn/art/2019/6/20/art_3908_6130.html",
+      "label": "昆明·soleItr",
       "httpStatus": 503
     },
     {
@@ -59,7 +96,7 @@
     {
       "url": "https://ggfw.ylbzj.xizang.gov.cn/news/zwgk/zcwj/202409/P020240914458895737965.pdf",
       "label": "拉萨·medicalRate",
-      "httpStatus": 502
+      "httpStatus": 508
     },
     {
       "url": "https://www.xizang.gov.cn/zwgk/xxfb/zbwj/202509/W020250928611933568563.pdf",
@@ -102,24 +139,29 @@
       "httpStatus": 412
     },
     {
-      "url": "https://hsa.sz.gov.cn/xwzx/tzgg/content/post_12567884.html",
-      "label": "深圳·medical",
-      "httpStatus": 503
-    },
-    {
       "url": "https://m12333.cn/qa/pedac.html",
       "label": "太原·retirement",
       "httpStatus": 412
     },
     {
-      "url": "https://xxgk.jl.gov.cn/szf/gkml/202511/t20251126_9360748.html?from=szf",
-      "label": "长春·minimumWage",
+      "url": "https://xinjiang.chinatax.gov.cn/sszc/zxwj/202004/t20200401_64039.htm",
+      "label": "乌鲁木齐·soleItr",
+      "httpStatus": 412
+    },
+    {
+      "url": "http://shaanxi.chinatax.gov.cn/jact/front/mailpubdetail.do?sysid=181&transactId=40266",
+      "label": "西安·soleItr",
       "httpStatus": 503
     },
     {
-      "url": "https://hrss.sz.gov.cn/ztfw/xjyxtfwbzzt/xjyxtldzzcwj/content/post_10413952.html",
-      "label": "政策·关于维护新就业形态劳动者劳动保障权益的指导意见",
-      "httpStatus": 503
+      "url": "http://ningxia.chinatax.gov.cn/art/2019/7/25/art_10915_163963.html",
+      "label": "银川·soleItr",
+      "httpStatus": 412
+    },
+    {
+      "url": "https://jilin.chinatax.gov.cn/art/2019/2/2/art_871_210561.html",
+      "label": "长春·soleItr",
+      "httpStatus": 412
     }
   ]
 }

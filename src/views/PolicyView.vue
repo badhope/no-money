@@ -156,7 +156,7 @@
                   <section v-if="incompleteRows.length" class="cp-group">
                     <h4 class="cp-group-title"><span class="cp-group-dot cp-group-dot-gap"></span>待核 · {{ incompleteRows.length }} 城（共 {{ completeness.totals.unverifiedParams }} 项）</h4>
                     <p v-if="allGapsSoleItr" class="cp-group-note">
-                      这 {{ incompleteRows.length }} 城缺的都是同一项：<b>个体户核定所得率</b>。各地核定口径不一样（成本费用率 / 附征率 / 5% 等），不能照搬一个数，所以先留空、不编数。
+                      这 {{ incompleteRows.length }} 城缺的都是同一项：<b>个体户核定所得率</b>。其余城市已核到官方原文或按官方文件口径推算；这 {{ incompleteRows.length }} 城暂未检索到现行有效公告，不照搬别城数字，所以先留空、不编数。
                     </p>
                     <div class="cp-grid">
                       <button
@@ -221,7 +221,7 @@
               </div>
             </div>
             <p class="src-patrol-note">
-              每天 09:00 自动比对 204 个政策原文 URL，发现变化会开 issue，人工复核后才改规则；不是秒级实时，也不把旧数据说成实时。
+              每天 09:00 自动比对 {{ watchStatus?.total || 224 }} 个政策原文 URL，发现变化会开 issue，人工复核后才改规则；不是秒级实时，也不把旧数据说成实时。
               AI 助手只依据本地知识库（最近更新 {{ updateLog?.updatedAt || '2026-12-25' }}），不联网查最新政策。
             </p>
             <div v-if="watchStatus?.changes?.length" class="ops-changes">
@@ -621,13 +621,13 @@ const unverifiedBreakdown = computed(() => {
   const sole = unverifiedKeyCounts.value.soleItr ?? 0
   const parts: string[] = []
   if (income) parts.push(`平台计价 income ${income} 项（用自己 APP 流水自填）`)
-  if (sole) parts.push(`个体户核定所得率 ${sole} 项（非广东城市）`)
+  if (sole) parts.push(`个体户核定所得率 ${sole} 项（其余城市暂未检索到现行有效公告）`)
   return parts.length ? `待核 ${total} 项：${parts.join('；')}。` : ''
 })
 const channelCoveredCount = computed(() => CITY_REGISTRY.filter(c => cityChannelOf(c.value)).length)
 const completeRows = computed(() => completeness.value.rows.filter(r => r.complete))
 const incompleteRows = computed(() => completeness.value.rows.filter(r => !r.complete))
-/** 当前唯一的系统性缺口：非广东城市的个体户核定所得率尚未逐省核定 */
+/** 剩余缺口仍是同一项：部分城市尚未检索到现行有效的个体户核定所得率公告 */
 const allGapsSoleItr = computed(() => {
   const rows = incompleteRows.value
   return rows.length > 0

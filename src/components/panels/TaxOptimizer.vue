@@ -41,8 +41,8 @@
         <n-card title="个体工商户（增值税 + 经营所得个税）" class="card">
           <div class="tax-hero-row">
             <div class="tax-hero"><span>年营业额</span><b>¥{{ soleIncome.toLocaleString() }}</b></div>
-            <div class="tax-hero"><span>{{ itrVerified ? '年度税费合计' : '年度增值税' }}</span><b class="danger">¥{{ soleTotalTax.toLocaleString() }}</b></div>
-            <div class="tax-hero"><span>{{ itrVerified ? '全年税后收入' : '经营所得个税' }}</span><b :class="itrVerified ? 'ok' : 'text-warn'">{{ itrVerified ? '¥' + afterSole.toLocaleString() : '待核定' }}</b></div>
+            <div class="tax-hero"><span>{{ itrUsable ? '年度税费合计' : '年度增值税' }}</span><b class="danger">¥{{ soleTotalTax.toLocaleString() }}</b></div>
+            <div class="tax-hero"><span>{{ itrUsable ? '全年税后收入' : '经营所得个税' }}</span><b :class="itrUsable ? 'ok' : 'text-warn'">{{ itrUsable ? '¥' + afterSole.toLocaleString() : '待核定' }}</b></div>
           </div>
           <details class="tax-detail">
             <summary>看计算过程（增值税 + 经营所得个税）</summary>
@@ -56,8 +56,8 @@
             <div class="t-row note"><span>增值税起征点：月 {{ soleRule?.vatThresholdMonthly?.toLocaleString() ?? '—' }} 元；未达则免征</span><span></span></div>
 
             <div class="t-row" style="margin-top:6px"><span><b>二、经营所得个人所得税</b></span><span></span></div>
-            <div class="t-row"><span>核定行业所得率 <SourceTag source-key="soleItr" /></span><b>{{ itrRatePct }}%<span v-if="!itrVerified" class="warn-tag">占位值</span></b></div>
-            <template v-if="itrVerified">
+            <div class="t-row"><span>核定行业所得率 <SourceTag source-key="soleItr" /></span><b>{{ itrRatePct }}%<span v-if="!itrOfficial" class="warn-tag">{{ itrUsable ? '推算值' : '占位值' }}</span></b></div>
+            <template v-if="itrUsable">
               <div class="t-row"><span>核定应纳税所得额</span><b>¥{{ soleTaxable.toLocaleString() }}</b></div>
               <div class="t-row danger"><span>年度个人所得税</span><b>¥{{ itrTax.toLocaleString() }}</b></div>
               <div class="t-row total"><span>年度税费合计</span><b class="ok">¥{{ soleTotalTax.toLocaleString() }}</b></div>
@@ -67,14 +67,17 @@
             </div>
           </details>
 
-          <n-alert v-if="saving > 0" type="success" :show-icon="true" style="margin-top: 10px">
-            年节税：¥{{ saving.toLocaleString() }}（较劳务报酬省 {{ savingRate }}%）
+          <n-alert v-if="saving > 0" :type="itrOfficial ? 'success' : 'warning'" :show-icon="true" style="margin-top: 10px">
+            {{ itrOfficial ? '年节税' : '按推算口径，年节税' }}：¥{{ saving.toLocaleString() }}（较劳务报酬省 {{ savingRate }}%）
           </n-alert>
             <n-alert v-else type="warning" :show-icon="true" style="margin-top: 10px">
               <div>暂无法给出个体户的节税结论。</div>
-              <div v-if="!itrVerified" style="margin-top:4px">
+              <div v-if="!itrUsable" style="margin-top:4px">
                 个税核定征收率<strong>因地区与行业而异</strong>，本产品尚未核到{{ store.rule?.cityName }}现行有效的行业所得率表，
                 因此不拿占位值替你算"能省多少"——那样得到的数字不可靠，真实所得率更高时结论可能反转。
+              </div>
+              <div v-else-if="!itrOfficial" style="margin-top:4px">
+                本城按公开文件口径推算，最终所得率以主管税务机关认定为准。
               </div>
               <div v-else style="margin-top:4px">按当前参数，注册个体工商户并不省税，反而要多缴增值税。</div>
             </n-alert>
@@ -252,8 +255,9 @@ const afterSole = computed(() => soleIncome.value - soleTotalTax.value)
  * 因此未核到本城现行有效税率表之前，只展示增值税（该税率有国家层面统一文号），
  * 个税部分明确标注为不可估算，不参与节税比较。
  */
-const itrVerified = computed(() => store.rule?.sources.soleItr?.confidence === 'official')
-const saving = computed(() => (itrVerified.value ? Math.max(0, laborTax.value - soleTotalTax.value) : 0))
+const itrOfficial = computed(() => store.rule?.sources.soleItr?.confidence === 'official')
+const itrUsable = computed(() => store.rule?.sources.soleItr?.confidence === 'official' || store.rule?.sources.soleItr?.confidence === 'derived')
+const saving = computed(() => (itrUsable.value ? Math.max(0, laborTax.value - soleTotalTax.value) : 0))
 const savingRate = computed(() => laborTax.value > 0 ? (saving.value / laborTax.value * 100).toFixed(0) : '0')
 
 const retainPct = computed(() => (labor.value > 0 ? ((afterLabor.value / labor.value) * 100).toFixed(1) : '0.0'))
@@ -290,7 +294,7 @@ const taxCompareOption = computed<EChartsCoreOption>(() => {
   // 个体户口径：增值税 + 核定个税，两者相加才与左侧的"劳务报酬个税"可比。
   // 核定所得率未核到本城有效税率表时，只画增值税，避免用占位数得出"省税"结论。
   const vatOnly = incomes.map(inc => (inc / 12 >= (soleRule.value?.vatThresholdMonthly ?? Infinity) ? Math.round(round2(inc * (soleRule.value?.vatRate ?? 0))) : 0))
-  const soleTaxes = itrVerified.value
+  const soleTaxes = itrUsable.value
     ? incomes.map(inc => {
         const vat = inc / 12 >= (soleRule.value?.vatThresholdMonthly ?? Infinity) ? round2(inc * (soleRule.value?.vatRate ?? 0)) : 0
         const sole = calcSole(inc)
@@ -299,13 +303,13 @@ const taxCompareOption = computed<EChartsCoreOption>(() => {
     : vatOnly
   return {
     tooltip: { trigger: 'axis' },
-    legend: legend(['劳务报酬个税', itrVerified.value ? '个体户税费合计' : '个体户增值税（个税待核定）'], P),
+    legend: legend(['劳务报酬个税', itrUsable.value ? '个体户税费合计' : '个体户增值税（个税待核定）'], P),
     grid: GRID,
     xAxis: axisX(incomes.map(v => (v / 10000).toFixed(0) + '万'), P),
     yAxis: axisY(P),
     series: [
       { name: '劳务报酬个税', type: 'line', data: laborTaxes, smooth: true, lineStyle: { color: P.danger, width: 2 }, itemStyle: { color: P.danger } },
-      { name: itrVerified.value ? '个体户税费合计' : '个体户增值税（个税待核定）', type: 'line', data: soleTaxes, smooth: true, lineStyle: { color: P.primary, width: 2, type: itrVerified.value ? 'solid' : 'dashed' }, itemStyle: { color: P.primary } }
+      { name: itrUsable.value ? '个体户税费合计' : '个体户增值税（个税待核定）', type: 'line', data: soleTaxes, smooth: true, lineStyle: { color: P.primary, width: 2, type: itrUsable.value ? 'solid' : 'dashed' }, itemStyle: { color: P.primary } }
     ]
   }
 })

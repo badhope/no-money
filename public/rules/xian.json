@@ -2,7 +2,7 @@
   "city": "xian",
   "cityName": "西安",
   "year": 2026,
-  "lastCheckedAt": "2026-11-20",
+  "lastCheckedAt": "2026-12-26",
   "verified": false,
   "occupation": "delivery",
   "occupationName": "外卖骑手",
@@ -108,7 +108,7 @@
   "soleProprietorship": {
     "vatRate": 0.01,
     "vatThresholdMonthly": 100000,
-    "itrIncomeRate": 0.1,
+    "itrIncomeRate": 0.09,
     "itrDeductionMonthly": 5000,
     "bizTaxTable": [
       {
@@ -216,11 +216,13 @@
       "note": "小规模纳税人 3% 减按 1%；月销售额 10 万元以下免征（全国统一）。"
     },
     "soleItr": {
-      "title": "经营所得核定征收（行业所得率法）",
-      "url": "",
-      "retrievedAt": "2026-10-14",
-      "confidence": "unverified",
-      "note": "行业所得率各省分别核定；本文件 10% 为占位值，未回溯本市现行表。"
+      "title": "国家税务总局陕西省税务局 12366 答复：个体工商户按应税所得率核定（例示月销售额 60000、应税所得率 9%）",
+      "url": "http://shaanxi.chinatax.gov.cn/jact/front/mailpubdetail.do?sysid=181&transactId=40266",
+      "confidence": "official",
+      "note": "《国家税务总局西安市税务局关于个体工商户经营所得个人所得税核定征收有关问题的公告》（2018年第2号）分行业应税所得率：工业、交通运输业、商业 9%；建筑业、房地产开发业 8%；饮食服务业 8%；娱乐业 15%；其他行业 11%；月营业收入不超过 20000 元为 0%。陕西省税务局 12366 答复中的核定示例亦按应税所得率 9% 计算；本规则按「交通运输业」口径取 9%。",
+      "retrievedAt": "2026-12-26",
+      "effectiveFrom": "2018-10-01",
+      "docNo": "国家税务总局西安市税务局公告2018年第2号"
     },
     "medicalRate": {
       "title": "关于阶段性减征我市职工基本医疗保险费的通知",

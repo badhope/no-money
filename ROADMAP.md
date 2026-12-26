@@ -10,7 +10,7 @@ See [docs/VERSIONING.md](docs/VERSIONING.md) for the release rule.
 
 ## Where we are now
 
-**0.1.15** is the current baseline. The product direction is settled — a rights-navigation and
+**0.1.16** is the current baseline. The product direction is settled — a rights-navigation and
 public-service guide for workers — and the six-section navigation, standalone guide page,
 new-grad first-year mode, plain-language guide search, guide sharing, whole-checklist sharing,
 the checklist export/share edge fixes, a local phone-calendar reminder, four front-end
@@ -76,6 +76,13 @@ dedupe fixes, the `/policy` manual-body dedupe, the 34-city loading/coverage cle
   card to sit beside the ring (labels off, legend + tooltip), and adds a P10–P90 income range ruler
   to the volatility card; visual baselines are re-recorded and the e2e helper waits for the
   first-paint shell to detach
+- 0.1.16 (2026-12-26) fills the non-Guangdong sole-proprietor deemed-income rates:
+  21 of the 31 remaining cities now carry a documented rate (16 official, 5 derived from
+  official documents), bringing the 9-parameter policy ledger to 42/52 cities complete
+  (458/468). The remaining 10 (Shanghai, Hangzhou, Wuhan, Changsha, Jinan, Shenyang,
+  Taiyuan, Lhasa, Chengdu, Zhengzhou) stay marked unverified with reasons in
+  docs/DATA-VERIFICATION-SOLE-ITR-2026-12.md. The tax comparison page now allows derived
+  rates with a visible "推算值" label instead of blocking them.
 - 0.1.15 (2026-12-26) fills the "what do I do next" gap with research-backed features:
   the home trouble tab gets five action paths (wage / dismissal / injury / no-contract /
   overtime) with three first steps, official channels, deadlines and pitfalls; /rights gets

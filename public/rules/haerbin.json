@@ -2,7 +2,7 @@
   "city": "haerbin",
   "cityName": "哈尔滨",
   "year": 2026,
-  "lastCheckedAt": "2026-11-20",
+  "lastCheckedAt": "2026-12-26",
   "verified": false,
   "occupation": "delivery",
   "occupationName": "外卖骑手",
@@ -107,7 +107,7 @@
   "soleProprietorship": {
     "vatRate": 0.01,
     "vatThresholdMonthly": 100000,
-    "itrIncomeRate": 0.1,
+    "itrIncomeRate": 0.05,
     "itrDeductionMonthly": 5000,
     "bizTaxTable": [
       {
@@ -213,11 +213,13 @@
       "note": "小规模纳税人 3% 征收率减按 1%；月销售额 10 万元以下起征点免征（全国统一）。"
     },
     "soleItr": {
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "url": "",
-      "retrievedAt": "2026-10-27",
-      "confidence": "unverified",
-      "note": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。"
+      "title": "国家税务总局黑龙江省税务局关于经营所得征收个人所得税有关问题的公告（附件2 个人所得税核定应税所得率表）",
+      "url": "http://heilongjiang.chinatax.gov.cn/art/2019/3/18/art_4912_147732.html",
+      "confidence": "official",
+      "note": "附件2：交通运输业（除货物运输）月度收入 3 万元（季度 9 万元）以下应税所得率 0%，超过部分按 5%；制造业/批发零售 3%，建筑业 7%，娱乐业 20%。本规则按超过起征点后的「交通运输业（除货物运输）」5% 取数；货物运输代开发票另有预征规定。",
+      "retrievedAt": "2026-12-26",
+      "effectiveFrom": "2019-01-01",
+      "docNo": "国家税务总局黑龙江省税务局公告2019年第3号"
     },
     "medicalRate": {
       "title": "关于优化调整哈尔滨市职工基本医疗保险有关政策的通知",

@@ -2,7 +2,7 @@
   "city": "yinchuan",
   "cityName": "银川",
   "year": 2026,
-  "lastCheckedAt": "2026-11-20",
+  "lastCheckedAt": "2026-12-26",
   "verified": false,
   "occupation": "delivery",
   "occupationName": "外卖骑手",
@@ -108,7 +108,7 @@
   "soleProprietorship": {
     "vatRate": 0.01,
     "vatThresholdMonthly": 100000,
-    "itrIncomeRate": 0.1,
+    "itrIncomeRate": 0.03,
     "itrDeductionMonthly": 5000,
     "bizTaxTable": [
       {
@@ -215,11 +215,13 @@
       "note": "小规模纳税人 3% 征收率减按 1%；月销售额 10 万元以下起征点免征（全国统一）。"
     },
     "soleItr": {
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "url": "",
-      "retrievedAt": "2026-10-27",
-      "confidence": "unverified",
-      "note": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。"
+      "title": "国家税务总局宁夏回族自治区税务局关于经营所得核定征收个人所得税有关事项的公告",
+      "url": "http://ningxia.chinatax.gov.cn/art/2019/7/25/art_10915_163963.html",
+      "confidence": "official",
+      "note": "应税所得率分行业标准：工业、商业、交通运输业 3%；建筑业、饮食服务业 5%；娱乐业 15%；其他行业 7%。本规则按「交通运输业」口径取 3%。",
+      "retrievedAt": "2026-12-26",
+      "effectiveFrom": "2019-07-19",
+      "docNo": "国家税务总局宁夏回族自治区税务局公告2019年第6号"
     },
     "medicalRate": {
       "title": "银川市城镇职工基本医疗保险实施办法",

@@ -2,7 +2,7 @@
   "city": "changchun",
   "cityName": "长春",
   "year": 2026,
-  "lastCheckedAt": "2026-11-20",
+  "lastCheckedAt": "2026-12-26",
   "verified": false,
   "occupation": "delivery",
   "occupationName": "外卖骑手",
@@ -122,7 +122,7 @@
   "soleProprietorship": {
     "vatRate": 0.01,
     "vatThresholdMonthly": 100000,
-    "itrIncomeRate": 0.1,
+    "itrIncomeRate": 0.05,
     "itrDeductionMonthly": 5000,
     "bizTaxTable": [
       {
@@ -229,11 +229,13 @@
       "note": "小规模纳税人 3% 征收率减按 1%；月销售额 10 万元以下起征点免征（全国统一）。"
     },
     "soleItr": {
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "url": "",
-      "retrievedAt": "2026-10-27",
-      "confidence": "unverified",
-      "note": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。"
+      "title": "国家税务总局吉林省税务局关于经营所得项目个人所得税核定征收有关问题的公告",
+      "url": "https://jilin.chinatax.gov.cn/art/2019/2/2/art_871_210561.html",
+      "confidence": "official",
+      "note": "应税所得率调整为财税〔2000〕91号区间下限：工业、交通运输业由 12% 降至 5%；商业零售/批发 5%；建筑业 7%；饮食服务业 7%；娱乐业 20%；采掘业 10%；其他行业 10%。本规则按「交通运输业」口径取 5%。",
+      "retrievedAt": "2026-12-26",
+      "effectiveFrom": "2019-01-01",
+      "docNo": "国家税务总局吉林省税务局公告2019年第1号"
     },
     "medicalRate": {
       "title": "长春市2026年灵活就业人员医保缴费标准",

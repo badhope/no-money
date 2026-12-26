@@ -13,8 +13,8 @@ test.describe('数据管理后台', () => {
     await expect(page.locator('.city-table tbody tr')).toHaveCount(52)
 
     const sourceMetric = page.locator('.metric', { hasText: '全库条目官方占比' })
-    await expect(sourceMetric.locator('.metric-value')).toHaveText('75%')
-    await expect(sourceMetric.locator('.metric-note')).toHaveText('405 / 541 条')
+    await expect(sourceMetric.locator('.metric-value')).toHaveText('78%')
+    await expect(sourceMetric.locator('.metric-note')).toHaveText('421 / 541 条')
 
     const coreMetric = page.locator('.metric', { hasText: '7 项核心字段官方率' })
     await expect(coreMetric.locator('.metric-value')).toHaveText('80%')

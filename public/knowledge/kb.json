@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "没钱 No Money",
-  "generatedAt": "2026-12-25T06:00:36.632Z",
+  "generatedAt": "2026-12-26T08:41:44.052Z",
   "counts": {
     "policy": 17,
     "guide": 26,
@@ -8051,21 +8051,28 @@
       "id": "src-beijing-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "summary": "行业所得率由各省级税务局按行业分别核定，不存在全国统一税率；本文件取 10% 作为占位值，未回溯到本市现行有效表，对外引用前必须补原文。",
+      "title": "北京市财政局 国家税务总局北京市税务局关于调整个人独资企业和合伙企业个人所得税应税所得率的通知",
+      "summary": "对实行核定应税所得率征收方式的工业、交通运输业、商业个人独资企业和合伙企业，应税所得率按 5% 执行。本规则按「交通运输业」口径取 5%。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "登记于 2026-10-14"
+        "生效：2021-01-01",
+        "核对于 2026-12-26"
       ],
-      "confidence": "unverified",
+      "docNo": "京财税〔2020〕2645号",
+      "confidence": "official",
       "city": "beijing",
       "tags": [
         "溯源",
         "北京"
       ],
-      "links": []
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://czj.beijing.gov.cn/zwxx/tztg/202012/t20201231_2191165.html"
+        }
+      ]
     },
     {
       "id": "src-beijing-medicalRate",
@@ -8300,21 +8307,28 @@
       "id": "src-tianjin-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "summary": "行业所得率由各省级税务局按行业分别核定，不存在全国统一税率；本文件取 10% 作为占位值，未回溯到本市现行有效表，对外引用前必须补原文。",
+      "title": "个体工商户采取核定征收方式如何计算缴纳个人所得税？（附《个人所得税核定应税所得率表》）",
+      "summary": "《个人所得税核定应税所得率表》：工业、交通运输业、商业 5%；建筑业、房地产业 7%；饮食业 7%；娱乐业 20%；其他行业 10%–30%。本规则按「交通运输业」口径取 5%。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "登记于 2026-10-14"
+        "生效：2019-01-01",
+        "核对于 2026-12-26"
       ],
-      "confidence": "unverified",
+      "docNo": "国家税务总局天津市税务局公告2018年第30号",
+      "confidence": "official",
       "city": "tianjin",
       "tags": [
         "溯源",
         "天津"
       ],
-      "links": []
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://tianjin.chinatax.gov.cn/11200000000/0300/030005/20220415163414588.shtml"
+        }
+      ]
     },
     {
       "id": "src-tianjin-medicalRate",
@@ -9057,21 +9071,28 @@
       "id": "src-nanjing-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得核定征收（行业所得率法）",
-      "summary": "行业所得率各省分别核定；本文件 10% 为占位值，未回溯本市现行表。",
+      "title": "江苏省地方税务局关于明确若干税款征收标准的公告（第五条 个人所得税应税所得率）",
+      "summary": "政策原文重录：财税〔2000〕91号第九条中个人独资企业和合伙企业应税所得率，江苏确定为工业、交通运输业、商业 5%；建筑业、房地产开发业 7%；饮食服务业 7%；娱乐业 20%；其他行业 10%。未检索到江苏税务官网现行展示页，按省级文件口径采用 5%（推算口径），请以主管税务机关认定为准。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "登记于 2026-10-14"
+        "生效：2014-01-01",
+        "核对于 2026-12-26"
       ],
-      "confidence": "unverified",
+      "docNo": "苏地税规〔2013〕2号",
+      "confidence": "derived",
       "city": "nanjing",
       "tags": [
         "溯源",
         "南京"
       ],
-      "links": []
+      "links": [
+        {
+          "title": "原文",
+          "url": "http://www.fcouncil.com/index.php/Home/server/lawdetail/ID/51190"
+        }
+      ]
     },
     {
       "id": "src-nanjing-medicalRate",
@@ -9308,21 +9329,28 @@
       "id": "src-suzhou-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得核定征收（行业所得率法）",
-      "summary": "行业所得率各省分别核定；本文件 10% 为占位值，未回溯本市现行表。",
+      "title": "江苏省地方税务局关于明确若干税款征收标准的公告（第五条 个人所得税应税所得率）",
+      "summary": "政策原文重录：财税〔2000〕91号第九条中个人独资企业和合伙企业应税所得率，江苏确定为工业、交通运输业、商业 5%；建筑业、房地产开发业 7%；饮食服务业 7%；娱乐业 20%；其他行业 10%。苏州按省级文件口径采用 5%（推算口径），请以主管税务机关认定为准。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "登记于 2026-10-14"
+        "生效：2014-01-01",
+        "核对于 2026-12-26"
       ],
-      "confidence": "unverified",
+      "docNo": "苏地税规〔2013〕2号",
+      "confidence": "derived",
       "city": "suzhou",
       "tags": [
         "溯源",
         "苏州"
       ],
-      "links": []
+      "links": [
+        {
+          "title": "原文",
+          "url": "http://www.fcouncil.com/index.php/Home/server/lawdetail/ID/51190"
+        }
+      ]
     },
     {
       "id": "src-suzhou-medicalRate",
@@ -10568,21 +10596,28 @@
       "id": "src-chongqing-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得核定征收（行业所得率法）",
-      "summary": "行业所得率各省分别核定；本文件 10% 为占位值，未回溯本市现行表。",
+      "title": "国家税务总局重庆市税务局关于核定征收个人所得税有关问题的公告（官方公告全文转载）",
+      "summary": "个人所得税核定应税所得率表：工业、交通运输业、商业 5%；建筑业、房地产开发业 7%；饮食服务业 7%；娱乐业 20%；其他行业 10%；定期定额附征率月经营收入 10 万元以下 0%、10 万元以上 1%。本规则按「交通运输业」口径取 5%（公告全文转载为推算口径，官方原文页未检索到）。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "登记于 2026-10-14"
+        "生效：2022-10-01",
+        "核对于 2026-12-26"
       ],
-      "confidence": "unverified",
+      "docNo": "国家税务总局重庆市税务局公告2022年（自 2022-10-01 施行）",
+      "confidence": "derived",
       "city": "chongqing",
       "tags": [
         "溯源",
         "重庆"
       ],
-      "links": []
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.163.com/dy/article/HASSA7BV0538RDZX.html"
+        }
+      ]
     },
     {
       "id": "src-chongqing-medicalRate",
@@ -10821,21 +10856,28 @@
       "id": "src-xian-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得核定征收（行业所得率法）",
-      "summary": "行业所得率各省分别核定；本文件 10% 为占位值，未回溯本市现行表。",
+      "title": "国家税务总局陕西省税务局 12366 答复：个体工商户按应税所得率核定（例示月销售额 60000、应税所得率 9%）",
+      "summary": "《国家税务总局西安市税务局关于个体工商户经营所得个人所得税核定征收有关问题的公告》（2018年第2号）分行业应税所得率：工业、交通运输业、商业 9%；建筑业、房地产开发业 8%；饮食服务业 8%；娱乐业 15%；其他行业 11%；月营业收入不超过 20000 元为 0%。陕西省税务局 12366 答复中的核定示例亦按应税所得率 9% 计算；本规则按「交通运输业」口径取 9%。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "登记于 2026-10-14"
+        "生效：2018-10-01",
+        "核对于 2026-12-26"
       ],
-      "confidence": "unverified",
+      "docNo": "国家税务总局西安市税务局公告2018年第2号",
+      "confidence": "official",
       "city": "xian",
       "tags": [
         "溯源",
         "西安"
       ],
-      "links": []
+      "links": [
+        {
+          "title": "原文",
+          "url": "http://shaanxi.chinatax.gov.cn/jact/front/mailpubdetail.do?sysid=181&transactId=40266"
+        }
+      ]
     },
     {
       "id": "src-xian-medicalRate",
@@ -11074,21 +11116,28 @@
       "id": "src-shijiazhuang-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "summary": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。",
+      "title": "河北省地方税务局关于发布《河北省个体工商户地方税收定期定额征收管理办法》的公告（附件2 个人所得税应税所得率表）",
+      "summary": "附件2 个人所得税应税所得率表：交通运输业 10%；农林牧渔业 5%–15%；制造业等 5%–15%；批发零售 5%–15%；建筑业 7%–20%；住宿餐饮 7%–20%；文体、租赁等 10%–20%；娱乐业 20%–30%。2018年第29号公告仅调整定期定额户附征率，未修改应税所得率表；本规则按「交通运输业」口径取 10%。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "登记于 2026-10-27"
+        "生效：2016-12-21",
+        "核对于 2026-12-26"
       ],
-      "confidence": "unverified",
+      "docNo": "河北省地方税务局公告（2016-12-21）",
+      "confidence": "official",
       "city": "shijiazhuang",
       "tags": [
         "溯源",
         "石家庄"
       ],
-      "links": []
+      "links": [
+        {
+          "title": "原文",
+          "url": "http://hebei.chinatax.gov.cn/hbsw/sszc/zxwj/202211/t20221109_3206397.html"
+        }
+      ]
     },
     {
       "id": "src-shijiazhuang-medicalRate",
@@ -11580,21 +11629,28 @@
       "id": "src-huhehaote-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "summary": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。",
+      "title": "对自治区十四届人大二次会议第721号建议的答复（明确现行交通运输业应税所得率 8%）",
+      "summary": "内蒙古自治区税务局 2024-05-07 答复明确：现行政策下我区交通运输业应税所得率为 8%，按收入×8% 计算应纳税所得额后适用 5%–35% 超额累进税率；上位文件为国家税务总局内蒙古自治区税务局公告2018年第19号。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "登记于 2026-10-27"
+        "生效：2018-10-01",
+        "核对于 2026-12-26"
       ],
-      "confidence": "unverified",
+      "docNo": "内税函〔2024〕97号",
+      "confidence": "official",
       "city": "huhehaote",
       "tags": [
         "溯源",
         "呼和浩特"
       ],
-      "links": []
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://neimenggu.chinatax.gov.cn/nmgzzqswj/xxgkml/202412/t20241203_798384.html"
+        }
+      ]
     },
     {
       "id": "src-huhehaote-medicalRate",
@@ -12083,21 +12139,28 @@
       "id": "src-changchun-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "summary": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。",
+      "title": "国家税务总局吉林省税务局关于经营所得项目个人所得税核定征收有关问题的公告",
+      "summary": "应税所得率调整为财税〔2000〕91号区间下限：工业、交通运输业由 12% 降至 5%；商业零售/批发 5%；建筑业 7%；饮食服务业 7%；娱乐业 20%；采掘业 10%；其他行业 10%。本规则按「交通运输业」口径取 5%。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "登记于 2026-10-27"
+        "生效：2019-01-01",
+        "核对于 2026-12-26"
       ],
-      "confidence": "unverified",
+      "docNo": "国家税务总局吉林省税务局公告2019年第1号",
+      "confidence": "official",
       "city": "changchun",
       "tags": [
         "溯源",
         "长春"
       ],
-      "links": []
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://jilin.chinatax.gov.cn/art/2019/2/2/art_871_210561.html"
+        }
+      ]
     },
     {
       "id": "src-changchun-medicalRate",
@@ -12334,21 +12397,28 @@
       "id": "src-haerbin-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "summary": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。",
+      "title": "国家税务总局黑龙江省税务局关于经营所得征收个人所得税有关问题的公告（附件2 个人所得税核定应税所得率表）",
+      "summary": "附件2：交通运输业（除货物运输）月度收入 3 万元（季度 9 万元）以下应税所得率 0%，超过部分按 5%；制造业/批发零售 3%，建筑业 7%，娱乐业 20%。本规则按超过起征点后的「交通运输业（除货物运输）」5% 取数；货物运输代开发票另有预征规定。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "登记于 2026-10-27"
+        "生效：2019-01-01",
+        "核对于 2026-12-26"
       ],
-      "confidence": "unverified",
+      "docNo": "国家税务总局黑龙江省税务局公告2019年第3号",
+      "confidence": "official",
       "city": "haerbin",
       "tags": [
         "溯源",
         "哈尔滨"
       ],
-      "links": []
+      "links": [
+        {
+          "title": "原文",
+          "url": "http://heilongjiang.chinatax.gov.cn/art/2019/3/18/art_4912_147732.html"
+        }
+      ]
     },
     {
       "id": "src-haerbin-medicalRate",
@@ -12586,21 +12656,28 @@
       "id": "src-hefei-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "summary": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。",
+      "title": "国家税务总局合肥市税务局关于发布个人所得税核定征收应税所得率的公告",
+      "summary": "个人所得税核定征收应税所得率：工业 5%；交通运输业 6%；商业 5%；修理修配业 7%；建筑安装业 6%；房地产开发业 15%；农林牧渔业 5%；娱乐业 16%；中介服务业 15%；饮食服务业 10%；医疗服务业 7%；社会办学业 7%；其他行业 8%。本规则按「交通运输业」口径取 6%。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "登记于 2026-10-27"
+        "生效：2018-07-05",
+        "核对于 2026-12-26"
       ],
-      "confidence": "unverified",
+      "docNo": "国家税务总局合肥市税务局公告2018年第7号",
+      "confidence": "official",
       "city": "hefei",
       "tags": [
         "溯源",
         "合肥"
       ],
-      "links": []
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.baohe.gov.cn/group1/M00/46/CD/wKgEHmNYuc-ABoaFAAIDsm2p8p0850.pdf"
+        }
+      ]
     },
     {
       "id": "src-hefei-medicalRate",
@@ -12838,21 +12915,28 @@
       "id": "src-fuzhou-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "summary": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。",
+      "title": "国家税务总局福州市税务局关于个人所得税核定征收有关问题的公告",
+      "summary": "经营所得核定应税所得率：工业、交通运输业、商业 5%；建筑业 7%；饮食业 7%；娱乐业 20%；其他行业 10%。2021年第1号公告修改了外来建安条款，未改本表；本规则按「交通运输业」口径取 5%。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "登记于 2026-10-27"
+        "生效：2019-02-01",
+        "核对于 2026-12-26"
       ],
-      "confidence": "unverified",
+      "docNo": "国家税务总局福州市税务局公告2019年第3号",
+      "confidence": "official",
       "city": "fuzhou",
       "tags": [
         "溯源",
         "福州"
       ],
-      "links": []
+      "links": [
+        {
+          "title": "原文",
+          "url": "http://fujian.chinatax.gov.cn/fzsswj/zfxxgkzl/zfxxgkml/sszcfg/sszc_1004/201902/t20190201_303679.htm"
+        }
+      ]
     },
     {
       "id": "src-fuzhou-medicalRate",
@@ -13088,21 +13172,28 @@
       "id": "src-nanchang-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "summary": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。",
+      "title": "国家税务总局江西省税务局关于经营所得核定征收个人所得税等有关问题的公告",
+      "summary": "附件2 经营所得个人所得税核定应税所得率表：工业、交通运输业、商业、修理修配业 5%；住宿、饮食等居民服务业 7%；娱乐业 20%；其他行业 10%。本规则按「交通运输业」口径取 5%。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "登记于 2026-10-27"
+        "生效：2019-03-14",
+        "核对于 2026-12-26"
       ],
-      "confidence": "unverified",
+      "docNo": "国家税务总局江西省税务局公告2019年第4号",
+      "confidence": "official",
       "city": "nanchang",
       "tags": [
         "溯源",
         "南昌"
       ],
-      "links": []
+      "links": [
+        {
+          "title": "原文",
+          "url": "http://jiangxi.chinatax.gov.cn/art/2019/3/14/art_41564_21605.html"
+        }
+      ]
     },
     {
       "id": "src-nanchang-medicalRate",
@@ -13591,21 +13682,28 @@
       "id": "src-nanning-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "summary": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。",
+      "title": "国家税务总局广西壮族自治区税务局关于经营所得核定征收个人所得税有关事项的公告",
+      "summary": "经营所得核定应税所得率表：工业、交通运输业、商业 5%；建筑业 7%；房地产开发业 8%；饮食服务业 7%；娱乐业 20%；其他行业 10%。本规则按「交通运输业」口径取 5%。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "登记于 2026-10-27"
+        "生效：2019-01-01",
+        "核对于 2026-12-26"
       ],
-      "confidence": "unverified",
+      "docNo": "国家税务总局广西壮族自治区税务局公告2018年第23号",
+      "confidence": "official",
       "city": "nanning",
       "tags": [
         "溯源",
         "南宁"
       ],
-      "links": []
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guangxi.chinatax.gov.cn/xxgk/tzgg/201812/t20181227_249318.html"
+        }
+      ]
     },
     {
       "id": "src-nanning-medicalRate",
@@ -13843,21 +13941,28 @@
       "id": "src-haikou-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "summary": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。",
+      "title": "国家税务总局海南省税务局关于经营所得核定征收个人所得税有关问题的公告",
+      "summary": "附件2 应税所得率表：交通运输业 10%；采矿业、制造业 10%；批发和零售业 10%；建筑业 10%；住宿业 10%；餐饮业 7%；娱乐业 30%；其他行业 15%。本规则按「交通运输业」口径取 10%。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "登记于 2026-10-27"
+        "生效：2018-10-01",
+        "核对于 2026-12-26"
       ],
-      "confidence": "unverified",
+      "docNo": "国家税务总局海南省税务局公告2018年第15号",
+      "confidence": "official",
       "city": "haikou",
       "tags": [
         "溯源",
         "海口"
       ],
-      "links": []
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://hainan.chinatax.gov.cn/xxgk_6_1/31109005.html"
+        }
+      ]
     },
     {
       "id": "src-haikou-medicalRate",
@@ -14096,21 +14201,28 @@
       "id": "src-guiyang-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "summary": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。",
+      "title": "国家税务总局贵州省税务局关于调整经营所得个人所得税应税所得率的公告",
+      "summary": "自 2021-01-01 起，制造业、交通运输业、批发和零售业应税所得率由 10% 调整为 5%；建筑业、房地产业、住宿和餐饮业 7%；娱乐业 20%；其他行业 10%。本规则按「交通运输业」口径取 5%。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "登记于 2026-10-27"
+        "生效：2021-01-01",
+        "核对于 2026-12-26"
       ],
-      "confidence": "unverified",
+      "docNo": "国家税务总局贵州省税务局公告2020年第21号",
+      "confidence": "official",
       "city": "guiyang",
       "tags": [
         "溯源",
         "贵阳"
       ],
-      "links": []
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://guizhou.chinatax.gov.cn/wjjb/zcfgk/szfl/qt/202203/t20220329_73171358.html"
+        }
+      ]
     },
     {
       "id": "src-guiyang-medicalRate",
@@ -14346,21 +14458,28 @@
       "id": "src-kunming-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "summary": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。",
+      "title": "关于《国家税务总局云南省税务局关于经营所得个人所得税核定征收有关事项的公告》的解读",
+      "summary": "附件2 个人所得税应税所得率表：采矿业 5%；制造业 5%；交通运输业 5%；批发和零售业 5%；餐饮业 7%；住宿业 10%；建筑业 7%；娱乐业 20%；其他行业 10%。本规则按「交通运输业」口径取 5%。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "登记于 2026-10-27"
+        "生效：2019-01-01",
+        "核对于 2026-12-26"
       ],
-      "confidence": "unverified",
+      "docNo": "国家税务总局云南省税务局公告2019年第2号",
+      "confidence": "official",
       "city": "kunming",
       "tags": [
         "溯源",
         "昆明"
       ],
-      "links": []
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://yunnan.chinatax.gov.cn/art/2019/6/20/art_3908_6130.html"
+        }
+      ]
     },
     {
       "id": "src-kunming-medicalRate",
@@ -14850,21 +14969,28 @@
       "id": "src-lanzhou-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "summary": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。",
+      "title": "国家税务总局甘肃省税务局关于个人所得税经营所得项目核定征收有关问题的公告",
+      "summary": "附件2 个人所得税核定应税所得率表：工业、交通运输业、商业 5%；建筑业、房地产业 7%；饮食业 7%；娱乐业 20%；其他行业 10%。原公告执行至 2024-12-31，截至 2026-12 未检索到延续公告，暂按原口径 5% 列示（推算口径），使用前请向兰州主管税务机关确认。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "登记于 2026-10-27"
+        "生效：2020-10-01",
+        "核对于 2026-12-26"
       ],
-      "confidence": "unverified",
+      "docNo": "国家税务总局甘肃省税务局公告2020年第3号",
+      "confidence": "derived",
       "city": "lanzhou",
       "tags": [
         "溯源",
         "兰州"
       ],
-      "links": []
+      "links": [
+        {
+          "title": "原文",
+          "url": "http://gansu.chinatax.gov.cn/art/2020/10/9/art_36_224275.html"
+        }
+      ]
     },
     {
       "id": "src-lanzhou-medicalRate",
@@ -15103,21 +15229,28 @@
       "id": "src-xining-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "summary": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。",
+      "title": "青海省地方税务局关于明确个人独资企业和合伙企业个人所得税应税所得率的公告（政策汇编）",
+      "summary": "政策汇编表：工业、交通运输业、商业 5%；建筑业、房地产开发业 7%；饮食服务业 7%；娱乐业 20%；其他行业 10%。另青海省税务局公告2019年第3号对核定征收个体工商户、个人独资（合伙）企业按收入 0.4% 核定征收率执行，与应税所得率口径并存，本规则按 5% 列示（推算口径），对外引用前请向主管税务机关确认。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "登记于 2026-10-27"
+        "生效：2013-01-01",
+        "核对于 2026-12-26"
       ],
-      "confidence": "unverified",
+      "docNo": "青海省地方税务局公告2013年第2号",
+      "confidence": "derived",
       "city": "xining",
       "tags": [
         "溯源",
         "西宁"
       ],
-      "links": []
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://www.shui5.cn/article/74/1332.html"
+        }
+      ]
     },
     {
       "id": "src-xining-medicalRate",
@@ -15356,21 +15489,28 @@
       "id": "src-yinchuan-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "summary": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。",
+      "title": "国家税务总局宁夏回族自治区税务局关于经营所得核定征收个人所得税有关事项的公告",
+      "summary": "应税所得率分行业标准：工业、商业、交通运输业 3%；建筑业、饮食服务业 5%；娱乐业 15%；其他行业 7%。本规则按「交通运输业」口径取 3%。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "登记于 2026-10-27"
+        "生效：2019-07-19",
+        "核对于 2026-12-26"
       ],
-      "confidence": "unverified",
+      "docNo": "国家税务总局宁夏回族自治区税务局公告2019年第6号",
+      "confidence": "official",
       "city": "yinchuan",
       "tags": [
         "溯源",
         "银川"
       ],
-      "links": []
+      "links": [
+        {
+          "title": "原文",
+          "url": "http://ningxia.chinatax.gov.cn/art/2019/7/25/art_10915_163963.html"
+        }
+      ]
     },
     {
       "id": "src-yinchuan-medicalRate",
@@ -15607,21 +15747,28 @@
       "id": "src-wulumuqi-soleItr",
       "type": "source",
       "category": "本城规则溯源",
-      "title": "经营所得个人所得税核定征收（行业所得率法）",
-      "summary": "行业所得率由各省级税务局按行业核定，无全国统一值；当前 10% 为占位。",
+      "title": "国家税务总局新疆维吾尔自治区税务局关于发布个人所得税核定征收应税所得率的公告",
+      "summary": "全区取得经营所得的个体工商户、个人独资企业、合伙企业核定应税所得率：交通运输业、建筑业 10%；农林牧渔业 7%；工业、商业、服务业 10%；医疗、美容业 15%；娱乐业 20%；其他行业 12%。",
       "keyPoints": [],
       "numbers": [],
       "steps": [],
       "notes": [
-        "登记于 2026-10-27"
+        "生效：2020-03-30",
+        "核对于 2026-12-26"
       ],
-      "confidence": "unverified",
+      "docNo": "新税公告〔2020〕第3号",
+      "confidence": "official",
       "city": "wulumuqi",
       "tags": [
         "溯源",
         "乌鲁木齐"
       ],
-      "links": []
+      "links": [
+        {
+          "title": "原文",
+          "url": "https://xinjiang.chinatax.gov.cn/sszc/zxwj/202004/t20200401_64039.htm"
+        }
+      ]
     },
     {
       "id": "src-wulumuqi-medicalRate",
