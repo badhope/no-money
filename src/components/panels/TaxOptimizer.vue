@@ -78,6 +78,16 @@
             </div>
             <p>没查到统一税率时，可把 12366 或主管税务机关告知的所得率填进来试算；只在本机临时计算，不保存，也不作为申报依据。</p>
             <p v-if="manualItrError" class="itr-override-error">请填 0.1–50 之间的数字（单位：%）。</p>
+
+            <details v-if="!itrOfficial" class="itr-howto">
+              <summary>不知道自己的所得率？三步查到</summary>
+              <ol>
+                <li>打开本省电子税务局 App 或网页，登录后进「我的信息 / 纳税人信息」。</li>
+                <li>找「核定信息」或「税费种认定」里的「经营所得个人所得税」，看征收方式和应税所得率。</li>
+                <li>找不到就拨 <strong>12366</strong> 或问主管税务机关，报「所在区 + 行业（如交通运输业）+ 个体工商户」。</li>
+              </ol>
+              <p>全国幅度参考：财税〔2000〕91号规定工业、交通运输业、商业为 5%–20%，具体由主管税务机关逐户核定，不是固定税率。</p>
+            </details>
           </div>
 
           <n-alert v-if="saving > 0" :type="itrOfficial ? 'success' : 'warning'" :show-icon="true" style="margin-top: 10px">
@@ -379,6 +389,10 @@ const taxCompareOption = computed<EChartsCoreOption>(() => {
 }
 .itr-override p { margin: 6px 0 0; font-size: 11px; line-height: 1.6; color: var(--color-text-tertiary); }
 .itr-override p.itr-override-error { color: var(--color-text-danger); }
+.itr-howto { margin-top: 8px; border-top: 1px dashed var(--color-border); padding-top: 6px; }
+.itr-howto summary { font-size: 12px; font-weight: 600; color: var(--color-text-brand); cursor: pointer; }
+.itr-howto ol { margin: 6px 0 4px; padding-left: 18px; font-size: 12px; line-height: 1.75; color: var(--color-text-secondary); }
+.itr-howto p { margin: 4px 0 0; font-size: 11px; line-height: 1.6; color: var(--color-text-tertiary); }
 
 .tax-guide-link {
   margin: 10px 0 0;

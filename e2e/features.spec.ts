@@ -181,6 +181,10 @@ test.describe('核心功能', () => {
     await expect(input).toBeVisible()
     await expect(page.getByText('待核定，不可估算')).toBeVisible()
 
+    await page.getByText('不知道自己的所得率？三步查到').click()
+    await expect(page.locator('.itr-howto')).toContainText('电子税务局')
+    await expect(page.locator('.itr-howto')).toContainText('5%–20%')
+
     await input.fill('5')
     await expect(page.getByText('手填试算').first()).toBeVisible()
     await expect(page.locator('.n-alert', { hasText: '按手填所得率试算' })).toBeVisible()

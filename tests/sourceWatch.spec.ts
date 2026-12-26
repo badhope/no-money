@@ -15,7 +15,7 @@ describe('官方来源巡检', () => {
   it('基线覆盖 200+ 政策原文 URL，巡检状态结构完整', () => {
     const baseline = JSON.parse(readFileSync('public/data/source-watch.json', 'utf8')) as { generatedAt: string; targets: Record<string, { hash: string | null; label: string; group: string }> }
     const urls = Object.keys(baseline.targets)
-    expect(urls.length).toBe(231)
+    expect(urls.length).toBe(232)
     expect(baseline.generatedAt).toBeTruthy()
     const groups = new Set(Object.values(baseline.targets).map(t => t.group))
     expect(groups.has('rule')).toBe(true)

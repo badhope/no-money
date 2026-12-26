@@ -1,21 +1,21 @@
 {
-  "checkedAt": "2026-12-26T10:42:53.153Z",
-  "total": 231,
-  "ok": 201,
+  "checkedAt": "2026-12-26T11:35:43.118Z",
+  "total": 232,
+  "ok": 200,
   "changed": 2,
-  "unreachable": 30,
+  "unreachable": 32,
   "changes": [
     {
       "url": "https://www.163.com/dy/article/HASSA7BV0538RDZX.html",
       "label": "重庆·soleItr",
-      "before": "bdd1c838f7e73753a939d52462130e7cb150fa43c89a8aae85c3d976ad16e96d",
-      "after": "ba0cc13fd13ef30f7e5952230306dcb80f04cd960212bf3fc2ee66f0274863c4"
+      "before": "ba0cc13fd13ef30f7e5952230306dcb80f04cd960212bf3fc2ee66f0274863c4",
+      "after": "b224d285671af6462c520665f6a68116c1cd6dd28a157572d194076feb475327"
     },
     {
       "url": "https://www.shui5.cn/article/74/1332.html",
       "label": "西宁·soleItr",
-      "before": "d5665679f4bd37f69ec6595c50b25a81e0aff075c74621e40520e044663c24b5",
-      "after": "bf3adc31f4de9775c3f14bf651e904d1fb42b217d20d243f6212c378bd3d0a6d"
+      "before": "bf3adc31f4de9775c3f14bf651e904d1fb42b217d20d243f6212c378bd3d0a6d",
+      "after": "6c22c05b02e0e76872343e482ba81775cd724e66ab5a36298b94e27ed347a3e4"
     }
   ],
   "unreachableTargets": [
@@ -102,7 +102,7 @@
     {
       "url": "https://hrss.xizang.gov.cn/xwzx/tzgg/202609/t20260914_558610.html",
       "label": "拉萨·pension",
-      "httpStatus": 508
+      "httpStatus": 503
     },
     {
       "url": "http://www.gs.gov.cn/art/c103795/2026h/774/202601/174271055.shtml",
@@ -121,8 +121,7 @@
     },
     {
       "url": "https://rst.jiangxi.gov.cn/jxsrlzyhshbzt/col/col47810/content/content_2108841302217523200.html",
-      "label": "南昌·pension",
-      "httpStatus": 503
+      "label": "南昌·pension"
     },
     {
       "url": "https://rst.jiangxi.gov.cn/jxsrlzyhshbzt/col/col54443/content/content_1970060182248210432.html",
@@ -133,11 +132,6 @@
       "url": "https://www.gdqy.gov.cn/channel/qysylbzj/tzgg/content/post_2085418.html",
       "label": "清远·medical",
       "httpStatus": 412
-    },
-    {
-      "url": "https://hrss.sz.gov.cn/zmhd/cjwt/cjwt/shbz/content/post_12493488.html",
-      "label": "深圳·retirement",
-      "httpStatus": 503
     },
     {
       "url": "https://m12333.cn/qa/pedac.html",
@@ -164,9 +158,24 @@
       "label": "长春·medical"
     },
     {
+      "url": "https://xxgk.jl.gov.cn/zcbm/fgw_97992/xxgkmlqy/202609/t20260903_9698417.html",
+      "label": "长春·pension",
+      "httpStatus": 503
+    },
+    {
+      "url": "https://xxgk.jl.gov.cn/zcbm/fgw_97992/xxgkmlqy/202611/t20261102_9737144.html",
+      "label": "长春·retirement",
+      "httpStatus": 502
+    },
+    {
       "url": "https://jilin.chinatax.gov.cn/art/2019/2/2/art_871_210561.html",
       "label": "长春·soleItr",
       "httpStatus": 412
+    },
+    {
+      "url": "https://henan.chinatax.gov.cn/zhengzhou/2018/07-09/113729.html",
+      "label": "郑州·soleItr",
+      "httpStatus": 503
     }
   ]
 }
