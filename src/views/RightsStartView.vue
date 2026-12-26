@@ -2,38 +2,53 @@
   <div class="start">
     <PageHeading />
 
-    <!-- 首屏只干一件事：让人 3 秒看懂「这里能干什么」。
-         左边一句人话 + 主按钮，右边一张三步流程图，底部一行小字交代边界。 -->
+    <!-- 首屏：左边一句人话 + 主按钮，右边一张真实的清单样张（有保存清单时显示自己的） -->
     <section class="start-hero">
       <div class="start-hero-main">
-        <span class="start-kicker">劳动者权益导航 · 办事入口</span>
-        <h2 class="start-title">刚出社会，没人告诉你这些事该先办哪件</h2>
-        <p class="start-lead">选城市、选身份、选想做的事，3 步给你一张 3–7 条的办事清单。</p>
+        <span class="start-kicker">写给骑手、工友和刚毕业的你 · 覆盖 {{ CITY_CHANNELS.length }} 城</span>
+        <h2 class="start-title">该拿的钱，<br>该办的事，<br><span class="start-title-mark">先问清楚。</span></h2>
+        <p class="start-lead">查你能领的补贴、算真正到手的钱、找到本地官方入口。不注册、不填身份证，先弄清楚下一步做什么。</p>
         <div class="start-cta-row">
           <button type="button" class="start-cta" @click="startWizard">
-            3 步生成我的清单 <span aria-hidden="true">→</span>
+            30 秒生成我的办事清单 <span aria-hidden="true">→</span>
           </button>
-          <button type="button" class="start-cta-secondary" @click="setEntry('benefits')">先看我能领什么</button>
-          <span class="start-cta-meta">不注册 · 约 3 分钟 · 只存本机</span>
+          <button type="button" class="start-cta-secondary" @click="setEntry('benefits')">先看看能拿什么</button>
         </div>
-        <p class="start-facts">
-          {{ RIGHTS_CATALOG.length }} 条权益 · {{ l2Count }} 条可办清单 · {{ CITY_CHANNELS.length }} 城本地入口已核验
-        </p>
+        <div class="start-trust" aria-label="数据与覆盖">
+          <div class="start-trust-item"><b>{{ CITY_CHANNELS.length }}<em>城</em></b><span>本地官方入口</span></div>
+          <div class="start-trust-item"><b>{{ RIGHTS_CATALOG.length }}<em>条</em></b><span>权益与办事条目</span></div>
+          <div class="start-trust-item"><b>{{ l2Count }}<em>条</em></b><span>可办清单</span></div>
+        </div>
+        <p class="start-disclaimer">不注册、不填身份证/工资；不代办、不代缴。具体金额、比例、截止日期以当地最新文件为准。</p>
       </div>
 
-      <ol class="start-flow" aria-label="三步生成我的清单">
-        <li v-for="(s, i) in flowSteps" :key="s.title" class="start-flow-step">
-          <span class="start-flow-num" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
-          <span class="start-flow-text">
-            <b>{{ s.title }}</b>
-            <span>{{ s.desc }}</span>
-          </span>
-        </li>
-      </ol>
-
-      <p class="start-disclaimer">
-        不注册、不填身份证/工资；不代办、不代缴。具体金额、比例、截止日期以当地最新文件为准。
-      </p>
+      <div class="start-paper-stage" aria-label="办事清单样张">
+        <div class="start-paper-back" aria-hidden="true"></div>
+        <div class="start-paper">
+          <div class="start-paper-head">
+            <div>
+              <div class="start-paper-title">{{ myItems.length ? '我的办事清单' : '办事清单 · 样张' }}</div>
+              <div class="start-paper-sub">{{ myItems.length ? `已存 ${myItems.length} 条 · 已办 ${myDone} 条 · 只在本机` : '生成后按你的城市与身份列 3–7 条' }}</div>
+            </div>
+            <div class="start-paper-city">{{ cityLabel }} · {{ store.rule?.year || 2026 }}</div>
+          </div>
+          <ul class="start-paper-list">
+            <li v-for="(item, idx) in heroList" :key="item.id">
+              <span class="start-paper-check" :class="heroItemState(item, idx)" aria-hidden="true">{{ heroItemState(item, idx) === 'done' ? '✓' : heroItemState(item, idx) === 'doing' ? '!' : '' }}</span>
+              <div class="start-paper-text">
+                <b>{{ item.title }}</b>
+                <span>{{ item.oneLiner }}</span>
+              </div>
+              <em>{{ heroItemTag(item, idx) }}</em>
+            </li>
+          </ul>
+          <div class="start-paper-foot">
+            <span>{{ myItems.length ? '不保存城市/工资 · 不上传' : '本机生成 · 不用登录 · 不上传' }}</span>
+            <div class="start-mini-stamp">已核<br>{{ l2Count }} 条</div>
+          </div>
+        </div>
+        <div class="start-float-note"><i></i><span>已把{{ cityLabel }} <b>官方入口</b> 排在前面</span></div>
+      </div>
     </section>
 
     <section v-if="myItems.length" class="start-mine" aria-label="我的清单">
@@ -109,6 +124,10 @@
       <p v-if="actionNote" class="start-mine-note" role="status">{{ actionNote }}</p>
     </section>
 
+    <div class="start-entries-head">
+      <h2>你现在最想解决什么？</h2>
+      <span>不用登录，点一个入口就能开始 ↓</span>
+    </div>
     <div class="start-tabs" role="tablist" aria-label="四个办事入口">
       <button
         v-for="tab in entryTabs"
@@ -121,13 +140,30 @@
         :title="tab.desc"
         @click="setEntry(tab.key)"
       >
+        <span class="start-tab-index" aria-hidden="true">{{ tab.index }}</span>
         <span class="start-tab-icon" aria-hidden="true"><component :is="tab.icon" /></span>
         <span class="start-tab-body">
           <span class="start-tab-label">{{ tab.label }}</span>
           <span class="start-tab-desc">{{ tab.short }}</span>
         </span>
+        <span class="start-tab-arrow" aria-hidden="true">↗</span>
       </button>
     </div>
+
+    <section class="start-evidence" aria-label="数据说明">
+      <div class="start-evidence-left">
+        <div class="start-evidence-seal" aria-hidden="true">核</div>
+        <div>
+          <b>数据不是拍脑袋</b>
+          <span>每条权益带官方来源与核验日期；查不到现行原文就写「待核验」，不拿别城数字凑。</span>
+        </div>
+      </div>
+      <div class="start-evidence-nums">
+        <div><b>{{ CITY_CHANNELS.length }}<em> 城</em></b><span>本地官方入口</span></div>
+        <div><b>{{ RIGHTS_CATALOG.length }}<em> 条</em></b><span>权益与办事条目</span></div>
+        <div><b>{{ l2Count }}<em> 条</em></b><span>可办清单</span></div>
+      </div>
+    </section>
 
     <section v-if="entry === 'tasks'" ref="wizardEl" class="start-section">
       <RightsWizard @browse="scrollToList" @calc="router.push('/dashboard')" @policy="router.push('/policy')" @ask-ai="openAi" />
@@ -234,6 +270,7 @@ import { RIGHTS_ENTRIES, type RightsEntryKey } from '../data/rights/entries'
 import { RIGHTS_CATALOG, rightsForEntry, type RightsItem } from '../data/rights/catalog'
 import { CITY_CHANNELS } from '../data/cityChannels'
 import { useRightsChecklistStore } from '../stores/rightsChecklist'
+import { useMainStore } from '../stores/main'
 import { downloadTextFile } from '../utils/download'
 import { buildChecklistIcs } from '../utils/checklistCalendar'
 import { buildChecklistHtml, buildChecklistShareText, buildChecklistText } from '../utils/checklistExport'
@@ -254,20 +291,38 @@ const ENTRY_ICONS: Record<EntryKey, Component> = {
   social: ShieldCheckIcon,
   trouble: AlertTriangleIcon,
 }
-const entryTabs = RIGHTS_ENTRIES.map(({ key, title, desc, short }) => ({
+const entryTabs = RIGHTS_ENTRIES.map(({ key, index, title, desc, short }) => ({
   key,
+  index,
   label: title,
   desc,
   short,
   icon: ENTRY_ICONS[key],
 }))
 
-/** 首屏右侧的三步流程图：把原来要读一段话才懂的流程，变成三个能一眼扫完的节点 */
-const flowSteps = [
-  { title: '选城市', desc: '按你工作 / 参保的城市，给本地官方入口' },
-  { title: '选身份', desc: '在职、灵活就业、刚毕业，点一下就行' },
-  { title: '拿清单', desc: '3–7 条该办的事：第一步、时限、去哪办' },
-]
+const store = useMainStore()
+const cityLabel = computed(() => store.rule?.cityName || '本城')
+/** 首页右侧清单：没有保存清单时展示真实 L2 条目的样张；有保存清单时展示自己的前 4 条 */
+const sampleHeroItems = computed(() => {
+  const l2 = RIGHTS_CATALOG.filter(item => item.level === 'L2')
+  const shortTitles = l2.filter(item => item.title.length <= 15)
+  return (shortTitles.length >= 4 ? shortTitles : l2).slice(0, 4)
+})
+const heroList = computed<RightsItem[]>(() => (myItems.value.length ? myItems.value : sampleHeroItems.value).slice(0, 4))
+function heroItemState(item: RightsItem, idx: number): 'done' | 'doing' | 'todo' {
+  if (myItems.value.length) return checklist.isDone(item.id) ? 'done' : 'todo'
+  if (idx === 0) return 'done'
+  if (idx === 1) return 'doing'
+  return 'todo'
+}
+function heroItemTag(item: RightsItem, idx: number): string {
+  if (myItems.value.length) {
+    if (checklist.isDone(item.id)) return '已办'
+    if (checklist.remindAt(item.id)) return '已设提醒'
+    return item.deadline ? '看时限' : '待办'
+  }
+  return idx === 0 ? '先办' : idx === 1 ? '待办' : idx === 2 ? '待办' : '备用'
+}
 
 /** 四个入口实际覆盖的 L2；用于把被高频截断挡在外面的条目补成入口，避免首页宣称 30 条却只能找到 25 条。 */
 const coveredL2Ids = new Set(
@@ -659,5 +714,264 @@ function clearReminders() {
   .start-flow-text span { display: none; }
   .start-tab-desc { display: none; }
   .start-remind-row { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* ============================================================
+   0.1.20 首页视觉改版（设计稿 v2）：纸墨封面 + 清单样张 + 四张入口
+   旧样式在上方保留，给未动的交互区（清单操作/提醒/快捷卡）兜底。
+   ============================================================ */
+.start { max-width: 1240px; margin: 0 auto; gap: 20px; padding-bottom: 16px; }
+.start-hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) 430px; align-items: center; gap: 44px;
+  padding: 26px 30px 22px; overflow: hidden;
+  background: var(--paper-dots) 0 0 / 16px 16px, var(--hero-bg);
+  border: 1px solid var(--hero-border); border-radius: 20px;
+  box-shadow: 0 14px 34px rgba(54, 44, 26, .07);
+}
+.start-hero::after { display: none; }
+.start-hero-main { gap: 0; }
+.start-kicker {
+  font-family: var(--font-family-sans); font-size: 11.5px; font-weight: 600;
+  letter-spacing: 1.6px; color: var(--color-text-tertiary);
+}
+.start-kicker::before { width: 26px; height: 1.5px; background: var(--color-seal); }
+.start-title {
+  margin: 14px 0 0; max-width: none;
+  font-family: var(--font-family-display);
+  font-size: clamp(38px, 3.9vw, 56px); font-weight: 700; line-height: 1.15; letter-spacing: -1px;
+  color: var(--color-text-primary);
+}
+.start-title-mark { position: relative; display: inline-block; color: var(--color-seal); white-space: nowrap; z-index: 0; }
+.start-title-mark::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 9px;
+  background: var(--color-seal-soft); z-index: -1; border-radius: 2px;
+}
+.start-lead { margin: 14px 0 0; max-width: 560px; font-size: 15.5px; line-height: 1.75; color: var(--color-text-secondary); }
+.start-cta-row { margin-top: 20px; gap: 12px; }
+.start-cta {
+  min-height: 50px; padding: 0 22px; border: 0; border-radius: 12px;
+  background: var(--color-text-primary); color: var(--color-bg-primary);
+  font-size: 15px; font-weight: 700; letter-spacing: .3px;
+  box-shadow: 0 8px 18px rgba(24, 38, 31, .18);
+}
+.start-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(24, 38, 31, .22); }
+.start-cta-secondary {
+  min-height: 50px; padding: 0 20px; border-radius: 12px;
+  border: 1px solid var(--color-border-secondary); background: var(--color-bg-primary);
+  color: var(--color-text-primary); font-size: 14px; font-weight: 600;
+}
+.start-cta-secondary:hover { background: var(--color-bg-secondary); border-color: var(--color-primary-700); }
+.start-trust { display: flex; gap: 26px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--color-border-primary); }
+.start-trust-item { display: flex; flex-direction: column; gap: 2px; }
+.start-trust-item b {
+  font-family: var(--font-family-display); font-size: 20px; font-weight: 700; color: var(--color-text-primary);
+  line-height: 1.25; font-variant-numeric: tabular-nums;
+}
+.start-trust-item b em {
+  font-style: normal; font-family: var(--font-family-sans); font-size: 11.5px; font-weight: 600;
+  color: var(--color-text-tertiary); margin-left: 2px;
+}
+.start-trust-item span { font-size: 11px; color: var(--color-text-tertiary); letter-spacing: .3px; }
+.start-disclaimer {
+  grid-column: auto; margin: 13px 0 0; padding-top: 9px;
+  border-top: 1px dashed var(--color-border-primary);
+  font-size: 10.5px; line-height: 1.6; color: var(--color-text-tertiary);
+}
+
+/* 右侧清单样张 */
+.start-paper-stage { position: relative; height: 398px; min-width: 0; }
+.start-paper-back {
+  position: absolute; right: 4px; top: 18px; width: 292px; height: 350px; border-radius: 16px;
+  background: var(--color-bg-tertiary); border: 1px solid var(--color-border-primary);
+  transform: rotate(5deg); opacity: .85;
+}
+.start-paper-back::before { content: ""; position: absolute; inset: 16px; border: 1px dashed var(--color-border-primary); border-radius: 10px; opacity: .7; }
+.start-paper {
+  position: absolute; left: 8px; top: 6px; width: 328px; height: 372px; border-radius: 16px;
+  background: var(--color-bg-primary); border: 1px solid var(--color-border-primary);
+  transform: rotate(-2.2deg); box-shadow: 0 22px 44px rgba(54, 44, 26, .16);
+  padding: 21px 21px 14px; display: flex; flex-direction: column;
+}
+.start-paper-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding-bottom: 11px; border-bottom: 1px solid var(--color-border-primary); }
+.start-paper-title { font-family: var(--font-family-display); font-size: 17px; font-weight: 700; letter-spacing: .4px; color: var(--color-text-primary); }
+.start-paper-sub { margin-top: 3px; font-size: 10.5px; color: var(--color-text-tertiary); letter-spacing: .2px; }
+.start-paper-city {
+  flex: 0 0 auto; margin-top: 1px; padding: 3px 7px; border-radius: 6px;
+  border: 1px solid var(--color-seal); background: var(--color-seal-soft);
+  color: var(--color-seal-text); font-size: 10px; font-weight: 700; white-space: nowrap;
+}
+.start-paper-list { flex: 1; list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; }
+.start-paper-list li { display: flex; align-items: center; gap: 9px; padding: 9px 0; border-bottom: 1px solid var(--color-border-primary); min-width: 0; }
+.start-paper-list li:last-child { border-bottom: 0; }
+.start-paper-check {
+  width: 18px; height: 18px; border-radius: 50%; flex: 0 0 auto;
+  display: grid; place-items: center; font-size: 10px; font-weight: 800;
+}
+.start-paper-check.done { background: var(--accent-rights); color: var(--color-bg-primary); }
+.start-paper-check.doing { background: var(--color-alert-bg-warning); color: var(--color-alert-title-warning); border: 1px solid var(--color-alert-border-warning); }
+.start-paper-check.todo { border: 1.5px solid var(--color-border-secondary); }
+.start-paper-text { min-width: 0; flex: 1; }
+.start-paper-text b {
+  display: block; font-size: 12.5px; font-weight: 700; line-height: 1.4; color: var(--color-text-primary);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.start-paper-text span {
+  display: block; margin-top: 1px; font-size: 10.5px; line-height: 1.45; color: var(--color-text-tertiary);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.start-paper-list em { flex: 0 0 auto; font-style: normal; font-size: 10px; color: var(--color-text-tertiary); white-space: nowrap; }
+.start-paper-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px dashed var(--color-border-secondary); }
+.start-paper-foot > span { font-size: 10px; color: var(--color-text-tertiary); line-height: 1.4; }
+.start-mini-stamp {
+  width: 46px; height: 46px; flex: 0 0 auto; border-radius: 50%;
+  border: 2px solid var(--color-seal); color: var(--color-seal-text);
+  display: grid; place-items: center; text-align: center; line-height: 1.05;
+  font-family: var(--font-family-display); font-size: 10px; font-weight: 700; transform: rotate(7deg);
+  background: var(--color-bg-primary);
+}
+.start-float-note {
+  position: absolute; left: -10px; bottom: 4px; display: flex; align-items: center; gap: 7px;
+  padding: 8px 11px; border-radius: 10px; background: var(--color-text-primary); color: var(--color-bg-primary);
+  font-size: 10.5px; line-height: 1.3; box-shadow: 0 10px 22px rgba(24, 38, 31, .22);
+  transform: rotate(-1.2deg); max-width: calc(100% - 8px);
+}
+.start-float-note i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-income); flex: 0 0 auto; }
+.start-float-note b { color: var(--color-seal-ink); font-weight: 700; }
+
+/* 四入口标题与卡片 */
+.start-entries-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 6px; }
+.start-entries-head h2 {
+  margin: 0; font-family: var(--font-family-display); font-size: 25px; font-weight: 700;
+  letter-spacing: .2px; color: var(--color-text-primary);
+}
+.start-entries-head span { font-size: 12px; color: var(--color-text-tertiary); }
+.start-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.start-tab {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 0;
+  min-height: 174px; padding: 17px 18px 14px; text-align: left; cursor: pointer;
+  background: var(--color-bg-primary); border: 1px solid var(--color-border-primary);
+  border-radius: 17px; box-shadow: 0 10px 24px rgba(54, 44, 26, .05);
+  --tab-tint: var(--color-bg-tertiary);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.start-tab:nth-child(1) { --tab-tint: var(--color-seal-soft); }
+.start-tab:nth-child(2) { --tab-tint: var(--color-alert-bg-warning); }
+.start-tab:nth-child(3) { --tab-tint: var(--color-alert-bg-info); }
+.start-tab:nth-child(4) { --tab-tint: var(--color-bg-tertiary); }
+.start-tab::after {
+  content: ""; position: absolute; right: -24px; top: -24px; width: 88px; height: 88px;
+  border-radius: 50%; background: var(--tab-tint); opacity: .75; pointer-events: none;
+}
+.start-tab:hover { transform: translateY(-2px); border-color: var(--color-primary-700); }
+.start-tab-index {
+  font-family: var(--font-family-display); font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  color: var(--color-text-tertiary); line-height: 1.2;
+}
+.start-tab.active .start-tab-index { color: var(--color-seal-text); }
+.start-tab-icon {
+  position: relative; z-index: 1; width: 36px; height: 36px; margin-top: 12px; border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--tab-tint); border: 0; color: var(--color-text-secondary);
+}
+.start-tab-icon :deep(svg) { width: 19px; height: 19px; }
+.start-tab-body { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px; margin-top: 10px; min-width: 0; }
+.start-tab-label {
+  font-family: var(--font-family-display); font-size: 18.5px; font-weight: 700; line-height: 1.3;
+  color: var(--color-text-primary); letter-spacing: .2px;
+}
+.start-tab-desc { font-size: 11.5px; line-height: 1.55; color: var(--color-text-secondary); padding-right: 14px; }
+.start-tab-arrow { position: absolute; right: 15px; bottom: 13px; font-size: 15px; color: var(--color-text-tertiary); line-height: 1; }
+.start-tab.active {
+  border-color: var(--color-seal); background: linear-gradient(155deg, var(--color-bg-primary), var(--color-bg-secondary));
+  box-shadow: 0 12px 26px rgba(54, 44, 26, .09);
+  transform: none;
+}
+.start-tab.active .start-tab-icon { background: var(--color-seal); color: var(--color-seal-ink); }
+
+/* 数据凭条 */
+.start-evidence {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  min-height: 82px; padding: 14px 22px; border-radius: 16px;
+  border: 1px solid var(--color-border-primary); background: var(--color-bg-secondary);
+}
+.start-evidence-left { display: flex; align-items: center; gap: 12px; min-width: 240px; flex: 1; }
+.start-evidence-seal {
+  width: 33px; height: 33px; flex: 0 0 auto; border-radius: 50%;
+  border: 1.5px solid var(--accent-rights); color: var(--accent-rights);
+  display: grid; place-items: center; font-size: 11px; font-weight: 800; letter-spacing: 0;
+}
+.start-evidence-left b { display: block; margin-bottom: 2px; font-family: var(--font-family-display); font-size: 14px; color: var(--color-text-primary); }
+.start-evidence-left span { display: block; font-size: 11px; line-height: 1.55; color: var(--color-text-secondary); }
+.start-evidence-nums { display: flex; gap: 30px; flex: 0 0 auto; }
+.start-evidence-nums div { text-align: right; }
+.start-evidence-nums b { display: block; font-family: var(--font-family-display); font-size: 21px; font-weight: 700; line-height: 1.2; color: var(--color-text-primary); font-variant-numeric: tabular-nums; }
+.start-evidence-nums b em { font-style: normal; font-family: var(--font-family-sans); font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); margin-left: 1px; }
+.start-evidence-nums span { display: block; margin-top: 2px; font-size: 10px; color: var(--color-text-tertiary); letter-spacing: .4px; }
+
+/* 我的清单（有内容时才出现）接上纸墨语言，但不改任何类名与操作 */
+.start-mine {
+  border: 1px solid var(--color-border-primary); border-left: 3px solid var(--color-success-500);
+  border-radius: 16px; background: var(--color-bg-primary); padding: 16px 18px; gap: 9px;
+}
+.start-mine-title { font-family: var(--font-family-display); font-size: 18px; }
+
+@media (max-width: 1000px) {
+  .start-hero { grid-template-columns: 1fr; gap: 16px; }
+  .start-paper-stage { width: 100%; max-width: 370px; margin: 0 auto; height: 360px; }
+  .start-paper { left: 50%; transform: translateX(-50%) rotate(-2deg); }
+  .start-paper-back { right: calc(50% - 156px); }
+  .start-float-note { left: calc(50% - 176px); }
+}
+@media (max-width: 767px) {
+  .start { gap: 16px; }
+  .start-hero { padding: 20px 18px 18px; border-radius: 18px; }
+  .start-title { font-size: 40px; line-height: 1.2; letter-spacing: -.5px; }
+  .start-lead { font-size: 13.5px; line-height: 1.75; }
+  .start-trust { gap: 18px; }
+  .start-trust-item b { font-size: 18px; }
+  .start-trust-item span { font-size: 10px; }
+  .start-entries-head { flex-direction: column; gap: 3px; }
+  .start-entries-head h2 { font-size: 22px; }
+  .start-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .start-tab { min-height: 154px; padding: 13px 12px 11px; border-radius: 15px; }
+  .start-tab-desc { display: block; }
+  .start-tab-index { font-size: 11px; }
+  .start-tab-icon { width: 31px; height: 31px; margin-top: 8px; border-radius: 9px; }
+  .start-tab-icon :deep(svg) { width: 17px; height: 17px; }
+  .start-tab-body { margin-top: 8px; }
+  .start-tab-label { font-size: 16px; }
+  .start-tab-desc { font-size: 10.5px; padding-right: 8px; }
+  .start-tab-arrow { right: 11px; bottom: 10px; font-size: 13px; }
+  .start-evidence { flex-direction: column; align-items: flex-start; padding: 13px 14px; gap: 11px; }
+  .start-evidence-nums { width: 100%; justify-content: space-between; gap: 8px; }
+  .start-evidence-nums div { text-align: left; }
+  .start-evidence-nums b { font-size: 18px; }
+  .start-paper-stage { height: 352px; max-width: 100%; }
+  .start-paper { width: 300px; height: 334px; padding: 17px 16px 12px; }
+  .start-paper-back { width: 262px; height: 316px; right: calc(50% - 148px); top: 14px; }
+  .start-float-note { left: 50%; transform: translateX(-155px) rotate(-1.2deg); bottom: 2px; }
+  .start-paper-title { font-size: 15px; }
+  .start-paper-list li { padding: 7px 0; }
+  .start-paper-text b { font-size: 12px; }
+  .start-paper-text span { font-size: 10px; }
+  .start-mini-stamp { width: 40px; height: 40px; font-size: 9px; }
+}
+@media (max-width: 480px) {
+  .start-hero { padding: 18px 16px 15px; }
+  .start-title { font-size: 38px; }
+  .start-cta, .start-cta-secondary { width: 100%; justify-content: center; min-height: 48px; }
+  .start-cta-row { gap: 9px; margin-top: 16px; }
+  .start-trust { gap: 14px; justify-content: space-between; }
+  .start-trust-item b { font-size: 17px; }
+  .start-trust-item span { font-size: 9.5px; }
+  .start-disclaimer { font-size: 10px; }
+  .start-paper { width: 280px; height: 326px; }
+  .start-paper-check { width: 16px; height: 16px; font-size: 9px; }
+  .start-paper-text b { font-size: 11.5px; }
+  .start-paper-text span { font-size: 9.5px; }
+  .start-paper-list em { font-size: 9px; }
+  .start-paper-sub { font-size: 9.5px; }
+  .start-paper-city { font-size: 9px; }
+  .start-float-note { transform: translateX(-146px) rotate(-1.2deg); font-size: 9.5px; }
 }
 </style>

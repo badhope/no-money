@@ -382,6 +382,18 @@ function toggleMobileSidebar() {
   mobileSidebarOpen.value = !mobileSidebarOpen.value
 }
 
+/** 页面里的「调整参数」入口：移动端直接打开抽屉；桌面端展开折叠并滚到参数栏。 */
+function onOpenParams() {
+  if (!showSidebar.value) return
+  if (isMobile.value) {
+    mobileSidebarOpen.value = true
+    return
+  }
+  if (sidebarCollapsed.value) sidebarCollapsed.value = false
+  const sidebar = document.getElementById('params-sidebar')
+  sidebar?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
 function handleScroll() {
   scrolled.value = window.scrollY > 8
 }
@@ -419,6 +431,7 @@ onMounted(() => {
   window.addEventListener('resize', checkMobile)
   window.addEventListener('scroll', handleScroll)
   window.addEventListener('keydown', onGlobalKeydown)
+  window.addEventListener('app:open-params', onOpenParams)
 })
 
 // Cleanup
@@ -426,6 +439,7 @@ onUnmounted(() => {
   window.removeEventListener('resize', checkMobile)
   window.removeEventListener('scroll', handleScroll)
   window.removeEventListener('keydown', onGlobalKeydown)
+  window.removeEventListener('app:open-params', onOpenParams)
 })
 </script>
 
