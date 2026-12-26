@@ -25,6 +25,9 @@ test.describe('毕业第一课：大学生第一次上班', () => {
     await expect(page.getByText('先懂这 8 件事').first()).toBeVisible()
     await expect(page.getByText('五险一金，到底是哪几样？')).toBeVisible()
     await expect(page.locator('.grad-nation-link')).toHaveCount(6)
+    await expect(page.locator('.grad-faq')).toHaveCount(6)
+    await expect(page.getByText('试用期被辞退怎么办？')).toBeVisible()
+    await expect(page.getByRole('button', { name: '分享清单' })).toBeVisible()
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(overflow, '毕业第一课不得横向溢出').toBeLessThanOrEqual(1)
@@ -79,13 +82,16 @@ test.describe('毕业第一课：大学生第一次上班', () => {
     expect(download.suggestedFilename()).toContain('毕业第一课')
   })
 
-  test('多知道一点可展开；问 AI 会带入毕业生问题和当前城市', async ({ page }) => {
+  test('多知道一点和常见追问可展开；问 AI 会带入毕业生问题和当前城市', async ({ page }) => {
     await page.goto('/graduate')
     await dismissOnboarding(page)
 
     const more = page.locator('.gl-more').first()
     await more.locator('summary').click()
     await expect(more).toHaveAttribute('open', '')
+    const faq = page.locator('.grad-faq').first()
+    await faq.locator('summary').click()
+    await expect(faq).toHaveAttribute('open', '')
 
     await page.locator('#grad-city-select').selectOption('chaozhou')
     await page.getByRole('button', { name: '问 AI：把情况说给它听' }).click()

@@ -64,7 +64,8 @@ test.describe('按身份分流的第一课', () => {
     await page.locator('#grad-city-select').selectOption('beijing')
     await expect(page.getByText('本地官方入口 · 北京')).toBeVisible()
 
-    // 全部加入我的清单、标记已办、刷新保留、导出
+    // 全部加入我的清单、标记已办、刷新保留、导出、分享
+    await expect(page.getByRole('button', { name: '分享清单' })).toBeVisible()
     await page.getByRole('button', { name: '全部加入我的清单' }).click()
     await expect(page.locator('.gpc-note')).toContainText('已加入我的清单：5 条')
     const firstCard = page.locator('.grad-stage .right-card').first()
@@ -129,5 +130,20 @@ test.describe('按身份分流的第一课', () => {
     expect(await cards.count()).toBeLessThanOrEqual(7)
     await expect(cards.first()).toContainText('实习协议')
     await expect(page.locator('.rw-list .right-card .rc-link').first()).toHaveAttribute('href', /^https:\/\//)
+    await page.getByRole('button', { name: /看实习生第一课/ }).click()
+    await expect(page).toHaveURL(/\/path\?role=intern/)
+  })
+
+  test('看过的身份会记住：首页出现「上次看的是…继续」', async ({ page }) => {
+    await page.goto('/path?role=employed')
+    await dismissOnboarding(page)
+    await page.goto('/start')
+    await dismissOnboarding(page)
+
+    const cont = page.locator('.start-role-continue')
+    await expect(cont).toBeVisible()
+    await expect(cont).toContainText('已就业')
+    await cont.click()
+    await expect(page).toHaveURL(/role=employed/)
   })
 })

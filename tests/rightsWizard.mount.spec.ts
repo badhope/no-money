@@ -125,4 +125,22 @@ describe('三步办事向导', () => {
     expect(wrapper.text()).toContain('你在哪个城市工作 / 参保')
     wrapper.unmount()
   })
+
+  it('选实习生生成清单后，给出完整「实习生第一课」入口', async () => {
+    const wrapper = mountWizard()
+    await wrapper.vm.$nextTick()
+    await clickButton(wrapper, '下一步')
+    await wrapper.vm.$nextTick()
+    await clickButton(wrapper, '实习生')
+    await wrapper.vm.$nextTick()
+    await clickButton(wrapper, '下一步')
+    await wrapper.vm.$nextTick()
+    await clickButton(wrapper, '生成我的清单')
+    await wrapper.vm.$nextTick()
+
+    expect(wrapper.text()).toContain('还有更细的完整第一课')
+    await clickButton(wrapper, '看实习生第一课')
+    expect(wrapper.emitted('open-role')).toEqual([['/path?role=intern']])
+    wrapper.unmount()
+  })
 })

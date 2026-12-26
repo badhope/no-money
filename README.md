@@ -16,13 +16,13 @@ No Money turns those questions into a short, ordered list. It tells you what to 
 
 ## Download
 
-Windows 10 / 11 · x64 · v0.1.23
+Windows 10 / 11 · x64 · v0.1.24
 
-- [NSIS installer](https://github.com/badhope/no-money/releases/download/v0.1.23/NoMoney_0.1.23_x64-setup.exe) · 3.09 MB
-- [MSI installer](https://github.com/badhope/no-money/releases/download/v0.1.23/NoMoney_0.1.23_x64_zh-CN.msi) · 4.05 MB
-- Mirrors: [GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.23) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.23)
+- [NSIS installer](https://github.com/badhope/no-money/releases/download/v0.1.24/NoMoney_0.1.24_x64-setup.exe) · 3.09 MB
+- [MSI installer](https://github.com/badhope/no-money/releases/download/v0.1.24/NoMoney_0.1.24_x64_zh-CN.msi) · 4.05 MB
+- Mirrors: [GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.24) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.24)
 
-The installers are unsigned. Windows SmartScreen may warn about an unknown publisher; check the SHA-256 in [`releases/0.1.23/README.md`](releases/0.1.23/README.md) before running.
+The installers are unsigned. Windows SmartScreen may warn about an unknown publisher; check the SHA-256 in [`releases/0.1.24/README.md`](releases/0.1.24/README.md) before running.
 
 ## Screenshots
 
@@ -46,7 +46,7 @@ The installers are unsigned. Windows SmartScreen may warn about an unknown publi
 | Area | What it answers |
 |---|---|
 | **What to do** | A 3-step wizard and eight ready-made checklists, first action highlighted |
-| **First lesson by role** | Pick who you are first: intern / new graduate / employed / freelance-gig / job seeker — each gets its own plain-language basics, checkable checklist, FAQs, 52-city official portals and tools; new-grad also has 8 basics + 6-step 13-item track |
+| **First lesson by role** | Pick who you are first: intern / new graduate / employed / freelance-gig / job seeker — each gets its own plain-language basics, checkable checklist, 5–6 FAQs, 52-city official portals and tools; remembers your last role for one-tap continue; checklist supports add/mark/export/print/share; the wizard hands off to the matching first lesson. New-grad has 8 basics + 6-step 13-item track |
 | **What to claim** | Benefits and rights, each with its legal basis and deadline |
 | **How to do it** | 33 step-by-step L2 guides in 9 categories, with materials and official entry; plain-language search such as “can I get unemployment benefits after being laid off?”, one-tap sharing of a guide, and whole-checklist forwarding as one message |
 | **Run the numbers** | Take-home pay, effective hourly wage, tax and pension, plus a new-grad probation-to-regular first year |

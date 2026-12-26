@@ -16,13 +16,13 @@
 
 ## 下载
 
-Windows 10 / 11 · x64 · v0.1.23
+Windows 10 / 11 · x64 · v0.1.24
 
-- [NSIS 安装包](https://github.com/badhope/no-money/releases/download/v0.1.23/NoMoney_0.1.23_x64-setup.exe) · 3.09 MB
-- [MSI 安装包](https://github.com/badhope/no-money/releases/download/v0.1.23/NoMoney_0.1.23_x64_zh-CN.msi) · 4.05 MB
-- 国内镜像：[GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.23) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.23)
+- [NSIS 安装包](https://github.com/badhope/no-money/releases/download/v0.1.24/NoMoney_0.1.24_x64-setup.exe) · 3.09 MB
+- [MSI 安装包](https://github.com/badhope/no-money/releases/download/v0.1.24/NoMoney_0.1.24_x64_zh-CN.msi) · 4.05 MB
+- 国内镜像：[GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.24) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.24)
 
-安装包未签名，Windows SmartScreen 可能提示“未知发布者”；运行前请先核对 [`releases/0.1.23/README.md`](releases/0.1.23/README.md) 里的 SHA-256。
+安装包未签名，Windows SmartScreen 可能提示“未知发布者”；运行前请先核对 [`releases/0.1.24/README.md`](releases/0.1.24/README.md) 里的 SHA-256。
 
 ## 截图
 
@@ -45,8 +45,8 @@ Windows 10 / 11 · x64 · v0.1.23
 
 | 区域 | 回答什么 |
 |---|---|
-| **该做什么** | 3 步向导 + 八类现成清单，第 1 件事标在最前面 |
-| **第一课（按身份）** | 首页先选「实习生 / 刚毕业 / 已就业 / 灵活就业 / 待业找工作」，每种身份各给专属常识、可打勾清单、常见追问、52 城本地官方入口和顺手工具；毕业第一课另见 8 个常识 + 6 步 13 件 |
+| **该做什么** | 3 步向导 + 八类现成清单，生成后直达对应身份第一课；第 1 件事标在最前面 |
+| **第一课（按身份）** | 首页先选「实习生 / 刚毕业 / 已就业 / 灵活就业 / 待业找工作」，每种身份各给专属常识、可打勾清单、5–6 条常见追问、52 城本地官方入口和顺手工具；会记住上次身份，下次一点继续；清单可加入/标记/导出/打印/分享，向导生成后也能直达对应第一课 |
 | **能拿什么** | 权益与待遇，每条带依据和时限 |
 | **怎么弄** | 9 类 33 条 L2 办事教程，材料、步骤、官方入口一条条写清；支持“被辞退能领失业金吗”这类大白话搜索；一条教程可直接分享给工友；整张清单也能一次转发 |
 | **算一算** | 到手收入、有效时薪、个税与养老，新毕业生还能算试用期到转正的第一年 |

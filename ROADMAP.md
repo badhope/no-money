@@ -10,7 +10,7 @@ See [docs/VERSIONING.md](docs/VERSIONING.md) for the release rule.
 
 ## Where we are now
 
-**0.1.23** is the current baseline. The product direction is settled — a rights-navigation and
+**0.1.24** is the current baseline. The product direction is settled — a rights-navigation and
 public-service guide for workers — and the six-section navigation, standalone guide page,
 new-grad first-year mode, plain-language guide search, guide sharing, whole-checklist sharing,
 the checklist export/share edge fixes, a local phone-calendar reminder, four front-end
@@ -161,6 +161,16 @@ repository automation, the employee wage-slip slice, seven ready-made checklists
 content-review loop. Page-level deadline hints and a user-set `.ics` phone-calendar export exist, but there is no push service or account.
 
 ---
+
+## 0.1.24 — 更细、更连贯的第一课 (shipped 2026-12-27)
+
+**Goal: make the role-first lessons personal, shareable and connected to the wizard.**
+
+- [x] `/graduate` gains 6 常见追问 (三方协议 / 试用期辞退 / 转正再交社保 / 档案 / 辞职 / 租房押金) using the shared FAQ accordion; in-page jump adds 常见追问.
+- [x] `/graduate` and `/path` checklists add 分享清单 (role-specific share text via Web Share/clipboard, no salary/ID/city).
+- [x] Last-viewed role stored locally (role id only) and surfaced on home as “上次看的是「…」· 继续 →”.
+- [x] Wizard result hands off to the matching full first lesson (实习生 → `/path?role=intern`, 刚毕业 → `/graduate`, 已就业 → `/path?role=employed`, 灵活就业 / 待业各自对应).
+- [x] New tests: `tests/roleMemory.spec.ts`, graduate FAQ assertions, wizard handoff; 174 E2E pass; 4 visual baselines stable.
 
 ## 0.1.23 — 按身份分流的第一课 (shipped 2026-12-27)
 

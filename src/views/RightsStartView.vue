@@ -22,6 +22,12 @@
             type="button"
             @click="router.push(roleRoute(role.id))"
           >{{ role.quickLabel }}</button>
+          <button
+            v-if="lastRole"
+            type="button"
+            class="start-role-continue"
+            @click="router.push(roleRoute(lastRole))"
+          >上次看的是「{{ lastRoleLabel }}」· 继续 →</button>
         </div>
         <div class="start-trust" aria-label="数据与覆盖">
           <div class="start-trust-item"><b>{{ CITY_CHANNELS.length }}<em>城</em></b><span>本地官方入口</span></div>
@@ -200,7 +206,7 @@
     </section>
 
     <section v-if="entry === 'tasks'" ref="wizardEl" class="start-section">
-      <RightsWizard @browse="scrollToList" @calc="router.push('/dashboard')" @policy="router.push('/policy')" @ask-ai="openAi" />
+      <RightsWizard @browse="scrollToList" @calc="router.push('/dashboard')" @policy="router.push('/policy')" @ask-ai="openAi" @open-role="openRole" />
       <div ref="listEl" class="start-list-head">
         <h3 class="start-section-title">全部待办条目</h3>
         <p class="start-section-desc">按高频优先列；不是让你一次全办，先挑和你现在最相关的 1–2 条。</p>
@@ -293,7 +299,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, ref, watch, type Component } from 'vue'
+import { computed, nextTick, onMounted, ref, watch, type Component } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { createPageHeading } from '../components/PageHeading'
 import RightsWizard from '../components/RightsWizard.vue'
@@ -303,7 +309,8 @@ import { AlertTriangleIcon, ListChecksIcon, ShieldCheckIcon, WalletIcon } from '
 import { RIGHTS_ENTRIES, type RightsEntryKey } from '../data/rights/entries'
 import { RIGHTS_CATALOG, rightsForEntry, type RightsItem } from '../data/rights/catalog'
 import { GRADUATE_ITEM_IDS } from '../data/rights/graduate'
-import { ROLE_CARDS, roleRoute } from '../data/rights/roles'
+import { ROLE_CARDS, roleRoute, type RoleId } from '../data/rights/roles'
+import { readLastRole, roleLabelOf } from '../utils/roleMemory'
 import { CITY_CHANNELS } from '../data/cityChannels'
 import { useRightsChecklistStore } from '../stores/rightsChecklist'
 import { useMainStore } from '../stores/main'
@@ -382,6 +389,9 @@ function readEntry(): EntryKey {
 }
 
 const checklist = useRightsChecklistStore()
+const lastRole = ref<RoleId | null>(null)
+const lastRoleLabel = computed(() => (lastRole.value ? roleLabelOf(lastRole.value) : ''))
+onMounted(() => { lastRole.value = readLastRole() })
 const entry = ref<EntryKey>(readEntry())
 const listEl = ref<HTMLElement | null>(null)
 const wizardEl = ref<HTMLElement | null>(null)
@@ -417,6 +427,10 @@ function scrollToList() {
 function startWizard() {
   setEntry('tasks')
   void nextTick(() => wizardEl.value?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+}
+
+function openRole(path: string) {
+  void router.push(path)
 }
 
 function openAi(prompt: string) {
@@ -1033,6 +1047,12 @@ function clearReminders() {
   transition: border-color .15s ease, background .15s ease, color .15s ease;
 }
 .start-role-quick button:hover { border-color: var(--color-seal); background: var(--color-bg-secondary); color: var(--color-seal-text); }
+
+.start-role-quick .start-role-continue {
+  border-color: var(--color-seal); background: var(--color-seal-soft); color: var(--color-seal-text);
+  margin-left: 4px;
+}
+.start-role-quick .start-role-continue:hover { background: var(--color-seal); color: var(--color-seal-ink); }
 
 .start-roles {
   display: flex; flex-direction: column; gap: 12px;

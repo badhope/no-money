@@ -3,6 +3,7 @@ import { CITY_OPTIONS } from '../src/data/cities'
 import { cityChannelOf, CITY_CHANNELS } from '../src/data/cityChannels'
 import { RIGHTS_CATALOG } from '../src/data/rights/catalog'
 import {
+  GRADUATE_FAQS,
   GRADUATE_HOTLINES,
   GRADUATE_ITEM_IDS,
   GRADUATE_ITEMS,
@@ -63,6 +64,18 @@ describe('毕业第一课：内容完整性与路口可达', () => {
       expect(lesson.details.length, lesson.id).toBeGreaterThanOrEqual(3)
       if (lesson.itemId) expect(byId.has(lesson.itemId), `${lesson.id} -> ${lesson.itemId}`).toBe(true)
       if (lesson.service) expect(['social', 'medical', 'housing', 'employment']).toContain(lesson.service)
+    }
+  })
+
+  it('6 条常见追问覆盖三方协议、试用期、社保、档案、辞职、租房', () => {
+    expect(GRADUATE_FAQS).toHaveLength(6)
+    const text = GRADUATE_FAQS.map((f) => f.q + ' ' + f.a).join(' ')
+    for (const keyword of ['三方协议', '试用期', '社保', '档案', '辞职', '租房']) {
+      expect(text, `FAQ 未覆盖「${keyword}」`).toContain(keyword)
+    }
+    for (const faq of GRADUATE_FAQS) {
+      expect(faq.q.length).toBeGreaterThan(6)
+      expect(faq.a.length).toBeGreaterThan(30)
     }
   })
 

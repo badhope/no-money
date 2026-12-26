@@ -96,6 +96,7 @@
             <button type="button" class="grad-btn grad-btn-main grad-btn-sm" @click="saveAll">全部加入我的清单</button>
             <button type="button" class="grad-btn grad-btn-sm" @click="exportChecklist">导出清单</button>
             <button type="button" class="grad-btn grad-btn-sm" @click="printChecklist">打印</button>
+            <button type="button" class="grad-btn grad-btn-sm" :disabled="sharingChecklist" @click="shareChecklist">{{ sharingChecklist ? '分享中…' : '分享清单' }}</button>
           </div>
           <p v-if="actionNote" class="gpc-note" role="status">{{ actionNote }}</p>
         </div>
@@ -253,7 +254,9 @@ import {
 import { useMainStore } from '../stores/main'
 import { useRightsChecklistStore } from '../stores/rightsChecklist'
 import { downloadTextFile } from '../utils/download'
-import { buildChecklistHtml, buildChecklistText } from '../utils/checklistExport'
+import { buildChecklistHtml, buildChecklistShareText, buildChecklistText } from '../utils/checklistExport'
+import { shareErrorMessage, shareRightsText } from '../utils/rightsShare'
+import { saveLastRole } from '../utils/roleMemory'
 import { localDateString } from '../utils/localDate'
 
 const PageHeading = createPageHeading('path')
@@ -275,6 +278,7 @@ const city = ref<string>(isValidCity(store.work.city) ? (store.work.city as stri
 const cityLabel = computed(() => CITY_OPTIONS.find((o) => o.value === city.value)?.label ?? '本地')
 
 const actionNote = ref('')
+const sharingChecklist = ref(false)
 const doneCount = computed(() => itemIds.value.filter((id) => checklist.isDone(id)).length)
 const trackedCount = computed(() => itemIds.value.filter((id) => checklist.isSaved(id) || checklist.isDone(id)).length)
 const progressPct = computed(() => (itemIds.value.length ? Math.round((doneCount.value / itemIds.value.length) * 100) : 0))
@@ -282,6 +286,10 @@ const progressPct = computed(() => (itemIds.value.length ? Math.round((doneCount
 watch(() => route.query.role, (role) => {
   if (role === 'new-grad') void router.replace('/graduate')
   actionNote.value = ''
+}, { immediate: true })
+
+watch(roleId, (id) => {
+  saveLastRole(id)
 }, { immediate: true })
 
 function stageDoneCount(stage: GraduateStage): number {
@@ -333,6 +341,27 @@ function printChecklist() {
   win.focus()
   window.setTimeout(() => win.print(), 200)
   actionNote.value = '已打开打印页；在打印窗口选「另存为 PDF」。'
+}
+
+async function shareChecklist() {
+  if (sharingChecklist.value) return
+  sharingChecklist.value = true
+  try {
+    const mode = await shareRightsText(
+      guide.value.checklistTitle,
+      buildChecklistShareText(items.value, {
+        done: checklist.isDone,
+        date: localDateString(),
+        title: guide.value.checklistTitle,
+      }),
+    )
+    actionNote.value = mode === 'shared' ? '已打开系统分享，可直接转给朋友。' : '已复制整张清单，可直接转给朋友。'
+  } catch (error) {
+    const message = shareErrorMessage(error)
+    if (message) actionNote.value = message
+  } finally {
+    sharingChecklist.value = false
+  }
 }
 
 function onTool(to: string) {

@@ -41,8 +41,9 @@
     <nav class="grad-jump" aria-label="本页导航">
       <button type="button" @click="scrollToId('grad-lessons')"><b>01</b> 先懂 8 件事</button>
       <button type="button" @click="scrollToId('grad-steps')"><b>02</b> 照着办的 6 步</button>
-      <button type="button" @click="scrollToId('grad-city')"><b>03</b> 我的城市路口</button>
-      <button type="button" @click="scrollToId('grad-tools')"><b>04</b> 顺手工具</button>
+      <button type="button" @click="scrollToId('grad-faq')"><b>03</b> 常见追问</button>
+      <button type="button" @click="scrollToId('grad-city')"><b>04</b> 我的城市路口</button>
+      <button type="button" @click="scrollToId('grad-tools')"><b>05</b> 顺手工具</button>
     </nav>
 
     <section id="grad-lessons" class="grad-section" aria-labelledby="grad-lessons-title">
@@ -97,6 +98,7 @@
             <button type="button" class="grad-btn grad-btn-main grad-btn-sm" @click="saveAll">全部加入我的清单</button>
             <button type="button" class="grad-btn grad-btn-sm" @click="exportChecklist">导出清单</button>
             <button type="button" class="grad-btn grad-btn-sm" @click="printChecklist">打印</button>
+            <button type="button" class="grad-btn grad-btn-sm" :disabled="sharingChecklist" @click="shareChecklist">{{ sharingChecklist ? '分享中…' : '分享清单' }}</button>
           </div>
           <p v-if="actionNote" class="gpc-note" role="status">{{ actionNote }}</p>
         </div>
@@ -140,6 +142,23 @@
             <RightsItemCard v-for="item in graduateItemsOfStage(stage)" :key="item.id" :item="item" dense />
           </div>
         </section>
+      </div>
+    </section>
+
+    <section id="grad-faq" class="grad-section" aria-labelledby="grad-faq-title">
+      <header class="grad-sec-head">
+        <div>
+          <span class="grad-sec-kicker">更详细</span>
+          <h3 id="grad-faq-title">还有这些问题，<em>再讲细一点</em>。</h3>
+          <p>点开看条件和例外；每条都只讲办理顺序和常见坑，具体以你当地最新文件为准。</p>
+        </div>
+        <span class="grad-sec-pill">{{ GRADUATE_FAQS.length }} 个常见追问</span>
+      </header>
+      <div class="grad-faqs">
+        <details v-for="(faq, i) in GRADUATE_FAQS" :key="i" class="grad-faq">
+          <summary>{{ faq.q }}</summary>
+          <p>{{ faq.a }}</p>
+        </details>
       </div>
     </section>
 
@@ -212,13 +231,13 @@
     </section>
 
     <p class="grad-foot">
-      本页只做办事教程与官方入口导航：不代办、不代缴、不收任何费用；不保存身份证、工资；所有内容核验至 2026-12-26，金额、比例、时限以当地最新文件为准。遇到收费“代办、内推、包过”请直接拒绝并打 12345/12333。
+      本页只做办事教程与官方入口导航：不代办、不代缴、不收任何费用；不保存身份证、工资；所有内容核验至 2026-12-27，金额、比例、时限以当地最新文件为准。遇到收费“代办、内推、包过”请直接拒绝并打 12345/12333。
     </p>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { createPageHeading } from '../components/PageHeading'
 import CityServiceLinks from '../components/CityServiceLinks.vue'
@@ -227,6 +246,7 @@ import RoleSwitcher from '../components/RoleSwitcher.vue'
 import { CITY_OPTIONS } from '../data/cities'
 import { CITY_CHANNELS } from '../data/cityChannels'
 import {
+  GRADUATE_FAQS,
   GRADUATE_HOTLINES,
   GRADUATE_ITEM_IDS,
   GRADUATE_ITEMS,
@@ -241,7 +261,9 @@ import {
 import { useMainStore } from '../stores/main'
 import { useRightsChecklistStore } from '../stores/rightsChecklist'
 import { downloadTextFile } from '../utils/download'
-import { buildChecklistHtml, buildChecklistText } from '../utils/checklistExport'
+import { buildChecklistHtml, buildChecklistShareText, buildChecklistText } from '../utils/checklistExport'
+import { shareErrorMessage, shareRightsText } from '../utils/rightsShare'
+import { saveLastRole } from '../utils/roleMemory'
 import { localDateString } from '../utils/localDate'
 
 const PageHeading = createPageHeading('graduate')
@@ -254,6 +276,7 @@ const city = ref<string>(isValidCity(store.work.city) ? (store.work.city as stri
 const cityLabel = computed(() => CITY_OPTIONS.find((o) => o.value === city.value)?.label ?? '本地')
 
 const actionNote = ref('')
+const sharingChecklist = ref(false)
 const doneCount = computed(() => GRADUATE_ITEM_IDS.filter((id) => checklist.isDone(id)).length)
 const trackedCount = computed(() => GRADUATE_ITEM_IDS.filter((id) => checklist.isSaved(id) || checklist.isDone(id)).length)
 const progressPct = computed(() => (GRADUATE_ITEM_IDS.length ? Math.round((doneCount.value / GRADUATE_ITEM_IDS.length) * 100) : 0))
@@ -302,6 +325,31 @@ function printChecklist() {
   window.setTimeout(() => win.print(), 200)
   actionNote.value = '已打开打印页；在打印窗口选「另存为 PDF」。'
 }
+
+async function shareChecklist() {
+  if (sharingChecklist.value) return
+  sharingChecklist.value = true
+  try {
+    const mode = await shareRightsText(
+      '毕业第一课 · 新人清单',
+      buildChecklistShareText(GRADUATE_ITEMS, {
+        done: checklist.isDone,
+        date: localDateString(),
+        title: '毕业第一课 · 新人清单',
+      }),
+    )
+    actionNote.value = mode === 'shared' ? '已打开系统分享，可直接发给同学。' : '已复制整张清单，可直接发给同学。'
+  } catch (error) {
+    const message = shareErrorMessage(error)
+    if (message) actionNote.value = message
+  } finally {
+    sharingChecklist.value = false
+  }
+}
+
+onMounted(() => {
+  saveLastRole('new-grad')
+})
 
 function openAi() {
   const prompt = `我是刚毕业的大学生，在${cityLabel.value}，第一次工作什么都不懂。请按顺序告诉我：离校前、签劳动合同、入职交社保医保公积金、第一份工资和个税，分别要注意什么、带什么材料、去哪里办。只写有官方依据的内容；金额、比例、文号、电话或链接不确定就直说“以当地最新公布为准”，不要编。`

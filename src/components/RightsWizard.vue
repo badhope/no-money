@@ -96,6 +96,11 @@
         共 {{ result.length }} 条。先办第 1 件，其余按顺序来；不用一次全做完。每条都写了第一步、时限和官方入口。具体金额/比例以你当地最新文件为准，本平台不代办、不代缴。
       </p>
 
+      <div v-if="roleLesson" class="rw-role-next">
+        <span>你是{{ identityLabel }}？还有更细的完整第一课：常识、步骤和常见追问。</span>
+        <button type="button" class="rw-btn rw-btn-sm" @click="emit('open-role', roleLesson.path)">看{{ roleLesson.label }} →</button>
+      </div>
+
       <div v-if="activeTemplate" class="rw-template">
         <span class="rw-template-kicker">办事模板</span>
         <b>{{ activeTemplate.name }}</b>
@@ -159,7 +164,7 @@ import { localDateString } from '../utils/localDate'
 import { shareErrorMessage, shareRightsText } from '../utils/rightsShare'
 import { useRightsChecklistStore } from '../stores/rightsChecklist'
 
-const emit = defineEmits<{ browse: []; calc: []; 'ask-ai': [prompt: string]; policy: [] }>()
+const emit = defineEmits<{ browse: []; calc: []; 'ask-ai': [prompt: string]; policy: []; 'open-role': [path: string] }>()
 const store = useMainStore()
 const checklist = useRightsChecklistStore()
 
@@ -182,6 +187,14 @@ const progress = [
 const resolvedChannel = computed(() => resolveServiceChannel(city.value))
 
 const identityLabel = computed(() => IDENTITY_OPTIONS.find((o) => o.value === identity.value)?.label ?? '')
+const ROLE_LESSON_BY_IDENTITY: Partial<Record<RightsIdentity, { label: string; path: string }>> = {
+  intern: { label: '实习生第一课', path: '/path?role=intern' },
+  'new-grad': { label: '毕业第一课', path: '/graduate' },
+  employee: { label: '在职第一课', path: '/path?role=employed' },
+  flex: { label: '灵活就业第一课', path: '/path?role=flex' },
+  jobseeker: { label: '待业找工作第一课', path: '/path?role=jobseeker' },
+}
+const roleLesson = computed(() => ROLE_LESSON_BY_IDENTITY[identity.value] ?? null)
 const cityLabel = computed(() => CITY_OPTIONS.find((o) => o.value === city.value)?.label ?? '当地')
 const situationLabel = computed(() => SITUATION_OPTIONS.find((o) => o.value === situation.value)?.label ?? '')
 const resultTitle = computed(() =>
@@ -354,6 +367,13 @@ function askAi() {
 .rw-btn-sm:disabled { opacity: .55; cursor: not-allowed; }
 .rw-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .rw-choices-wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.rw-role-next {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin-top: 2px;
+  padding: 8px 10px; border: 1px solid var(--color-border-primary); border-radius: var(--radius-md);
+  background: var(--color-bg-secondary);
+}
+.rw-role-next span { flex: 1; min-width: 200px; font-size: var(--font-size-xs); line-height: 1.55; color: var(--color-text-secondary); }
 .rw-template {
   display: flex; flex-direction: column; gap: 3px; margin-top: 2px; padding: 10px 12px;
   background: var(--color-primary-50); border: 1px solid var(--color-primary-200); border-radius: var(--radius-md);
