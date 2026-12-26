@@ -1,0 +1,490 @@
+{
+  "checkedAt": "2026-12-26T07:05:42.197Z",
+  "total": 204,
+  "ok": 94,
+  "changed": 2,
+  "unreachable": 110,
+  "changes": [
+    {
+      "url": "https://www.chinalawyer.co/blog/wenshu-7ecb063a49f2/",
+      "label": "重庆·retirement",
+      "before": "1a685bf39bd8eb071a6ac9360aa43fdc7707fce0c2fce6d8cc50bf0bcdf6b1b1",
+      "after": "790f1ce703da2c8850c79f4fcc63d4b95c8f3a5eff08149b9cc6b7c8416d15ed"
+    },
+    {
+      "url": "https://www.hubei.gov.cn/zfwj/ezbf/202512/t20251226_5842830.shtml",
+      "label": "武汉·minimumWage",
+      "before": "bf162bb0d1d5cdce19f7264d348e31d1c12bf83ac837d8c4176d23059cc5a6e0",
+      "after": "14c6e899ca1f1682c80960e4b524627d903e9dcb21ef5a85006911d3e2471622"
+    }
+  ],
+  "unreachableTargets": [
+    {
+      "url": "https://www.chaozhou.gov.cn/attachment/0/564/564450/3974047.pdf",
+      "label": "潮州·medical"
+    },
+    {
+      "url": "https://www.chaozhou.gov.cn/attachment/0/571/571133/4002991.pdf",
+      "label": "潮州·medicalRate"
+    },
+    {
+      "url": "https://hrss.sz.gov.cn/szsi/sbjxxgk/zcfggfxwj/zcfg/sbzs/content/post_12855003.html",
+      "label": "潮州·pensionRate"
+    },
+    {
+      "url": "https://cdyb.chengdu.gov.cn/gkml/qtwj/1550450279336378368.shtml",
+      "label": "成都·medical",
+      "httpStatus": 412
+    },
+    {
+      "url": "https://www.pidu.gov.cn/pidu/c125819/2026-09/23/content_65c2672b5fc040feb870bf1811da68a3.shtml",
+      "label": "成都·medicalRate",
+      "httpStatus": 412
+    },
+    {
+      "url": "https://www.sc.gov.cn/10462/zfwjts/2025/1/2/60841bcf38d844fb80ad1ea0b2d74e24.shtml",
+      "label": "成都·minimumWage"
+    },
+    {
+      "url": "https://rst.sc.gov.cn/rst/gsgg/2026/9/7/8b8edb37d4cd43ed995a0055f46b7705.shtml",
+      "label": "成都·pension"
+    },
+    {
+      "url": "https://m12333.cn/policy/pdkif.html",
+      "label": "成都·retirement",
+      "httpStatus": 412
+    },
+    {
+      "url": "https://ylbzj.cq.gov.cn/zwgk_535/zfxxgkml/zcwj_291934/gfxwj/202512/t20251218_15255273.html",
+      "label": "重庆·medical"
+    },
+    {
+      "url": "https://cq.gov.cn/ywdt/zwhd/bmdt/202601/t20260105_15289547.html",
+      "label": "重庆·medicalRate"
+    },
+    {
+      "url": "https://rlsbj.cq.gov.cn/zczxwdk/ywfl/ldgx_1/202501/t20250102_14041562.html",
+      "label": "重庆·minimumWage"
+    },
+    {
+      "url": "https://rlsbj.cq.gov.cn/zwgk_182/zfxxgkml/zcwj_145360/jfxzgfxwj/202609/t20260917_16091209.html",
+      "label": "重庆·pension"
+    },
+    {
+      "url": "https://www.dg.gov.cn/zwgk/zfxxgkml/sylbzj/content/post_4481570.html",
+      "label": "东莞·medical"
+    },
+    {
+      "url": "https://www.dg.gov.cn/zwgk/zfxxgkml/szfbgs/zcwj/gfxwj/content/post_4554768.html",
+      "label": "东莞·medicalTierRate"
+    },
+    {
+      "url": "https://www.foshan.gov.cn/gzjg/fsylbzj/zwdt/tzgg/content/post_6929067.html",
+      "label": "佛山·medical"
+    },
+    {
+      "url": "https://ybj.fujian.gov.cn/zfxxgkzl/fdzdgknr/qtyzdgkzfxx/202606/t20260629_7168980.htm",
+      "label": "福州·medical"
+    },
+    {
+      "url": "https://www.fuzhou.gov.cn/zgfzzt/ylws/ybzchb/202512/P020251208613428631915.pdf",
+      "label": "福州·medicalRate"
+    },
+    {
+      "url": "https://rst.fujian.gov.cn/zw/zfxxgk/zfxxgkml/zyywgz/jycj/202501/t20250127_6710184.htm",
+      "label": "福州·minimumWage"
+    },
+    {
+      "url": "https://rst.fujian.gov.cn/zw/ztzl/zxzt/sbhm/zxsl/zcfg/202610/t20261008_7221778.htm",
+      "label": "福州·pension"
+    },
+    {
+      "url": "https://rst.fujian.gov.cn/zw/zfxxgk/zfxxgkml/zyywgz/ldgx/202611/t20261117_7250820.htm",
+      "label": "福州·retirement"
+    },
+    {
+      "url": "https://guangdong.chinatax.gov.cn/gdsw/gzsw_nsfw_szsbfywblzy_blzy/",
+      "label": "广州·medicalBase",
+      "httpStatus": 404
+    },
+    {
+      "url": "https://ybj.guiyang.gov.cn/ybxw/tzgg/202607/t20260729_90673062.html",
+      "label": "贵阳·medical"
+    },
+    {
+      "url": "https://rst.guizhou.gov.cn/zwgk/gzhgfxwjsjk/gfxwjsjk/202502/t20250210_86743960.html",
+      "label": "贵阳·minimumWage"
+    },
+    {
+      "url": "https://rst.guizhou.gov.cn/zwgk/zdlyxx/jgsydwylbxzdgg/202607/t20260714_90621072.html",
+      "label": "贵阳·pension"
+    },
+    {
+      "url": "https://www.guizhou.gov.cn/home/rdgz/202607/t20260731_90679553.html",
+      "label": "贵阳·retirement"
+    },
+    {
+      "url": "https://www.harbin.gov.cn/haerbin/c108373/202306/c01_734453.shtml",
+      "label": "哈尔滨·medical"
+    },
+    {
+      "url": "https://www.harbin.gov.cn/haerbin/c108371/202301/c01_733972.shtml",
+      "label": "哈尔滨·medicalRate"
+    },
+    {
+      "url": "https://hrss.hlj.gov.cn/hrss/c116755/202603/31920862/files/2026%E5%B9%B4%E5%BA%A6%E5%85%A8%E7%9C%81%E5%9F%BA%E6%9C%AC%E5%85%BB%E8%80%81%E4%BF%9D%E9%99%A9%E4%BD%BF%E7%94%A8%E5%B7%A5%E8%B5%84%E5%9F%BA%E6%95%B0.pdf",
+      "label": "哈尔滨·pension",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://12345.hainan.gov.cn/hnwsbsdt/hnwebsite/pages/default/appeal_details?guid=f4d2efa1-84ed-4cb7-8544-e06ba95e84a3",
+      "label": "海口·medical"
+    },
+    {
+      "url": "https://hrss.hainan.gov.cn/hrss/gfxwj/202512/1a1839cbafe44deeb817729205656c47.shtml",
+      "label": "海口·minimumWage"
+    },
+    {
+      "url": "https://hrss.hainan.gov.cn/hrss/0503/202610/efba4207598e47908b632e2d6bc4577c.shtml",
+      "label": "海口·pension"
+    },
+    {
+      "url": "https://hrss.hainan.gov.cn/hrss/0503/202509/802b311fa8cd4218821074e1ae087a86.shtml?ddtab=true",
+      "label": "海口·retirement"
+    },
+    {
+      "url": "https://www.hangzhou.gov.cn/col/col1229051171/xszfwj/art/2025/art_be0c5ecb219a497491621830b71bc2c8.html",
+      "label": "杭州·medicalRate"
+    },
+    {
+      "url": "https://www.hangzhou.gov.cn/col/col1229506256/art/2026/art_d999b9f323cf4f7ca39e869a75049a02.html",
+      "label": "杭州·minimumWage"
+    },
+    {
+      "url": "https://rlsbt.zj.gov.cn/col/col1229506773/art/2026/art_2b4555c11a034b9e874038cbff2f84fb.html",
+      "label": "杭州·pension"
+    },
+    {
+      "url": "http://rlsbt.zj.gov.cn/col/col1229101513/art/2026/art_e8b496ab59834390884b8d375cff1651.html",
+      "label": "杭州·retirement"
+    },
+    {
+      "url": "https://ybj.hefei.gov.cn/bshd/dwzskx/zgyb/15624171.html",
+      "label": "合肥·medical"
+    },
+    {
+      "url": "https://wjw.ah.gov.cn/group4/M00/05/76/wKg862SmeDWAAmxCAALovolVxFA926.pdf",
+      "label": "合肥·medicalRate",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://www.ah.gov.cn/public/1681/565519091.html",
+      "label": "合肥·minimumWage",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://hrss.ah.gov.cn/public/6595721/80812238.html",
+      "label": "合肥·pension",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://hrss.ah.gov.cn/public/6595721/80776356.html",
+      "label": "合肥·retirement",
+      "httpStatus": 403
+    },
+    {
+      "url": "http://ybj.huhhot.gov.cn/hdjl_0/cjwt/czzg/202507/t20250717_1912597.html",
+      "label": "呼和浩特·medicalRate"
+    },
+    {
+      "url": "http://www.huhhot.gov.cn/ztzl/lqhmzczq/hmzq/zzjzc1/202603/t20260306_1981094.html",
+      "label": "呼和浩特·minimumWage",
+      "httpStatus": 420
+    },
+    {
+      "url": "https://rsj.xlgl.gov.cn/rsj/xwdt9/ttxw/2026090308400372441/index.shtml",
+      "label": "呼和浩特·pension",
+      "httpStatus": 504
+    },
+    {
+      "url": "https://www.huizhou.gov.cn/hzhsa/gkmlpt/content/5/5906/post_5906750.html",
+      "label": "惠州·medical"
+    },
+    {
+      "url": "http://hrss.shandong.gov.cn/articles/ch00378/202608/b997b4b3-8f32-49a3-b622-b3b74bfd8bf9.shtml",
+      "label": "济南·pension",
+      "httpStatus": 403
+    },
+    {
+      "url": "http://hrss.shandong.gov.cn/articles/ch00378/202510/1e743c80-1abf-47a8-b62a-db2518c0820b.shtml",
+      "label": "济南·retirement",
+      "httpStatus": 403
+    },
+    {
+      "url": "http://www.jieyang.gov.cn/jyybj/gkmlpt/content/0/982/mpost_982242.html",
+      "label": "揭阳·medical"
+    },
+    {
+      "url": "http://www.jieyang.gov.cn/zwgk/jcxxgk/fggw/bmwj/content/post_704935.html",
+      "label": "揭阳·medicalRate"
+    },
+    {
+      "url": "https://ybj.km.gov.cn/c/2023-05-23/4733865.shtml",
+      "label": "昆明·medicalRate"
+    },
+    {
+      "url": "https://lincang.gov.cn/zfxxgk_lcs_rsbzj/artview/1307/333576.html",
+      "label": "昆明·retirement"
+    },
+    {
+      "url": "https://hrss.lasa.gov.cn/rsj/xxyw/202609/f4ff9e663eea434393afd44f3d85c9c8.shtml",
+      "label": "拉萨·medical",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://ggfw.ylbzj.xizang.gov.cn/news/zwgk/zcwj/202409/P020240914458895737965.pdf",
+      "label": "拉萨·medicalRate",
+      "httpStatus": 502
+    },
+    {
+      "url": "https://www.xizang.gov.cn/zwgk/xxfb/zbwj/202509/W020250928611933568563.pdf",
+      "label": "拉萨·minimumWage"
+    },
+    {
+      "url": "https://hrss.xizang.gov.cn/xwzx/tzgg/202609/t20260914_558610.html",
+      "label": "拉萨·pension"
+    },
+    {
+      "url": "https://www.lanzhou.gov.cn/art/2026/1/15/art_25668_1685265.html",
+      "label": "兰州·medical"
+    },
+    {
+      "url": "https://ybj.lanzhou.gov.cn/art/2024/12/30/art_15083_1429283.html",
+      "label": "兰州·medicalRate"
+    },
+    {
+      "url": "http://www.gs.gov.cn/art/c103795/2026h/774/202601/174271055.shtml",
+      "label": "兰州·minimumWage",
+      "httpStatus": 412
+    },
+    {
+      "url": "http://gansu.chinatax.gov.cn/art/2026/8/18/art_8549_4633.html",
+      "label": "兰州·pension"
+    },
+    {
+      "url": "https://www.meizhou.gov.cn/mzsybj/gkmlpt/content/2/2846/mpost_2846318.html",
+      "label": "梅州·medical",
+      "httpStatus": 521
+    },
+    {
+      "url": "https://ybj.nc.gov.cn/ncylbzj/lzyj/202607/cd8a02b5d1214c67ac925b67e41a0669.shtml",
+      "label": "南昌·medical"
+    },
+    {
+      "url": "https://jiangxi.gov.cn/jxsrmzf/szfbg100/pc/content/content_1992850074916360192.html",
+      "label": "南昌·minimumWage"
+    },
+    {
+      "url": "https://rst.jiangxi.gov.cn/jxsrlzyhshbzt/col/col47810/content/content_2108841302217523200.html",
+      "label": "南昌·pension"
+    },
+    {
+      "url": "https://rst.jiangxi.gov.cn/jxsrlzyhshbzt/col/col54443/content/content_1970060182248210432.html",
+      "label": "南昌·retirement"
+    },
+    {
+      "url": "https://www.nanning.gov.cn/zwgk/fdzdgknr/jytajg/rdjy/t6674877.html",
+      "label": "南宁·medicalRate"
+    },
+    {
+      "url": "http://rst.gxzf.gov.cn/zwgk/xxgkzcfg/gxflfg/t21253194.shtml",
+      "label": "南宁·minimumWage"
+    },
+    {
+      "url": "http://rst.gxzf.gov.cn/zwgk/xxgkzcfg/fgfxlm/t28152939.shtml",
+      "label": "南宁·pension"
+    },
+    {
+      "url": "http://rst.gxzf.gov.cn/zwgk/xxgkzcfg/fgfxlm/t25993557.shtml",
+      "label": "南宁·retirement"
+    },
+    {
+      "url": "https://www.gdqy.gov.cn/channel/qysylbzj/tzgg/content/post_2085418.html",
+      "label": "清远·medical",
+      "httpStatus": 412
+    },
+    {
+      "url": "https://www.shanghai.gov.cn/gwk/search/content/t0035_1434097",
+      "label": "上海·minimumWage"
+    },
+    {
+      "url": "https://rsj.sh.gov.cn/tgsgg_17341/20260818/t0035_1443203.html",
+      "label": "上海·pension"
+    },
+    {
+      "url": "https://hsa.sz.gov.cn/xwzx/tzgg/content/post_12567884.html",
+      "label": "深圳·medical"
+    },
+    {
+      "url": "https://hrss.sz.gov.cn/zmhd/cjwt/cjwt/shbz/content/post_12493488.html",
+      "label": "深圳·retirement"
+    },
+    {
+      "url": "https://shenzhen.chinatax.gov.cn/sztax/zcwj/zcfgk/dfzcfgk/202010/6af1cff6e7414b92895b1be88e261ee0.shtml",
+      "label": "深圳·soleItr"
+    },
+    {
+      "url": "https://rst.hebei.gov.cn/rsmh_file/subjectPictures/20240201/fe0af8e2-7c75-4489-b9e3-fb0e22e9a1ea10_%E6%94%BF%E5%8A%A1%E5%85%AC%E5%BC%80-10_%E6%94%BF%E5%8A%A1%E5%85%AC%E5%BC%80/index.html?column=1458&article=1764833880991b04",
+      "label": "石家庄·minimumWage"
+    },
+    {
+      "url": "http://www.zunhua.gov.cn/zunhua/zunhuashebaofuwu/20260716/1211632648.html",
+      "label": "石家庄·pension"
+    },
+    {
+      "url": "https://rst.hebei.gov.cn/pageWarp?isId=1758250097248vuk&id=1",
+      "label": "石家庄·retirement"
+    },
+    {
+      "url": "https://www.shanxi.gov.cn/zcwjk/bgtwj/202608/t20260817_10201204.shtml",
+      "label": "太原·minimumWage"
+    },
+    {
+      "url": "https://rst.shanxi.gov.cn/zwyw/tzgg/202608/t20260826_10207826.shtml",
+      "label": "太原·pension"
+    },
+    {
+      "url": "https://m12333.cn/qa/pedac.html",
+      "label": "太原·retirement",
+      "httpStatus": 412
+    },
+    {
+      "url": "https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zxwjnew/202608/t20260821_7356685.html",
+      "label": "天津·medical",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://ylbz.tj.gov.cn/xxgk/zcfg/ybjwj/202602/t20260226_7251126.html",
+      "label": "天津·medicalRate",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zxwjnew/202509/t20250908_7127617.html",
+      "label": "天津·minimumWage",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zcjdnew/202608/t20260821_7356728.html",
+      "label": "天津·pension",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zcjdnew/202511/t20251117_7179567.html",
+      "label": "天津·retirement",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://www.wlmq.gov.cn/wlmqs/c119367/202203/b8488bf76a314b0c93ec2150201a0595.shtml",
+      "label": "乌鲁木齐·medicalRate"
+    },
+    {
+      "url": "https://rst.xinjiang.gov.cn/xjrst/c112485/202608/cf9bc983a5924369baea2a94b737f1db.shtml",
+      "label": "乌鲁木齐·minimumWage"
+    },
+    {
+      "url": "https://rst.xinjiang.gov.cn/xjrst/c112734/202609/234e01d8b8b9404ca3c98c2cee384903.shtml",
+      "label": "乌鲁木齐·pension"
+    },
+    {
+      "url": "https://xdz.xa.gov.cn/zwgk/jbmsbz/shbz/1990608250116059137.html",
+      "label": "西安·medical"
+    },
+    {
+      "url": "https://ybj.xa.gov.cn/web_files/ybj/file/2025/11/27/202511271552523919715.pdf",
+      "label": "西安·medicalRate"
+    },
+    {
+      "url": "https://rst.shaanxi.gov.cn/sy/tzgg/202601/t20260107_3603035.html",
+      "label": "西安·minimumWage"
+    },
+    {
+      "url": "https://rst.shaanxi.gov.cn/sy/tzgg/202608/t20260831_3672572.html",
+      "label": "西安·pension"
+    },
+    {
+      "url": "https://www.xining.gov.cn/zwgk/zc/xzgfxwj/202606/t20260630_236295.html",
+      "label": "西宁·medicalRate",
+      "httpStatus": 403
+    },
+    {
+      "url": "http://qinghai.chinatax.gov.cn/web/zxtz/202609/cd4f979559a24cb3a577fe9b1bfefc6c.shtml",
+      "label": "西宁·pension"
+    },
+    {
+      "url": "http://rst.qinghai.gov.cn/zxzx/tzgg/query/202611111104567548.html",
+      "label": "西宁·retirement"
+    },
+    {
+      "url": "http://www.yangjiang.gov.cn/yjylbzj/gkmlpt/content/0/902/mpost_902675.html",
+      "label": "阳江·medical"
+    },
+    {
+      "url": "https://www.yangjiang.gov.cn/attachment/0/83/83359/925445.pdf",
+      "label": "阳江·medicalRate"
+    },
+    {
+      "url": "https://yinchuan.gov.cn/xxgk/bmxxgkml/szfbgt/xxgkml_1841/zfwj/yzf/201712/W020231114553653207545.pdf",
+      "label": "银川·medicalRate"
+    },
+    {
+      "url": "https://hrss.nx.gov.cn/xxgk/zcj/zcfg/shbz/202608/t20260828_5325572.html",
+      "label": "银川·pension"
+    },
+    {
+      "url": "http://ybj.hunan.gov.cn/ybj/first113541/firstF/f3113607/202608/t20260821_34049019.html",
+      "label": "长沙·medical"
+    },
+    {
+      "url": "http://ybj.changsha.gov.cn/xxgk/dtyw/202609/t20260903_12542125.html",
+      "label": "长沙·medicalRate"
+    },
+    {
+      "url": "https://rst.hunan.gov.cn/rst/xxgk/zcfg/zxzc/202507/t20250730_33754136.html",
+      "label": "长沙·minimumWage"
+    },
+    {
+      "url": "https://rst.hunan.gov.cn/rst/xxgk/zcfg/zxzc/202608/t20260822_34049202.html",
+      "label": "长沙·pension"
+    },
+    {
+      "url": "https://rst.hunan.gov.cn/rst/xxgk/zcfg/zxzc/202509/t20250922_33809937.html",
+      "label": "长沙·retirement"
+    },
+    {
+      "url": "https://www.zhaoqing.gov.cn/zqylj/gkmlpt/content/3/3192/post_3192158.html",
+      "label": "肇庆·medical"
+    },
+    {
+      "url": "https://www.zhaoqing.gov.cn/gkmlpt/content/2/2746/post_2746917.html",
+      "label": "肇庆·medicalRate"
+    },
+    {
+      "url": "https://www.henan.gov.cn/2025/11-26/3267718.html",
+      "label": "郑州·minimumWage",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://hrss.henan.gov.cn/2026/10-10/3435886.html",
+      "label": "郑州·pension",
+      "httpStatus": 403
+    },
+    {
+      "url": "https://www.shangcai.gov.cn/ztzl/jczwgkbzhgfh/ly/sbly/shbxjfsb/202512/t20251205_672478.html",
+      "label": "郑州·retirement"
+    },
+    {
+      "url": "https://hrss.sz.gov.cn/ztfw/xjyxtfwbzzt/xjyxtldzzcwj/content/post_10413952.html",
+      "label": "政策·关于维护新就业形态劳动者劳动保障权益的指导意见"
+    }
+  ]
+}
