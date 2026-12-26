@@ -23,7 +23,7 @@
 
       <ol class="start-flow" aria-label="三步生成我的清单">
         <li v-for="(s, i) in flowSteps" :key="s.title" class="start-flow-step">
-          <span class="start-flow-num" aria-hidden="true">{{ i + 1 }}</span>
+          <span class="start-flow-num" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
           <span class="start-flow-text">
             <b>{{ s.title }}</b>
             <span>{{ s.desc }}</span>
@@ -404,66 +404,79 @@ function clearReminders() {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(300px, .88fr);
   align-items: center;
-  gap: 14px 44px;
-  padding: 26px 32px 20px;
-  background: var(--hero-bg);
+  gap: 18px 48px;
+  padding: 32px 36px 22px;
+  background: var(--paper-dots) 0 0 / 16px 16px, var(--hero-bg);
   border: 1px solid var(--hero-border);
-  border-radius: var(--radius-xl);
+  border-left: 4px solid var(--color-primary-700);
+  border-radius: var(--radius-md);
   box-shadow: var(--hero-shadow);
 }
 .start-hero::after {
-  content: ''; position: absolute; right: -70px; top: -130px; width: 320px; height: 320px;
-  border-radius: 50%; background: radial-gradient(circle, var(--hero-orb), transparent 66%);
+  content: '办'; position: absolute; right: 12px; bottom: -64px;
+  font-family: var(--font-family-display); font-size: 280px; font-weight: 700; line-height: 1;
+  color: var(--hero-border); opacity: .2; transform: rotate(-5deg);
   pointer-events: none;
 }
 .start-hero > * { position: relative; z-index: 1; }
-.start-hero-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.start-kicker { font-size: var(--font-size-xs); font-weight: 600; color: var(--color-text-brand); letter-spacing: .1em; }
-.start-title { margin: 2px 0 0; max-width: 720px; font-size: clamp(28px, 2.6vw, 36px); font-weight: 750; line-height: 1.28; letter-spacing: -.025em; color: var(--color-text-primary); }
-.start-lead { margin: 0; max-width: 560px; font-size: var(--font-size-lg); line-height: 1.7; color: var(--color-text-secondary); }
-.start-cta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 2px; }
+.start-hero-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.start-kicker {
+  display: inline-flex; align-items: center; gap: 9px; align-self: flex-start;
+  font-family: var(--font-family-display); font-size: var(--font-size-sm); font-weight: 700;
+  color: var(--color-seal-text); letter-spacing: .16em;
+}
+.start-kicker::before { content: ''; width: 20px; height: 2px; background: var(--color-seal); }
+.start-title {
+  margin: 0; max-width: 720px;
+  font-family: var(--font-family-display);
+  max-width: 780px;
+  font-size: clamp(31px, 2.85vw, 39px); font-weight: 700; line-height: 1.35; letter-spacing: .015em;
+  color: var(--color-text-primary); text-wrap: balance;
+}
+.start-lead { margin: 0; max-width: 560px; font-size: var(--font-size-lg); line-height: 1.75; color: var(--color-text-secondary); }
+.start-cta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
 .start-cta {
   min-height: 46px; display: inline-flex; align-items: center; gap: 10px; padding: 0 22px;
-  border: 0; border-radius: var(--radius-full); cursor: pointer;
-  background: linear-gradient(135deg, var(--color-primary-500), var(--color-primary-600));
+  border: 1px solid var(--color-bg-brand-hover); border-radius: var(--radius-sm); cursor: pointer;
+  background: var(--color-bg-brand);
   color: var(--color-text-on-primary); font-size: var(--font-size-md); font-weight: 700;
-  box-shadow: 0 14px 30px -14px rgba(13, 148, 136, .62);
+  box-shadow: 3px 3px 0 var(--color-seal);
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
-.start-cta:hover { transform: translateY(-1px); box-shadow: 0 18px 36px -14px rgba(13, 148, 136, .7); }
+.start-cta:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--color-seal); }
 .start-cta span { font-size: var(--font-size-lg); line-height: 1; }
 .start-cta-secondary {
-  min-height: 46px; padding: 0 20px; border-radius: var(--radius-full); cursor: pointer;
-  background: var(--color-bg-primary); border: 1px solid var(--color-border-primary);
+  min-height: 46px; padding: 0 20px; border-radius: var(--radius-sm); cursor: pointer;
+  background: transparent; border: 1px solid var(--color-border-secondary);
   color: var(--color-text-primary); font-size: var(--font-size-sm); font-weight: 600;
   transition: border-color var(--transition-fast), background var(--transition-fast);
 }
-.start-cta-secondary:hover { border-color: var(--color-primary-500); background: var(--color-primary-50); }
+.start-cta-secondary:hover { border-color: var(--color-primary-700); background: var(--color-bg-tertiary); }
 .start-cta-meta { font-size: var(--font-size-xs); color: var(--color-text-tertiary); }
-.start-facts { margin: 2px 0 0; font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-brand); }
+.start-facts { margin: 2px 0 0; font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-brand); letter-spacing: .01em; }
 .start-disclaimer {
   grid-column: 1 / -1; margin: 0;
   font-size: var(--font-size-xs); line-height: 1.65; color: var(--color-text-tertiary);
-  border-top: 1px dashed var(--color-border-primary); padding-top: 12px;
+  border-top: 1px dashed var(--color-border-secondary); padding-top: 12px;
 }
 
-/* 三步流程图：圆点编号 + 连接线 + 一句话说明，替代原来那一整段「怎么用」的散文 */
-.start-flow { list-style: none; margin: 0; padding: 4px 0; display: flex; flex-direction: column; gap: 0; }
-.start-flow-step { position: relative; display: flex; align-items: flex-start; gap: 14px; padding: 9px 0; }
-.start-flow-step:not(:last-child)::after {
-  content: ''; position: absolute; left: 17px; top: 46px; bottom: -8px;
-  border-left: 2px dashed var(--color-primary-200, var(--color-border-primary));
+/* 三步流程：手册目录式编号 + 细虚线分隔，不用发光圆点 */
+.start-flow {
+  list-style: none; margin: 0; padding: 2px 0 2px 22px;
+  border-left: 1px solid var(--color-border-secondary);
+  display: flex; flex-direction: column; gap: 0;
 }
+.start-flow-step { position: relative; display: flex; align-items: baseline; gap: 14px; padding: 13px 0; }
+.start-flow-step:not(:last-child) { border-bottom: 1px dashed var(--color-border-primary); }
 .start-flow-num {
-  flex: none; width: 36px; height: 36px; border-radius: 50%;
-  display: inline-flex; align-items: center; justify-content: center;
-  background: var(--color-primary-50); border: 1px solid var(--color-primary-200, var(--color-border-primary));
-  color: var(--color-text-brand); font-size: var(--font-size-md); font-weight: 750;
+  flex: none; width: 38px;
+  color: var(--color-seal-text); font-family: var(--font-family-display);
+  font-size: 25px; font-weight: 700; font-style: italic; line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
-.start-flow-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding-top: 1px; }
-.start-flow-text b { font-size: var(--font-size-lg); font-weight: 700; color: var(--color-text-primary); line-height: 1.35; }
-.start-flow-text span { font-size: var(--font-size-sm); line-height: 1.5; color: var(--color-text-secondary); }
+.start-flow-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.start-flow-text b { font-family: var(--font-family-display); font-size: 19px; font-weight: 700; color: var(--color-text-primary); line-height: 1.4; }
+.start-flow-text span { font-size: var(--font-size-sm); line-height: 1.6; color: var(--color-text-secondary); }
 
 .start-note {
   margin-bottom: 10px; padding: 9px 12px;
@@ -477,31 +490,34 @@ function clearReminders() {
 .start-tab {
   display: flex; align-items: flex-start; gap: 12px; min-height: 92px; padding: 16px; cursor: pointer;
   background: var(--color-bg-primary); border: 1px solid var(--color-border-primary);
-  border-radius: var(--radius-lg); color: var(--color-text-secondary);
-  text-align: left; transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  border-radius: var(--radius-md); color: var(--color-text-secondary);
+  text-align: left; box-shadow: var(--shadow-card);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
-.start-tab:hover { transform: translateY(-2px); border-color: var(--color-primary-300); box-shadow: var(--color-shadow-sm); }
+.start-tab:hover { transform: translate(-1px, -1px); border-color: var(--color-primary-700); }
 .start-tab-icon {
-  flex: none; width: 40px; height: 40px; border-radius: var(--radius-md);
+  flex: none; width: 40px; height: 40px; border-radius: var(--radius-sm);
   display: inline-flex; align-items: center; justify-content: center;
-  background: var(--color-bg-tertiary); color: var(--color-text-secondary);
-  transition: background var(--transition-fast), color var(--transition-fast);
+  background: transparent; border: 1px solid var(--color-border-secondary); color: var(--color-text-secondary);
+  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 }
 .start-tab-icon :deep(svg) { width: 22px; height: 22px; }
 .start-tab-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.start-tab-label { font-size: var(--font-size-lg); font-weight: 700; line-height: 1.35; color: var(--color-text-primary); }
+.start-tab-label { font-family: var(--font-family-display); font-size: 19px; font-weight: 700; line-height: 1.35; color: var(--color-text-primary); }
 .start-tab-desc { font-size: var(--font-size-xs); line-height: 1.55; color: var(--color-text-tertiary); }
 .start-tab.active {
-  border-color: var(--color-primary-500);
-  background: linear-gradient(180deg, var(--color-primary-50), var(--color-bg-primary));
-  box-shadow: 0 14px 28px -22px rgba(13, 148, 136, .7);
+  border-color: var(--color-primary-700);
+  background: var(--color-bg-primary);
+  box-shadow: 4px 4px 0 var(--color-seal-soft);
+  transform: translate(-1px, -1px);
 }
-.start-tab.active .start-tab-icon { background: var(--color-primary-500); color: var(--color-text-on-primary); }
+.start-tab.active .start-tab-icon { background: var(--color-seal); border-color: var(--color-seal); color: var(--color-seal-ink); }
 .start-section { display: flex; flex-direction: column; gap: 12px; }
 .start-list-head { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; scroll-margin-top: 84px; }
 .start-section-title {
-  margin: 0; padding-left: 12px; border-left: 3px solid var(--color-primary-500);
-  font-size: var(--font-size-2xl); font-weight: 700; line-height: 1.3; color: var(--color-text-primary);
+  margin: 0; padding-left: 14px; border-left: 4px solid var(--color-seal);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-3xl); font-weight: 700; line-height: 1.3; color: var(--color-text-primary);
 }
 .start-section-desc { margin: 0; font-size: var(--font-size-base); line-height: 1.65; color: var(--color-text-secondary); }
 .start-list { display: flex; flex-direction: column; gap: 12px; }
@@ -608,11 +624,11 @@ function clearReminders() {
 
 @media (max-width: 900px) {
   /* 窄屏：流程图从右侧竖排改成三列横排，仍是一眼能扫完的三个节点 */
-  .start-hero { grid-template-columns: 1fr; gap: 16px; }
-  .start-flow { flex-direction: row; gap: 8px; padding: 0; }
-  .start-flow-step { flex: 1; flex-direction: column; gap: 6px; padding: 0; }
-  .start-flow-step:not(:last-child)::after { display: none; }
-  .start-flow-num { width: 30px; height: 30px; font-size: var(--font-size-sm); }
+  .start-hero { grid-template-columns: 1fr; gap: 18px; }
+  .start-flow { flex-direction: row; gap: 10px; padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--color-border-secondary); }
+  .start-flow-step { flex: 1; flex-direction: column; align-items: flex-start; gap: 4px; padding: 0; }
+  .start-flow-step:not(:last-child) { border-bottom: 0; border-right: 1px dashed var(--color-border-primary); padding-right: 8px; }
+  .start-flow-num { width: auto; font-size: 20px; }
   .start-flow-text b { font-size: var(--font-size-md); }
   .start-flow-text span { font-size: var(--font-size-xs); }
 }
@@ -626,7 +642,8 @@ function clearReminders() {
   .start-extra-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
-  .start-hero { padding: 22px 18px 18px; }
+  .start-hero { padding: 24px 20px 18px; }
+  .start-hero::after { font-size: 190px; bottom: -48px; right: 4px; }
   .start-lead { font-size: var(--font-size-base); }
   .start-cta-row { gap: 10px; }
   .start-cta, .start-cta-secondary { width: 100%; justify-content: center; }

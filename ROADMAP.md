@@ -10,7 +10,7 @@ See [docs/VERSIONING.md](docs/VERSIONING.md) for the release rule.
 
 ## Where we are now
 
-**0.1.12** is the current baseline. The product direction is settled — a rights-navigation and
+**0.1.13** is the current baseline. The product direction is settled — a rights-navigation and
 public-service guide for workers — and the six-section navigation, standalone guide page,
 new-grad first-year mode, plain-language guide search, guide sharing, whole-checklist sharing,
 the checklist export/share edge fixes, a local phone-calendar reminder, four front-end
@@ -76,6 +76,12 @@ dedupe fixes, the `/policy` manual-body dedupe, the 34-city loading/coverage cle
   card to sit beside the ring (labels off, legend + tooltip), and adds a P10–P90 income range ruler
   to the volatility card; visual baselines are re-recorded and the e2e helper waits for the
   first-paint shell to detach
+- 0.1.13 (2026-12-26) replaces the generic teal SaaS look with a house style — "工本 ·
+  劳动者办事手册": warm paper dotted background, pine ink and cinnabar seal accents, serif
+  display headings and Georgia figures, a cinnabar "没" seal logo + "劳动者办事手册" wordmark,
+  cinnabar active underlines, a rebuilt paper-cover home hero with 01/02/03 contents steps
+  and a faint 办 watermark, restyled index-card entry tabs, paper-matched boot shell and
+  favicon, and a matching pine palette on the static website. All 35 contrast checks pass.
 - 0.1.12 (2026-12-26) redesigns the data-sources page instead of tweaking it: a 1120px
   reading column, one quiet lead line, one two-column "城市数据可信度" card (big 21/52 headline,
   52-cell matrix, four borderless facts, badges and folded city chips on the left; 75% headline,

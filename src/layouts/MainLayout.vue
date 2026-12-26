@@ -5,13 +5,10 @@
       <div class="header-container">
         <!-- Brand -->
         <a class="header-brand" href="/start" @click.prevent="goStart" aria-label="没钱 No Money 首页">
-          <div class="brand-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" width="24" height="24">
-              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="currentColor"/>
-            </svg>
-          </div>
+          <div class="brand-seal" aria-hidden="true">没</div>
           <div class="brand-text">
             <span class="brand-name">没钱</span>
+            <span class="brand-sub">劳动者办事手册</span>
           </div>
         </a>
 
@@ -449,12 +446,13 @@ onUnmounted(() => {
   z-index: var(--z-sticky);
   height: var(--header-height);
   background: var(--color-bg-primary);
-  border-bottom: 1px solid var(--color-border-primary);
+  border-bottom: 1px solid var(--color-border-secondary);
+  box-shadow: inset 0 3px 0 var(--color-seal);
   transition: box-shadow var(--transition-normal), background var(--transition-normal);
 }
 
 .header-scrolled {
-  box-shadow: var(--color-shadow-md);
+  box-shadow: inset 0 3px 0 var(--color-seal), var(--color-shadow-md);
 }
 
 .header-container {
@@ -487,31 +485,54 @@ onUnmounted(() => {
   background: var(--color-bg-tertiary);
 }
 
-.brand-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-md);
-  background: var(--color-primary-600);
-  color: var(--color-text-on-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.brand-seal {
+  width: 42px;
+  height: 42px;
   flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--color-seal);
+  color: var(--color-seal-ink);
+  font-family: var(--font-family-display);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: inset 0 0 0 2px var(--color-seal), inset 0 0 0 3px var(--color-seal-ink);
+  transform: rotate(-2deg);
+  transition: transform var(--transition-fast);
 }
+
+.header-brand:hover .brand-seal { transform: rotate(2deg) translateY(-1px); }
 
 .brand-text {
   display: flex;
-  align-items: baseline;
-  gap: var(--space-1);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
   /* 品牌名不换行：窄屏下「没钱」两个字曾被挤成两行，把 header 撑高 */
   white-space: nowrap;
+  line-height: 1.1;
 }
 
 .brand-name {
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-display);
+  font-size: 22px;
+  font-weight: 700;
   color: var(--color-text-primary);
-  letter-spacing: -0.02em;
+  letter-spacing: 0.06em;
+}
+
+.brand-sub {
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-text-tertiary);
+  letter-spacing: 0.16em;
+}
+
+@media (max-width: 1180px) {
+  .brand-sub { display: none; }
 }
 
 
@@ -552,9 +573,11 @@ onUnmounted(() => {
 }
 
 .nav-link.active {
-  color: var(--color-text-brand);
-  background: linear-gradient(180deg, var(--color-primary-50), var(--color-bg-primary));
-  box-shadow: inset 0 -2px 0 var(--color-primary-500);
+  color: var(--color-text-primary);
+  font-weight: 700;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: inset 0 -3px 0 var(--color-seal);
 }
 
 .nav-icon {
@@ -616,10 +639,10 @@ onUnmounted(() => {
   gap: var(--space-2);
   height: 36px;
   padding: 0 var(--space-3);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--surface-border);
-  background: var(--surface-1);
-  color: var(--color-text-tertiary);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-secondary);
+  background: transparent;
+  color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
   font-family: inherit;
   cursor: pointer;
@@ -681,9 +704,10 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-1) var(--space-3);
-  background: var(--color-bg-tertiary);
-  border-radius: var(--radius-full);
+  padding: 4px 10px;
+  background: transparent;
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-sm);
   font-size: var(--font-size-xs);
 }
 
@@ -927,13 +951,14 @@ onUnmounted(() => {
 
 /* 规则时效提示：折叠成一行状态条，正文不再先吃掉 80px 首屏 */
 .rule-notice {
-  margin: 14px var(--space-4) 0;
-  padding: 8px 12px;
-  background: var(--color-alert-bg-info);
-  border: 1px solid var(--color-alert-border-info);
-  border-radius: var(--radius-md);
+  margin: 12px var(--space-4) 0;
+  padding: 4px 2px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-border-primary);
+  border-radius: 0;
   font-size: var(--font-size-sm);
-  color: var(--color-alert-text-info);
+  color: var(--color-text-secondary);
 }
 .rule-notice-details summary {
   display: flex; align-items: center; gap: 10px;
@@ -941,10 +966,12 @@ onUnmounted(() => {
 }
 .rule-notice-details summary::-webkit-details-marker { display: none; }
 .rule-notice-badge {
-  flex: 0 0 auto; padding: 1px 7px; border-radius: var(--radius-full);
-  background: var(--color-bg-primary); font-size: var(--font-size-xs); font-weight: 650;
+  flex: 0 0 auto; padding: 1px 6px; border-radius: 3px;
+  background: var(--color-seal); color: var(--color-seal-ink);
+  font-family: var(--font-family-display); font-size: var(--font-size-xs); font-weight: 700;
+  letter-spacing: .08em;
 }
-.rule-notice-main { min-width: 0; font-weight: 600; }
+.rule-notice-main { min-width: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 .rule-notice-more { margin-left: auto; flex: 0 0 auto; font-size: var(--font-size-xs); color: var(--color-text-secondary); }
 .rule-notice-details[open] .rule-notice-more { color: var(--color-text-brand); }
 .rule-notice-details p {
@@ -1070,8 +1097,11 @@ onUnmounted(() => {
   }
 
   .mobile-nav-link.active {
-    color: var(--color-text-brand);
-    background: var(--color-primary-50);
+    color: var(--color-text-primary);
+    font-weight: 700;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: inset 0 -2px 0 var(--color-seal);
   }
 }
 

@@ -1,70 +1,74 @@
 /* ==========================================================================
-   没钱 No Money — 设计系统变量（品牌 · 深/浅双主题）
-   --------------------------------------------------------------------------
+   没钱 No Money — 设计系统变量
+   主题：「工本 · 劳动者办事手册」
+   暖纸底 + 墨绿正文 + 朱砂印章，宋体标题配无衬线正文。
    单一来源：所有颜色/间距/字体在此定义，组件只引用语义 token。
    主题切换：默认浅色，<html data-theme="dark"> 覆盖为深色。
-   严禁在组件里写死 hex —— 那会让主题切换失效（历史遗留 191 处已清理）。
    ========================================================================== */
 
-/* ---------- 主题无关的基础色阶 ---------- */
 :root {
-  --color-neutral-0: #ffffff;
-  --color-neutral-50: #f8fafc;
-  --color-neutral-100: #f1f5f9;
-  --color-neutral-200: #e2e8f0;
-  --color-neutral-300: #cbd5e1;
-  --color-neutral-400: #94a3b8;
-  --color-neutral-500: #64748b;
-  --color-neutral-600: #475569;
-  --color-neutral-700: #334155;
-  --color-neutral-800: #1e293b;
-  --color-neutral-900: #0f172a;
-  --color-neutral-950: #020617;
+  /* ---------- 纸张与墨色基础阶 ---------- */
+  --color-neutral-0: #fdfbf5;
+  --color-neutral-50: #f7f2e7;
+  --color-neutral-100: #efe8d9;
+  --color-neutral-200: #ddd3bf;
+  --color-neutral-300: #c6b9a1;
+  --color-neutral-400: #a8997f;
+  --color-neutral-500: #877a64;
+  --color-neutral-600: #6a5f4e;
+  --color-neutral-700: #51483a;
+  --color-neutral-800: #332e26;
+  --color-neutral-900: #1c2520;
+  --color-neutral-950: #101512;
 
-  /* 深色底：更深的墨蓝，比 neutral-900 更"夜" */
-  --color-ink-900: #0b1120;
-  --color-ink-800: #111c2e;
-  --color-ink-700: #16243a;
-  --color-ink-600: #1e2e44;
+  /* 深色底：墨夜绿；越靠前的表面越亮 */
+  --color-ink-900: #131b18;
+  --color-ink-800: #19231f;
+  --color-ink-700: #212d28;
+  --color-ink-600: #2e3d36;
 
-  --color-success-50: #f0fdf4;
-  --color-success-100: #dcfce7;
-  --color-success-200: #bbf7d0;
-  --color-success-500: #22c55e;
-  --color-success-600: #16a34a;
-  --color-success-700: #15803d;
+  --color-success-50: #e7f1ea;
+  --color-success-100: #d4e8db;
+  --color-success-200: #b5d7c2;
+  --color-success-500: #2e7a5d;
+  --color-success-600: #23684e;
+  --color-success-700: #1d6248;
 
-  --color-warning-50: #fffbeb;
-  --color-warning-100: #fef3c7;
-  --color-warning-200: #fde68a;
-  --color-warning-500: #f59e0b;
-  --color-warning-600: #d97706;
-  --color-warning-700: #b45309;
+  --color-warning-50: #f7ebd3;
+  --color-warning-100: #f1dfbb;
+  --color-warning-200: #e5c88f;
+  --color-warning-500: #b47b25;
+  --color-warning-600: #9b671b;
+  --color-warning-700: #7a5010;
 
-  --color-danger-50: #fef2f2;
-  --color-danger-100: #fee2e2;
-  --color-danger-200: #fecaca;
-  --color-danger-500: #ef4444;
-  --color-danger-600: #dc2626;
-  --color-danger-700: #b91c1c;
+  --color-danger-50: #f8e7e1;
+  --color-danger-100: #f2d2c8;
+  --color-danger-200: #e6b4a6;
+  --color-danger-500: #c04c37;
+  --color-danger-600: #ad3f2c;
+  --color-danger-700: #a13524;
 
-  --color-info-50: #eff6ff;
-  --color-info-100: #dbeafe;
-  --color-info-500: #3b82f6;
-  --color-info-600: #2563eb;
-  --color-info-700: #1d4ed8;
+  --color-info-50: #e7f0f2;
+  --color-info-100: #d1e3e7;
+  --color-info-500: #2e7383;
+  --color-info-600: #1e5666;
+  --color-info-700: #1e5666;
 
   /* ---------- 品牌双主线强调色 ---------- */
-  /* 收入线 = 金；权益线 = 天蓝。导航/图表/徽标统一用它俩编码两条主线 */
-  --accent-income: #f5b301;
-  --accent-income-soft: rgba(245, 179, 1, 0.14);
-  --accent-income-line: rgba(245, 179, 1, 0.35);
-  --accent-rights: #38bdf8;
-  --accent-rights-soft: rgba(56, 189, 248, 0.14);
-  --accent-rights-line: rgba(56, 189, 248, 0.35);
+  /* 收入线 = 赭金；权益线 = 青黛。图表/徽标统一用它俩编码两条主线 */
+  --accent-income: #b8862e;
+  --accent-income-soft: rgba(184, 134, 46, 0.14);
+  --accent-income-line: rgba(184, 134, 46, 0.35);
+  --accent-rights: #2f6f7a;
+  --accent-rights-soft: rgba(47, 111, 122, 0.14);
+  --accent-rights-line: rgba(47, 111, 122, 0.35);
 
-  /* 发光（深色下 KPI/强调用） */
-  --glow-teal: 0 0 0 1px rgba(45, 212, 191, 0.28), 0 8px 32px -8px rgba(45, 212, 191, 0.35);
+  /* 朱砂印章：眉题、选中下划线、强调戳 */
+  --color-seal: #b23f2a;
+  --color-seal-hover: #963120;
+  --color-seal-soft: #f1ddd5;
+  --color-seal-ink: #fbf7ec;
+  --color-seal-text: #9a3322;
 
   /* ---------- 间距 ---------- */
   --space-1: 4px;
@@ -78,29 +82,29 @@
   --space-12: 48px;
   --space-16: 64px;
 
-  /* ---------- 圆角 ---------- */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  /* ---------- 圆角：手册切口，不用大气泡 ---------- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
   --radius-full: 9999px;
 
-  /* ---------- 排版 ---------- */
-  --font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
-  --font-family-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
-  /* 数字专用：等宽数字，KPI 不跳动 */
-  --font-family-num: 'JetBrains Mono', ui-monospace, 'SF Mono', 'Roboto Mono', Consolas, monospace;
+  /* ---------- 排版：宋体做标题，黑体做正文，Georgia 做数字 ---------- */
+  --font-family-display: 'Source Han Serif SC', 'Noto Serif CJK SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
+  --font-family-sans: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-family-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+  --font-family-num: Georgia, 'Times New Roman', 'Songti SC', serif;
 
   --font-size-xs: 12px;
   --font-size-sm: 13px;
   --font-size-base: 14px;
   --font-size-md: 15px;
   --font-size-lg: 17px;
-  --font-size-xl: 20px;
-  --font-size-2xl: 22px;
-  --font-size-3xl: 26px;
-  --font-size-4xl: 32px;
-  --font-size-5xl: 40px;
+  --font-size-xl: 21px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 28px;
+  --font-size-4xl: 34px;
+  --font-size-5xl: 42px;
 
   --font-weight-normal: 400;
   --font-weight-medium: 500;
@@ -122,10 +126,6 @@
   --z-fixed: 300;
   --z-modal-backdrop: 400;
   --z-modal: 500;
-  /* 命令面板必须高于所有业务弹窗：它是"随时可唤起的操作入口"，
-     被引导弹窗盖住会让用户以为快捷键失效。
-     3000 是实测值——naive-ui 的 n-modal-container 固定用 2000，
-     低于它就一定被盖住（800 时实测确认被遮挡）。 */
   --z-command-palette: 3000;
   --z-popover: 600;
   --z-tooltip: 700;
@@ -136,31 +136,27 @@
   --sider-collapsed-width: 64px;
   --container-max-width: 1440px;
 
-  /* ---------- 首屏主视觉 ----------
-     浅色用极淡的青绿径向光，深色用墨蓝底 + 青光；只在首页 hero 使用，
-     不铺到全站，避免“每个卡片都在发光”。 */
-  --hero-bg: radial-gradient(circle at 92% -20%, rgba(20, 184, 166, 0.18), transparent 46%),
-    linear-gradient(180deg, #ffffff 0%, #f6fbfa 100%);
-  --hero-border: rgba(13, 148, 136, 0.2);
-  --hero-shadow: 0 28px 70px -42px rgba(13, 148, 136, 0.55);
-  --hero-orb: rgba(20, 184, 166, 0.14);
+  /* ---------- 纸面主视觉 ---------- */
+  --paper-dots: radial-gradient(rgba(27, 40, 34, 0.075) 0.8px, transparent 0.9px);
+  --paper-dot-size: 14px 14px;
+  --hero-bg: linear-gradient(135deg, #fcf8ee 0%, #f5eede 100%);
+  --hero-border: #d6c9b2;
+  --hero-shadow: 4px 4px 0 rgba(27, 40, 34, 0.06);
+  --hero-orb: rgba(178, 63, 42, 0.07);
+  --shadow-card: 0 1px 0 rgba(27, 40, 34, 0.04), 3px 3px 0 rgba(27, 40, 34, 0.05);
 
-  /* ---------- 表面层次（surface elevation） ----------
-     深色界面里靠"高度"区分层级，不靠阴影：越靠前的表面越亮。
-     这两个 token 让卡片、浮层、命令面板各自有稳定的层次，组件不再各自调色。 */
+  /* ---------- 表面层次 ---------- */
   --surface-0: transparent;
-  --surface-1: rgba(255, 255, 255, 0.02);
-  --surface-2: rgba(255, 255, 255, 0.04);
-  --surface-3: rgba(255, 255, 255, 0.06);
-  --surface-border: rgba(255, 255, 255, 0.07);
-  --surface-border-strong: rgba(255, 255, 255, 0.12);
+  --surface-1: rgba(27, 40, 34, 0.015);
+  --surface-2: rgba(27, 40, 34, 0.03);
+  --surface-3: rgba(27, 40, 34, 0.05);
+  --surface-border: rgba(27, 40, 34, 0.1);
+  --surface-border-strong: rgba(27, 40, 34, 0.18);
 
-  /* 毛玻璃：浮层与命令面板用它和正文区分开，同时保留背景上下文 */
-  --glass-bg: rgba(17, 28, 46, 0.82);
-  --glass-blur: saturate(180%) blur(20px);
+  --glass-bg: rgba(251, 247, 236, 0.92);
+  --glass-blur: saturate(140%) blur(14px);
 
-  /* ---------- 动效时长与曲线 ----------
-     统一曲线让所有过渡"感觉是同一个产品"：快出慢入，末端轻微过冲。 */
+  /* ---------- 动效 ---------- */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --duration-instant: 80ms;
@@ -168,172 +164,175 @@
   --duration-normal: 220ms;
   --duration-slow: 380ms;
 
-  /* 焦点环：键盘用户能看清当前焦点在哪，鼠标用户看不到 */
-  --focus-ring: 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-primary-400);
-}
-
-/* ==========================================================================
-   默认主题：浅色
-   为什么不跟随系统：本产品在户外/白天被骑手使用，浅色在强光下可读性更好；
-   深色作为显式选项保留。首帧由 index.html 内联脚本按 localStorage 决定。
-   ========================================================================== */
-:root {
-  --color-primary-50: #f0fdfa;
-  --color-primary-100: #ccfbf1;
-  --color-primary-200: #99f6e4;
-  --color-primary-300: #5eead4;
-  --color-primary-400: #2dd4bf;
-  --color-primary-500: #14b8a6;
-  --color-primary-600: #0d9488;
-  --color-primary-700: #0f766e;
-  --color-primary-800: #115e59;
-  --color-primary-900: #134e4a;
-
-  --color-bg-primary: #ffffff;
-  --color-bg-secondary: #f8fafc;
-  --color-bg-tertiary: #f1f5f9;
-  --color-bg-inverse: var(--color-neutral-900);
-  --color-bg-brand: var(--color-primary-600);
-  --color-bg-brand-hover: var(--color-primary-700);
-  --color-bg-brand-light: var(--color-primary-50);
-
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #475569;
-  /* tertiary 用于次要说明文字，也必须能读：此前 #94a3b8 在白底只有 2.56:1，
-     远低于 WCAG AA 的 4.5:1。改为 #5b6b80（白底 5.44:1，浅灰底 5.20:1）。 */
-  --color-text-tertiary: #5b6b80;
-  --color-text-inverse: #ffffff;
-  /* primary 按钮文字：浅色主题下 primary-600 是 #0d9488，近黑字 5.03:1 达标；
-     白字只有 3.74:1（勉强但不达标），故仍用深色字 */
-  --color-text-on-primary: #04231f;
-  /* 文字色 600 档只够大字号：primary-600 白底 3.74:1、success-600 3.30:1、
-     warning-600 3.19:1，11–12px 小字过不了 WCAG AA 4.5:1。
-     浅色主题统一降到 700 档；深色主题在下方单独提亮，不共用这组值。 */
-  --color-text-brand: var(--color-primary-700);
-  --color-text-success: var(--color-success-700);
-  --color-text-warning: var(--color-warning-700);
-  --color-text-danger: var(--color-danger-700);
-  --color-text-info: var(--color-info-600);
-
-  --color-alert-bg-info: #eff6ff;
-  --color-alert-border-info: #bfdbfe;
-  --color-alert-title-info: #1e40af;
-  --color-alert-text-info: #1e3a8a;
-  --color-alert-bg-success: #f0fdf4;
-  --color-alert-border-success: #bbf7d0;
-  --color-alert-title-success: #166534;
-  --color-alert-text-success: #14532d;
-  --color-alert-bg-warning: #fffbeb;
-  --color-alert-border-warning: #fde68a;
-  --color-alert-title-warning: #92400e;
-  --color-alert-text-warning: #78350f;
-  --color-alert-bg-error: #fef2f2;
-  --color-alert-border-error: #fecaca;
-  --color-alert-title-error: #991b1b;
-  --color-alert-text-error: #7f1d1d;
-
-  --color-border-primary: #e2e8f0;
-  --color-border-secondary: #cbd5e1;
-  --color-border-focus: var(--color-primary-500);
-  --color-border-error: var(--color-danger-500);
-
-  --color-shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.06);
-  --color-shadow-md: 0 6px 16px -6px rgb(15 23 42 / 0.12);
-  --color-shadow-lg: 0 16px 40px -12px rgb(15 23 42 / 0.16);
-  --color-shadow-xl: 0 28px 60px -18px rgb(15 23 42 / 0.2);
-
-  --glow-teal: 0 0 0 1px rgba(13, 148, 136, 0.2), 0 8px 28px -10px rgba(13, 148, 136, 0.35);
-
-  /* 浅色主题的表面层次：靠阴影而非亮度区分，否则白底叠白底看不出层级 */
-  --surface-0: transparent;
-  --surface-1: rgba(15, 23, 42, 0.015);
-  --surface-2: rgba(15, 23, 42, 0.03);
-  --surface-3: rgba(15, 23, 42, 0.05);
-  --surface-border: rgba(15, 23, 42, 0.08);
-  --surface-border-strong: rgba(15, 23, 42, 0.14);
-
-  --glass-bg: rgba(255, 255, 255, 0.86);
+  --focus-ring: 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-primary-500);
 
   color-scheme: light;
 }
 
 /* ==========================================================================
-   深色主题覆盖（仅在用户显式选择深色时生效）
+   浅色主题：暖纸
+   ========================================================================== */
+:root {
+  --color-primary-50: #eaf2ed;
+  --color-primary-100: #d5e6dd;
+  --color-primary-200: #adcbb9;
+  --color-primary-300: #7faa93;
+  --color-primary-400: #4f8a70;
+  --color-primary-500: #2e6e57;
+  --color-primary-600: #1e5b4a;
+  --color-primary-700: #174a3c;
+  --color-primary-800: #123b31;
+  --color-primary-900: #0e2e27;
+
+  --color-bg-primary: #fbf7ec;
+  --color-bg-secondary: #f3eddf;
+  --color-bg-tertiary: #eae2d0;
+  --color-bg-inverse: #1c2a24;
+  --color-bg-brand: #1e5b4a;
+  --color-bg-brand-hover: #174a3c;
+  --color-bg-brand-light: #e3eee6;
+
+  --color-text-primary: #1b2822;
+  --color-text-secondary: #47574d;
+  --color-text-tertiary: #5b6a60;
+  --color-text-inverse: #fbf7ec;
+  --color-text-on-primary: #fbf7ec;
+  --color-text-brand: #174a3c;
+  --color-text-success: #1d6248;
+  --color-text-warning: #7a5010;
+  --color-text-danger: #a13524;
+  --color-text-info: #1e5666;
+
+  --color-alert-bg-info: #e7f0f2;
+  --color-alert-border-info: #b9d3da;
+  --color-alert-title-info: #163f4a;
+  --color-alert-text-info: #1e4853;
+  --color-alert-bg-success: #e7f1ea;
+  --color-alert-border-success: #b5d7c2;
+  --color-alert-title-success: #164d38;
+  --color-alert-text-success: #1d4f3b;
+  --color-alert-bg-warning: #f7ebd3;
+  --color-alert-border-warning: #e5c88f;
+  --color-alert-title-warning: #6a450d;
+  --color-alert-text-warning: #5d3d0c;
+  --color-alert-bg-error: #f8e7e1;
+  --color-alert-border-error: #e6b4a6;
+  --color-alert-title-error: #7d281b;
+  --color-alert-text-error: #71261b;
+
+  --color-border-primary: #d8cdb8;
+  --color-border-secondary: #c4b69c;
+  --color-border-focus: var(--color-primary-500);
+  --color-border-error: var(--color-danger-500);
+
+  --color-shadow-sm: 0 1px 2px 0 rgb(27 40 34 / 0.06);
+  --color-shadow-md: 0 8px 18px -12px rgb(27 40 34 / 0.22);
+  --color-shadow-lg: 0 18px 40px -20px rgb(27 40 34 / 0.28);
+  --color-shadow-xl: 0 28px 60px -24px rgb(27 40 34 / 0.34);
+}
+
+/* ==========================================================================
+   深色主题：墨夜
    ========================================================================== */
 :root[data-theme='dark'] {
-  /* 品牌主色阶（深色下提亮，暗底发光） */
-  --color-primary-50: rgba(45, 212, 191, 0.1);
-  --color-primary-100: rgba(45, 212, 191, 0.16);
-  --color-primary-200: rgba(45, 212, 191, 0.3);
-  --color-primary-300: #5eead4;
-  --color-primary-400: #2dd4bf;
-  --color-primary-500: #2dd4bf;
-  --color-primary-600: #14b8a6;
-  --color-primary-700: #0d9488;
-  --color-primary-800: #0f766e;
-  --color-primary-900: #115e59;
+  --color-primary-50: rgba(111, 190, 163, 0.12);
+  --color-primary-100: rgba(111, 190, 163, 0.18);
+  --color-primary-200: rgba(111, 190, 163, 0.32);
+  --color-primary-300: #84c5ae;
+  --color-primary-400: #6fbe9f;
+  --color-primary-500: #4fa889;
+  --color-primary-600: #3a8c72;
+  --color-primary-700: #2e745f;
+  --color-primary-800: #235c4d;
+  --color-primary-900: #1b473c;
 
-  /* 语义：背景 */
-  --color-bg-primary: var(--color-ink-800);
-  --color-bg-secondary: var(--color-ink-900);
-  --color-bg-tertiary: var(--color-ink-700);
-  --color-bg-inverse: var(--color-neutral-50);
-  --color-bg-brand: var(--color-primary-500);
-  --color-bg-brand-hover: var(--color-primary-400);
-  --color-bg-brand-light: rgba(45, 212, 191, 0.1);
+  --color-bg-primary: #19231f;
+  --color-bg-secondary: #131b18;
+  --color-bg-tertiary: #212d28;
+  --color-bg-inverse: #f1ebdd;
+  --color-bg-brand: #4fa889;
+  --color-bg-brand-hover: #6fbe9f;
+  --color-bg-brand-light: rgba(111, 190, 163, 0.14);
 
-  --hero-bg: radial-gradient(circle at 92% -20%, rgba(45, 212, 191, 0.16), transparent 46%),
-    linear-gradient(180deg, #111c2e 0%, #0d1727 100%);
-  --hero-border: rgba(45, 212, 191, 0.26);
-  --hero-shadow: 0 30px 80px -44px rgba(45, 212, 191, 0.5);
-  --hero-orb: rgba(45, 212, 191, 0.12);
+  --color-text-primary: #f1ebdd;
+  --color-text-secondary: #c2c7bc;
+  --color-text-tertiary: #a0aca2;
+  --color-text-inverse: #131b18;
+  --color-text-on-primary: #101915;
+  --color-text-brand: #8ed0b6;
+  --color-text-success: #8ad2b5;
+  --color-text-warning: #e8c07f;
+  --color-text-danger: #eb9b86;
+  --color-text-info: #94cbd5;
 
-  /* 语义：文字 */
-  --color-text-primary: #e8eef6;
-  --color-text-secondary: #94a3b8;
-  /* 深色下 #5f738c 在 #111c2e 底只有 3.51:1；改 #7d8ea6 达到 5.12:1 */
-  --color-text-tertiary: #7d8ea6;
-  --color-text-inverse: var(--color-ink-900);
-  /* primary 按钮文字：深色主题下 primary-500 是亮青 #2dd4bf，
-     近黑字对比度 10.12:1；白字只有 1.86:1（远低于 WCAG AA 4.5:1） */
-  --color-text-on-primary: var(--color-ink-900);
-  --color-text-brand: var(--color-primary-400);
-  --color-text-success: #4ade80;
-  --color-text-warning: #fbbf24;
-  --color-text-danger: #f87171;
-  --color-text-info: #60a5fa;
+  --color-alert-bg-info: rgba(148, 203, 213, 0.12);
+  --color-alert-border-info: rgba(148, 203, 213, 0.32);
+  --color-alert-title-info: #c6e4e9;
+  --color-alert-text-info: #d9edf0;
+  --color-alert-bg-success: rgba(138, 210, 181, 0.12);
+  --color-alert-border-success: rgba(138, 210, 181, 0.32);
+  --color-alert-title-success: #c5eadb;
+  --color-alert-text-success: #d9f2e7;
+  --color-alert-bg-warning: rgba(232, 192, 127, 0.14);
+  --color-alert-border-warning: rgba(232, 192, 127, 0.36);
+  --color-alert-title-warning: #f3d9ad;
+  --color-alert-text-warning: #f7e4c2;
+  --color-alert-bg-error: rgba(235, 155, 134, 0.12);
+  --color-alert-border-error: rgba(235, 155, 134, 0.34);
+  --color-alert-title-error: #f5c3b5;
+  --color-alert-text-error: #f8d5cb;
 
-  /* 告警条：深色主题必须用暗底 + 亮字，不能沿用浅色主题的近白底 */
-  --color-alert-bg-info: rgba(96, 165, 250, 0.12);
-  --color-alert-border-info: rgba(96, 165, 250, 0.32);
-  --color-alert-title-info: #bfdbfe;
-  --color-alert-text-info: #dbeafe;
-  --color-alert-bg-success: rgba(74, 222, 128, 0.12);
-  --color-alert-border-success: rgba(74, 222, 128, 0.32);
-  --color-alert-title-success: #bbf7d0;
-  --color-alert-text-success: #dcfce7;
-  --color-alert-bg-warning: rgba(251, 191, 36, 0.14);
-  --color-alert-border-warning: rgba(251, 191, 36, 0.36);
-  --color-alert-title-warning: #fde68a;
-  --color-alert-text-warning: #fef3c7;
-  --color-alert-bg-error: rgba(248, 113, 113, 0.12);
-  --color-alert-border-error: rgba(248, 113, 113, 0.34);
-  --color-alert-title-error: #fecaca;
-  --color-alert-text-error: #fee2e2;
-
-  /* 语义：描边 */
-  --color-border-primary: var(--color-ink-600);
-  --color-border-secondary: #2a3b54;
+  --color-border-primary: #2e3d36;
+  --color-border-secondary: #3b4c43;
   --color-border-focus: var(--color-primary-400);
-  --color-border-error: #f87171;
+  --color-border-error: #eb9b86;
 
-  /* 阴影（深色下更重，用于浮层分离） */
   --color-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
-  --color-shadow-md: 0 6px 16px -4px rgb(0 0 0 / 0.5);
-  --color-shadow-lg: 0 18px 40px -12px rgb(0 0 0 / 0.6);
-  --color-shadow-xl: 0 32px 64px -16px rgb(0 0 0 / 0.7);
+  --color-shadow-md: 0 8px 18px -8px rgb(0 0 0 / 0.55);
+  --color-shadow-lg: 0 18px 40px -16px rgb(0 0 0 / 0.65);
+  --color-shadow-xl: 0 32px 64px -20px rgb(0 0 0 / 0.72);
+
+  --color-success-50: rgba(138, 210, 181, 0.14);
+  --color-success-100: rgba(138, 210, 181, 0.2);
+  --color-success-200: rgba(138, 210, 181, 0.32);
+  --color-warning-50: rgba(232, 192, 127, 0.14);
+  --color-warning-100: rgba(232, 192, 127, 0.2);
+  --color-warning-200: rgba(232, 192, 127, 0.34);
+  --color-danger-50: rgba(235, 155, 134, 0.14);
+  --color-danger-100: rgba(235, 155, 134, 0.2);
+  --color-danger-200: rgba(235, 155, 134, 0.34);
+  --color-info-50: rgba(148, 203, 213, 0.12);
+  --color-info-100: rgba(148, 203, 213, 0.2);
+
+  --color-seal: #d96b52;
+  --color-seal-hover: #e4836b;
+  --color-seal-soft: rgba(217, 107, 82, 0.16);
+  --color-seal-ink: #141c19;
+  --color-seal-text: #f09a84;
+
+  --accent-income: #d8aa58;
+  --accent-income-soft: rgba(216, 170, 88, 0.16);
+  --accent-rights: #7dbfcb;
+  --accent-rights-soft: rgba(125, 191, 203, 0.16);
+
+  --paper-dots: radial-gradient(rgba(241, 235, 221, 0.07) 0.8px, transparent 0.9px);
+  --hero-bg: linear-gradient(135deg, #1d2924 0%, #151e1a 100%);
+  --hero-border: #35453d;
+  --hero-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
+  --hero-orb: rgba(217, 107, 82, 0.1);
+  --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.2), 3px 3px 0 rgba(0, 0, 0, 0.18);
+
+  --surface-0: transparent;
+  --surface-1: rgba(255, 255, 255, 0.02);
+  --surface-2: rgba(255, 255, 255, 0.04);
+  --surface-3: rgba(255, 255, 255, 0.06);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --surface-border-strong: rgba(255, 255, 255, 0.14);
+  --glass-bg: rgba(25, 35, 31, 0.9);
 
   color-scheme: dark;
 }
 
-
+@media (prefers-reduced-motion: reduce) {
+  :root { --transition-fast: 1ms; --transition-normal: 1ms; --transition-slow: 1ms; }
+}

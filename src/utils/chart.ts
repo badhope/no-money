@@ -24,18 +24,18 @@ export interface ChartColors {
 
 /** 无 DOM（单测）或 token 缺失时的回退值（浅色口径） */
 const FALLBACK: ChartColors = {
-  primary: '#0d9488',
-  warn: '#f59e0b',
-  danger: '#ef4444',
-  safe: '#059669',
-  gray: '#64748b',
-  light: '#94a3b8',
-  axisLabel: '#64748b',
-  axisLine: '#e2e8f0',
-  splitLine: '#f1f5f9',
-  legendText: '#64748b',
-  areaSoft: 'rgba(13,148,136,0.08)',
-  series: ['#0d9488', '#64748b', '#94a3b8', '#cbd5e1'],
+  primary: '#2e6e57',
+  warn: '#b47b25',
+  danger: '#c04c37',
+  safe: '#23684e',
+  gray: '#6a5f4e',
+  light: '#a8997f',
+  axisLabel: '#47574d',
+  axisLine: '#d8cdb8',
+  splitLine: '#eae2d0',
+  legendText: '#47574d',
+  areaSoft: 'rgba(46,110,87,0.10)',
+  series: ['#2e6e57', '#b8862e', '#2f6f7a', '#c6b9a1'],
 }
 
 export function chartColors(): ChartColors {

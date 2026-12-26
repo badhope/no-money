@@ -26,6 +26,8 @@ body {
   line-height: var(--line-height-normal);
   color: var(--color-text-primary);
   background-color: var(--color-bg-secondary);
+  background-image: var(--paper-dots);
+  background-size: var(--paper-dot-size);
   min-height: 100vh;
 }
 
@@ -35,8 +37,10 @@ body {
 
 /* ---------- Typography ---------- */
 h1, h2, h3, h4, h5, h6 {
-  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
+  letter-spacing: 0.01em;
   color: var(--color-text-primary);
 }
 
@@ -75,8 +79,8 @@ code, pre {
 
 /* ---------- Selection ---------- */
 ::selection {
-  background-color: var(--color-primary-200);
-  color: var(--color-primary-900);
+  background-color: var(--color-seal-soft);
+  color: var(--color-text-primary);
 }
 
 /* ---------- Scrollbar ---------- */
@@ -250,24 +254,25 @@ code, pre {
    这里用极淡青绿底 + 一条 30px 标题，告诉用户“这一页先看什么”。 */
 .page-intro {
   margin-bottom: var(--space-4);
-  padding: 24px 26px;
+  padding: 26px 28px;
   background: var(--hero-bg);
   border: 1px solid var(--hero-border);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-md);
   box-shadow: var(--hero-shadow);
 }
 .page-intro-kicker {
   font-size: var(--font-size-xs);
-  font-weight: 650;
-  color: var(--color-text-brand);
-  letter-spacing: .1em;
+  font-weight: 700;
+  color: var(--color-seal-text);
+  letter-spacing: .16em;
 }
 .page-intro h2 {
-  margin: 7px 0 0;
-  font-size: clamp(24px, 2.2vw, 30px);
-  font-weight: 750;
-  line-height: 1.3;
-  letter-spacing: -.02em;
+  margin: 8px 0 0;
+  font-family: var(--font-family-display);
+  font-size: clamp(25px, 2.4vw, 33px);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: .015em;
   color: var(--color-text-primary);
 }
 .page-intro p {
@@ -286,7 +291,25 @@ code, pre {
   border-radius: var(--radius-md);
   background: var(--color-bg-primary) !important;
   border: 1px solid var(--color-border-primary) !important;
+  box-shadow: var(--shadow-card);
 }
+
+/* 章节标题：左侧朱砂 bookmark 竖线 */
+.group-title {
+  font-family: var(--font-family-display);
+  letter-spacing: .02em;
+}
+
+/* Naive UI 统一微调：宋体卡标题、朱砂页签下划线 */
+.n-card { box-shadow: var(--shadow-card) !important; }
+.n-card-header__main {
+  font-family: var(--font-family-display);
+  letter-spacing: .015em;
+}
+.n-tab-pane .n-card-header__main { font-size: 19px; }
+.n-tabs-bar { background-color: var(--color-seal) !important; height: 3px !important; }
+.n-tabs-tab { font-family: var(--font-family-display); font-size: 16px; letter-spacing: .02em; }
+.n-tabs-tab--active { font-weight: 700; }
 
 /* 面板说明文字：四个面板此前各自重复定义了同一份 .desc */
 .desc {
