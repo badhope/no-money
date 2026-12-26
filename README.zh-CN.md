@@ -18,8 +18,8 @@
 
 Windows 10 / 11 · x64 · v0.1.23
 
-- [NSIS 安装包](https://github.com/badhope/no-money/releases/download/v0.1.23/NoMoney_0.1.23_x64-setup.exe) · 3.06 MB
-- [MSI 安装包](https://github.com/badhope/no-money/releases/download/v0.1.23/NoMoney_0.1.23_x64_zh-CN.msi) · 4.03 MB
+- [NSIS 安装包](https://github.com/badhope/no-money/releases/download/v0.1.23/NoMoney_0.1.23_x64-setup.exe) · 3.09 MB
+- [MSI 安装包](https://github.com/badhope/no-money/releases/download/v0.1.23/NoMoney_0.1.23_x64_zh-CN.msi) · 4.05 MB
 - 国内镜像：[GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.23) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.23)
 
 安装包未签名，Windows SmartScreen 可能提示“未知发布者”；运行前请先核对 [`releases/0.1.23/README.md`](releases/0.1.23/README.md) 里的 SHA-256。
