@@ -16,13 +16,13 @@ No Money turns those questions into a short, ordered list. It tells you what to 
 
 ## Download
 
-Windows 10 / 11 · x64 · v0.1.20
+Windows 10 / 11 · x64 · v0.1.21
 
-- [NSIS installer](https://github.com/badhope/no-money/releases/download/v0.1.20/NoMoney_0.1.20_x64-setup.exe) · 3.05 MB
-- [MSI installer](https://github.com/badhope/no-money/releases/download/v0.1.20/NoMoney_0.1.20_x64_zh-CN.msi) · 4.01 MB
-- Mirrors: [GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.20) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.20)
+- [NSIS installer](https://github.com/badhope/no-money/releases/download/v0.1.21/NoMoney_0.1.21_x64-setup.exe) · 3.04 MB
+- [MSI installer](https://github.com/badhope/no-money/releases/download/v0.1.21/NoMoney_0.1.21_x64_zh-CN.msi) · 4.01 MB
+- Mirrors: [GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.21) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.21)
 
-The installers are unsigned. Windows SmartScreen may warn about an unknown publisher; check the SHA-256 in [`releases/0.1.20/README.md`](releases/0.1.20/README.md) before running.
+The installers are unsigned. Windows SmartScreen may warn about an unknown publisher; check the SHA-256 in [`releases/0.1.21/README.md`](releases/0.1.21/README.md) before running.
 
 ## Screenshots
 
