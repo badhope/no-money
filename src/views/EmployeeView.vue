@@ -2,13 +2,15 @@
   <div class="employee-view">
     <PageHeading />
 
-    <section class="ep-head surface-card">
-      <div>
-        <span class="ep-kicker">企业职工</span>
-        <h2 class="ep-title">工资条到手</h2>
-        <p class="ep-desc">按工资条填，不猜你的社保费率。只算「税前 − 个人五险一金 − 个税」，不含单位缴费、年终奖和补贴。</p>
+    <section class="ux-page-head">
+      <div class="ux-head-copy">
+        <div class="ux-crumb">算一算 <span>/</span> 企业职工</div>
+        <h2 class="ux-title" aria-label="工资条到手">工资条到手，<em>别算糊涂账</em>。</h2>
+        <p class="ux-lede">按工资条填，不猜你的社保费率。只算「税前 − 个人五险一金 − 个税」，不含单位缴费、年终奖和补贴。</p>
       </div>
-      <router-link class="ep-back" to="/dashboard">灵活就业算一算 →</router-link>
+      <div class="ux-head-tools">
+        <router-link class="ux-pill" to="/dashboard">灵活就业算一算 →</router-link>
+      </div>
     </section>
 
     <n-alert v-if="!rule && store.loadError" type="error" :show-icon="true" style="margin-bottom:12px">

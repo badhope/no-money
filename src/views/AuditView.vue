@@ -1,14 +1,17 @@
 <template>
   <div class="data-page audit">
-    <header class="data-head">
-      <div>
-        <h1 class="data-title">数据核验对账</h1>
-        <p class="data-sub">
+    <header class="ux-page-head">
+      <div class="ux-head-copy">
+        <div class="ux-crumb">后台 <span>/</span> 数据核验</div>
+        <h1 class="ux-title">数据核验<em>对账</em></h1>
+        <p class="ux-lede">
           52 城 × 7 项核心字段，每一格代表一座城市的一个政策参数。绿色＝已核到官方原文，蓝色＝据官方口径推算，黄色＝占位待核实。
           <b>不做模糊处理：没核实的就显示为没核实。</b>
         </p>
       </div>
-      <n-button size="small" :loading="loading" @click="reload">重新统计</n-button>
+      <div class="ux-head-tools">
+        <n-button size="small" :loading="loading" @click="reload">重新统计</n-button>
+      </div>
     </header>
 
     <p v-if="loadNotice" class="data-note">{{ loadNotice }}</p>

@@ -1,13 +1,14 @@
 <template>
   <div class="data-page admin">
-    <header class="data-head">
-      <div>
-        <h1 class="data-title">数据管理后台</h1>
-        <p class="data-sub">
+    <header class="ux-page-head">
+      <div class="ux-head-copy">
+        <div class="ux-crumb">后台 <span>/</span> 数据管理</div>
+        <h1 class="ux-title">数据管理<em>后台</em></h1>
+        <p class="ux-lede">
           52 座城市规则的核验状态、全库条目与 7 项核心字段的官方覆盖率，以及一致性检查。本页只读，不修改任何规则。
         </p>
       </div>
-      <div class="admin-actions">
+      <div class="ux-head-tools admin-actions">
         <n-button size="small" :loading="running" @click="runCheck">重新检查</n-button>
       </div>
     </header>

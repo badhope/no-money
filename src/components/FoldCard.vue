@@ -46,8 +46,8 @@ const open = ref(props.defaultOpen)
 .fold-card {
   background: var(--color-bg-primary);
   border: 1px solid var(--color-border-primary);
-  border-radius: var(--radius-md);
-  box-shadow: var(--color-shadow-sm);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
   overflow: hidden;
 }
 
@@ -56,7 +56,7 @@ const open = ref(props.defaultOpen)
   align-items: center;
   gap: var(--space-2);
   width: 100%;
-  padding: 12px 16px;
+  padding: 13px 16px;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -100,7 +100,7 @@ const open = ref(props.defaultOpen)
 }
 
 .fold-body {
-  padding: 12px 16px 16px;
+  padding: 14px 16px 18px;
   border-top: 1px solid var(--color-border-primary);
 }
 

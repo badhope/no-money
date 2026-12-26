@@ -1,9 +1,11 @@
 <template>
   <PageHeading />
-  <section class="page-intro">
-    <span class="page-intro-kicker">维权 · 补偿 / 指南 / 文书</span>
-    <h2>先把事情理清，再决定怎么谈</h2>
-    <p>同一页走完：说清情况 → 估算补偿 → 看流程与时限 → 生成可提交的文书。全程只在本机，不上传、不保存。</p>
+  <section class="ux-page-head">
+    <div class="ux-head-copy">
+      <div class="ux-crumb">遇到麻烦 <span>/</span> 维权工具</div>
+      <h2 class="ux-title">先把事情理清，<em>再决定怎么谈</em>。</h2>
+      <p class="ux-lede">同一页走完：说清情况 → 估算补偿 → 看流程与时限 → 生成可提交的文书。全程只在本机，不上传、不保存。</p>
+    </div>
   </section>
   <!-- display-directive="show:lazy"：三个面板是同一条链路（补偿 → 指南 → 文书），
        用户会反复来回切。首次访问才挂载（lazy），访问过就保留（show），
@@ -13,7 +15,7 @@
        store.compensation 只在切换城市与重置参数时清空，面板重挂载不会清它
        （calc() 只由规则变更与用户输入触发，不在 onMounted 里跑）。
        这里选 show:lazy 是为了省掉重复挂载的开销，不是因为不加就会丢数据。 -->
-  <n-tabs type="line" v-model:value="tab" style="margin-top: -8px" display-directive="show:lazy">
+  <n-tabs type="line" v-model:value="tab" display-directive="show:lazy">
     <n-tab-pane name="prep" tab="情况梳理">
       <RightsCasePrep />
     </n-tab-pane>

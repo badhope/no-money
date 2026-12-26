@@ -570,6 +570,7 @@ const compareYears = computed(() => {
 </script>
 
 <style scoped>
+.desc { font-size: 14px !important; line-height: 1.75 !important; color: var(--color-text-secondary); max-width: 960px; }
 .advice-list { margin: 0; padding-left: 18px; }
 .advice-list li { font-size: 12px; color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 4px; }
 .advice-list a { color: var(--color-text-brand); }
@@ -589,23 +590,23 @@ const compareYears = computed(() => {
   margin: 0 0 8px;
   line-height: 1.6;
 }
-.return-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.return-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 .rr-label { font-size: 12px; color: var(--color-text-secondary); }
 .rr-unit { font-size: 12px; color: var(--color-text-tertiary); }
-.rr-note { font-size: 11px; color: var(--color-text-tertiary); line-height: 1.6; margin: 4px 0 0; }
+.rr-note { font-size: 12px; color: var(--color-text-tertiary); line-height: 1.7; margin: 5px 0 0; max-width: 960px; }
 .act-stat { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; }
 .as-label { font-size: 12px; color: var(--color-text-secondary); }
-.as-value { font-size: 22px; font-weight: 600; color: var(--color-text-primary); }
+.as-value { font-family: var(--font-family-display); font-size: 24px; font-weight: 700; color: var(--color-text-primary); }
 .as-value.ok { color: var(--color-text-success); }
 .as-value.danger { color: var(--color-text-danger, #d03050); }
 .as-foot { font-size: 11px; color: var(--color-text-tertiary); line-height: 1.5; }
-.cmp-card { border: 1px solid var(--color-border-primary); border-radius: 6px; padding: 10px 12px; }
+.cmp-card { border: 1px solid var(--color-border-primary); border-radius: 14px; padding: 14px 16px; background: var(--color-bg-primary); box-shadow: var(--shadow-card); }
 .cmp-title { font-weight: 600; font-size: 13px; color: var(--color-text-primary); margin-bottom: 6px; }
 .cmp-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--color-text-secondary); padding: 3px 0; }
 .cmp-row b { color: var(--color-text-primary); }
 .cmp-row b.ok { color: var(--color-text-success); }
 .cmp-row b.danger { color: var(--color-text-danger, #d03050); }
-.caveat-block { margin-top: 10px; padding: 10px 12px; background: var(--color-bg-tertiary); border-radius: 6px; }
+.caveat-block { margin-top: 12px; padding: 12px 14px; background: var(--color-bg-secondary); border-radius: 12px; }
 .caveat-title { font-size: 12px; font-weight: 600; color: var(--color-text-secondary); margin-bottom: 4px; }
 .caveat-list { margin: 0; padding-left: 18px; }
 .caveat-list li { font-size: 11px; color: var(--color-text-tertiary); line-height: 1.7; }

@@ -3,18 +3,20 @@
     <PageHeading />
     <OnboardingHint />
 
-    <!-- 一条窄带说完「先办事，再算钱」与口径。
-         原来图上方叠了三块说明（指路段 + 口径段 + 分隔条，近 300px），
-         把 KPI 和第一张图全顶出首屏；现在压成两行小字。 -->
-    <section class="dash-strip" aria-label="算一算当前口径">
-      <p class="dash-strip-line">
-        <b>先办事，再算钱</b>——这一页只负责算钱；入职、补贴、社保医保、维权四个入口在
-        <router-link class="dash-link" to="/start">办事入口 →</router-link>
-      </p>
-      <p class="dash-strip-line dash-strip-muted">
-        口径：当前只支持灵活就业 / 平台按单计价；有工资条的，直接
-        <router-link class="dash-link" to="/employee">按工资条算到手 →</router-link>
-      </p>
+    <section class="ux-page-head dash-head">
+      <div class="ux-head-copy">
+        <div class="ux-crumb">算一算 <span>/</span> 收入与权益</div>
+        <h2 class="ux-title">这份活，<em>到手能剩多少</em>？</h2>
+        <p class="ux-lede">
+          先办事，再算钱——这一页只负责算钱；入职、补贴、社保医保、维权四个入口在
+          <router-link class="dash-link" to="/start">办事入口 →</router-link>。<br>
+          口径：当前只支持灵活就业 / 平台按单计价；有工资条的，直接
+          <router-link class="dash-link" to="/employee">按工资条算到手 →</router-link>。
+        </p>
+      </div>
+      <div class="ux-head-tools">
+        <span class="ux-pill"><i></i>{{ store.rule?.cityName || '本城' }} · {{ store.rule?.year || 2026 }} 版</span>
+      </div>
     </section>
 
     <!-- 规则未就绪（加载中/加载失败）时不得显示 0 值：¥0/0分 会被读成真实结论。

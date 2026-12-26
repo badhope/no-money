@@ -288,7 +288,7 @@ code, pre {
 
 /* ---------- 卡片与说明文案（面板共用） ---------- */
 .card {
-  border-radius: var(--radius-md);
+  border-radius: 16px;
   background: var(--color-bg-primary) !important;
   border: 1px solid var(--color-border-primary) !important;
   box-shadow: var(--shadow-card);
@@ -556,3 +556,113 @@ code, pre {
     background: var(--color-neutral-200);
   }
 }
+
+/* ==========================================================================
+   0.1.21 全站纸墨账簿视觉统一（设计稿 v2）
+   - 页头：透明编辑式大标题 + 朱砂重点词 + 大留白
+   - 页签：分段纸签，不再用底部横线
+   - 卡片：统一 16px 大圆角与纸墨边线；标题统一宋体
+   ========================================================================== */
+.ux-page-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+  padding: 6px 0 16px; margin: 0;
+}
+.ux-head-copy { min-width: 0; }
+.ux-crumb { font-size: 12px; letter-spacing: 1.4px; color: var(--color-text-tertiary); margin-bottom: 8px; }
+.ux-crumb span { margin: 0 7px; opacity: .55; }
+.ux-title {
+  margin: 0; font-family: var(--font-family-display);
+  font-size: clamp(30px, 3vw, 43px); font-weight: 700; line-height: 1.16; letter-spacing: -.4px;
+  color: var(--color-text-primary); text-wrap: balance;
+}
+.ux-title em { font-style: normal; color: var(--color-seal); position: relative; white-space: nowrap; }
+.ux-title em::after {
+  content: ""; position: absolute; left: 1px; right: 1px; bottom: 3px; height: 7px;
+  background: var(--color-seal-soft); z-index: -1; border-radius: 2px;
+}
+.ux-lede { margin: 10px 0 0; max-width: 760px; font-size: 14px; line-height: 1.75; color: var(--color-text-secondary); }
+.ux-lede b { color: var(--color-text-primary); }
+.ux-head-tools { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; padding-bottom: 2px; }
+.ux-pill {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 13px;
+  border-radius: 99px; border: 1px solid var(--color-border-primary);
+  background: var(--color-bg-primary); color: var(--color-text-secondary);
+  font-size: 12px; font-weight: 600; white-space: nowrap; text-decoration: none;
+}
+.ux-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--color-seal); display: block; }
+@media (max-width: 767px) {
+  .ux-page-head { flex-direction: column; align-items: flex-start; gap: 10px; padding: 4px 0 12px; }
+  .ux-title { font-size: 30px; line-height: 1.2; letter-spacing: -.2px; }
+  .ux-lede { font-size: 13px; line-height: 1.72; }
+  .ux-head-tools { width: 100%; }
+}
+
+/* 分段纸签（Naive 页签统一改皮肤；保持 DOM 与交互不变，测试仍点 .n-tabs-tab） */
+.n-tabs .n-tabs-nav {
+  display: inline-flex !important; align-items: center; max-width: 100%;
+  width: fit-content !important; flex: 0 0 auto !important; align-self: flex-start;
+  padding: 4px !important; border-radius: 12px !important;
+  background: var(--color-bg-secondary) !important; border: 1px solid var(--color-border-primary) !important;
+  margin-bottom: 0 !important;
+}
+.n-tabs .n-tabs-nav--line-type .n-tabs-nav-scroll-content { border-bottom: 0 !important; gap: 3px; }
+.n-tabs .n-tabs-tab {
+  padding: 7px 15px !important; margin: 0 !important; border-radius: 8px !important;
+  font-family: var(--font-family-sans) !important; font-size: 13px !important; font-weight: 600 !important;
+  letter-spacing: 0 !important; color: var(--color-text-secondary) !important; white-space: nowrap;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.n-tabs .n-tabs-tab:hover { color: var(--color-text-primary) !important; }
+.n-tabs .n-tabs-tab.n-tabs-tab--active {
+  background: var(--color-bg-primary) !important; color: var(--color-text-primary) !important; font-weight: 700 !important;
+  box-shadow: 0 1px 0 rgba(27, 40, 34, .05), 0 2px 6px rgba(27, 40, 34, .08) !important;
+}
+.n-tabs .n-tabs-bar { display: none !important; }
+.n-tabs .n-tabs-pad,
+.n-tabs .n-tabs-scroll-padding,
+.n-tabs .n-tabs-tab-pad { display: none !important; }
+.n-tabs .n-tabs-nav-scroll-wrapper { overflow-x: auto !important; scrollbar-width: none; }
+.n-tabs .n-tabs-nav-scroll-wrapper::-webkit-scrollbar { display: none; }
+.n-tabs .n-tabs-pane-wrapper { padding-top: 14px; }
+@media (max-width: 767px) {
+  .n-tabs .n-tabs-nav { display: flex !important; width: 100% !important; align-self: stretch; }
+  .n-tabs .n-tabs-nav-scroll-wrapper { width: 100%; }
+  .n-tabs .n-tabs-nav-scroll-content { min-width: max-content; }
+}
+
+/* 卡片：统一纸墨账簿圆角与宋体标题 */
+.n-card {
+  border-radius: 16px !important;
+  border: 1px solid var(--color-border-primary) !important;
+  box-shadow: var(--shadow-card) !important;
+  background: var(--color-bg-primary) !important;
+}
+.n-card > .n-card-header { padding: 16px 20px 10px !important; }
+.n-card > .n-card-header .n-card-header__main {
+  font-family: var(--font-family-display) !important; font-size: 19px !important; font-weight: 700 !important;
+  letter-spacing: .2px; color: var(--color-text-primary);
+}
+.n-card > .n-card__content { padding: 12px 20px 18px !important; }
+.n-card > .n-card__footer { padding: 0 20px 16px !important; }
+.n-card > .n-card__action { padding: 16px 20px 18px !important; }
+.surface-card { border-radius: 16px; }
+
+/* 按钮与输入框：统一圆角，主按钮改为墨色 */
+.n-button { border-radius: 10px !important; font-weight: 600; }
+.n-button--primary-type {
+  background: var(--color-text-primary) !important; color: var(--color-bg-primary) !important;
+  border-color: var(--color-text-primary) !important;
+}
+.n-button--primary-type:hover { filter: brightness(1.08); }
+.n-input, .n-base-selection, .n-input-number { border-radius: 10px !important; }
+
+/* 面板内正文统一的纸墨排版 */
+.desc, .rr-note, .ld-footnote, .ep-hint, .ep-muted {
+  line-height: 1.7;
+}
+
+/* 权益条目卡：统一大圆角、宋体标题与更舒展的内边距 */
+.right-card { border-radius: 16px !important; padding: 16px 18px !important; gap: 9px !important; }
+.right-card .rc-title { font-family: var(--font-family-display); font-size: 17px !important; font-weight: 700; line-height: 1.4; }
+.right-card .rc-one { font-size: 13px; line-height: 1.7; }
+.right-card .rc-order, .right-card .rc-cat, .right-card .rc-level { border-radius: 6px !important; }

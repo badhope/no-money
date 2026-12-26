@@ -2,12 +2,21 @@
   <div class="policy-page">
   <PageHeading />
   <div>
-    <p class="policy-lead">
-      查法规依据与数据来源：每条政策都标了文号、施行状态和原文链接，「待核实」条目请勿对外引用。办事清单和教程请去
-      <router-link class="link-brand" to="/start">办事入口</router-link>。
-    </p>
+    <section class="ux-page-head">
+      <div class="ux-head-copy">
+        <div class="ux-crumb">政策与数据 <span>/</span> 依据与来源</div>
+        <h2 class="ux-title">每条政策，<em>都能翻到原文</em>。</h2>
+        <p class="ux-lede">
+          查法规依据与数据来源：每条政策都标了文号、施行状态和原文链接，「待核实」条目请勿对外引用。办事清单和教程请去
+          <router-link class="link-brand" to="/start">办事入口</router-link>。
+        </p>
+      </div>
+      <div class="ux-head-tools">
+        <span class="ux-pill"><i></i>{{ freshnessOverview.totals.total ? `官方 ${freshnessOverview.totals.official} / ${freshnessOverview.totals.total} 条来源` : '52 城 · 来源可追溯' }}</span>
+      </div>
+    </section>
 
-    <n-tabs type="line" v-model:value="activeTab" style="margin-top: 12px">
+    <n-tabs type="line" v-model:value="activeTab">
       <n-tab-pane name="policy" tab="政策原文">
         <!-- 一张小概览：几份文件、各状态多少，先用眼睛扫一遍再看长列表 -->
         <div class="policy-sum" role="group" aria-label="政策文件概览">
@@ -713,7 +722,7 @@ const freshnessLabel = computed(() => {
 
 <style scoped>
 
-.policy-page { max-width: 1120px; margin: 0 auto; }
+.policy-page { max-width: 1240px; margin: 0 auto; }
 .policy-lead { margin: 4px 0 2px; font-size: 14.5px; line-height: 1.75; color: var(--color-text-secondary); }
 
 .policy-list { display: flex; flex-direction: column; gap: 8px; }
@@ -723,16 +732,17 @@ const freshnessLabel = computed(() => {
 
 .policy-sum { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
 .ps-cell {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 0;
-  min-width: 108px; padding: 8px 14px;
-  border: 1px solid var(--color-border-primary); border-radius: var(--radius-md);
-  background: var(--color-bg-primary);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  min-width: 118px; padding: 12px 16px;
+  border: 1px solid var(--color-border-primary); border-radius: 14px;
+  background: var(--color-bg-primary); box-shadow: var(--shadow-card);
 }
-.ps-total { background: var(--color-bg-brand-light); border-color: var(--color-primary-300, var(--color-border-primary)); flex: 0 1 260px; }
-.ps-num { font-size: 24px; font-weight: 700; line-height: 1.15; color: var(--color-text-brand); font-variant-numeric: tabular-nums; }
+.ps-total { background: linear-gradient(155deg, var(--color-bg-primary), var(--color-bg-secondary)); border-color: var(--color-seal); flex: 0 1 280px; }
+.ps-num { font-family: var(--font-family-display); font-size: 28px; font-weight: 700; line-height: 1.15; color: var(--color-text-primary); font-variant-numeric: tabular-nums; }
+.ps-total .ps-num { color: var(--color-seal-text); }
 .ps-lab { font-size: var(--font-size-xs); color: var(--color-text-secondary); }
 .ps-total small { font-size: 11px; color: var(--color-text-tertiary); margin-top: 2px; }
-.group-title { margin: 18px 0 8px; font-size: var(--font-size-lg); color: var(--color-text-primary); }
+.group-title { margin: 20px 0 10px; font-family: var(--font-family-display); font-size: 19px; font-weight: 700; color: var(--color-text-primary); }
 .group-title:first-child { margin-top: 0; }
 .pi-title { font-size: 14px; color: var(--color-text-primary); font-weight: 600; }
 .pi-doc-end { margin-left: auto; }
