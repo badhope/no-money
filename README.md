@@ -18,8 +18,8 @@ No Money turns those questions into a short, ordered list. It tells you what to 
 
 Windows 10 / 11 · x64 · v0.1.22
 
-- [NSIS installer](https://github.com/badhope/no-money/releases/download/v0.1.22/NoMoney_0.1.22_x64-setup.exe) · 3.04 MB
-- [MSI installer](https://github.com/badhope/no-money/releases/download/v0.1.22/NoMoney_0.1.22_x64_zh-CN.msi) · 4.01 MB
+- [NSIS installer](https://github.com/badhope/no-money/releases/download/v0.1.22/NoMoney_0.1.22_x64-setup.exe) · 3.06 MB
+- [MSI installer](https://github.com/badhope/no-money/releases/download/v0.1.22/NoMoney_0.1.22_x64_zh-CN.msi) · 4.03 MB
 - Mirrors: [GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.22) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.22)
 
 The installers are unsigned. Windows SmartScreen may warn about an unknown publisher; check the SHA-256 in [`releases/0.1.22/README.md`](releases/0.1.22/README.md) before running.
