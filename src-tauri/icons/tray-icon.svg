@@ -1,17 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#0d9488;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#0f766e;stop-opacity:1" />
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="12" fill="url(#grad)"/>
-  <g stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none">
-    <path d="M23 9 L32 30"/>
-    <path d="M41 9 L32 30"/>
-    <path d="M32 30 L32 55"/>
-    <path d="M21 19 L43 19"/>
-    <path d="M21 28 L43 28"/>
-  </g>
-  <path d="M10 54 L54 10" stroke="#0e857b" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <rect width="64" height="64" rx="12" fill="#b23f2a"/>
+  <rect x="4.5" y="4.5" width="55" height="55" rx="8.5" fill="none" stroke="#fbf7ec" stroke-width="1.8"/>
+  <text x="32" y="45" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong','SimSun',serif" font-size="38" font-weight="700" fill="#fbf7ec">没</text>
 </svg>

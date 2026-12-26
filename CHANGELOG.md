@@ -3,6 +3,17 @@
 All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 版本口径：`0.MINOR.PATCH` 三段式，默认只递增末段；架构/依赖边界级切换才升 MINOR；历史 `3.x` 标签保留。
 
+## [0.1.14] — 2026-12-26
+
+品牌资产补齐：让朱砂印章与纸墨风格覆盖到安装包、托盘、PWA、官网与分享封面。
+
+### Changed
+
+- **应用图标**：`public/icons/128|256|512`、`src-tauri/icons/` 全尺寸 PNG（32/128/256/512/1024 与 128@2x）、`icon.ico` 与 `tray-icon.png` 全部换成朱砂「没」字印章；`icon.svg`、`tray-icon.svg` 同步重画。Windows 安装包、任务栏与系统托盘不再显示旧青色闪电。
+- **分享封面**：重做 `public/og-image.svg` 与 `public/og-image.png`、`site/assets/brand/og-cover.png`（1200×630）：暖纸细点阵、朱砂印章与宋体标题「先把该办的事，办对。」；文案含「劳动者权益导航」「该做什么 / 能拿什么 / 去哪办」。
+- **官网实拍与文案**：`site/assets/screenshots/` 六张截图全部换成 0.1.13 新视觉实拍（首页浅色 / 深色、算一算、权益、税务规划、手机首页），更新图注、alt、设计故事文案与 `site/assets/brand/icon-256.png`；品牌图标投影改朱砂色。
+- 视觉回归基线、单测与对比度门禁不变；`og-image.svg` 仍通过 doctor 的定位门禁。
+
 ## [0.1.13] — 2026-12-26
 
 品牌视觉系统升级：从通用青色 SaaS 风换成自己的「工本 · 劳动者办事手册」。
