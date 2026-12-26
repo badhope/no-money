@@ -16,13 +16,13 @@
 
 ## 下载
 
-Windows 10 / 11 · x64 · v0.1.15
+Windows 10 / 11 · x64 · v0.1.16
 
-- [NSIS 安装包](https://github.com/badhope/no-money/releases/download/v0.1.15/NoMoney_0.1.15_x64-setup.exe) · 3.02 MB
-- [MSI 安装包](https://github.com/badhope/no-money/releases/download/v0.1.15/NoMoney_0.1.15_x64_zh-CN.msi) · 3.99 MB
-- 国内镜像：[GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.15) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.15)
+- [NSIS 安装包](https://github.com/badhope/no-money/releases/download/v0.1.16/NoMoney_0.1.16_x64-setup.exe) · 3.03 MB
+- [MSI 安装包](https://github.com/badhope/no-money/releases/download/v0.1.16/NoMoney_0.1.16_x64_zh-CN.msi) · 4.00 MB
+- 国内镜像：[GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.16) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.16)
 
-安装包未签名，Windows SmartScreen 可能提示“未知发布者”；运行前请先核对 [`releases/0.1.15/README.md`](releases/0.1.15/README.md) 里的 SHA-256。
+安装包未签名，Windows SmartScreen 可能提示“未知发布者”；运行前请先核对 [`releases/0.1.16/README.md`](releases/0.1.16/README.md) 里的 SHA-256。
 
 ## 截图
 
