@@ -16,13 +16,13 @@
 
 ## 下载
 
-Windows 10 / 11 · x64 · v0.1.21
+Windows 10 / 11 · x64 · v0.1.22
 
-- [NSIS 安装包](https://github.com/badhope/no-money/releases/download/v0.1.21/NoMoney_0.1.21_x64-setup.exe) · 3.04 MB
-- [MSI 安装包](https://github.com/badhope/no-money/releases/download/v0.1.21/NoMoney_0.1.21_x64_zh-CN.msi) · 4.01 MB
-- 国内镜像：[GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.21) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.21)
+- [NSIS 安装包](https://github.com/badhope/no-money/releases/download/v0.1.22/NoMoney_0.1.22_x64-setup.exe) · 3.04 MB
+- [MSI 安装包](https://github.com/badhope/no-money/releases/download/v0.1.22/NoMoney_0.1.22_x64_zh-CN.msi) · 4.01 MB
+- 国内镜像：[GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.22) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.22)
 
-安装包未签名，Windows SmartScreen 可能提示“未知发布者”；运行前请先核对 [`releases/0.1.21/README.md`](releases/0.1.21/README.md) 里的 SHA-256。
+安装包未签名，Windows SmartScreen 可能提示“未知发布者”；运行前请先核对 [`releases/0.1.22/README.md`](releases/0.1.22/README.md) 里的 SHA-256。
 
 ## 截图
 
@@ -36,7 +36,7 @@ Windows 10 / 11 · x64 · v0.1.21
 
 ## 它能帮你什么
 
-- **找到下一步。** 选城市、身份和处境，或直接打开七类现成清单；第 1 件事永远标在最前面。
+- **找到下一步。** 选城市、身份和处境，或直接打开八类现成清单；第 1 件事永远标在最前面。
 - **看能主张什么。** 欠薪、工伤、辞退、未休年假等常见纠纷，列出可主张的项目和依据。
 - **把账算明白。** 净收入、有效时薪、个税、养老缴费，以及新毕业生试用期到转正的第一年，每一步假设都摊开。
 - **核对来源。** 每个政策数值都标官方、推算或待核验；没核到的就明说，不装作已核实。
@@ -45,9 +45,10 @@ Windows 10 / 11 · x64 · v0.1.21
 
 | 区域 | 回答什么 |
 |---|---|
-| **该做什么** | 3 步向导 + 七类现成清单，第 1 件事标在最前面 |
+| **该做什么** | 3 步向导 + 八类现成清单，第 1 件事标在最前面 |
+| **毕业第一课** | 给第一次上班的大学生：8 个该懂的常识 + 6 步 13 件可办教程 + 52 城本地官方入口 + 算到手/维权准备单等顺手工具 |
 | **能拿什么** | 权益与待遇，每条带依据和时限 |
-| **怎么弄** | 8 类 18 条 L2 办事教程，材料、步骤、官方入口一条条写清；支持“被辞退能领失业金吗”这类大白话搜索；一条教程可直接分享给工友；整张清单也能一次转发 |
+| **怎么弄** | 9 类 29 条 L2 办事教程，材料、步骤、官方入口一条条写清；支持“被辞退能领失业金吗”这类大白话搜索；一条教程可直接分享给工友；整张清单也能一次转发 |
 | **算一算** | 到手收入、有效时薪、个税与养老，新毕业生还能算试用期到转正的第一年 |
 | **问一问** | 带上当前城市和第 1 件事，直接打开 AI 助手 |
 | **政策与数据** | 本城社保基数、最低工资、税率，以及每个数值的来源与置信度 |

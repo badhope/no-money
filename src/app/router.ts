@@ -10,6 +10,8 @@ export const router = createRouter({
     { path: '/dashboard', name: 'Dashboard', component: () => import('../views/DashboardView.vue'), meta: { title: PAGE_TITLES.dashboard } },
     // 企业职工工资条口径：不套骑手按单模型，独立一页，不占主导航
     { path: '/employee', name: 'Employee', component: () => import('../views/EmployeeView.vue'), meta: { title: PAGE_TITLES.employee } },
+    // 毕业第一课：给第一次上班的大学生；不占主导航第 7 个位置，首页横幅/向导模板/命令面板可达
+    { path: '/graduate', name: 'Graduate', component: () => import('../views/GraduateView.vue'), meta: { title: PAGE_TITLES.graduate, nativeUi: true } },
     { path: '/guides', name: 'Guides', component: () => import('../views/GuidesView.vue'), meta: { title: PAGE_TITLES.guides } },
     { path: '/scenario', name: 'Scenario', component: () => import('../views/ScenarioView.vue'), meta: { title: PAGE_TITLES.scenario } },
     { path: '/planning', name: 'Planning', component: () => import('../views/PlanningView.vue'), meta: { title: PAGE_TITLES.planning } },

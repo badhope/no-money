@@ -9,6 +9,7 @@
         <p class="ux-lede">只收能直接照着办的教程：有材料、有步骤、有时限、有官方入口。点一个主题，挑和你最相关的一条。</p>
       </div>
       <div class="ux-head-tools">
+        <a class="guides-grad-link" href="/graduate" @click.prevent="router.push('/graduate')">毕业第一课 · 新人 6 步 ↗</a>
         <span class="ux-pill"><i></i>{{ totalCount }} 条可办 · {{ officialCount }} 条带官方入口</span>
       </div>
     </section>
@@ -124,7 +125,7 @@ function setCategory(next: GuideFilterKey) {
 <style scoped>
 .guides { display: flex; flex-direction: column; gap: 14px; padding-bottom: 10px; max-width: 1240px; margin: 0 auto; }
 
-.guides-cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(116px, 1fr)); gap: 10px; }
+.guides-cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(98px, 1fr)); gap: 10px; }
 .guides-cat {
   display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
   padding: 13px 14px 11px; text-align: left; cursor: pointer;
@@ -143,6 +144,12 @@ function setCategory(next: GuideFilterKey) {
 .gcat-bar i { display: block; height: 100%; border-radius: 999px; background: var(--accent-income); opacity: .7; }
 .guides-cat.active .gcat-bar i { opacity: 1; background: var(--color-seal); }
 
+.guides-grad-link {
+  display: inline-flex; align-items: center; height: 36px; padding: 0 13px; border-radius: 99px;
+  border: 1px solid var(--color-seal); background: var(--color-bg-primary); color: var(--color-seal-text);
+  font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+.guides-grad-link:hover { background: var(--color-bg-secondary); }
 .guides-search {
   display: flex; flex-direction: column; gap: 6px; padding: 13px 16px;
   border: 1px solid var(--color-border-primary); border-radius: 16px; background: var(--color-bg-primary);

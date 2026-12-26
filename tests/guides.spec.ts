@@ -26,10 +26,17 @@ const USER_PHRASE_CASES: [string, string][] = [
   ['产检费用怎么报', 'right-maternity-medical'],
   ['灵活就业登记怎么办', 'right-flex-registration'],
   ['养老金资格认证怎么弄', 'right-pension-certification'],
+  ['毕业档案怎么办', 'right-grad-archive'],
+  ['签劳动合同注意什么', 'right-grad-contract'],
+  ['第一次交社保怎么查', 'right-grad-social'],
+  ['医保电子凭证怎么领', 'right-grad-medical'],
+  ['试用期最长多久', 'right-probation'],
+  ['高校毕业生补贴怎么领', 'right-new-grad'],
+  ['第一天上班要准备什么', 'guide-rookie-first-day'],
 ]
 
 describe('怎么弄：L2 教程筛选', () => {
-  it('只收 8 类范围内的 L2，且按 priority 稳定排序', () => {
+  it('只收 9 类范围内的 L2，且按 priority 稳定排序', () => {
     const all = guidesForCategory('all')
     expect(all.length).toBeGreaterThan(0)
     for (const item of all) {

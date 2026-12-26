@@ -14,6 +14,9 @@
           </button>
           <button type="button" class="start-cta-secondary" @click="setEntry('benefits')">先看看能拿什么</button>
         </div>
+        <button type="button" class="start-grad-inline" @click="router.push('/graduate')">
+          <span aria-hidden="true">新</span> 刚毕业第一次工作？先看「毕业第一课」<em aria-hidden="true">→</em>
+        </button>
         <div class="start-trust" aria-label="数据与覆盖">
           <div class="start-trust-item"><b>{{ CITY_CHANNELS.length }}<em>城</em></b><span>本地官方入口</span></div>
           <div class="start-trust-item"><b>{{ RIGHTS_CATALOG.length }}<em>条</em></b><span>权益与办事条目</span></div>
@@ -122,6 +125,18 @@
         </div>
       </div>
       <p v-if="actionNote" class="start-mine-note" role="status">{{ actionNote }}</p>
+    </section>
+
+    <section class="start-grad" aria-label="毕业第一课">
+      <div class="start-grad-seal" aria-hidden="true">新</div>
+      <div class="start-grad-copy">
+        <span class="start-grad-kicker">毕业第一课 · 写给第一次上班的你</span>
+        <h3>从离校到第一份工资，<em>该懂的都讲明白</em>。</h3>
+        <p>五险一金、劳动合同、医保、公积金、工资条、档案：8 个常识 + 6 步清单 + 52 城本地官方入口。</p>
+      </div>
+      <button type="button" class="start-grad-cta" @click="router.push('/graduate')">
+        打开毕业第一课 <span aria-hidden="true">→</span>
+      </button>
     </section>
 
     <div class="start-entries-head">
@@ -268,6 +283,7 @@ import RightsPathPanel from '../components/RightsPathPanel.vue'
 import { AlertTriangleIcon, ListChecksIcon, ShieldCheckIcon, WalletIcon } from '../components/icons'
 import { RIGHTS_ENTRIES, type RightsEntryKey } from '../data/rights/entries'
 import { RIGHTS_CATALOG, rightsForEntry, type RightsItem } from '../data/rights/catalog'
+import { GRADUATE_ITEM_IDS } from '../data/rights/graduate'
 import { CITY_CHANNELS } from '../data/cityChannels'
 import { useRightsChecklistStore } from '../stores/rightsChecklist'
 import { useMainStore } from '../stores/main'
@@ -328,7 +344,9 @@ function heroItemTag(item: RightsItem, idx: number): string {
 const coveredL2Ids = new Set(
   RIGHTS_ENTRIES.flatMap(({ key }) => rightsForEntry(key).map((item) => item.id)),
 )
-const extraL2 = RIGHTS_CATALOG.filter((item) => item.level === 'L2' && !coveredL2Ids.has(item.id))
+const GRADUATE_ID_SET = new Set(GRADUATE_ITEM_IDS)
+// 毕业新人条目在「毕业第一课」专页成体系呈现，不在社保入口末尾堆成一大片卡片
+const extraL2 = RIGHTS_CATALOG.filter((item) => item.level === 'L2' && !coveredL2Ids.has(item.id) && !GRADUATE_ID_SET.has(item.id))
 
 function readEntry(): EntryKey {
   const q = route.query.entry
@@ -973,5 +991,48 @@ function clearReminders() {
   .start-paper-sub { font-size: 9.5px; }
   .start-paper-city { font-size: 9px; }
   .start-float-note { transform: translateX(-146px) rotate(-1.2deg); font-size: 9.5px; }
+}
+
+.start-grad-inline {
+  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+  margin-top: 10px; padding: 2px 0; border: 0; background: transparent; cursor: pointer;
+  color: var(--color-seal-text); font-family: inherit; font-size: 12.5px; font-weight: 700;
+}
+.start-grad-inline:hover { text-decoration: underline; text-underline-offset: 3px; }
+.start-grad-inline span {
+  display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px;
+  border-radius: 50%; background: var(--color-seal); color: var(--color-seal-ink); font-size: 10px; font-weight: 700;
+}
+.start-grad-inline em { font-style: normal; }
+/* v0.1.22 毕业第一课横幅：首页四入口之前，只占一条，不抢主流程 */
+.start-grad {
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px 18px; border: 1px solid var(--color-border-primary); border-left: 4px solid var(--color-seal);
+  border-radius: 16px; background: linear-gradient(135deg, var(--color-bg-primary), var(--color-bg-secondary));
+  box-shadow: var(--shadow-card);
+}
+.start-grad-seal {
+  flex: none; width: 44px; height: 44px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--color-seal); color: var(--color-seal-ink);
+  font-family: var(--font-family-display); font-size: 20px; font-weight: 700;
+  box-shadow: 2px 2px 0 var(--color-seal-soft);
+}
+.start-grad-copy { flex: 1; min-width: 0; }
+.start-grad-kicker { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 1.1px; color: var(--color-seal-text); }
+.start-grad-copy h3 { margin: 3px 0 0; font-family: var(--font-family-display); font-size: 20px; line-height: 1.35; font-weight: 700; color: var(--color-text-primary); }
+.start-grad-copy h3 em { font-style: normal; color: var(--color-seal); }
+.start-grad-copy p { margin: 3px 0 0; font-size: 12px; line-height: 1.6; color: var(--color-text-secondary); }
+.start-grad-cta {
+  flex: none; min-height: 40px; padding: 0 16px; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--color-text-primary); background: var(--color-text-primary); color: var(--color-bg-primary);
+  font-family: inherit; font-size: 12.5px; font-weight: 700; white-space: nowrap;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.start-grad-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(24, 38, 31, .16); }
+@media (max-width: 767px) {
+  .start-grad { flex-wrap: wrap; gap: 10px 12px; padding: 13px 14px; }
+  .start-grad-copy h3 { font-size: 18px; }
+  .start-grad-cta { width: 100%; min-height: 42px; }
 }
 </style>

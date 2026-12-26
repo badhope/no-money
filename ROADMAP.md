@@ -10,7 +10,7 @@ See [docs/VERSIONING.md](docs/VERSIONING.md) for the release rule.
 
 ## Where we are now
 
-**0.1.21** is the current baseline. The product direction is settled — a rights-navigation and
+**0.1.22** is the current baseline. The product direction is settled — a rights-navigation and
 public-service guide for workers — and the six-section navigation, standalone guide page,
 new-grad first-year mode, plain-language guide search, guide sharing, whole-checklist sharing,
 the checklist export/share edge fixes, a local phone-calendar reminder, four front-end
@@ -18,8 +18,8 @@ dedupe fixes, the `/policy` manual-body dedupe, the 34-city loading/coverage cle
 
 - [docs/POSITIONING.md](docs/POSITIONING.md) — one-sentence positioning, audience, three questions,
   IA v2, content model, P0/P1/P2, explicit non-goals
-- Six-section nav: 该做什么 / 能拿什么 / 怎么弄 / 算一算 / 问一问 / 政策与数据; `/guides` lists 18
-  L2 how-to entries in 8 categories, with `?cat=` deep links, plain-language search and one-card sharing; saved/generated checklists can be shared as one message
+- Six-section nav: 该做什么 / 能拿什么 / 怎么弄 / 算一算 / 问一问 / 政策与数据; `/guides` lists 29
+  L2 how-to entries in 9 categories, with `?cat=` deep links, plain-language search and one-card sharing; saved/generated checklists can be shared as one message
 - `/employee` now has a new-grad first-year mode: probation + regular months, annual tax and
   take-home; resident mode still blocked on city-level contribution data
 - [docs/REALITY-AND-SCOPE.md](docs/REALITY-AND-SCOPE.md) — 12 real-world blockers, 8 paths,
@@ -155,13 +155,24 @@ content tests. The calculator and all routes still work.
 (the kit is ready in `docs/USER-TEST-2026-12.md`, execution needs real people); tap-to-expand term
 glosses in the UI (the plain wording now lives in the copy itself, there is no glossary popover
 yet). The accessibility pass is shipped in 0.1.1, the visual hierarchy pass in 0.1.2, the
-plain-language copy pass in 0.1.4, the UI-density and visualization pass in 0.1.5 and the rest-of-app pass in 0.1.6. The
-18 guide-scope L2 entries now each have a user-phrase test and a working search alias. The
+plain-language copy pass in 0.1.4, the UI-density and visualization pass in 0.1.5 and the rest-of-app pass in 0.1.6. All guide-scope L2 entries now each have a user-phrase test and a working search alias. The
 six-section nav, standalone guide page and new-grad first-year mode are shipped; 3.8.0 also ships the rights guide, the freshness gate, failure-to-issue automation,
 repository automation, the employee wage-slip slice, seven ready-made checklists and the
 content-review loop. Page-level deadline hints and a user-set `.ics` phone-calendar export exist, but there is no push service or account.
 
 ---
+
+## 0.1.22 — 毕业第一课：给第一次上班的大学生 (shipped 2026-12-26)
+
+**Goal: answer “大学生一出来什么都不懂，该懂的谁教、去哪办、拿不准找谁” in one place.**
+
+- [x] New `/graduate` page: 8 plain-language lessons (五险一金 / 劳动合同 / 社保 / 医保 / 公积金 / 工资条 / 个税 / 档案与防骗), each with “记住一句” and expandable “多知道一点”.
+- [x] 6-stage, 13-item checklist with real L2 tutorials (steps, materials, deadline, official link), local checklist persistence, “全部加入我的清单”, TXT export and print.
+- [x] 52-city local official portal selector (social / medical / housing / employment) + 6 national portals + 6 hotlines.
+- [x] 6 new L2 tutorials (`right-grad-archive`, `right-grad-contract`, `right-grad-social`, `right-grad-medical`, `right-grad-paycheck`, `right-grad-tax-app`); upgraded `right-probation` and `right-new-grad` to L2; catalog now 38 L2.
+- [x] `/guides` adds “入职” category (9 categories / 29 L2) and a “毕业第一课” link; home gets a hero link + banner; wizard adds “毕业第一份工作 · 新人清单” quick template (8 templates); command palette reachable.
+- [x] Assistant prefill: opens with city and first-job graduate question; handoff tools: `/employee`, `/planning`, `/rights?tab=prep`, `/guides`.
+- [x] Unit tests include `tests/graduate.spec.ts`; E2E includes `e2e/graduate.spec.ts`; visual baselines refreshed for new home first screen. 164 E2E pass, full `npm run check` green.
 
 ## 0.1.3 — Release chain and gate repairs (shipped 2026-12-25)
 

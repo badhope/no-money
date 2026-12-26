@@ -76,12 +76,12 @@ test.describe('权益导航 P0：四入口与三步向导', () => {
     await expect(page.getByText('已带入当前清单，确认后点发送；可先改。')).toBeVisible()
   })
 
-  test('七类办事模板可直接出清单、批量加入并导出', async ({ page }) => {
+  test('八类办事模板可直接出清单、批量加入并导出', async ({ page }) => {
     await page.goto('/start')
     await dismissOnboarding(page)
 
     const quickCards = page.locator('.rw-quick-card')
-    await expect(quickCards).toHaveCount(7)
+    await expect(quickCards).toHaveCount(8)
     await page.getByRole('button', { name: /工伤/ }).click()
 
     await expect(page.locator('.rw-template')).toContainText('工伤 30 天倒计时')

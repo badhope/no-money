@@ -73,10 +73,10 @@ describe('三步办事向导', () => {
     wrapper.unmount()
   })
 
-  it('顶部有 7 类模板，点工伤直接出倒计时清单并可批量加入', async () => {
+  it('顶部有 8 类模板，点工伤直接出倒计时清单并可批量加入', async () => {
     const wrapper = mountWizard()
     await wrapper.vm.$nextTick()
-    expect(wrapper.findAll('.rw-quick-card')).toHaveLength(7)
+    expect(wrapper.findAll('.rw-quick-card')).toHaveLength(8)
 
     await clickButton(wrapper, '工伤')
     await wrapper.vm.$nextTick()

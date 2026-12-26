@@ -11,8 +11,9 @@ import {
   type RightsItem,
 } from './catalog'
 
-/** 六段导航里「怎么弄」优先覆盖的 8 类；高温/税优/维权留在各自场景页。 */
+/** 六段导航里「怎么弄」优先覆盖的 9 类；高温/税优/维权留在各自场景页。 */
 export const GUIDE_CATEGORY_KEYS = [
+  'onboard',
   'social',
   'medical',
   'housing',
@@ -39,6 +40,70 @@ export interface GuideFilter {
  * 搜索只负责把原话落到条目，教程正文仍只维护在 RIGHTS_CATALOG。
  */
 export const GUIDE_SEARCH_PHRASES: Record<string, string[]> = {
+  'guide-annual-leave': [
+    '有年假吗',
+    '没休完年假能要钱吗',
+    '未休年假工资怎么算',
+    '年假有几天',
+  ],
+  'guide-rookie-first-day': [
+    '第一天上班要准备什么',
+    '入职第一天带什么',
+    '上班第一天注意什么',
+  ],
+  'guide-rookie-deposit': [
+    '入职要交押金吗',
+    '入职收费合法吗',
+    '上班先交钱',
+  ],
+  'guide-rookie-contract': [
+    '入职签什么合同',
+    '劳动合同和合作协议区别',
+    '签合作协议算不算员工',
+  ],
+  'guide-rookie-penalty': [
+    '被扣工资怎么办',
+    '公司罚款合法吗',
+    '平台扣款怎么申诉',
+  ],
+  'right-grad-archive': [
+    '毕业档案怎么办',
+    '档案去向怎么查',
+    '毕业去向登记怎么填',
+    '档案能自己拿吗',
+  ],
+  'right-grad-contract': [
+    '签劳动合同注意什么',
+    '三方协议和劳动合同区别',
+    '空白合同能签吗',
+    '入职签合同要看什么',
+  ],
+  'right-grad-social': [
+    '第一次交社保怎么查',
+    '单位什么时候交社保',
+    '怎么查社保有没有交',
+    '试用期交社保吗',
+    '电子社保卡怎么领',
+  ],
+  'right-grad-medical': [
+    '医保怎么用',
+    '医保电子凭证怎么领',
+    '看病怎么报销',
+    '异地就医怎么备案',
+    '社保卡怎么激活',
+  ],
+  'right-probation': [
+    '试用期最长多久',
+    '试用期工资怎么算',
+    '试用期能辞退吗',
+    '试用期要交社保吗',
+  ],
+  'right-new-grad': [
+    '高校毕业生补贴怎么领',
+    '就业补贴怎么申请',
+    '见习补贴怎么领',
+    '应届生补贴',
+  ],
   'guide-how-to-pay': [
     '灵活就业人员怎么交社保',
     '自己交养老医保怎么扣费',

@@ -285,6 +285,11 @@ const paletteCommands = computed<Command[]>(() => [
   // 次要页不进主导航（避免六个主项被稀释），但要从命令面板可达：
   // 数据核验对账是"这个数能不能信"的入口，用户想查时找不到会很挫败。
   {
+    id: 'nav-graduate', label: '毕业第一课', hint: '/graduate', kind: 'navigate' as const,
+    group: '页面', keywords: ['graduate', 'biye', '毕业', '大学生', '新人', '五险一金', '社保', '劳动合同'],
+    run: () => { router.push('/graduate') },
+  },
+  {
     id: 'nav-audit', label: '数据核验对账', hint: '/audit', kind: 'navigate' as const,
     group: '页面', keywords: ['audit', 'heyan', '数据', '核验', '对账', '可信'],
     run: () => { router.push('/audit') },

@@ -1,5 +1,5 @@
 /**
- * 七类办事模板的机器校验：
+ * 八类办事模板的机器校验：
  * - 每个模板引用的条目都必须真实存在；
  * - 每个模板给 3–7 条，顺序就是第一条先办；
  * - 不允许重复条目；
@@ -8,11 +8,12 @@
 import { describe, expect, it } from 'vitest'
 import { RIGHTS_TEMPLATES, getRightsForTemplate, missingTemplateItemIds } from '../src/data/rights/templates'
 
-describe('七类办事模板', () => {
-  it('恰好覆盖 7 个高频场景，key 不重复', () => {
-    expect(RIGHTS_TEMPLATES).toHaveLength(7)
-    expect(new Set(RIGHTS_TEMPLATES.map((t) => t.key)).size).toBe(7)
+describe('八类办事模板', () => {
+  it('恰好覆盖 8 个高频场景，key 不重复', () => {
+    expect(RIGHTS_TEMPLATES).toHaveLength(8)
+    expect(new Set(RIGHTS_TEMPLATES.map((t) => t.key)).size).toBe(8)
     expect(RIGHTS_TEMPLATES.map((t) => t.label)).toEqual([
+      expect.stringContaining('毕业第一份工作'),
       expect.stringContaining('入职 7 天'),
       expect.stringContaining('离职交接'),
       expect.stringContaining('工伤'),

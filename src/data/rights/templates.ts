@@ -1,5 +1,5 @@
 /**
- * 七类高频办事模板。
+ * 八类高频办事模板。
  *
  * 模板不是另一套内容，而是把已经审核过的 RightsItem 按真实办事顺序排好：
  * 用户不跟 AI 对话，也能拿到一张能打印、能保存、能逐项打勾的清单。
@@ -14,6 +14,7 @@ import {
 } from './catalog'
 
 export type RightsTemplateKey =
+  | 'graduate-start'
   | 'onboard-7'
   | 'resign-handover'
   | 'injury-30'
@@ -39,6 +40,25 @@ export interface RightsTemplate {
 }
 
 export const RIGHTS_TEMPLATES: RightsTemplate[] = [
+  {
+    key: 'graduate-start',
+    label: '毕业第一份工作 · 新人清单',
+    name: '毕业第一份工作清单',
+    hint: '档案、合同、社保、工资条',
+    intro: '从离校到第一份工资，先把最关键的 7 件事按顺序办：档案、合同、试用期、社保、医保、工资条、个税 App。',
+    identity: 'new-grad',
+    situation: 'first-job',
+    itemIds: [
+      'right-grad-archive',
+      'right-grad-contract',
+      'right-probation',
+      'right-grad-social',
+      'right-grad-medical',
+      'right-grad-paycheck',
+      'right-grad-tax-app',
+    ],
+    note: '更完整的 8 个常识和 6 步路线在「毕业第一课」页；这里先给你一张能直接打勾的 7 件清单。具体金额/比例以当地最新文件为准。',
+  },
   {
     key: 'onboard-7',
     label: '刚入职 · 入职 7 天',
