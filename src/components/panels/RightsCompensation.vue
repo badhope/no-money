@@ -323,6 +323,7 @@
 
 <script setup lang="ts">
 import { ref, reactive, computed, inject, watch, nextTick, type Ref } from 'vue'
+import { useRoute } from 'vue-router'
 import { NCard, NAlert, NInputNumber, NSelect, NSlider, NSwitch, NButton, NTable, NGrid, NGi, NDivider, NSteps, NStep, NTooltip, NTag, useMessage } from 'naive-ui'
 import { useMainStore } from '../../stores/main'
 import SourceTag from '../SourceTag.vue'
@@ -342,7 +343,12 @@ const store = useMainStore()
 const rightsTab = inject<Ref<string>>('rightsTab')
 function goTab(t: string) { if (rightsTab) rightsTab.value = t }
 
-const currentScene = ref('wage')
+const route = useRoute()
+const SCENE_IDS = ['wage', 'injury', 'dismiss', 'algorithm', 'overwork'] as const
+const initialScene = typeof route?.query?.scene === 'string' && (SCENE_IDS as readonly string[]).includes(route.query.scene)
+  ? route.query.scene
+  : 'wage'
+const currentScene = ref(initialScene)
 
 /** 当前城市所属省份：工伤依据文字与法条引用都按省切换 */
 const province = computed(() => provinceOf(store.rule?.city ?? store.work.city) ?? '')
@@ -502,6 +508,10 @@ function selectScene(id: string) {
   userTouched.value = false
   calc()
 }
+
+watch(() => route?.query?.scene, (scene) => {
+  if (typeof scene === 'string' && (SCENE_IDS as readonly string[]).includes(scene)) selectScene(scene)
+})
 
 /** 结果是否只是示例（未确认）：UI 必须与"用户已确认"区分开 */
 const isExample = computed(() => !userTouched.value && !!result.value)

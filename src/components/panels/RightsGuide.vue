@@ -2,7 +2,7 @@
   <div>
     <n-card title="维权行动指南 — 从取证到仲裁" class="card">
       <p class="desc">
-        针对灵活就业场景的完整维权实操指南。包含每一步的具体做法、文书模板、取证清单、时效提醒。
+        从取证到仲裁的完整维权实操指南：每一步做什么、找哪个部门、时限怎么算；企业职工、灵活就业和新业态劳动者都能照着走。
       </p>
     </n-card>
 
@@ -23,14 +23,14 @@
             <p class="step-intro">所有维权的前提。没有证据，再有道理也打不赢。<strong>在争议发生第一时间</strong>完成以下取证：</p>
 
             <div class="checklist-section">
-              <h4>劳动关系证明（先证明你跟平台有关系）</h4>
+              <h4>劳动关系证明（先证明你在哪里上班）</h4>
               <div class="checklist">
-                <label><input type="checkbox" v-model="evidenceChecks[1]" /> 平台APP注册信息截图（手机号、实名认证）</label>
-                <label><input type="checkbox" v-model="evidenceChecks[2]" /> 工牌/工服/配送箱（拍照存档）</label>
-                <label><input type="checkbox" v-model="evidenceChecks[3]" /> 银行流水（标注"XX平台报酬"的记录）</label>
+                <label><input type="checkbox" v-model="evidenceChecks[1]" /> 劳动合同 / 平台协议 / APP 注册与实名认证截图</label>
+                <label><input type="checkbox" v-model="evidenceChecks[2]" /> 工牌 / 工服 / 工装 / 配送箱（拍照存档）</label>
+                <label><input type="checkbox" v-model="evidenceChecks[3]" /> 银行流水（标注「XX公司 / 平台报酬」的记录）</label>
                 <label><input type="checkbox" v-model="evidenceChecks[4]" /> 微信/QQ工作群聊天记录</label>
-                <label><input type="checkbox" v-model="evidenceChecks[5]" /> 考勤记录/系统派单记录（APP内导出或截图）</label>
-                <label><input type="checkbox" v-model="evidenceChecks[6]" /> 平台服务协议/注册时签署的电子合同</label>
+                <label><input type="checkbox" v-model="evidenceChecks[5]" /> 考勤记录 / 排班表 / 系统派单记录（导出或截图）</label>
+                <label><input type="checkbox" v-model="evidenceChecks[6]" /> 入职登记表、电子合同、工牌或工作群记录</label>
               </div>
             </div>
 
@@ -66,7 +66,7 @@
         <!-- Step 2: Platform appeal -->
         <n-card v-if="activeStep === 'appeal'" class="card" title="第2步 — 平台内部申诉">
           <div class="step-body">
-            <p class="step-intro">大部分争议通过平台申诉即可解决。此步骤同时也在为后续法律程序积累证据链。</p>
+            <p class="step-intro">单位职工先向负责人 / HR / 工会书面申诉并留痕；平台从业者走下面的工单与客服渠道。此步骤同时也在为后续法律程序积累证据链。</p>
 
             <div class="checklist-section">
               <h4>申诉渠道</h4>
@@ -147,6 +147,8 @@
                 <div class="agency-card">
                   <h4>总工会 / 新业态工会</h4>
                   <div class="agency-detail">
+                    <p><b>热线：</b>12351 职工服务热线（政策咨询、调解、法律援助指引）</p>
+                    <p><b>在线调解：</b><a :href="OFFICIAL_CHANNELS.union.url" target="_blank" rel="noopener noreferrer" class="guide-link">全国工会职工争议调解服务平台 ↗</a>（2026-11-16 全国上线；也可在「职工之家」App 首页「调解·法援」进入）</p>
                     <p><b>入会方式：</b>{{ unionEntry }}</p>
                     <p><b>服务内容：</b>免费法律咨询 + 调解 + 法律援助 + 帮扶慰问</p>
                     <p><b>地方特色：</b>{{ unionLocal }}</p>
@@ -358,6 +360,7 @@ import { NCard, NAlert, NGrid, NGi, NDivider, NTable } from 'naive-ui'
 import { useMainStore } from '../../stores/main'
 import { provinceOf } from '../../data/provinces'
 import { PROVINCIAL_LEGAL_AID, channelOf } from '../../data/provinceChannels'
+import { OFFICIAL_CHANNELS } from '../../data/rights/officialChannels'
 
 const store = useMainStore()
 const activeStep = ref('evidence')
@@ -398,6 +401,7 @@ const evidenceList = [
 </script>
 
 <style scoped>
+.guide-link { color: var(--color-text-brand); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 
 .quick-nav {
   display: flex; gap: 0; margin-top: 12px;

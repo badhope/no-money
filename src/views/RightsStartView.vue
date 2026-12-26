@@ -200,17 +200,21 @@
         <h3 class="start-section-title">遇到麻烦：先留证据，再走流程</h3>
         <p class="start-section-desc">欠薪、辞退、工伤、扣款——不要只和对方口头拉扯；先把证据固定下来，再找对部门。</p>
       </div>
-      <div class="start-quick">
+      <div class="start-quick start-quick-4">
+        <button type="button" class="start-quick-card" @click="router.push('/rights?tab=prep')">
+          <b>说清情况</b><span>3 分钟生成可打印准备单</span>
+        </button>
         <button type="button" class="start-quick-card" @click="router.push('/rights?tab=compensation')">
           <b>补偿计算</b><span>经济补偿/赔偿金试算</span>
         </button>
         <button type="button" class="start-quick-card" @click="router.push('/rights?tab=guide')">
-          <b>维权指南</b><span>5 步流程 + 法援/工会入口</span>
+          <b>维权指南</b><span>5 步流程 + 12351 工会调解</span>
         </button>
         <button type="button" class="start-quick-card" @click="router.push('/rights?tab=document')">
           <b>文书生成</b><span>仲裁申请书/被迫解除通知等</span>
         </button>
       </div>
+      <RightsPathPanel />
       <div class="start-list">
         <RightsItemCard v-for="item in list" :key="item.id" :item="item" />
       </div>
@@ -224,6 +228,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { createPageHeading } from '../components/PageHeading'
 import RightsWizard from '../components/RightsWizard.vue'
 import RightsItemCard from '../components/RightsItemCard.vue'
+import RightsPathPanel from '../components/RightsPathPanel.vue'
 import { AlertTriangleIcon, ListChecksIcon, ShieldCheckIcon, WalletIcon } from '../components/icons'
 import { RIGHTS_ENTRIES, type RightsEntryKey } from '../data/rights/entries'
 import { RIGHTS_CATALOG, rightsForEntry, type RightsItem } from '../data/rights/catalog'
@@ -534,6 +539,7 @@ function clearReminders() {
 .start-extra-card b { font-size: var(--font-size-sm); }
 .start-extra-card span { color: var(--color-text-brand); }
 .start-quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.start-quick.start-quick-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .start-quick-card {
   display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
   padding: 15px 16px; text-align: left; cursor: pointer;
@@ -639,6 +645,7 @@ function clearReminders() {
   .start-tab-icon :deep(svg) { width: 18px; height: 18px; }
   .start-tab-label { font-size: var(--font-size-md); }
   .start-quick { grid-template-columns: 1fr; }
+  .start-quick.start-quick-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .start-extra-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {

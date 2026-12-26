@@ -50,30 +50,31 @@ beforeEach(() => {
 })
 
 describe('维权页签结构', () => {
-  it('三个页签都渲染出来', async () => {
+  it('四个页签都渲染出来', async () => {
     const { wrapper } = await mountView()
     await nextTick()
     await nextTick()
 
     const html = wrapper.html()
-    for (const label of ['补偿计算', '维权指南', '文书生成']) {
+    for (const label of ['情况梳理', '补偿计算', '维权指南', '文书生成']) {
       expect(html, `缺少页签「${label}」`).toContain(label)
     }
 
     wrapper.unmount()
   })
 
-  it('页签数量为 3，顺序是 补偿 → 指南 → 文书（主链路顺序）', async () => {
+  it('页签数量为 4，顺序是 情况梳理 → 补偿 → 指南 → 文书（主链路顺序）', async () => {
     const { wrapper } = await mountView()
     await nextTick()
     await nextTick()
     await new Promise((r) => setTimeout(r, 150))
 
     const tabs = wrapper.findAll('.n-tabs-tab')
-    expect(tabs.length).toBe(3)
-    expect(tabs[0].text()).toContain('补偿计算')
-    expect(tabs[1].text()).toContain('维权指南')
-    expect(tabs[2].text()).toContain('文书生成')
+    expect(tabs.length).toBe(4)
+    expect(tabs[0].text()).toContain('情况梳理')
+    expect(tabs[1].text()).toContain('补偿计算')
+    expect(tabs[2].text()).toContain('维权指南')
+    expect(tabs[3].text()).toContain('文书生成')
 
     wrapper.unmount()
   })
@@ -90,7 +91,7 @@ describe('补偿结果的生命周期', () => {
     expect(store.compensation).toBeTruthy()
 
     const tabs = wrapper.findAll('.n-tabs-tab')
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 4; i++) {
       await tabs[i].trigger('click')
       await nextTick()
       await new Promise((r) => setTimeout(r, 100))

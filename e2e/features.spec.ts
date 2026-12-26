@@ -168,7 +168,7 @@ test.describe('核心功能', () => {
   })
 
   test('权益页区分可直接主张与条件项', async ({ page }) => {
-    await page.goto('/rights')
+    await page.goto('/rights?tab=compensation')
     await dismissOnboarding(page)
 
     const body = await page.locator('body').innerText()

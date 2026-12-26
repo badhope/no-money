@@ -10,7 +10,7 @@ See [docs/VERSIONING.md](docs/VERSIONING.md) for the release rule.
 
 ## Where we are now
 
-**0.1.14** is the current baseline. The product direction is settled — a rights-navigation and
+**0.1.15** is the current baseline. The product direction is settled — a rights-navigation and
 public-service guide for workers — and the six-section navigation, standalone guide page,
 new-grad first-year mode, plain-language guide search, guide sharing, whole-checklist sharing,
 the checklist export/share edge fixes, a local phone-calendar reminder, four front-end
@@ -76,6 +76,13 @@ dedupe fixes, the `/policy` manual-body dedupe, the 34-city loading/coverage cle
   card to sit beside the ring (labels off, legend + tooltip), and adds a P10–P90 income range ruler
   to the volatility card; visual baselines are re-recorded and the e2e helper waits for the
   first-paint shell to detach
+- 0.1.15 (2026-12-26) fills the "what do I do next" gap with research-backed features:
+  the home trouble tab gets five action paths (wage / dismissal / injury / no-contract /
+  overtime) with three first steps, official channels, deadlines and pitfalls; /rights gets
+  a default "情况梳理" tab that turns a plain-language account into a copyable/downloadable
+  case-prep sheet locally (no upload, no storage); official channels add the national union
+  dispute-mediation platform (12351, launched 2026-11-16), 12333 online mediation, 12348
+  legal aid and Guangdong's official labour-rights calculator. See docs/REFERENCE-2026-12.md.
 - 0.1.14 (2026-12-26) carries the seal identity into every brand asset: cinnabar "没"
   seal icons replace the old teal icons in PWA, Windows installer / .ico, system tray and
   SVG sources; a new 1200×630 paper-and-seal OG cover replaces the dark tech banner; the

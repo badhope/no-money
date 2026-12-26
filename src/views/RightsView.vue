@@ -2,8 +2,8 @@
   <PageHeading />
   <section class="page-intro">
     <span class="page-intro-kicker">维权 · 补偿 / 指南 / 文书</span>
-    <h2>先把能拿的钱算清楚，再决定怎么谈</h2>
-    <p>同一页走完：估算补偿 → 看流程与时限 → 生成可提交的文书。金额只作谈判底稿，最终以当地标准和证据为准。</p>
+    <h2>先把事情理清，再决定怎么谈</h2>
+    <p>同一页走完：说清情况 → 估算补偿 → 看流程与时限 → 生成可提交的文书。全程只在本机，不上传、不保存。</p>
   </section>
   <!-- display-directive="show:lazy"：三个面板是同一条链路（补偿 → 指南 → 文书），
        用户会反复来回切。首次访问才挂载（lazy），访问过就保留（show），
@@ -14,6 +14,9 @@
        （calc() 只由规则变更与用户输入触发，不在 onMounted 里跑）。
        这里选 show:lazy 是为了省掉重复挂载的开销，不是因为不加就会丢数据。 -->
   <n-tabs type="line" v-model:value="tab" style="margin-top: -8px" display-directive="show:lazy">
+    <n-tab-pane name="prep" tab="情况梳理">
+      <RightsCasePrep />
+    </n-tab-pane>
     <n-tab-pane name="compensation" tab="补偿计算">
       <RightsCompensation />
     </n-tab-pane>
@@ -32,15 +35,16 @@ const PageHeading = createPageHeading('rights')
 
 import { provide } from 'vue'
 import { NTabs, NTabPane } from 'naive-ui'
+import RightsCasePrep from '../components/panels/RightsCasePrep.vue'
 import RightsCompensation from '../components/panels/RightsCompensation.vue'
 import RightsGuide from '../components/panels/RightsGuide.vue'
 import DocumentGenerator from '../components/panels/DocumentGenerator.vue'
 import { useTabQuery } from '../composables/useTabQuery'
 
-const TAB_NAMES = ['compensation', 'guide', 'document'] as const
+const TAB_NAMES = ['prep', 'compensation', 'guide', 'document'] as const
 
 // 维权是一条链路：算补偿 → 查指南 → 出文书，面板间通过该 ref 切换。
 // 页签同时写回 ?tab=，让 /start 的三个快捷入口能落到各自面板，而不是全停在补偿计算。
-const tab = useTabQuery(TAB_NAMES, 'compensation')
+const tab = useTabQuery(TAB_NAMES, 'prep')
 provide('rightsTab', tab)
 </script>

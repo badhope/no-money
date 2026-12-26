@@ -132,10 +132,26 @@ test.describe('权益导航 P0：四入口与三步向导', () => {
     await expect(page.getByRole('button', { name: /补偿计算/ })).toBeVisible()
   })
 
-  test('遇到麻烦的三个快捷入口落到各自页签', async ({ page }) => {
+  test('遇到麻烦的三个快捷入口落到各自页签，先走哪条路与情况梳理可用', async ({ page }) => {
     await page.goto('/start?entry=trouble')
     await dismissOnboarding(page)
 
+    // 五条场景路径面板：默认欠薪，可切到突然被辞退，官方工会渠道可见
+    await expect(page.getByText('先做这 3 件事')).toBeVisible()
+    await page.getByRole('tab', { name: '突然被辞退' }).click()
+    await expect(page.getByText(/先拿到书面解除通知/)).toBeVisible()
+    await expect(page.locator('.rp').getByRole('link', { name: /打开官方入口/ }).first()).toHaveAttribute('href', 'https://web.zytjfw.12351.cn/')
+
+    // 说清情况 → 情况梳理页签，填一段经过能生成准备单
+    await page.getByRole('button', { name: /说清情况/ }).click()
+    await expect(page).toHaveURL(/\/rights\?tab=prep/)
+    await expect(page.getByText('先把你遇到的事说清楚')).toBeVisible({ timeout: 15_000 })
+    await page.locator('.prep-field textarea').fill('2025 年 3 月入职，月薪 6000，没签合同也没交社保；2026 年 11 月老板口头辞退，还欠两个月工资。')
+    await expect(page.locator('.prep-sheet')).toContainText('劳动维权情况梳理单')
+    await expect(page.locator('.prep-sheet')).toContainText('老板口头辞退')
+
+    await page.goto('/start?entry=trouble')
+    await dismissOnboarding(page)
     await page.getByRole('button', { name: /维权指南/ }).click()
     await expect(page).toHaveURL(/\/rights\?tab=guide/)
     await expect(page.getByText('维权行动指南 — 从取证到仲裁')).toBeVisible({ timeout: 15_000 })
