@@ -160,11 +160,32 @@ public class CityScreen {
         buildPolicyCard(city);
         String[] keys = {"social", "medical", "housing", "employment"};
         String[] names = {"社会保险", "医疗保险", "住房公积金", "就业服务"};
+        StringBuilder badSvc = new StringBuilder();
+        int badSvcCount = 0;
+        for (String key : keys) {
+            AppData.ServiceLink sv = city.services.get(key);
+            if (sv == null || sv.url == null || sv.url.isEmpty()) continue;
+            AppData.LinkIssue issue = act.data.linkHealth.issueFor(sv.url);
+            if (issue != null) {
+                if (badSvcCount > 0) badSvc.append("、");
+                badSvc.append(sv.name).append("（").append(issue.httpStatus > 0 ? "HTTP " + issue.httpStatus : "超时/失败").append("）");
+                badSvcCount++;
+            }
+        }
+        if (badSvcCount > 0) {
+            LinearLayout banner = Ui.card(act, Ui.WARN_SOFT, Ui.WARN);
+            banner.addView(Ui.text(act, "⚠ 本城 " + badSvcCount + " 个官方入口巡检暂时打不开（已标黄）", 12.5f, Ui.WARN, true));
+            banner.addView(Ui.text(act, badSvc + "。打不开不等于失效（常见于防爬/网络波动），可直接点开重试；仍不行先拨本地热线。", 11f, Ui.TEXT_2, false), lpTop(3));
+            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            blp.bottomMargin = Ui.dp(act, 8);
+            cityBox.addView(banner, blp);
+        }
         for (int i = 0; i < keys.length; i++) {
             AppData.ServiceLink sv = city.services.get(keys[i]);
             if (sv == null) continue;
-            LinearLayout card = Ui.card(act);
-            card.addView(Ui.kicker(act, names[i]));
+            AppData.LinkIssue issue = act.data.linkHealth.issueFor(sv.url);
+            LinearLayout card = issue == null ? Ui.card(act) : Ui.card(act, Ui.WARN_SOFT, Ui.WARN);
+            card.addView(Ui.kicker(act, names[i] + (issue == null ? "" : " · 巡检异常")));
             TextView name = Ui.text(act, sv.name, 15, Ui.INK, true);
             name.setPadding(0, Ui.dp(act, 5), 0, Ui.dp(act, 2));
             card.addView(name);
@@ -176,7 +197,12 @@ public class CityScreen {
             TextView url = Ui.text(act, host, 10.5f, Ui.TEXT_3, false);
             url.setPadding(0, Ui.dp(act, 2), 0, Ui.dp(act, 7));
             card.addView(url);
-            TextView open = Ui.button(act, "打开官网 ↗", 0);
+            if (issue != null) {
+                TextView warn = Ui.text(act, "⚠ 巡检异常：" + issue.reason() + "。仍可点开重试，或先拨本地热线。", 10.5f, Ui.WARN, false);
+                warn.setPadding(0, 0, 0, Ui.dp(act, 6));
+                card.addView(warn);
+            }
+            TextView open = Ui.button(act, issue == null ? "打开官网 ↗" : "再试打开官网 ↗", 0);
             open.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) { Ui.openUrl(act, sv.url); }
             });
@@ -212,6 +238,14 @@ public class CityScreen {
         hot.addView(hs);
         hot.addView(Ui.text(act, city.hotlines, 11.5f, Ui.TEXT_2, false));
         cityBox.addView(hot);
+        AppData.LinkHealth lh = act.data.linkHealth;
+        if (lh.total > 0) {
+            String day = lh.checkedAt.length() >= 10 ? lh.checkedAt.substring(0, 10) : lh.checkedAt;
+            TextView foot = Ui.text(act, "官方链接巡检 " + day + "：共 " + lh.total + " 个（政策依据 " + lh.sourceTotal + " + 52 城入口 " + lh.cityTotal + "），正常 " + lh.ok + " · 暂时打不开 " + lh.unreachable + "（已标黄，不替换为第三方链接）。", 10.5f, Ui.TEXT_3, false);
+            LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            flp.topMargin = Ui.dp(act, 7);
+            cityBox.addView(foot, flp);
+        }
     }
 
     private void buildPolicyCard(final AppData.City city) {
@@ -260,10 +294,221 @@ public class CityScreen {
             hs.addView(sr);
             card.addView(hs);
             card.addView(Ui.text(act, "点依据可打开官方原文 / 原文转述；推算项已标注，办理前请再向当地 12333 核实。", 10f, Ui.TEXT_3, false), lpTop(3));
+            StringBuilder flagged = new StringBuilder();
+            int flaggedCount = 0;
+            for (AppData.CitySource cs : cc.quickSources) {
+                AppData.LinkIssue li = act.data.linkHealth.issueFor(cs.url);
+                if (li != null) {
+                    if (flaggedCount > 0) flagged.append("、");
+                    flagged.append(cs.label).append("依据（").append(li.httpStatus > 0 ? "HTTP " + li.httpStatus : "超时/失败").append("）");
+                    flaggedCount++;
+                }
+            }
+            if (flaggedCount > 0) {
+                TextView fw = Ui.text(act, "⚠ 依据链接巡检异常：" + flagged + "。已保留原链接，可点开重试或拨 12333；打不开不代表政策失效。", 10.5f, Ui.WARN, false);
+                fw.setBackground(Ui.round(Ui.WARN_SOFT, 0, 8, act));
+                fw.setPadding(Ui.dp(act, 8), Ui.dp(act, 6), Ui.dp(act, 8), Ui.dp(act, 6));
+                LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                flp.topMargin = Ui.dp(act, 6);
+                card.addView(fw, flp);
+            }
         }
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         clp.bottomMargin = Ui.dp(act, 8);
         cityBox.addView(card, clp);
+        buildCityExtras(city);
+    }
+
+    /** 额外条款拆成独立卡片（医保档位 / 公积金贷款 / 失业金），避免把一张速查卡塞成密密麻麻的长文。 */
+    private void buildCityExtras(AppData.City city) {
+        AppData.CityCalc cc = act.data.calc(city.city);
+        if (cc == null) return;
+        if (!cc.medicalTiers.isEmpty()) {
+            LinearLayout c = Ui.card(act);
+            renderMedicalTiers(c, cc);
+            addExtraCard(c);
+        }
+        boolean hfMissing = !cc.housingFund.collected;
+        boolean unMissing = !cc.unemployment.collected;
+        if (hfMissing && unMissing) {
+            LinearLayout c = Ui.card(act, Ui.WARN_SOFT, Ui.WARN);
+            renderMissingBoth(c, city);
+            addExtraCard(c);
+            return;
+        }
+        if (!hfMissing) {
+            LinearLayout c = Ui.card(act);
+            renderHousingFund(c, cc);
+            addExtraCard(c);
+        } else {
+            LinearLayout c = Ui.card(act, Ui.WARN_SOFT, Ui.WARN);
+            renderMissingOne(c, city, "公积金贷款规则", "未收录本地最高额度、首付比例与上浮条件（不猜数）；点官方入口或拨 12329 看最新口径。", "housing", "打开公积金官方入口 ↗");
+            addExtraCard(c);
+        }
+        if (!unMissing) {
+            LinearLayout c = Ui.card(act);
+            renderUnemployment(c, cc);
+            addExtraCard(c);
+        } else {
+            LinearLayout c = Ui.card(act, Ui.WARN_SOFT, Ui.WARN);
+            renderMissingOne(c, city, "失业金标准", "未收录本地发放标准（不猜数）；点官方入口或拨 12333 看最新口径。全国通行条件：失业保险累计缴满 1 年、非因本人意愿中断就业、已办失业登记并有求职要求。", "employment", "打开人社 / 就业官方入口 ↗");
+            addExtraCard(c);
+        }
+    }
+
+    private void addExtraCard(LinearLayout c) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.bottomMargin = Ui.dp(act, 8);
+        cityBox.addView(c, lp);
+    }
+
+    private void addGroupTitle(LinearLayout card, String title, String badge, boolean warn) {
+        LinearLayout row = Ui.row(act);
+        LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        rlp.topMargin = Ui.dp(act, card.getChildCount() == 0 ? 0 : 10);
+        row.addView(Ui.text(act, title, 12.5f, Ui.INK, true), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        if (badge != null && !badge.isEmpty()) {
+            TextView b = Ui.text(act, badge, 9.5f, warn ? Ui.WARN : Ui.SUCCESS, false);
+            b.setBackground(Ui.round(warn ? Ui.WARN_SOFT : Ui.SUCCESS_SOFT, 0, 99, act));
+            b.setPadding(Ui.dp(act, 7), Ui.dp(act, 2), Ui.dp(act, 7), Ui.dp(act, 2));
+            row.addView(b);
+        }
+        card.addView(row, rlp);
+    }
+
+    private void addBenefitSourceButtons(LinearLayout card, List<AppData.BenefitSource> sources) {
+        if (sources == null || sources.isEmpty()) return;
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(act);
+        hs.setHorizontalScrollBarEnabled(false);
+        LinearLayout sr = Ui.row(act);
+        StringBuilder titles = new StringBuilder();
+        int shown = 0;
+        for (final AppData.BenefitSource src : sources) {
+            if (src == null) continue;
+            if (!titles.toString().isEmpty()) titles.append("；");
+            titles.append(src.title);
+            if (src.docNo != null && !src.docNo.isEmpty()) titles.append("（").append(src.docNo).append("）");
+            if (src.url == null || !src.url.startsWith("http")) continue;
+            AppData.LinkIssue li = act.data.linkHealth.issueFor(src.url);
+            String date = src.date != null && src.date.length() >= 10 ? src.date.substring(0, 10) : (src.date == null ? "" : src.date);
+            String label = (date.isEmpty() ? "官方原文" : date + " 原文") + (li != null ? "（巡检异常）" : "") + " ↗";
+            TextView b = Ui.button(act, label, 1);
+            b.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 10.5f);
+            b.setMinHeight(Ui.dp(act, 32));
+            b.setPadding(Ui.dp(act, 8), Ui.dp(act, 4), Ui.dp(act, 8), Ui.dp(act, 4));
+            if (li != null) {
+                b.setBackground(Ui.round(Ui.WARN_SOFT, Ui.WARN, 11, act));
+                b.setTextColor(Ui.WARN);
+            }
+            b.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { Ui.openUrl(act, src.url); }
+            });
+            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            blp.rightMargin = Ui.dp(act, 6);
+            blp.topMargin = Ui.dp(act, 5);
+            sr.addView(b, blp);
+            shown++;
+        }
+        if (shown > 0) { hs.addView(sr); card.addView(hs); }
+        if (titles.length() > 0) card.addView(Ui.text(act, "来源：" + titles, 10f, Ui.TEXT_3, false), lpTop(3));
+    }
+
+    private void renderMedicalTiers(LinearLayout card, AppData.CityCalc cc) {
+        if (cc.medicalTiers.isEmpty()) return;
+        addGroupTitle(card, "医保缴费档位（灵活就业）", cc.medicalTiers.size() + " 档", false);
+        for (AppData.MedicalTier t : cc.medicalTiers) {
+            String head = "· " + t.name + "：" + fmtPct(t.rate);
+            if (t.baseMonthly > 0) {
+                double monthly = Math.round(t.baseMonthly * t.rate * 100.0) / 100.0;
+                head += " · 基数 " + trimNum(t.baseMonthly) + " 元/月 · 月缴约 " + trimNum(monthly) + " 元";
+            }
+            TextView h = Ui.text(act, head, 11.5f, Ui.INK, true);
+            h.setPadding(0, Ui.dp(act, 5), 0, 0);
+            card.addView(h);
+            if (t.note != null && !t.note.isEmpty()) card.addView(Ui.text(act, t.note, 10.5f, Ui.TEXT_2, false), lpTop(1));
+        }
+        AppData.MedicalTier first = cc.medicalTiers.get(0);
+        String srcLine = "来源：" + first.sourceTitle + " · 核验 " + first.sourceDate + " · " + ("official".equals(first.sourceConfidence) ? "官方" : ("derived".equals(first.sourceConfidence) ? "官方数值折算（推算）" : "待核验"));
+        if (first.sourceIssuedBy != null && !first.sourceIssuedBy.isEmpty()) srcLine += " · " + first.sourceIssuedBy;
+        card.addView(Ui.text(act, srcLine, 10f, Ui.TEXT_3, false), lpTop(3));
+        if (first.sourceUrl != null && first.sourceUrl.startsWith("http")) {
+            AppData.LinkIssue li = act.data.linkHealth.issueFor(first.sourceUrl);
+            TextView b = Ui.button(act, li == null ? "看医保档位官方原文 ↗" : "看医保档位官方原文（巡检异常，重试）↗", 1);
+            b.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 10.5f);
+            b.setMinHeight(Ui.dp(act, 32));
+            b.setPadding(Ui.dp(act, 8), Ui.dp(act, 4), Ui.dp(act, 8), Ui.dp(act, 4));
+            if (li != null) { b.setBackground(Ui.round(Ui.WARN_SOFT, Ui.WARN, 11, act)); b.setTextColor(Ui.WARN); }
+            b.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { Ui.openUrl(act, first.sourceUrl); }
+            });
+            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            blp.topMargin = Ui.dp(act, 5);
+            card.addView(b, blp);
+        }
+    }
+
+    private void renderMissingBoth(LinearLayout card, AppData.City city) {
+        addGroupTitle(card, "公积金贷款 · 失业金", "未收录", true);
+        card.addView(Ui.text(act, "这两项本地数值未收录，不猜数；点官方入口或拨 12329 / 12333 查最新口径。全国通行失业金条件：失业保险累计缴满 1 年、非因本人意愿中断就业、已办失业登记并有求职要求。", 11f, Ui.TEXT_2, false), lpTop(3));
+        LinearLayout row = Ui.row(act);
+        addSmallLinkButton(row, city, "housing", "公积金官方入口 ↗");
+        addSmallLinkButton(row, city, "employment", "人社 / 就业入口 ↗");
+        LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        rlp.topMargin = Ui.dp(act, 6);
+        card.addView(row, rlp);
+    }
+
+    private void renderMissingOne(LinearLayout card, AppData.City city, String title, String desc, String serviceKey, String btnLabel) {
+        addGroupTitle(card, title, "未收录", true);
+        card.addView(Ui.text(act, desc, 11f, Ui.TEXT_2, false), lpTop(3));
+        LinearLayout row = Ui.row(act);
+        addSmallLinkButton(row, city, serviceKey, btnLabel);
+        LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        rlp.topMargin = Ui.dp(act, 6);
+        card.addView(row, rlp);
+    }
+
+    private void addSmallLinkButton(LinearLayout row, AppData.City city, String serviceKey, String label) {
+        AppData.ServiceLink sv = city.services.get(serviceKey);
+        if (sv == null && "employment".equals(serviceKey)) sv = city.services.get("social");
+        if (sv == null || sv.url == null || !sv.url.startsWith("http")) return;
+        final String url = sv.url;
+        AppData.LinkIssue li = act.data.linkHealth.issueFor(url);
+        TextView b = Ui.button(act, label + (li != null ? "（巡检异常）" : ""), 1);
+        b.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 11f);
+        b.setMinHeight(Ui.dp(act, 34));
+        b.setPadding(Ui.dp(act, 10), Ui.dp(act, 5), Ui.dp(act, 10), Ui.dp(act, 5));
+        if (li != null) { b.setBackground(Ui.round(Ui.WARN_SOFT, Ui.WARN, 11, act)); b.setTextColor(Ui.WARN); }
+        b.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { Ui.openUrl(act, url); }
+        });
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        blp.rightMargin = Ui.dp(act, 6);
+        row.addView(b, blp);
+    }
+
+    private void renderHousingFund(LinearLayout card, AppData.CityCalc cc) {
+        AppData.HousingFund hf = cc.housingFund;
+        addGroupTitle(card, "公积金贷款最高额度", "已核验", false);
+        addKeyVal(card, "单人申请", trimNum(hf.singleMax) + " 万元");
+        addKeyVal(card, "双人 / 家庭", trimNum(hf.familyMax) + " 万元");
+        if (hf.minDownPaymentPct > 0) addKeyVal(card, "最低首付", hf.minDownPaymentPct + "%");
+        if (hf.note != null && !hf.note.isEmpty()) card.addView(Ui.text(act, hf.note, 11f, Ui.TEXT_2, false), lpTop(4));
+        card.addView(Ui.text(act, "核验 " + hf.verifiedAt + " · 阶段性政策，以当地公积金中心审核为准。", 10f, Ui.TEXT_3, false), lpTop(3));
+        addBenefitSourceButtons(card, hf.sources);
+    }
+
+    private void renderUnemployment(LinearLayout card, AppData.CityCalc cc) {
+        AppData.Unemployment un = cc.unemployment;
+        boolean derived = "derived".equals(un.confidence);
+        addGroupTitle(card, "失业金标准", derived ? "推算 · 90%" : "已核验", false);
+        addKeyVal(card, "参考标准", trimNum(un.monthly) + " 元/月");
+        if (un.formulaBase > 0 && un.rate > 0) {
+            addKeyVal(card, "计算方式", "最低工资 " + trimNum(un.formulaBase) + " 元 × " + Math.round(un.rate * 100) + "%");
+        }
+        if (un.note != null && !un.note.isEmpty()) card.addView(Ui.text(act, un.note, 11f, Ui.TEXT_2, false), lpTop(4));
+        card.addView(Ui.text(act, "核验 " + un.verifiedAt + " · 以社保经办核定为准。", 10f, Ui.TEXT_3, false), lpTop(3));
+        addBenefitSourceButtons(card, un.sources);
     }
 
     private void addKeyVal(LinearLayout parent, String key, String value) {

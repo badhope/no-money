@@ -3,6 +3,26 @@
 All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 版本口径：`0.MINOR.PATCH` 三段式，默认只递增末段；架构/依赖边界级切换才升 MINOR；历史 `3.x` 标签保留。
 
+## [0.4.2] — 2026-12-28
+
+Android 原生版 0.4.2：按 `docs/ANDROID-ROADMAP.md` 完成 0.4.2 清单（城市条款扩充、政策更新订阅、官方链接巡检）；数据版本升至 `2026.12.28.2`。
+
+### Added / Changed
+
+- **城市条款扩充**：导出脚本接入 `src/data/cityBenefits.ts` 与 `public/rules/*.json` 的 `medicalTiers`：17 城共 36 档医保缴费档位（`id/name/rate/baseMonthly/note` + 来源标题/URL/日期/置信度/文号/执行时间）；广东 21 市失业金标准按《广东省失业保险条例》第十九条（当地最低工资 × 90%）推导并标 `confidence=derived`，附最低工资文件与条例两份来源；广州/深圳/东莞/佛山/珠海/中山/惠州 7 城公积金贷款最高额度、最低首付与上浮说明（文号/有效期/官方原文）。其余城市导出 `collected=false`，原生端明确写「未收录（不猜数）」并给官方入口与 12329 / 12333。
+- **城市页去密集**：基础政策速查卡只保留基数/费率/最低工资/计发基数与依据；医保档位、公积金贷款、失业金各自拆成独立卡片；两端都缺的城市合并成一张紧凑「未收录」卡与官方入口按钮；未单列医保档位的城市不额外堆说明。
+- **官方链接巡检**：新增 `scripts/check-city-links.ts`（`npm run links:city`）并发检查 52 城 156 个唯一官方入口 URL 的 HTTP 状态，写 `public/data/city-link-status.json`；导出脚本合并 `source-watch-status.json`（政策依据 232 个）为 `linkHealth`（共 388 个：正常 328 / 暂时打不开 60；按状态区分 404/410 与 403/412/429/503/超时）。城市页入口卡片、依据按钮、医保原文按钮与缺失卡入口标黄并说明原因；页面底部与工具页显示巡检日期与数量；更新日志写入巡检摘要。`source-watch.yml` 增加巡检步骤并把 `city-link-status.json` 一并发布到 `data-status` 分支。
+- **政策更新订阅**：`latest.json` 增加 `changeScope`（本轮涉及 31 城、`roles: "*"`）；`Updates` 解析来源范围并返回 `scoped/relevant`；`UpdateJobService` 在开启「只提醒我在意的城市与身份」且变化与当前 `city_id`/`role_last` 无关时静默落盘不通知（有新版本 App 仍提醒）；工具页新增开关与当前范围说明、更新信息增加关注范围与链接巡检行；换城市/身份自动跟随，无需账号。
+- **版本**：Android `versionName 0.4.2` / `versionCode 4200`，`Updates.APP_VERSION_CODE=4200`；数据版本 `2026.12.28.2`、`publishedAt=2026-12-28`；APK 1,272,587 bytes，SHA-256 `887e777eea7905e269db34463d3b7032f9cfafb777159f1b9b4d9157d8bc6d79`；`site/android/latest.json` 的 `appVersionCode=4200`、`appVersionName=0.4.2`、`changeScope` 已写入。
+
+### Verification
+
+- 数据导出：`android/assets/data/app-data.json`、`site/android/app-data.json` 字节一致（350,391 bytes，SHA-256 `cc85c446d3546040674dbd87b00d6e455af5faf5f08883722fcdb5d721cbac4f`）；`latest.json` 的 `sha256`/`size` 一致；17 城 36 档医保、7 城公积金、21 城失业金、31 城 `changeScope`、388 项链接巡检（60 异常）与源文件一致。
+- ECJ 全量编译、d8 单 dex、`apksigner verify` v2+v3 通过；权限仍仅 INTERNET / ACCESS_NETWORK_STATE / POST_NOTIFICATIONS / RECEIVE_BOOT_COMPLETED；无 WebView / LambdaMetafactory 残留；Manifest 组件齐全；`assets/data/app-data.json` 与 `site/android/app-data.json` 字节一致。
+- `npm run check` 全量通过（含 vue-tsc、typecheck:test、依赖环、单测+覆盖、引擎自检、52 城新鲜度）。
+- 三端推送 main；GitHub Actions CI 两项通过；GitHub Release v0.1.27 替换为 `NoMoney_0.4.2_android.apk` 并回读哈希一致；三镜像 `latest.json` 实测 `2026.12.28.2 / 4200 / 0.4.2` 且数据包 SHA 一致。
+- 环境无 Android 模拟器 / adb / 真机，未做真机截图与交互验收；新增的独立条款卡片、链接标黄、关注范围开关与静默更新需真机验证。
+
 ## [0.4.1] — 2026-12-28
 
 Android 原生版 0.4.1：按 `docs/ANDROID-ROADMAP.md` 完成 0.4.1 清单（通知栏标记已办、材料夹标签/压缩/多选、搜索同义词与相近建议、大字号、紧凑组件、无障碍）；数据版本维持 `2026.12.28.1`。

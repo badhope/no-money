@@ -41,6 +41,8 @@ public final class Ui {
     public static final int GOLD = Color.parseColor("#b8862e");
     public static final int SUCCESS = Color.parseColor("#2e7a5d");
     public static final int SUCCESS_SOFT = Color.parseColor("#e7f1ea");
+    public static final int WARN = Color.parseColor("#b7791f");
+    public static final int WARN_SOFT = Color.parseColor("#fbf1dd");
     public static final int DARK_GREEN = Color.parseColor("#21453a");
 
     public static int dp(Context c, float v) {

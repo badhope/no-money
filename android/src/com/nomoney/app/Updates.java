@@ -36,8 +36,8 @@ public final class Updates {
     private static final String PREFS = "nomoney_native";
     private static final String UPDATE_PATH = "update/app-data.json";
     /** 与 AndroidManifest.xml 的 versionCode 保持一致；用于提示 App 新版本。 */
-    public static final int APP_VERSION_CODE = 4100;
-    public static final String APP_VERSION_NAME = "0.4.1";
+    public static final int APP_VERSION_CODE = 4200;
+    public static final String APP_VERSION_NAME = "0.4.2";
     public static final int UP_TO_DATE = 0;
     public static final int UPDATED = 1;
     public static final int FAILED = 2;
@@ -52,6 +52,8 @@ public final class Updates {
         public int appVersionCode = 0;
         public String appVersionName = "", appDownloadUrl = "";
         public boolean appNewer = false;
+        /** 是否启用了「只提醒我在意的城市与身份」；relevant 表示本次数据变化是否命中关注范围。 */
+        public boolean scoped = false, relevant = true;
     }
 
     public static AppData loadData(Context ctx) {
@@ -144,6 +146,8 @@ public final class Updates {
                 String appUrl = m.optString("appDownloadUrl", "https://github.com/badhope/no-money/releases/latest");
                 boolean appNewer = appCode > APP_VERSION_CODE;
                 saveAppInfo(ctx, appCode, appName, appUrl, appNewer);
+                boolean scoped = scopedNotifyEnabled(ctx);
+                boolean relevant = scopeMatches(m, ctx);
                 if (!isNewer(remoteVersion, current.dataVersion)) {
                     Result ok = new Result();
                     ok.status = UP_TO_DATE;
@@ -152,6 +156,7 @@ public final class Updates {
                     ok.notes = notes;
                     ok.data = current;
                     ok.appVersionCode = appCode; ok.appVersionName = appName; ok.appDownloadUrl = appUrl; ok.appNewer = appNewer;
+                    ok.scoped = scoped; ok.relevant = relevant;
                     ok.message = "已是最新数据（" + current.dataVersion + "）" + (appNewer ? "；发现新版本 App " + appName : "");
                     saveCheckInfo(ctx, "ok", ok.message, mirror);
                     return ok;
@@ -178,7 +183,13 @@ public final class Updates {
                 if (dest.exists()) //noinspection ResultOfMethodCallIgnored
                     dest.delete();
                 if (!tmp.renameTo(dest)) throw new Exception("更新文件落盘失败");
-                saveCheckInfo(ctx, "updated", "已更新到 " + remoteVersion, mirror);
+                String updatedMsg;
+                if (scoped && !relevant) {
+                    updatedMsg = "已静默更新到 " + remoteVersion + "（与当前城市/身份无关，不打扰）" + (appNewer ? "；发现新版本 App " + appName : "");
+                } else {
+                    updatedMsg = "数据已更新到 " + remoteVersion + (appNewer ? "；发现新版本 App " + appName : "");
+                }
+                saveCheckInfo(ctx, "updated", updatedMsg, mirror);
                 SharedPreferences sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
                 sp.edit().putString("update_notes", notes).putString("update_available_version", remoteVersion).apply();
                 Result ok = new Result();
@@ -188,7 +199,8 @@ public final class Updates {
                 ok.notes = notes;
                 ok.data = next;
                 ok.appVersionCode = appCode; ok.appVersionName = appName; ok.appDownloadUrl = appUrl; ok.appNewer = appNewer;
-                ok.message = "数据已更新到 " + remoteVersion + (appNewer ? "；发现新版本 App " + appName : "");
+                ok.scoped = scoped; ok.relevant = relevant;
+                ok.message = updatedMsg;
                 return ok;
             } catch (Exception e) {
                 String msg = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
@@ -203,6 +215,34 @@ public final class Updates {
 
     private static String shortHost(String url) {
         try { return new java.net.URL(url).getHost(); } catch (Exception e) { return url; }
+    }
+
+    /** 清单里的 changeScope 命中当前用户关注的城市/身份吗？没有范围信息时按「全量相关」处理。 */
+    private static boolean scopeMatches(JSONObject manifest, Context ctx) {
+        JSONObject scope = manifest.optJSONObject("changeScope");
+        if (scope == null) return true;
+        SharedPreferences sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        String city = sp.getString("city_id", "guangzhou");
+        String role = sp.getString("role_last", "new-grad");
+        if ("new-grad".equals(role)) role = "graduate";
+        return matchesScopeValue(scope.opt("cities"), city) && matchesScopeValue(scope.opt("roles"), role);
+    }
+
+    private static boolean matchesScopeValue(Object value, String current) {
+        if (value == null || value == JSONObject.NULL) return true;
+        if (value instanceof String) {
+            String s = (String) value;
+            return s.isEmpty() || "*".equals(s) || "all".equals(s) || s.equals(current);
+        }
+        if (value instanceof JSONArray) {
+            JSONArray arr = (JSONArray) value;
+            if (arr.length() == 0) return false;
+            for (int i = 0; i < arr.length(); i++) {
+                if (current.equals(arr.optString(i))) return true;
+            }
+            return false;
+        }
+        return true;
     }
 
     private static void saveAppInfo(Context ctx, int code, String name, String url, boolean newer) {
@@ -258,6 +298,15 @@ public final class Updates {
 
     public static void setLargeFontEnabled(Context ctx, boolean enabled) {
         ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean("large_font", enabled).apply();
+    }
+
+    /** 只提醒我在意的城市与身份（跟随当前 city_id / role_last，无需账号）。 */
+    public static boolean scopedNotifyEnabled(Context ctx) {
+        return ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("watch_scope_mine", false);
+    }
+
+    public static void setScopedNotifyEnabled(Context ctx, boolean enabled) {
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean("watch_scope_mine", enabled).apply();
     }
 
     private static void saveCheckInfo(Context ctx, String status, String message, String source) {
@@ -321,7 +370,11 @@ public final class Updates {
         checkAsync(act, r -> {
             if (r.status == UPDATED) {
                 act.applyUpdatedData(r.data);
-                Toast.makeText(act, "政策数据已更新到 " + r.version + (r.appNewer ? "；App 新版本 " + r.appVersionName + " 可在工具页下载" : ""), Toast.LENGTH_LONG).show();
+                if (!r.scoped || r.relevant) {
+                    Toast.makeText(act, "政策数据已更新到 " + r.version + (r.appNewer ? "；App 新版本 " + r.appVersionName + " 可在工具页下载" : ""), Toast.LENGTH_LONG).show();
+                } else if (r.appNewer) {
+                    Toast.makeText(act, "发现 App 新版本 " + r.appVersionName + "，可在工具页下载", Toast.LENGTH_LONG).show();
+                }
             } else if (r.appNewer) {
                 Toast.makeText(act, "发现 App 新版本 " + r.appVersionName + "，可在工具页下载", Toast.LENGTH_LONG).show();
             }

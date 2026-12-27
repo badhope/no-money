@@ -39,7 +39,10 @@ public class UpdateJobService extends JobService {
             try {
                 AppData cur = Updates.loadData(this);
                 Updates.Result r = Updates.checkAndDownload(this, cur);
-                if (r.status == Updates.UPDATED && r.appNewer) {
+                boolean silent = r.status == Updates.UPDATED && r.scoped && !r.relevant && !r.appNewer;
+                if (silent) {
+                    // 只提醒我在意的城市/身份：无关更新已静默落盘，不打扰
+                } else if (r.status == Updates.UPDATED && r.appNewer) {
                     Notify.update(this, "政策数据已更新到 " + r.version + "，App 新版本 " + r.appVersionName + " 可下载",
                             (r.notes == null || r.notes.isEmpty() ? "" : r.notes + "\n") + "点开「工具」下载新版本 App。", true);
                 } else if (r.status == Updates.UPDATED) {

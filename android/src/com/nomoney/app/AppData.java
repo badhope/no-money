@@ -109,10 +109,63 @@ public class AppData {
         public double hourlyWage = 0, retirementBase = 0;
         public int retirementBaseYear = 0;
         public List<CitySource> quickSources = new ArrayList<>();
+        public List<MedicalTier> medicalTiers = new ArrayList<>();
+        public HousingFund housingFund = new HousingFund();
+        public Unemployment unemployment = new Unemployment();
     }
 
     public static class CitySource {
         public String key = "", label = "", title = "", url = "", date = "", confidence = "", issuedBy = "";
+    }
+
+    public static class MedicalTier {
+        public String id = "", name = "", note = "";
+        public double rate = 0, baseMonthly = 0;
+        public String sourceTitle = "", sourceUrl = "", sourceDate = "", sourceConfidence = "", sourceIssuedBy = "", sourceDocNo = "", effectiveFrom = "";
+    }
+
+    public static class BenefitSource {
+        public String title = "", url = "", issuedBy = "", date = "", docNo = "";
+    }
+
+    public static class HousingFund {
+        public boolean collected = false;
+        public double singleMax = 0, familyMax = 0;
+        public int minDownPaymentPct = 0;
+        public String note = "", verifiedAt = "";
+        public List<BenefitSource> sources = new ArrayList<>();
+    }
+
+    public static class Unemployment {
+        public boolean collected = false;
+        public double monthly = 0, formulaBase = 0, rate = 0;
+        public String confidence = "", note = "", verifiedAt = "";
+        public List<BenefitSource> sources = new ArrayList<>();
+    }
+
+    public static class LinkIssue {
+        public String url = "", label = "", group = "", city = "", service = "", error = "";
+        public int httpStatus = 0;
+        public String reason() {
+            if (httpStatus == 404 || httpStatus == 410) return "HTTP " + httpStatus + " · 可能已调整，建议先拨热线确认";
+            if (httpStatus > 0) return "HTTP " + httpStatus + " · 巡检暂时打不开（常见于防爬/网络波动），手机浏览器可重试";
+            if (error != null && error.contains("超时")) return "巡检超时 · 手机浏览器可重试";
+            return "巡检请求失败 · 手机浏览器可重试";
+        }
+    }
+
+    public static class LinkHealth {
+        public String checkedAt = "";
+        public int total = 0, ok = 0, unreachable = 0, sourceTotal = 0, sourceUnreachable = 0, cityTotal = 0, cityUnreachable = 0;
+        public List<LinkIssue> issues = new ArrayList<>();
+
+        public LinkIssue issueFor(String url) {
+            if (url == null || url.isEmpty()) return null;
+            for (LinkIssue i : issues) {
+                if (url.equals(i.url)) return i;
+            }
+            return null;
+        }
     }
 
     public String version = "";
@@ -129,6 +182,7 @@ public class AppData {
     public List<Scenario> scenarios = new ArrayList<>();
     public List<ChangelogEntry> changelog = new ArrayList<>();
     public Map<String, CityCalc> cityCalc = new LinkedHashMap<>();
+    public LinkHealth linkHealth = new LinkHealth();
 
     public static AppData load(InputStream in) throws Exception {
         ByteArrayOutputStream bos = new ByteArrayOutputStream();
@@ -313,10 +367,93 @@ public class AppData {
                         c.quickSources.add(cs);
                     }
                 }
+                JSONArray mt = o.optJSONArray("medicalTiers");
+                if (mt != null) {
+                    for (int i = 0; i < mt.length(); i++) {
+                        JSONObject mo = mt.getJSONObject(i);
+                        MedicalTier t = new MedicalTier();
+                        t.id = mo.optString("id"); t.name = mo.optString("name");
+                        t.note = mo.optString("note");
+                        t.rate = mo.optDouble("rate", 0);
+                        t.baseMonthly = mo.optDouble("baseMonthly", 0);
+                        t.sourceTitle = mo.optString("sourceTitle");
+                        t.sourceUrl = mo.optString("sourceUrl");
+                        t.sourceDate = mo.optString("sourceDate");
+                        t.sourceConfidence = mo.optString("sourceConfidence");
+                        t.sourceIssuedBy = mo.optString("sourceIssuedBy");
+                        t.sourceDocNo = mo.optString("sourceDocNo");
+                        t.effectiveFrom = mo.optString("effectiveFrom");
+                        c.medicalTiers.add(t);
+                    }
+                }
+                JSONObject hf = o.optJSONObject("housingFund");
+                if (hf != null) {
+                    c.housingFund.collected = hf.optBoolean("collected", false);
+                    c.housingFund.singleMax = hf.optDouble("singleMax", 0);
+                    c.housingFund.familyMax = hf.optDouble("familyMax", 0);
+                    c.housingFund.minDownPaymentPct = hf.optInt("minDownPaymentPct", 0);
+                    c.housingFund.note = hf.optString("note", "");
+                    c.housingFund.verifiedAt = hf.optString("verifiedAt", "");
+                    c.housingFund.sources = parseBenefitSources(hf.optJSONArray("sources"));
+                }
+                JSONObject un = o.optJSONObject("unemployment");
+                if (un != null) {
+                    c.unemployment.collected = un.optBoolean("collected", false);
+                    c.unemployment.monthly = un.optDouble("monthly", 0);
+                    c.unemployment.formulaBase = un.optDouble("formulaBase", 0);
+                    c.unemployment.rate = un.optDouble("rate", 0);
+                    c.unemployment.confidence = un.optString("confidence", "");
+                    c.unemployment.note = un.optString("note", "");
+                    c.unemployment.verifiedAt = un.optString("verifiedAt", "");
+                    c.unemployment.sources = parseBenefitSources(un.optJSONArray("sources"));
+                }
                 d.cityCalc.put(key, c);
             }
         }
+        JSONObject lh = root.optJSONObject("linkHealth");
+        if (lh != null) {
+            d.linkHealth.checkedAt = lh.optString("checkedAt", "");
+            d.linkHealth.total = lh.optInt("total", 0);
+            d.linkHealth.ok = lh.optInt("ok", 0);
+            d.linkHealth.unreachable = lh.optInt("unreachable", 0);
+            d.linkHealth.sourceTotal = lh.optInt("sourceTotal", 0);
+            d.linkHealth.sourceUnreachable = lh.optInt("sourceUnreachable", 0);
+            d.linkHealth.cityTotal = lh.optInt("cityTotal", 0);
+            d.linkHealth.cityUnreachable = lh.optInt("cityUnreachable", 0);
+            JSONArray iss = lh.optJSONArray("issues");
+            if (iss != null) {
+                for (int i = 0; i < iss.length(); i++) {
+                    JSONObject io = iss.getJSONObject(i);
+                    LinkIssue li = new LinkIssue();
+                    li.url = io.optString("url");
+                    li.label = io.optString("label");
+                    li.group = io.optString("group");
+                    li.city = io.optString("city");
+                    li.service = io.optString("service");
+                    li.error = io.optString("error");
+                    li.httpStatus = io.optInt("httpStatus", 0);
+                    if (!li.url.isEmpty()) d.linkHealth.issues.add(li);
+                }
+            }
+        }
         return d;
+    }
+
+    private static List<BenefitSource> parseBenefitSources(JSONArray arr) {
+        List<BenefitSource> out = new ArrayList<>();
+        if (arr == null) return out;
+        for (int i = 0; i < arr.length(); i++) {
+            JSONObject o = arr.optJSONObject(i);
+            if (o == null) continue;
+            BenefitSource b = new BenefitSource();
+            b.title = o.optString("title");
+            b.url = o.optString("url");
+            b.issuedBy = o.optString("issuedBy");
+            b.date = o.optString("date");
+            b.docNo = o.optString("docNo");
+            out.add(b);
+        }
+        return out;
     }
 
     private static Guide parseGuide(JSONObject o) throws Exception {

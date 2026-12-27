@@ -40,7 +40,8 @@
     "links:check": "tsx scripts/check-links.ts",
     "test:coverage": "vitest run --coverage",
     "lint:cycles": "depcruise src --config .dependency-cruiser.cjs",
-    "watch:sources": "tsx scripts/watch-sources.ts"
+    "watch:sources": "tsx scripts/watch-sources.ts",
+    "links:city": "tsx scripts/check-city-links.ts"
   },
   "dependencies": {
     "echarts": "^6.1.0",

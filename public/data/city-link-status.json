@@ -1,0 +1,230 @@
+{
+  "checkedAt": "2026-12-27T17:37:30.701Z",
+  "total": 156,
+  "ok": 128,
+  "unreachable": 28,
+  "unreachableTargets": [
+    {
+      "url": "https://hsa.sz.gov.cn/",
+      "label": "深圳·医疗保险",
+      "city": "shenzhen",
+      "service": "medical",
+      "httpStatus": 503,
+      "error": "HTTP 503"
+    },
+    {
+      "url": "https://cdhrss.chengdu.gov.cn/",
+      "label": "成都·社会保险",
+      "city": "chengdu",
+      "service": "social",
+      "httpStatus": 412,
+      "error": "HTTP 412"
+    },
+    {
+      "url": "https://cdyb.chengdu.gov.cn/ylbzj/",
+      "label": "成都·医疗保险",
+      "city": "chengdu",
+      "service": "medical",
+      "httpStatus": 412,
+      "error": "HTTP 412"
+    },
+    {
+      "url": "https://cdzfgjj.chengdu.gov.cn/",
+      "label": "成都·住房公积金",
+      "city": "chengdu",
+      "service": "housing",
+      "httpStatus": 412,
+      "error": "HTTP 412"
+    },
+    {
+      "url": "https://www.zhuhai.gov.cn/ylbzj/",
+      "label": "珠海·医疗保险",
+      "city": "zhuhai",
+      "service": "medical",
+      "httpStatus": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "url": "https://www.shantou.gov.cn/stszjj/",
+      "label": "汕头·住房公积金",
+      "city": "shantou",
+      "service": "housing",
+      "httpStatus": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "url": "https://www.sg.gov.cn/sgylbzj/",
+      "label": "韶关·医疗保险",
+      "city": "shaoguan",
+      "service": "medical",
+      "httpStatus": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "url": "http://www.heyuan.gov.cn/hysrsj/",
+      "label": "河源·社会保险",
+      "city": "heyuan",
+      "service": "social",
+      "httpStatus": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "url": "http://www.heyuan.gov.cn/hysylbzj/",
+      "label": "河源·医疗保险",
+      "city": "heyuan",
+      "service": "medical",
+      "httpStatus": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "url": "https://www.meizhou.gov.cn/zwgk/zfjg/srlzyhshbzj/",
+      "label": "梅州·社会保险",
+      "city": "meizhou",
+      "service": "social",
+      "httpStatus": 521,
+      "error": "HTTP 521"
+    },
+    {
+      "url": "https://www.meizhou.gov.cn/zwgk/zfjg/sylbzj/",
+      "label": "梅州·医疗保险",
+      "city": "meizhou",
+      "service": "medical",
+      "httpStatus": 521,
+      "error": "HTTP 521"
+    },
+    {
+      "url": "https://www.meizhou.gov.cn/zwgk/zfjg/sgjjzx/",
+      "label": "梅州·住房公积金",
+      "city": "meizhou",
+      "service": "housing",
+      "httpStatus": 521,
+      "error": "HTTP 521"
+    },
+    {
+      "url": "http://www.yangjiang.gov.cn/yjrsj/",
+      "label": "阳江·社会保险",
+      "city": "yangjiang",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://www.yangjiang.gov.cn/yjylbzj/",
+      "label": "阳江·医疗保险",
+      "city": "yangjiang",
+      "service": "medical",
+      "httpStatus": 503,
+      "error": "HTTP 503"
+    },
+    {
+      "url": "https://www.zhanjiang.gov.cn/zjsylbzj/",
+      "label": "湛江·医疗保险",
+      "city": "zhanjiang",
+      "service": "medical",
+      "httpStatus": 404,
+      "error": "HTTP 404"
+    },
+    {
+      "url": "http://www.maoming.gov.cn/mmylbzj/",
+      "label": "茂名·医疗保险",
+      "city": "maoming",
+      "service": "medical",
+      "httpStatus": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "url": "https://www.zhaoqing.gov.cn/zqrsj/",
+      "label": "肇庆·社会保险",
+      "city": "zhaoqing",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.zhaoqing.gov.cn/zqylj/",
+      "label": "肇庆·医疗保险",
+      "city": "zhaoqing",
+      "service": "medical",
+      "httpStatus": 404,
+      "error": "HTTP 404"
+    },
+    {
+      "url": "http://www.gdqy.gov.cn/channel/srlzyhshbz/",
+      "label": "清远·社会保险",
+      "city": "qingyuan",
+      "service": "social",
+      "httpStatus": 412,
+      "error": "HTTP 412"
+    },
+    {
+      "url": "http://www.gdqy.gov.cn/qyylbzj/",
+      "label": "清远·医疗保险",
+      "city": "qingyuan",
+      "service": "medical",
+      "httpStatus": 405,
+      "error": "HTTP 405"
+    },
+    {
+      "url": "http://www.gdqy.gov.cn/channel/qysgjj/",
+      "label": "清远·住房公积金",
+      "city": "qingyuan",
+      "service": "housing",
+      "httpStatus": 405,
+      "error": "HTTP 405"
+    },
+    {
+      "url": "https://www.yunfu.gov.cn/yfybj/",
+      "label": "云浮·医疗保险",
+      "city": "yunfu",
+      "service": "medical",
+      "httpStatus": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "url": "https://www.yunfu.gov.cn/yfgjj/",
+      "label": "云浮·住房公积金",
+      "city": "yunfu",
+      "service": "housing",
+      "httpStatus": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "url": "https://www.harbin.gov.cn/haerbin/c107195/",
+      "label": "哈尔滨·社会保险",
+      "city": "haerbin",
+      "service": "social",
+      "httpStatus": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "url": "https://www.harbin.gov.cn/haerbin/zdgkjbmlfd/",
+      "label": "哈尔滨·医疗保险",
+      "city": "haerbin",
+      "service": "medical",
+      "httpStatus": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "url": "https://rsj.hefei.gov.cn/",
+      "label": "合肥·社会保险",
+      "city": "hefei",
+      "service": "social",
+      "httpStatus": 521,
+      "error": "HTTP 521"
+    },
+    {
+      "url": "https://ybj.hefei.gov.cn/",
+      "label": "合肥·医疗保险",
+      "city": "hefei",
+      "service": "medical",
+      "httpStatus": 521,
+      "error": "HTTP 521"
+    },
+    {
+      "url": "https://gjjzx.hefei.gov.cn/",
+      "label": "合肥·住房公积金",
+      "city": "hefei",
+      "service": "housing",
+      "httpStatus": 521,
+      "error": "HTTP 521"
+    }
+  ]
+}

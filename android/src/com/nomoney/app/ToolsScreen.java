@@ -94,6 +94,16 @@ public class ToolsScreen {
         String msg = Updates.lastMessage(act);
         if (!TextUtils.isEmpty(msg)) info.append("\n结果：").append(msg.length() > 120 ? msg.substring(0, 120) + "…" : msg);
         info.append("\n系统通知：").append(Notify.notificationsEnabled(act) ? "已开启" : "未开启（可点右侧按钮开启）");
+        info.append("\n更新提醒：").append(Updates.scopedNotifyEnabled(act)
+                ? "只提醒我在意的（" + currentCityLabel() + " · " + currentRoleLabel() + "）"
+                : "全部数据变化都提醒");
+        AppData.LinkHealth lh = act.data.linkHealth;
+        if (lh.total > 0) {
+            String day = lh.checkedAt.length() >= 10 ? lh.checkedAt.substring(0, 10) : lh.checkedAt;
+            info.append("\n链接巡检 ").append(day).append("：共 ").append(lh.total).append(" 个（政策依据 ").append(lh.sourceTotal)
+                    .append(" + 52 城入口 ").append(lh.cityTotal).append("），正常 ").append(lh.ok).append(" / 暂时打不开 ").append(lh.unreachable)
+                    .append("（城市页已标黄）");
+        }
         if (Updates.usingDownloaded(act)) info.append("\n当前使用：本机下载的数据包");
         TextView infoV = Ui.text(act, info.toString(), 11.5f, Ui.TEXT_2, false);
         infoV.setPadding(0, Ui.dp(act, 6), 0, 0);
@@ -146,6 +156,26 @@ public class ToolsScreen {
             } else Toast.makeText(act, "已关闭自动巡检；仍可手动检查更新", Toast.LENGTH_SHORT).show();
         });
         upd.addView(sw);
+
+        Switch scopeSw = new Switch(act);
+        scopeSw.setText("只提醒我在意的城市与身份（当前：" + currentCityLabel() + " · " + currentRoleLabel() + "）");
+        scopeSw.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        scopeSw.setTextColor(Ui.INK);
+        scopeSw.setChecked(Updates.scopedNotifyEnabled(act));
+        scopeSw.setPadding(0, Ui.dp(act, 7), 0, 0);
+        scopeSw.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked == Updates.scopedNotifyEnabled(act)) return;
+            Updates.setScopedNotifyEnabled(act, isChecked);
+            if (isChecked) {
+                act.ensureNotificationPermission();
+                Toast.makeText(act, "已开启：只在「" + currentCityLabel() + " · " + currentRoleLabel() + "」相关数据变化时通知；换城市/身份后自动跟随。", Toast.LENGTH_LONG).show();
+            } else {
+                Toast.makeText(act, "已关闭：所有政策数据有变化都会通知。", Toast.LENGTH_SHORT).show();
+            }
+            view.post(this::refresh);
+        });
+        upd.addView(scopeSw);
+        upd.addView(Ui.text(act, "开启后，与你当前城市无关的数据更新仍会在后台静默落盘，只是不发通知、不打扰；换城市或身份后自动按新的关注范围提醒。", 10.5f, Ui.TEXT_3, false), lpTop(2));
 
         Switch ipSw = new Switch(act);
         ipSw.setText("启动时用网络 IP 猜城市（不申请定位）");
@@ -510,5 +540,15 @@ public class ToolsScreen {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.bottomMargin = Ui.dp(act, dp);
         return lp;
+    }
+
+    private String currentCityLabel() {
+        AppData.City c = act.data.city(act.cityId);
+        return c == null || c.label == null || c.label.isEmpty() ? act.cityId : c.label;
+    }
+
+    private String currentRoleLabel() {
+        String label = act.lastRoleLabel();
+        return label == null || label.isEmpty() ? act.role : label;
     }
 }

@@ -60,12 +60,21 @@ jobs:
             npm run watch:sources
           fi
 
+      - name: Check 52 city official entry links
+        id: city_links
+        continue-on-error: true
+        env:
+          CITY_LINK_STATUS_OUT: ${{ github.workspace }}/.watch-state/city-link-status.json
+        run: npm run links:city
+
       - name: Upload watch status
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: source-watch-status
-          path: .watch-state/source-watch-status.json
+          path: |
+            .watch-state/source-watch-status.json
+            .watch-state/city-link-status.json
 
       # 把最新状态（以及刷新后的基线）写到 data-status 分支，应用联网时直接读取 raw 文件。
       - name: Publish watch state to data-status branch
@@ -75,6 +84,7 @@ jobs:
           mkdir -p /tmp/watch-publish
           if [ -f .watch-state/source-watch.json ]; then cp .watch-state/source-watch.json /tmp/watch-publish/; fi
           if [ -f .watch-state/source-watch-status.json ]; then cp .watch-state/source-watch-status.json /tmp/watch-publish/; fi
+          if [ -f .watch-state/city-link-status.json ]; then cp .watch-state/city-link-status.json /tmp/watch-publish/; fi
           cd /tmp/watch-publish
           git init -q -b data-status
           git config user.name "github-actions[bot]"
@@ -102,7 +112,7 @@ jobs:
             const body = [
               '每日官方来源巡检发现政策原文页面正文发生变化。**这不等于政策一定改了，也不等于新数值已知**，需要人工打开原文复核后再更新规则。',
               '',
-              '巡检范围：规则库 / 政策库登记的政策原文页（204 个 URL）；办事首页不在此次 hash 巡检内。',
+              '巡检范围：规则库 / 政策库登记的政策原文页（正文 hash）与 52 城官方入口（仅 HTTP 状态，单独写入 city-link-status.json；入口异常不触发本 issue，由 App 标黄提示）。',
               '',
               '### 变化来源',
               lines,

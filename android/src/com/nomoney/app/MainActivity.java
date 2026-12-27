@@ -300,7 +300,7 @@ public class MainActivity extends Activity {
         Updates.checkAsync(this, r -> {
             if (r.status == Updates.UPDATED && r.data != null) {
                 applyUpdatedData(r.data);
-                Toast.makeText(this, "数据已更新到 " + r.version, Toast.LENGTH_LONG).show();
+                Toast.makeText(this, r.message, Toast.LENGTH_LONG).show();
             } else {
                 Toast.makeText(this, r.message, Toast.LENGTH_LONG).show();
                 if (toolsScreen != null && currentTab == 4 && !overlayShown) toolsScreen.refresh();

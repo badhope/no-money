@@ -1,17 +1,53 @@
 {
   "schema": 2,
-  "dataVersion": "2026.12.28.1",
+  "dataVersion": "2026.12.28.2",
   "publishedAt": "2026-12-28",
-  "appVersionName": "0.4.1",
-  "appVersionCode": 4100,
+  "appVersionName": "0.4.2",
+  "appVersionCode": 4200,
   "appDownloadUrl": "https://github.com/badhope/no-money/releases/latest",
   "dataUrl": "app-data.json",
-  "size": 297043,
-  "sha256": "421a2ca528071f28de07a0b55ab04c762790cfbaa455f0041746550680b55375",
+  "size": 350391,
+  "sha256": "cc85c446d3546040674dbd87b00d6e455af5faf5f08883722fcdb5d721cbac4f",
   "notes": [
-    "首次启动引导：先选身份与城市，只存本机，随时可改。",
-    "52 城本地政策速查：最低工资、养老/医保基数与费率、养老金计发基数及官方依据链接。",
-    "本地问答升级为结构化回答：先做什么、带什么、去哪办、时限与注意。",
-    "保留情景包、计算器、联网更新、提醒、导出、材料夹与桌面组件等全部功能。"
-  ]
+    "城市条款扩充：17 城医保缴费档位（费率 / 月缴 / 含生育与个账说明 + 官方来源）；广东 21 市失业金标准（最低工资 × 90%，标注「推算」并附最低工资文件与《广东省失业保险条例》）；广州 / 深圳 / 东莞 / 佛山 / 珠海 / 中山 / 惠州 7 城公积金贷款最高额度与上浮规则。其余城市明确标「未收录」，给官方入口与热线，不猜数。",
+    "官方链接巡检（2026-12-28）：政策依据 232 个 + 52 城官方入口 156 个，共 388 个；328 个正常、60 个暂时打不开（城市页已标黄；打不开不等于失效，常见于 403/412 防爬或机房网络，换手机网络重试或拨 12333）。",
+    "新增「只提醒我在意的城市与身份」：开启后，后台巡检发现与你当前城市无关的数据更新会静默落盘不打扰，只有涉及你所在城市/身份的变化才发通知。"
+  ],
+  "changeScope": {
+    "cities": [
+      "changchun",
+      "chaozhou",
+      "chengdu",
+      "chongqing",
+      "dongguan",
+      "foshan",
+      "guangzhou",
+      "guiyang",
+      "heyuan",
+      "huhehaote",
+      "huizhou",
+      "jiangmen",
+      "jieyang",
+      "jinan",
+      "kunming",
+      "maoming",
+      "meizhou",
+      "qingyuan",
+      "shantou",
+      "shanwei",
+      "shaoguan",
+      "shenzhen",
+      "taiyuan",
+      "wulumuqi",
+      "xining",
+      "yangjiang",
+      "yunfu",
+      "zhanjiang",
+      "zhaoqing",
+      "zhongshan",
+      "zhuhai"
+    ],
+    "roles": "*",
+    "title": "城市政策条款扩充（医保档位 / 公积金贷款 / 广东失业金）与官方链接巡检"
+  }
 }

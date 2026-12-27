@@ -22,11 +22,12 @@ import { ROLE_CARDS, ROLE_GUIDES } from '../src/data/rights/roles'
 import { RIGHTS_CATALOG } from '../src/data/rights/catalog'
 import { CITY_CHANNELS } from '../src/data/cityChannels'
 import { WORKBENCH_LESSON_IDS } from '../src/data/firstLesson/workbench'
+import { CITY_BENEFITS, GD_UNEMPLOYMENT_SOURCE } from '../src/data/cityBenefits'
 
-const DATA_VERSION = '2026.12.28.1'
+const DATA_VERSION = '2026.12.28.2'
 const PUBLISHED_AT = '2026-12-28'
-const APP_VERSION_CODE = 4100
-const APP_VERSION_NAME = '0.4.1'
+const APP_VERSION_CODE = 4200
+const APP_VERSION_NAME = '0.4.2'
 const APP_DOWNLOAD_URL = 'https://github.com/badhope/no-money/releases/latest'
 
 const graduate = {
@@ -193,6 +194,40 @@ const scenarios = SCENARIO_SEEDS.map((s) => ({
   items: s.items.map(([id, when]) => ({ id, when })),
 }))
 
+interface BenefitSourceOut { title: string; url: string; issuedBy: string; date: string; docNo?: string }
+interface MedicalTierOut {
+  id: string
+  name: string
+  rate: number
+  baseMonthly?: number
+  note: string
+  sourceTitle: string
+  sourceUrl: string
+  sourceDate: string
+  sourceConfidence: string
+  sourceIssuedBy: string
+  sourceDocNo?: string
+  effectiveFrom?: string
+}
+interface HousingFundOut {
+  collected: boolean
+  singleMax?: number
+  familyMax?: number
+  minDownPaymentPct?: number
+  note?: string
+  verifiedAt?: string
+  sources?: BenefitSourceOut[]
+}
+interface UnemploymentOut {
+  collected: boolean
+  monthly?: number
+  formulaBase?: number
+  rate?: number
+  confidence?: string
+  note?: string
+  verifiedAt?: string
+  sources?: BenefitSourceOut[]
+}
 interface CityCalc {
   city: string
   name: string
@@ -215,23 +250,93 @@ interface CityCalc {
   retirementBase: number
   retirementBaseYear: number
   quickSources: Array<{ key: string; label: string; title: string; url: string; date: string; confidence: string; issuedBy: string }>
+  medicalTiers: MedicalTierOut[]
+  housingFund: HousingFundOut
+  unemployment: UnemploymentOut
 }
 const cityCalc: Record<string, CityCalc> = {}
+const changedCities = new Set<string>()
 for (const c of CITY_CHANNELS) {
   const raw = JSON.parse(readFileSync(resolve(process.cwd(), `public/rules/${c.city}.json`), 'utf8')) as {
     cityName?: string
     year?: number
     lastCheckedAt?: string
-    benefit?: { pension?: { baseMin?: number; baseMax?: number; rate?: number }; medical?: { baseMin?: number; baseMax?: number; rate?: number } }
+    benefit?: {
+      pension?: { baseMin?: number; baseMax?: number; rate?: number }
+      medical?: { baseMin?: number; baseMax?: number; rate?: number }
+      medicalTiers?: Array<{ id?: string; name?: string; rate?: number; baseMonthly?: number; note?: string }>
+    }
     minimumWage?: { monthly?: number; nonFullTimeHourly?: number }
     retirement?: { benefitBaseMonthly?: number; benefitBaseYear?: number }
-    sources?: Record<string, { title?: string; url?: string; confidence?: string; retrievedAt?: string; issuedBy?: string }>
+    sources?: Record<string, { title?: string; url?: string; confidence?: string; retrievedAt?: string; issuedBy?: string; docNo?: string; effectiveFrom?: string }>
   }
   const p = raw.benefit?.pension
   const m = raw.benefit?.medical
   if (!p || !m || !(p.baseMin && p.baseMax && p.rate && m.baseMin && m.baseMax && m.rate)) {
     throw new Error(`city rule missing pension/medical calc params: ${c.city}`)
   }
+  const tierSource = raw.sources?.medicalTierRate ?? raw.sources?.medicalRate ?? raw.sources?.medical
+  const medicalTiers: MedicalTierOut[] = (raw.benefit?.medicalTiers ?? [])
+    .filter((t) => t && typeof t.rate === 'number' && t.name)
+    .map((t, i) => ({
+      id: t.id ?? `tier_${i + 1}`,
+      name: t.name ?? '',
+      rate: t.rate as number,
+      ...(typeof t.baseMonthly === 'number' ? { baseMonthly: t.baseMonthly } : {}),
+      note: t.note ?? '',
+      sourceTitle: tierSource?.title ?? raw.sources?.medical?.title ?? '',
+      sourceUrl: tierSource?.url ?? raw.sources?.medical?.url ?? '',
+      sourceDate: tierSource?.retrievedAt ?? raw.sources?.medical?.retrievedAt ?? raw.lastCheckedAt ?? '',
+      sourceConfidence: tierSource?.confidence ?? raw.sources?.medical?.confidence ?? '',
+      sourceIssuedBy: tierSource?.issuedBy ?? raw.sources?.medical?.issuedBy ?? '',
+      ...(tierSource?.docNo ? { sourceDocNo: tierSource.docNo } : {}),
+      ...(tierSource?.effectiveFrom ? { effectiveFrom: tierSource.effectiveFrom } : {}),
+    }))
+  if (medicalTiers.length > 0) changedCities.add(c.city)
+
+  const hf = CITY_BENEFITS[c.city]?.housingFund
+  const housingFund: HousingFundOut = hf
+    ? {
+        collected: true,
+        singleMax: hf.singleMax,
+        familyMax: hf.familyMax,
+        ...(typeof hf.minDownPaymentPct === 'number' ? { minDownPaymentPct: hf.minDownPaymentPct } : {}),
+        note: hf.note,
+        verifiedAt: hf.verifiedAt,
+        sources: hf.sources.map((x) => ({ ...x })),
+      }
+    : { collected: false }
+  if (hf) changedCities.add(c.city)
+
+  let unemployment: UnemploymentOut = { collected: false }
+  if (c.province === '广东' && (raw.minimumWage?.monthly ?? 0) > 0) {
+    const mw = raw.minimumWage?.monthly as number
+    const monthly = Math.round(mw * 0.9 * 100) / 100
+    const mwSrc = raw.sources?.minimumWage
+    const sources: BenefitSourceOut[] = []
+    if (mwSrc?.url) {
+      sources.push({
+        title: mwSrc.title ?? '最低工资标准通知',
+        url: mwSrc.url,
+        issuedBy: mwSrc.issuedBy ?? '',
+        date: mwSrc.retrievedAt ?? raw.lastCheckedAt ?? PUBLISHED_AT,
+        ...(mwSrc.docNo ? { docNo: mwSrc.docNo } : {}),
+      })
+    }
+    sources.push({ ...GD_UNEMPLOYMENT_SOURCE })
+    unemployment = {
+      collected: true,
+      monthly,
+      formulaBase: mw,
+      rate: 0.9,
+      confidence: 'derived',
+      note: `按《广东省失业保险条例》第十九条，按领取地最低工资标准的 90% 按月计发：${mw} 元/月 × 90% = ${monthly} 元/月${mwSrc?.effectiveFrom ? `（${mwSrc.effectiveFrom} 起）` : ''}；以社保经办核定为准。`,
+      verifiedAt: raw.lastCheckedAt || mwSrc?.retrievedAt || PUBLISHED_AT,
+      sources,
+    }
+    changedCities.add(c.city)
+  }
+
   cityCalc[c.city] = {
     city: c.city,
     name: c.label,
@@ -271,18 +376,72 @@ for (const c of CITY_CHANNELS) {
         issuedBy: src.issuedBy ?? '',
       }]
     }),
+    medicalTiers,
+    housingFund,
+    unemployment,
   }
 }
+
+function readJsonIfExists<T>(rel: string): T | null {
+  try {
+    return JSON.parse(readFileSync(resolve(process.cwd(), rel), 'utf8')) as T
+  } catch {
+    return null
+  }
+}
+interface WatchStatusFile {
+  checkedAt?: string
+  total?: number
+  ok?: number
+  unreachable?: number
+  unreachableTargets?: Array<{ url?: string; label?: string; httpStatus?: number; error?: string; city?: string; service?: string }>
+}
+const ruleWatch = readJsonIfExists<WatchStatusFile>('public/data/source-watch-status.json')
+const cityLinks = readJsonIfExists<WatchStatusFile>('public/data/city-link-status.json')
+const linkIssues = [
+  ...(ruleWatch?.unreachableTargets ?? []).map((x) => ({
+    url: x.url ?? '',
+    label: x.label ?? '',
+    group: 'source',
+    ...(typeof x.httpStatus === 'number' ? { httpStatus: x.httpStatus } : {}),
+    ...(x.error ? { error: x.error } : {}),
+  })),
+  ...(cityLinks?.unreachableTargets ?? []).map((x) => ({
+    url: x.url ?? '',
+    label: x.label ?? '',
+    group: 'city',
+    ...(x.city ? { city: x.city } : {}),
+    ...(x.service ? { service: x.service } : {}),
+    ...(typeof x.httpStatus === 'number' ? { httpStatus: x.httpStatus } : {}),
+    ...(x.error ? { error: x.error } : {}),
+  })),
+].filter((x) => x.url)
+const linkTotal = (ruleWatch?.total ?? 0) + (cityLinks?.total ?? 0)
+const linkUnreachable = linkIssues.length
+const linkOk = Math.max(0, linkTotal - linkUnreachable)
+const linkCheckedAt = [ruleWatch?.checkedAt, cityLinks?.checkedAt].filter(Boolean).sort().pop() ?? PUBLISHED_AT
+const linkDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(new Date(linkCheckedAt))
+const linkHealth = {
+  checkedAt: linkDate,
+  total: linkTotal,
+  ok: linkOk,
+  unreachable: linkUnreachable,
+  sourceTotal: ruleWatch?.total ?? 0,
+  sourceUnreachable: ruleWatch?.unreachableTargets?.length ?? 0,
+  cityTotal: cityLinks?.total ?? 0,
+  cityUnreachable: cityLinks?.unreachableTargets?.length ?? 0,
+  issues: linkIssues,
+}
+const changedCityList = [...changedCities].sort()
 
 const changelog = [
   {
     version: DATA_VERSION,
     date: PUBLISHED_AT,
     changes: [
-      '首次启动引导：先选身份与城市，只存本机，随时可改。',
-      '52 城本地政策速查：最低工资、养老/医保基数与费率、养老金计发基数及官方依据链接。',
-      '本地问答升级为结构化回答：先做什么、带什么、去哪办、时限与注意。',
-      '保留情景包、计算器、联网更新、提醒、导出、材料夹与桌面组件等全部功能。',
+      '城市条款扩充：17 城医保缴费档位（费率 / 月缴 / 含生育与个账说明 + 官方来源）；广东 21 市失业金标准（最低工资 × 90%，标注「推算」并附最低工资文件与《广东省失业保险条例》）；广州 / 深圳 / 东莞 / 佛山 / 珠海 / 中山 / 惠州 7 城公积金贷款最高额度与上浮规则。其余城市明确标「未收录」，给官方入口与热线，不猜数。',
+      `官方链接巡检（${linkDate}）：政策依据 ${linkHealth.sourceTotal} 个 + 52 城官方入口 ${linkHealth.cityTotal} 个，共 ${linkTotal} 个；${linkOk} 个正常、${linkUnreachable} 个暂时打不开（城市页已标黄；打不开不等于失效，常见于 403/412 防爬或机房网络，换手机网络重试或拨 12333）。`,
+      '新增「只提醒我在意的城市与身份」：开启后，后台巡检发现与你当前城市无关的数据更新会静默落盘不打扰，只有涉及你所在城市/身份的变化才发通知。',
     ],
   },
 ]
@@ -320,6 +479,7 @@ const payload = {
   hotlines: GRADUATE_HOTLINES,
   scenarios,
   cityCalc,
+  linkHealth,
 }
 
 const json = JSON.stringify(payload)
@@ -341,6 +501,11 @@ const manifest = {
   size: Buffer.byteLength(json, 'utf8'),
   sha256,
   notes: changelog[0].changes,
+  changeScope: {
+    cities: changedCityList,
+    roles: '*',
+    title: '城市政策条款扩充（医保档位 / 公积金贷款 / 广东失业金）与官方链接巡检',
+  },
 }
 writeFileSync(resolve(siteDir, 'latest.json'), JSON.stringify(manifest, null, 2) + '\n')
 console.log('wrote', androidOut, 'bytes=', info(json.length), 'sha256=', sha256)
