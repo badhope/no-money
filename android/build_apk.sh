@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 没钱 No Money Android APK 构建脚本（零第三方依赖，仅用 Android SDK build-tools 35.0.0 + JDK 11）
-# 离线内置 ../dist 到 APK assets/www；签名密钥只从本机私有区读取，不进公开仓。
+# 原生 Android 版（Java + 原生 View + Canvas 纸墨办事桌，无 WebView）；数据由 scripts/export-android-native-data.ts 导出到 assets/data。
 # 用法：NOMONEY_KS=/path/nomoney-android-release.keystore NOMONEY_KS_PASS=$(cat /path/nomoney-android-release.pass) \
 #       ./android/build_apk.sh [输出apk路径]
 set -euo pipefail
@@ -10,8 +10,7 @@ cd "$(dirname "$0")"
 SDK="${ANDROID_HOME:-$HOME/Android/Sdk}"
 BT="${ANDROID_SDK_BUILD_TOOLS:-$SDK/build-tools/35.0.0}"
 PLATFORM="${ANDROID_SDK_PLATFORM:-$SDK/platforms/android-35/android.jar}"
-DIST="${NOMONEY_DIST:-$PWD/../dist}"
-OUT="${1:-$PWD/../releases/0.1.27/NoMoney_0.1.27.1_android.apk}"
+OUT="${1:-$PWD/../releases/0.1.27/NoMoney_0.2.0_android.apk}"
 case "$OUT" in /*) ;; *) OUT="$ORIG_PWD/$OUT" ;; esac
 
 if [ -z "${NOMONEY_KS:-}" ] || [ -z "${NOMONEY_KS_PASS:-}" ]; then
@@ -20,23 +19,21 @@ if [ -z "${NOMONEY_KS:-}" ] || [ -z "${NOMONEY_KS_PASS:-}" ]; then
 fi
 [ -f "$BT/aapt2" ] || { echo "找不到 $BT/aapt2" >&2; exit 1; }
 [ -f "$PLATFORM" ] || { echo "找不到 $PLATFORM" >&2; exit 1; }
-[ -f "$DIST/index.html" ] || { echo "找不到 $DIST/index.html；请先在仓库根目录执行 npm run build" >&2; exit 1; }
+[ -f "$PWD/assets/data/app-data.json" ] || { echo "缺少 assets/data/app-data.json；请先执行 npx tsx scripts/export-android-native-data.ts" >&2; exit 1; }
+[ -d "$PWD/assets/textures/first-lesson" ] || { echo "缺少 assets/textures/first-lesson 贴图" >&2; exit 1; }
 [ -f "$NOMONEY_KS" ] || { echo "找不到签名 keystore：$NOMONEY_KS" >&2; exit 1; }
 
 mkdir -p "$(dirname "$OUT")"
 rm -rf build
-mkdir -p build/gen build/classes build/dex build/assets/www
-cp -R "$DIST/." build/assets/www/
-# APK 内不注册 Service Worker（WebView 代理直接读 assets，避免与系统缓存层冲突）
-rm -f build/assets/www/sw.js build/assets/www/workbox-*.js build/assets/www/registerSW.js
+mkdir -p build/gen build/classes build/dex
 
-echo "[1/6] aapt2 compile/link（含离线 assets/www）"
+echo "[1/6] aapt2 compile/link（含原生数据与贴图 assets）"
 "$BT/aapt2" compile --dir res -o build/res.zip
 "$BT/aapt2" link -o build/app-unsigned.apk \
   -I "$PLATFORM" \
   --manifest AndroidManifest.xml \
   -R build/res.zip \
-  -A build/assets \
+  -A assets \
   --java build/gen \
   --auto-add-overlay
 

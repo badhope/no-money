@@ -26,11 +26,11 @@ Windows 10 / 11 · x64 · v0.1.27
 
 ### Android
 
-Android 8.0+ · v0.1.27.1 · 离线内置版 · 2.6 MB
+Android 8.0+ · v0.2.0 原生版 · 离线内置 · 1.2 MB
 
-- [Android APK](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.1.27.1_android.apk) · SHA-256 `778d761b992bf225591dea27a62bca885ed32e3ed40805151a9f235d69d6da72`
+- [Android APK](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.2.0_android.apk) · SHA-256 `c371858c01fd6121666740cb0a6137fe74e3fe165b15b81add21020b0476cf10`
 - 国内镜像：[GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.27) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.27)
-- 离线内置网页与 3D 贴图，断网可用；官方外链会交给系统浏览器打开。源码与构建见 [`android/`](android/README.md)。
+- 纯 Java + 原生 View 重写（无 WebView、无联网权限）：底部四页签（首页 / 第一课 / 我的清单 / 城市入口），原生 Canvas 纸墨办事桌（高清贴图、拖拽弹簧、拖印章盖章），内置 5 种身份第一课、69 条权益与 52 城官方入口，数据与 Web v0.1.27 同源；官方外链交给系统浏览器。源码与构建见 [`android/`](android/README.md)。
 
 ## 截图
 

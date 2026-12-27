@@ -3,6 +3,30 @@
 All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 版本口径：`0.MINOR.PATCH` 三段式，默认只递增末段；架构/依赖边界级切换才升 MINOR；历史 `3.x` 标签保留。
 
+## [0.2.0] — 2026-12-27
+
+Android 端从 WebView 壳重写为**原生 Android 应用**（纯 Java + 原生 View + Canvas），不再套壳；Web 数据基线仍为 v0.1.27。
+
+### Changed
+
+- **原生重写（替换 0.1.27.1 WebView 壳）**：包名 `com.nomoney.app`，版本 `0.2.0`（versionCode 2000），minSdk 26 / targetSdk 34；APK 内无 WebView、无 `assets/www`、**不申请任何权限（没有 INTERNET）**，1.2 MB。
+- **底部四页签全原生**：首页（品牌 / 主标语 / 数字 / 上次身份继续 / 5 张身份卡）、第一课（身份切换、纸墨办事桌、常识闪卡、分步清单、FAQ）、我的清单（阶段进度、打勾即存、全部加入、分享清单）、城市入口（52 城下拉、四类官方入口、本地热线、全国入口与热线）。
+- **原生 Canvas 纸墨办事桌**：`PaperDeskView` 自绘胡桃木桌、墨绿桌垫、印泥、5 件纸质物件（随身卡 / 合同纸 / 工资条 / 档案袋 / 手册）与黄铜印章；复用 Web 版 7 张高清 JPEG 贴图并复制进 `android/assets/textures/first-lesson/`；拖动纸张带弹簧回位、倾斜、抬起；拖印章到纸上或点印章盖当前物件，五段动画 + 墨晕 + 纸面「已懂」章印；纸面按实际像素尺寸生成，文字不再缩成小字；点空白桌面不拦截页面滚动。
+- **状态本机持久化**：`SharedPreferences("nomoney_native")` 保存 `role_last`、`city_id`、`done_items`、`saved_items`、`understood_<guideKey>`；外链走系统浏览器、分享走系统分享面板，应用本身不联网、不登录、不收集信息。
+- **数据导出脚本**：新增 `scripts/export-android-native-data.ts`，从 `src/data/rights/*`、`src/data/cityChannels.ts`、`WORKBENCH_LESSON_IDS` 导出 `android/assets/data/app-data.json`（5 个身份指南、5 套办事桌映射、69 条权益、52 城入口、全国入口与热线）。
+- **构建与文档**：`android/build_apk.sh` 改为打包原生 `assets/`（不再依赖 `dist/`），aapt2 + ECJ + d8 + zipalign + apksigner 全链通过；`android/README.md`、根 README、`releases/0.1.27/README.md` 同步原生版说明与哈希。
+
+### Removed
+
+- 移除 WebView 壳源码、`assets/www` 打包路径、INTERNET 权限与旧 `NoMoney_0.1.27.1_android.apk` 资产（仓库与 Release 均替换为 `NoMoney_0.2.0_android.apk`）。
+
+### Verification
+
+- ECJ 编译全部 9 个 Java 源文件通过；`aapt2 dump badging`：`com.nomoney.app` / `versionCode 2000` / `versionName 0.2.0` / `minSdk 26` / `targetSdk 34`。
+- `apksigner verify` v2 + v3 通过（同一把私有 keystore 证书 SHA-256 `58:66:B2:...:A6:11`）；`aapt2 dump permissions` 无任何权限；`unzip -l` 无 `assets/www`；`dexdump` 无 `WebView` / `loadUrl` 引用。
+- 导出 JSON 完整性校验：5 个指南的阶段 / 条目 / 工作台五件映射 / 52 城全部对应；APK SHA-256 `c371858c01fd6121666740cb0a6137fe74e3fe165b15b81add21020b0476cf10`。
+- 环境无 Android 模拟器 / adb / 真机，未做真机安装截图验收。
+
 ## [0.1.27] — 2026-12-27
 
 第一课模块深挖：3D 办事桌 + 高清贴图 + 动态背景 + 真实物理交互，并补上「下一步」与「已懂」两层反馈。
@@ -15,7 +39,7 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.
 - **动态纸墨背景**：新增纯 Canvas 2D 固定背景层，暖金 / 朱砂 / 青黛墨晕缓慢漂移，纸纤维浮尘上升并会被指针轻轻推开；离屏标签页自动停 RAF。
 - **「下一步」建议**：路线卡底部按阶段顺序自动给出第一件没打勾的事，点击直达对应阶段；全办完给出收尾提示。
 - **「已懂」盖章**：常识详情侧栏与 3D 侧栏都能盖章；闪卡显示「已懂」角标；按身份存本机 `nomoney_lesson_understood_v1`，与清单「已办」分开，支持撤销和刷新保留。
-- **Android 离线 APK**：新增零第三方依赖的原生 WebView 壳（`android/`），离线内置整个网站与 3D 贴图；包名 `com.nomoney.app`，minSdk 26 / targetSdk 34，版本 0.1.27.1（versionCode 1028），2.6 MB；修复启动地址：必须加载根路径 `/`（写 `/index.html` 会被 Vue Router 判为不存在的路由，打开显示「页面不存在」），并可直接覆盖安装旧版；`shouldInterceptRequest` 映射 `https://no-money.local/` 到 APK 资产，History 路由回退 `index.html`，外链交给系统浏览器；构建脚本 `android/build_apk.sh`，签名 keystore 仅存本机私有区。
+- **Android 离线 APK（历史，已由 0.2.0 原生版替代）**：新增零第三方依赖的原生 WebView 壳（`android/`），离线内置整个网站与 3D 贴图；包名 `com.nomoney.app`，minSdk 26 / targetSdk 34，版本 0.1.27.1（versionCode 1028），2.6 MB；修复启动地址：必须加载根路径 `/`（写 `/index.html` 会被 Vue Router 判为不存在的路由，打开显示「页面不存在」），并可直接覆盖安装旧版；`shouldInterceptRequest` 映射 `https://no-money.local/` 到 APK 资产，History 路由回退 `index.html`，外链交给系统浏览器；构建脚本 `android/build_apk.sh`，签名 keystore 仅存本机私有区。
 - **模块文档**：新增 `docs/FIRST-LESSON-MODULE.md`：第一课应该有什么、v0.1.26 有什么、缺口清单、v0.1.27 落地内容与后续 P1/P2（情景自检、一图看懂工资条、分享卡片图、角色衔接）。
 - **性能与降级**：软件光栅化（SwiftShader / llvmpipe）自动切换按需出帧 + 交互帧半分辨率 + 停手后高清补帧；正常 GPU 走自适应 30fps 细动效；静态阴影只更新一次；离屏 / 隐藏暂停；无 WebGL2 时回退 2D 插画，侧栏盖章仍可用。
 

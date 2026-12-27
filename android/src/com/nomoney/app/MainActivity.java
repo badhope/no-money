@@ -1,470 +1,285 @@
 package com.nomoney.app;
 
-import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.content.ActivityNotFoundException;
-import android.content.Intent;
-import android.content.pm.PackageInfo;
+import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
-import android.net.Uri;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Message;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
-import android.webkit.CookieManager;
-import android.webkit.DownloadListener;
-import android.webkit.WebChromeClient;
-import android.webkit.WebResourceError;
-import android.webkit.WebResourceRequest;
-import android.webkit.WebResourceResponse;
-import android.webkit.WebSettings;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
-/**
- * 没钱 · 劳动者办事手册 Android 壳（零第三方依赖，离线内置 dist/www）。
- *
- * 通过 shouldInterceptRequest 把 https://no-money.local/ 映射到 APK 内的 assets/www：
- * - 断网可用，不依赖 GitHub Pages；
- * - History 路由回退到 index.html；
- * - 外部链接一律交给系统浏览器，不在 WebView 里漂走。
- */
+/** 没钱 · 原生 Android 主界面：底部四个原生页签，无 WebView。 */
 public class MainActivity extends Activity {
-    private static final String VIRTUAL_HOST = "no-money.local";
-    // 必须用根路径启动：Vue Router 看到 /index.html 会把它当成不存在的路由（404 页面不存在）
-    private static final String START_URL = "https://no-money.local/";
-    private static final String PAPER = "#f7f2e7";
+    public AppData data;
+    public SharedPreferences prefs;
+    public String role = "new-grad";
+    public String cityId = "guangzhou";
 
-    private WebView webView;
-    private LinearLayout splashView;
-    private TextView splashNote;
-    private boolean splashHidden = false;
+    public String pendingStageId = "";
+    public String pendingItemId = "";
 
-    @SuppressLint({"SetJavaScriptEnabled", "SetJavaScriptCanOpenWindowsAutomatically"})
+    private FrameLayout content;
+    private final List<LinearLayout> navItems = new ArrayList<>();
+    private final List<ImageView> navIcons = new ArrayList<>();
+    private final List<TextView> navLabels = new ArrayList<>();
+    private int currentTab = 0;
+    private HomeScreen homeScreen;
+    private LessonScreen lessonScreen;
+    private ChecklistScreen checklistScreen;
+    private CityScreen cityScreen;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setupWindow();
-
-        FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(Color.parseColor(PAPER));
-
-        webView = new WebView(this);
-        webView.setBackgroundColor(Color.parseColor(PAPER));
-        webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        root.addView(webView, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-
-        splashView = buildSplash();
-        root.addView(splashView, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        setContentView(root);
-
-        WebSettings s = webView.getSettings();
-        s.setJavaScriptEnabled(true);
-        s.setDomStorageEnabled(true);
-        s.setDatabaseEnabled(true);
-        s.setAllowFileAccess(false);
-        s.setAllowContentAccess(false);
-        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        s.setMediaPlaybackRequiresUserGesture(false);
-        s.setSupportZoom(false);
-        s.setBuiltInZoomControls(false);
-        s.setDisplayZoomControls(false);
-        s.setTextZoom(100);
-        // 让 WebView 按 index.html 里的 viewport meta 以手机宽度渲染，避免旧 WebView 用桌面宽屏布局挤成一团
-        s.setUseWideViewPort(true);
-        s.setLoadWithOverviewMode(true);
-        s.setSupportMultipleWindows(true);
-        s.setJavaScriptCanOpenWindowsAutomatically(false);
-        s.setCacheMode(WebSettings.LOAD_DEFAULT);
-        s.setUserAgentString(s.getUserAgentString() + " NoMoneyAndroid/" + appVersion());
-
-        CookieManager cookies = CookieManager.getInstance();
-        cookies.setAcceptCookie(true);
-        cookies.setAcceptThirdPartyCookies(webView, false);
-
-        WebView.setWebContentsDebuggingEnabled(false);
-
-        webView.setWebViewClient(new WebViewClient() {
-            @Override
-            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                return request == null ? null : intercept(request.getUrl());
-            }
-
-            @Override
-            @SuppressWarnings("deprecation")
-            public WebResourceResponse shouldInterceptRequest(WebView view, String url) {
-                return intercept(Uri.parse(url));
-            }
-
-            @Override
-            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                return request != null && handleUrl(request.getUrl());
-            }
-
-            @Override
-            @SuppressWarnings("deprecation")
-            public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                return handleUrl(Uri.parse(url));
-            }
-
-            @Override
-            public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
-                Uri started = Uri.parse(url);
-                if (isVirtualHost(started) && "/index.html".equals(started.getPath())) {
-                    view.loadUrl(START_URL);
-                }
-            }
-
-            @Override
-            public void onPageFinished(WebView view, String url) {
-                hideSplash();
-            }
-
-            @Override
-            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                if (request != null && request.isForMainFrame()) {
-                    showLoadError();
-                }
-            }
-        });
-
-        webView.setWebChromeClient(new WebChromeClient() {
-            @Override
-            public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, Message resultMsg) {
-                // target="_blank" 的外部官网链接：交给系统浏览器打开
-                WebView.HitTestResult result = view.getHitTestResult();
-                String extra = result == null ? null : result.getExtra();
-                if (!TextUtils.isEmpty(extra) && extra.startsWith("http")) {
-                    openExternal(Uri.parse(extra));
-                }
-                return false;
-            }
-        });
-
-        webView.setDownloadListener(new DownloadListener() {
-            @Override
-            public void onDownloadStart(String url, String userAgent, String contentDisposition,
-                                        String mimetype, long contentLength) {
-                if (url != null && url.startsWith("http")) {
-                    openExternal(Uri.parse(url));
-                } else {
-                    Toast.makeText(MainActivity.this,
-                            "导出文件请在手机浏览器里打开本站操作", Toast.LENGTH_SHORT).show();
-                }
-            }
-        });
-
-        if (savedInstanceState != null) {
-            webView.restoreState(savedInstanceState);
-            String restored = webView.getUrl();
-            if (restored == null || restored.endsWith("/index.html")) {
-                webView.loadUrl(START_URL);
-            }
-        } else {
-            webView.loadUrl(START_URL);
+        try {
+            data = AppData.load(getAssets().open("data/app-data.json"));
+        } catch (Exception e) {
+            Toast.makeText(this, "数据包读取失败：" + e.getMessage(), Toast.LENGTH_LONG).show();
+            finish();
+            return;
         }
+        prefs = getSharedPreferences("nomoney_native", MODE_PRIVATE);
+        String savedRole = prefs.getString("role_last", "new-grad");
+        if (!TextUtils.isEmpty(savedRole)) role = savedRole;
+        String savedCity = prefs.getString("city_id", "guangzhou");
+        if (!TextUtils.isEmpty(savedCity)) cityId = savedCity;
+
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(Ui.PAPER);
+
+        content = new FrameLayout(this);
+        root.addView(content, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        root.addView(buildBottomNav(), new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        setContentView(root);
+        selectTab(0);
     }
 
     private void setupWindow() {
         Window window = getWindow();
-        window.setStatusBarColor(Color.parseColor(PAPER));
-        window.setNavigationBarColor(Color.parseColor(PAPER));
+        window.setStatusBarColor(Ui.PAPER);
+        window.setNavigationBarColor(Ui.PAPER);
         int flags = window.getDecorView().getSystemUiVisibility();
         flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
         window.getDecorView().setSystemUiVisibility(flags);
     }
 
-    private LinearLayout buildSplash() {
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setGravity(Gravity.CENTER);
-        box.setBackgroundColor(Color.parseColor(PAPER));
-        int pad = dp(28);
-        box.setPadding(pad, pad, pad, pad);
-
-        ImageView icon = new ImageView(this);
-        icon.setImageResource(R.mipmap.ic_launcher);
-        LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(dp(84), dp(84));
-        box.addView(icon, iconLp);
-
-        TextView title = new TextView(this);
-        title.setText(R.string.app_name);
-        title.setTextColor(Color.parseColor("#1c2520"));
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 30);
-        title.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.SERIF,
-                android.graphics.Typeface.BOLD));
-        title.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams titleLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        titleLp.topMargin = dp(14);
-        box.addView(title, titleLp);
-
-        TextView sub = new TextView(this);
-        sub.setText(R.string.app_subtitle);
-        sub.setTextColor(Color.parseColor("#6a5f4e"));
-        sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        sub.setLetterSpacing(0.12f);
-        sub.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        subLp.topMargin = dp(4);
-        box.addView(sub, subLp);
-
-        splashNote = new TextView(this);
-        splashNote.setText(R.string.splash_note);
-        splashNote.setTextColor(Color.parseColor("#9a3322"));
-        splashNote.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        splashNote.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams noteLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        noteLp.topMargin = dp(22);
-        box.addView(splashNote, noteLp);
-        return box;
-    }
-
-    private void hideSplash() {
-        if (splashHidden || splashView == null) {
-            return;
-        }
-        splashHidden = true;
-        splashView.animate().alpha(0f).setDuration(220).withEndAction(new Runnable() {
-            @Override
-            public void run() {
-                if (splashView != null) {
-                    splashView.setVisibility(View.GONE);
+    private View buildBottomNav() {
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setBackgroundColor(Ui.CARD);
+        bar.setElevation(Ui.dp(this, 8));
+        bar.setPadding(0, Ui.dp(this, 5), 0, Ui.dp(this, 5));
+        String[] labels = {"首页", "第一课", "我的清单", "城市入口"};
+        int[] icons = {R.drawable.ic_home, R.drawable.ic_book, R.drawable.ic_list, R.drawable.ic_pin};
+        for (int i = 0; i < labels.length; i++) {
+            final int idx = i;
+            LinearLayout item = new LinearLayout(this);
+            item.setOrientation(LinearLayout.VERTICAL);
+            item.setGravity(Gravity.CENTER);
+            item.setPadding(0, Ui.dp(this, 5), 0, Ui.dp(this, 5));
+            item.setClickable(true);
+            item.setBackground(Ui.ripple(Ui.round(Color.TRANSPARENT, 0, 12, this)));
+            ImageView iv = new ImageView(this);
+            iv.setImageResource(icons[i]);
+            iv.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(this, 22), Ui.dp(this, 22)));
+            TextView tv = new TextView(this);
+            tv.setText(labels[i]);
+            tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+            tv.setGravity(Gravity.CENTER);
+            LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            tlp.topMargin = Ui.dp(this, 2);
+            item.addView(iv);
+            item.addView(tv, tlp);
+            item.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    selectTab(idx);
                 }
-            }
-        }).start();
-    }
-
-    private void showLoadError() {
-        if (splashNote == null || splashView == null) {
-            return;
+            });
+            bar.addView(item, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            navItems.add(item);
+            navIcons.add(iv);
+            navLabels.add(tv);
         }
-        splashHidden = false;
-        splashView.setAlpha(1f);
-        splashView.setVisibility(View.VISIBLE);
-        splashNote.setText("页面没有加载出来。点这里重试；如果反复出现，请把手机型号告诉我。");
-        splashView.setClickable(true);
-        splashView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                hideSplash();
-                webView.loadUrl(START_URL);
-            }
-        });
+        View topLine = new View(this);
+        topLine.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1));
+        topLine.setBackgroundColor(Ui.BORDER);
+        LinearLayout wrap = new LinearLayout(this);
+        wrap.setOrientation(LinearLayout.VERTICAL);
+        wrap.addView(topLine);
+        wrap.addView(bar);
+        return wrap;
     }
 
-    private int dp(int value) {
-        return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value,
-                getResources().getDisplayMetrics()));
-    }
-
-    private String appVersion() {
-        try {
-            PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
-            return info.versionName == null ? "unknown" : info.versionName;
-        } catch (Exception e) {
-            return "unknown";
+    private void updateNavColors() {
+        for (int i = 0; i < navItems.size(); i++) {
+            boolean active = i == currentTab;
+            int color = active ? Ui.SEAL : Ui.TEXT_3;
+            navIcons.get(i).setColorFilter(color);
+            navLabels.get(i).setTextColor(color);
+            navLabels.get(i).setTypeface(Typeface.create(i == 0 ? "sans-serif-medium" : "sans-serif-medium", active ? Typeface.BOLD : Typeface.NORMAL));
         }
     }
 
-    private boolean handleUrl(Uri uri) {
-        if (uri == null) {
-            return false;
+    public void selectTab(int tab) {
+        currentTab = tab;
+        if (tab == 0) {
+            if (homeScreen == null) homeScreen = new HomeScreen(this);
+            else homeScreen.refresh();
+            setContent(homeScreen.view);
+        } else if (tab == 1) {
+            if (lessonScreen == null) lessonScreen = new LessonScreen(this);
+            else lessonScreen.onShown();
+            setContent(lessonScreen.view);
+        } else if (tab == 2) {
+            if (checklistScreen == null) checklistScreen = new ChecklistScreen(this);
+            else checklistScreen.refresh();
+            setContent(checklistScreen.view);
+        } else {
+            if (cityScreen == null) cityScreen = new CityScreen(this);
+            else cityScreen.refresh();
+            setContent(cityScreen.view);
         }
-        String scheme = uri.getScheme();
-        String host = uri.getHost();
-        if (isVirtualHost(uri)) {
-            if ("https".equalsIgnoreCase(scheme)) {
-                String path = uri.getPath();
-                if (path == null || path.isEmpty() || "/index.html".equals(path)) {
-                    String query = uri.getEncodedQuery();
-                    webView.loadUrl("https://" + VIRTUAL_HOST + "/" + (query == null ? "" : "?" + query));
-                    return true;
-                }
-                return false;
-            }
-            if ("http".equalsIgnoreCase(scheme)) {
-                String rest = uri.getEncodedPath();
-                if (rest == null || rest.isEmpty()) {
-                    rest = "/index.html";
-                }
-                String query = uri.getEncodedQuery();
-                webView.loadUrl("https://" + VIRTUAL_HOST + rest + (query == null ? "" : "?" + query));
-                return true;
-            }
-        }
-        // 外部官网、tel:、mailto: 等一律交给系统
-        openExternal(uri);
-        return true;
+        updateNavColors();
     }
 
-    private boolean isVirtualHost(Uri uri) {
-        return uri != null && VIRTUAL_HOST.equalsIgnoreCase(uri.getHost());
+    private void setContent(View v) {
+        if (v.getParent() instanceof ViewGroup) ((ViewGroup) v.getParent()).removeView(v);
+        content.removeAllViews();
+        content.addView(v, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }
 
-    private void openExternal(Uri uri) {
-        if (uri == null) {
-            return;
-        }
-        try {
-            Intent intent = new Intent(Intent.ACTION_VIEW, uri);
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivity(intent);
-        } catch (ActivityNotFoundException e) {
-            Toast.makeText(this, "没有可打开这个链接的应用", Toast.LENGTH_SHORT).show();
-        } catch (Exception e) {
-            Toast.makeText(this, "打不开这个链接，请复制到浏览器试试", Toast.LENGTH_SHORT).show();
-        }
+    public void openFirstLesson(String roleId) {
+        role = roleId;
+        prefs.edit().putString("role_last", role).apply();
+        pendingStageId = "";
+        pendingItemId = "";
+        lessonScreen = null;
+        selectTab(1);
     }
 
-    private WebResourceResponse intercept(Uri uri) {
-        if (!isVirtualHost(uri) || !"https".equalsIgnoreCase(uri.getScheme())) {
-            return null;
-        }
-        String rawPath = uri.getPath();
-        if (rawPath == null || rawPath.isEmpty()) {
-            rawPath = "/index.html";
-        }
-        // APK 内离线资源，不注册 Service Worker，避免和系统 WebView 的 SW 缓存打架
-        if ("/sw.js".equals(rawPath) || rawPath.startsWith("/workbox-")) {
-            return textResponse(404, "Not Found", "not found");
-        }
-        String path = Uri.decode(rawPath);
-        while (path.startsWith("/")) {
-            path = path.substring(1);
-        }
-        if (path.contains("..")) {
-            return textResponse(403, "Forbidden", "forbidden");
-        }
-        String mime = guessMime(path);
-        InputStream in = null;
-        try {
-            in = getAssets().open("www/" + path);
-        } catch (IOException e) {
-            in = null;
-        }
-        if (in == null) {
-            String last = path.substring(path.lastIndexOf('/') + 1);
-            boolean looksStatic = path.startsWith("assets/") || path.startsWith("data/")
-                    || path.startsWith("rules/") || path.startsWith("icons/")
-                    || path.startsWith("textures/") || path.startsWith("maps/")
-                    || path.startsWith("knowledge/") || last.contains(".")
-                    || path.equals("manifest.webmanifest");
-            if (looksStatic) {
-                return textResponse(404, "Not Found", "not found");
-            }
-            // Vue Router history 路由：没有扩展名的路径都回退到 index.html
-            try {
-                in = getAssets().open("www/index.html");
-                mime = "text/html";
-            } catch (IOException e) {
-                return textResponse(404, "Not Found", "not found");
-            }
-        }
-        boolean binary = isBinaryMime(mime);
-        Map<String, String> headers = new HashMap<>();
-        headers.put("Cache-Control", "no-cache");
-        headers.put("Access-Control-Allow-Origin", "*");
-        return new WebResourceResponse(mime, binary ? null : "utf-8", 200, "OK", headers, in);
+    public void openLessonAt(String roleId, String stageId, String itemId) {
+        role = roleId;
+        prefs.edit().putString("role_last", role).apply();
+        pendingStageId = stageId == null ? "" : stageId;
+        pendingItemId = itemId == null ? "" : itemId;
+        lessonScreen = null;
+        selectTab(1);
     }
 
-    private WebResourceResponse textResponse(int status, String reason, String body) {
-        Map<String, String> headers = new HashMap<>();
-        headers.put("Cache-Control", "no-store");
-        return new WebResourceResponse("text/plain", "utf-8", status, reason, headers,
-                new ByteArrayInputStream(body.getBytes()));
+    public void setRole(String roleId) {
+        role = roleId;
+        prefs.edit().putString("role_last", role).apply();
     }
 
-    private boolean isBinaryMime(String mime) {
-        return mime.startsWith("image/") || mime.startsWith("font/")
-                || mime.equals("application/octet-stream") || mime.equals("application/wasm");
+    public String lastRoleLabel() {
+        String saved = prefs.getString("role_last", "");
+        if (TextUtils.isEmpty(saved)) return "";
+        AppData.RoleCard c = data.card(saved);
+        return c.quickLabel;
     }
 
-    private String guessMime(String path) {
-        String lower = path.toLowerCase(Locale.ROOT);
-        if (lower.endsWith(".html") || lower.endsWith(".htm")) return "text/html";
-        if (lower.endsWith(".js") || lower.endsWith(".mjs")) return "application/javascript";
-        if (lower.endsWith(".css")) return "text/css";
-        if (lower.endsWith(".json") || lower.endsWith(".map")) return "application/json";
-        if (lower.endsWith(".webmanifest") || lower.endsWith(".manifest")) return "application/manifest+json";
-        if (lower.endsWith(".svg")) return "image/svg+xml";
-        if (lower.endsWith(".png")) return "image/png";
-        if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
-        if (lower.endsWith(".webp")) return "image/webp";
-        if (lower.endsWith(".ico")) return "image/x-icon";
-        if (lower.endsWith(".woff2")) return "font/woff2";
-        if (lower.endsWith(".woff")) return "font/woff";
-        if (lower.endsWith(".ttf")) return "font/ttf";
-        if (lower.endsWith(".txt")) return "text/plain";
-        if (lower.endsWith(".xml")) return "application/xml";
-        if (lower.endsWith(".wasm")) return "application/wasm";
-        return "application/octet-stream";
+    public Set<String> understood(String guideKey) {
+        Set<String> s = prefs.getStringSet("understood_" + guideKey, null);
+        return s == null ? new HashSet<String>() : new HashSet<String>(s);
+    }
+
+    public boolean isUnderstood(String guideKey, String lessonId) {
+        return understood(guideKey).contains(lessonId);
+    }
+
+    public void setUnderstood(String guideKey, String lessonId, boolean value) {
+        Set<String> s = understood(guideKey);
+        if (value) s.add(lessonId);
+        else s.remove(lessonId);
+        prefs.edit().putStringSet("understood_" + guideKey, s).apply();
+    }
+
+    public Set<String> doneItems() {
+        Set<String> s = prefs.getStringSet("done_items", null);
+        return s == null ? new HashSet<String>() : new HashSet<String>(s);
+    }
+
+    public Set<String> savedItems() {
+        Set<String> s = prefs.getStringSet("saved_items", null);
+        return s == null ? new HashSet<String>() : new HashSet<String>(s);
+    }
+
+    public boolean isDone(String itemId) {
+        return doneItems().contains(itemId);
+    }
+
+    public boolean isSaved(String itemId) {
+        return savedItems().contains(itemId) || isDone(itemId);
+    }
+
+    public void setDone(String itemId, boolean done) {
+        Set<String> doneSet = doneItems();
+        Set<String> savedSet = savedItems();
+        if (done) { doneSet.add(itemId); savedSet.add(itemId); }
+        else doneSet.remove(itemId);
+        prefs.edit().putStringSet("done_items", doneSet).putStringSet("saved_items", savedSet).apply();
+    }
+
+    public void setSaved(String itemId) {
+        Set<String> savedSet = savedItems();
+        savedSet.add(itemId);
+        prefs.edit().putStringSet("saved_items", savedSet).apply();
+    }
+
+    public void saveMany(List<String> ids) {
+        Set<String> savedSet = savedItems();
+        savedSet.addAll(ids);
+        prefs.edit().putStringSet("saved_items", savedSet).apply();
+    }
+
+    public void setCity(String id) {
+        cityId = id;
+        prefs.edit().putString("city_id", id).apply();
+    }
+
+    public String shareChecklistText(AppData.Guide g) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(g.checklistTitle).append("\n");
+        for (String id : g.itemIds) {
+            AppData.CatalogItem it = data.catalog.get(id);
+            if (it == null) continue;
+            sb.append(isDone(id) ? "☑ " : "☐ ").append(it.title);
+            AppData.Stage st = g.stageOfItem(id);
+            if (st != null) sb.append("（").append(st.shortLabel).append("）");
+            sb.append("\n");
+        }
+        sb.append("来自「没钱 · 劳动者办事手册」· 只存本机");
+        return sb.toString();
     }
 
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
+        if (currentTab != 0) {
+            selectTab(0);
             return;
         }
         super.onBackPressed();
-    }
-
-    @Override
-    protected void onSaveInstanceState(Bundle outState) {
-        if (webView != null) {
-            webView.saveState(outState);
-        }
-        super.onSaveInstanceState(outState);
-    }
-
-    @Override
-    protected void onPause() {
-        if (webView != null) {
-            webView.onPause();
-        }
-        super.onPause();
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (webView != null) {
-            webView.onResume();
-        }
-    }
-
-    @Override
-    protected void onDestroy() {
-        if (webView != null) {
-            webView.destroy();
-            webView = null;
-        }
-        super.onDestroy();
     }
 }
