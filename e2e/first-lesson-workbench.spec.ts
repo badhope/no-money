@@ -2,6 +2,8 @@ import { test, expect } from '@playwright/test'
 import { dismissOnboarding } from './helpers'
 
 test.describe('第一课 3D 办事桌与动态背景', () => {
+  // CI 软件渲染下 3D 首帧/交互较慢，3D 专项用例放宽到 120 秒，避免正常慢渲染被 45 秒总超时误杀
+  test.describe.configure({ timeout: 120_000 })
   test('桌面渲染、点图例换常识、盖章、下一步与刷新保留', async ({ page }) => {
     await page.goto('/graduate')
     await dismissOnboarding(page)
