@@ -32,6 +32,23 @@ public class SearchScreen {
     private TextView aiBtnRef;
     private String lastQuery = "";
     private List<Hit> lastHits = new ArrayList<>();
+    private static final String[][] SYNONYM_GROUPS = {
+            {"五险一金", "社保", "五险"},
+            {"社保", "社会保险"},
+            {"医保", "医疗保险"},
+            {"公积金", "住房公积金"},
+            {"辞退", "解除", "裁员", "炒鱿鱼", "被辞退"},
+            {"赔偿", "补偿", "经济补偿"},
+            {"劳动合同", "合同"},
+            {"住房公积金", "公积金"},
+            {"失业金", "失业保险", "失业登记"},
+            {"实习", "实习生", "实习协议"},
+            {"兼职", "灵活就业", "自由职业"},
+            {"工资条", "工资", "到手", "应发"},
+            {"不交社保", "社保", "试用期"},
+            {"受伤", "工伤", "意外"},
+            {"拖欠", "欠薪", "不发工资"},
+    };
 
     private static class Hit {
         int type; // 0 catalog, 1 lesson, 2 scenario, 3 city
@@ -140,6 +157,12 @@ public class SearchScreen {
             if (b.length() >= 3) {
                 for (int i = 0; i + 2 <= b.length(); i++) tokenSet.add(b.substring(i, i + 2));
             }
+        }
+        // 常见说法映射：把用户口语一起纳入检索词（不改变原查询）
+        for (String[] group : SYNONYM_GROUPS) {
+            boolean matched = false;
+            for (String g : group) if (q.contains(g)) { matched = true; break; }
+            if (matched) for (String g : group) tokenSet.add(g);
         }
         String[] tokens = tokenSet.toArray(new String[0]);
         List<Hit> out = new ArrayList<>();
@@ -384,7 +407,24 @@ public class SearchScreen {
         });
 
         if (lastHits.isEmpty()) {
-            resultBox.addView(Ui.text(act, "没有匹配的本地条目。试试首页身份第一课或下面这排常见问题。", 12f, Ui.TEXT_3, false));
+            resultBox.addView(Ui.text(act, "没有匹配的本地条目。试试下面这些相近的问题，或首页身份第一课。", 12f, Ui.TEXT_3, false));
+            List<String> sugs = suggestQueries(lastQuery);
+            if (!sugs.isEmpty()) {
+                resultBox.addView(Ui.text(act, "你是不是想找：", 12, Ui.SEAL_TEXT, true), lpTop(10));
+                for (final String sg : sugs) {
+                    TextView chip = Ui.pill(act, sg, false);
+                    chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+                    chip.setSingleLine(true);
+                    chip.setEllipsize(TextUtils.TruncateAt.END);
+                    chip.setOnClickListener(v -> {
+                        input.setText(sg);
+                        runSearch(sg);
+                    });
+                    LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                    slp.topMargin = Ui.dp(act, 6);
+                    resultBox.addView(chip, slp);
+                }
+            }
             return;
         }
         resultBox.addView(Ui.kicker(act, "找到 " + lastHits.size() + " 条本地结果"));
@@ -434,6 +474,51 @@ public class SearchScreen {
             });
             resultBox.addView(card, lpBottom(8));
         }
+    }
+
+    /** 无结果时的相近问题建议：按共同汉字比例从本地标题里找候选。 */
+    private List<String> suggestQueries(String q) {
+        List<String> out = new ArrayList<>();
+        String nq = normalizeForSuggest(q);
+        if (nq.length() < 2) return out;
+        java.util.LinkedHashSet<Character> qset = new java.util.LinkedHashSet<>();
+        for (int i = 0; i < nq.length(); i++) qset.add(nq.charAt(i));
+        List<String> candidates = new ArrayList<>();
+        for (AppData.CatalogItem it : act.data.catalog.values()) candidates.add(it.title.replace("？", "").replace("：", " "));
+        for (AppData.Scenario sc : act.data.scenarios) candidates.add(sc.title);
+        for (AppData.Guide g : act.data.guides.values()) for (AppData.Lesson l : g.lessons) candidates.add(l.title);
+        List<String> scored = new ArrayList<>();
+        List<Integer> scores = new ArrayList<>();
+        for (String cand : candidates) {
+            if (out.contains(cand)) continue;
+            String nc = normalizeForSuggest(cand);
+            int common = 0;
+            for (Character ch : qset) if (nc.indexOf(ch) >= 0) common++;
+            double ratio = common / (double) Math.max(1, qset.size());
+            if (common >= 2 && ratio >= 0.34) {
+                int idx = -1;
+                for (int i = 0; i < scores.size(); i++) if (scores.get(i) < common) { idx = i; break; }
+                if (idx < 0) { scored.add(cand); scores.add(common); }
+                else { scored.add(idx, cand); scores.add(idx, common); }
+            }
+        }
+        for (String s : scored) {
+            if (out.size() >= 4) break;
+            String shortTitle = s.length() > 22 ? s.substring(0, 22) + "…" : s;
+            if (!out.contains(shortTitle)) out.add(shortTitle);
+        }
+        return out;
+    }
+
+    private String normalizeForSuggest(String s) {
+        if (s == null) return "";
+        StringBuilder sb = new StringBuilder();
+        String lower = s.toLowerCase(Locale.CHINA);
+        for (int i = 0; i < lower.length(); i++) {
+            char ch = lower.charAt(i);
+            if (Character.isLetterOrDigit(ch)) sb.append(ch);
+        }
+        return sb.toString();
     }
 
     private void showAiConfigDialog() {

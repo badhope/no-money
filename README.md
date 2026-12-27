@@ -26,11 +26,11 @@ The installers are unsigned. Windows SmartScreen may warn about an unknown publi
 
 ### Android
 
-Android 8.0+ · v0.4.0 native · offline-first + online updates · 1.2 MB
+Android 8.0+ · v0.4.1 native · offline-first + online updates · 1.2 MB
 
-- [Android APK](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.4.0_android.apk) · SHA-256 `496003a734f05fce9e1fb3abe414bffdb516ec909f21285b2220b515935e5f79`
+- [Android APK](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.4.1_android.apk) · SHA-256 `000a76751766127b19a6cc7a04c961cb349336a2f4f491ae3356ffbd4e038ac5`
 - Mirrors: [GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.27) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.27)
-- Native Java + Android View rewrite (no WebView): five bottom tabs (Home / First Lesson / My Checklist / City Entry / Tools), first-run role + city onboarding, 52-city local policy quick-reference with official source links, structured local answers (what to do first / bring / where / deadline), Canvas paper-ink desk, 8 scenario packs, 4 native calculators, full-text search with cited local Q&A (optional OpenAI-compatible AI explanation), online data updates with SHA-256 verification across three mirrors, new-version App notice, IP city suggestion (can be turned off), local reminders with date + time, wallpaper widget, checklist export to PNG/PDF, private on-device material vault, transparent backup/restore, TTS. Data matches Web v0.1.27; source and build: [`android/`](android/README.md).
+- Native Java + Android View rewrite (no WebView): five bottom tabs (Home / First Lesson / My Checklist / City Entry / Tools), first-run role + city onboarding, 52-city local policy quick-reference with official source links, structured local answers (what to do first / bring / where / deadline), Canvas paper-ink desk, 8 scenario packs, 4 native calculators, full-text search with cited local Q&A (optional OpenAI-compatible AI explanation), online data updates with SHA-256 verification across three mirrors, new-version App notice, IP city suggestion (can be turned off), local reminders with date + time and a “mark done” notification action, tagged/compressed on-device material vault, search synonyms + near-match suggestions, large-font mode, resizable compact wallpaper widget, checklist export to PNG/PDF, private on-device material vault, transparent backup/restore, TTS. Data matches Web v0.1.27; source and build: [`android/`](android/README.md).
 ## Screenshots
 
 | Home · light | Dashboard |

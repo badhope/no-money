@@ -160,6 +160,20 @@ public class ToolsScreen {
         });
         upd.addView(ipSw);
 
+        Switch fontSw = new Switch(act);
+        fontSw.setText("大字号（整体放大 16%，适合长辈/看不清小字）");
+        fontSw.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        fontSw.setTextColor(Ui.INK);
+        fontSw.setChecked(Updates.largeFontEnabled(act));
+        fontSw.setPadding(0, Ui.dp(act, 7), 0, 0);
+        fontSw.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (isChecked == Updates.largeFontEnabled(act)) return;
+            Updates.setLargeFontEnabled(act, isChecked);
+            Toast.makeText(act, isChecked ? "已开启大字号，正在刷新界面…" : "已恢复标准字号，正在刷新界面…", Toast.LENGTH_SHORT).show();
+            buttonView.post(() -> act.recreate());
+        });
+        upd.addView(fontSw);
+
         if (Updates.usingDownloaded(act)) {
             TextView reset = Ui.button(act, "回退到 APK 内置数据", 3);
             reset.setOnClickListener(v -> act.resetToBundledData());

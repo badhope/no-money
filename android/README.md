@@ -1,16 +1,25 @@
-# 没钱 No Money — Android 原生版（v0.4.0）
+# 没钱 No Money — Android 原生版（v0.4.1）
 
 不是 WebView 壳，也不是 PWA 套壳：用标准 Android SDK（Java + 原生 View + Canvas + 系统组件）写的原生应用。包名 `com.nomoney.app`，minSdk 26（Android 8.0+）/ targetSdk 34。
 
 数据与 Web 版 `v0.1.27` 同源：由 `scripts/export-android-native-data.ts` 从 `src/data/rights/*`、`src/data/cityChannels.ts`、`public/rules/*.json` 导出；内置一份，同时发布到 `site/android/` 供联网增量更新。
 
-## 0.4.0 现在能做什么
+## 0.4.1 现在能做什么
+
+**0.4.1 路线图落地**：
+- **通知栏「标记已办」**：办事提醒通知带「标记已办」按钮（`MarkDoneReceiver`），点一下直接写入本机已办+清单、更新桌面组件、弹出确认通知，不用先打开 App。
+- **材料夹增强**：支持 5 类标签（证件 / 合同 / 工资条 / 回执 / 其他）筛选与编辑；多选批量删除；拍照/选图自动压缩到最长边 2000px 并 JPEG 重编码，去掉 EXIF 定位/设备等元数据；存储失败/大图采样更稳（解码不超过 2000px）。
+- **搜索同义词与相近建议**：常见说法映射（五险一金/社保/五险、医保/医疗保险、公积金/住房公积金、辞退/解除/裁员/炒鱿鱼、赔偿/补偿、合同/劳动合同、失业金/失业保险/失业登记、实习/实习生/实习协议、兼职/灵活就业/自由职业、工资条/工资/到手/应发、不交社保/试用期、受伤/工伤/意外、拖欠/欠薪/不发工资）；无结果时按共同汉字给出“你是不是想找”建议，点一下重搜。
+- **大字号**：工具页开关，整体字体放大 16%（`attachBaseContext` 覆盖 fontScale），切换后重建界面立即生效，持久保存。
+- **紧凑桌面组件**：新增 3×1 横向紧凑布局，随小组件尺寸自动切换（`onAppWidgetOptionsChanged`），最小 180×40dp。
+- **无障碍**：底部导航图标、材料缩略图/预览、桌面组件补 contentDescription。
+- 后续待办：0.4.2（更多城市条款、按城市/身份更新订阅、官方入口失效巡检）与 0.5.0（多城对比、进度备注、可选同步、自动发布流水线），见 [`docs/ANDROID-ROADMAP.md`](../docs/ANDROID-ROADMAP.md)。
 
 **0.4.0 加强**：
 - **首次启动引导**：首次打开先选身份 + 城市（只存本机；老用户已有进度不重复打扰）；直接进入对应第一课，也可先逛首页；之后随时能改。
 - **52 城本地政策速查**：城市入口每城新增政策卡——月/非全日制最低工资、养老/医保缴费基数上下限与灵活就业费率、养老金计发基数（含年度）、规则年度与核验日期，以及养老 / 医保 / 最低工资 / 计发基数四类依据链接与置信度（官方 / 推算 / 待核验）；全部来自 `public/rules/*.json` 导出，不全的字段不展示也不猜。
 - **结构化本地问答**：搜索页「带来源本地问答」对命中条目直接给出「先看这条 / 先做什么 / 要带什么 / 去哪办 / 什么时候办 / 注意 / 依据（L1/L2、核验日期）」以及其他相关条目；无命中明说没有，不编。
-- 后续计划见 [`docs/ANDROID-ROADMAP.md`](../docs/ANDROID-ROADMAP.md)：0.4.1 通知栏标记已办/材料夹标签/搜索同义词/大字号，0.4.2 扩展城市条款与更新订阅、来源失效巡检，0.5.0 多城对比/进度备注/可选云端同步/自动发布流水线。
+- 后续计划见 [`docs/ANDROID-ROADMAP.md`](../docs/ANDROID-ROADMAP.md)：0.4.2 扩展城市条款与更新订阅、来源失效巡检，0.5.0 多城对比/进度备注/可选云端同步/自动发布流水线。
 
 **0.3.1 优化完善**：工具页把 AI 设置、更新日志、情景包收纳为可展开卡片（默认只显示 4 个情景包，可展开全部 8 个；刷新保留滚动位置）；联网检查同时读取 App 新版本号，在工具页显示「发现新版本 App」下载横幅并可发通知；提醒改为先选日期再选时间（默认上午 9:00）；第一课朗读按钮可再次点击停止；灵活就业计算器附养老/医保官方依据链接；设置里可关闭启动时 IP 猜城市；可一键回退到 APK 内置数据；工具页显示系统通知是否开启；AI 回答清理 Markdown 符号；旧于内置版本的本机更新包会被清理。
 
@@ -112,19 +121,19 @@ npx tsx scripts/export-android-native-data.ts
 ECJ_JAR=/tmp/ecj-3.33.0.jar \
 NOMONEY_KS=/path/to/nomoney-android-release.keystore \
 NOMONEY_KS_PASS="$(cat /path/to/nomoney-android-release.pass)" \
-./android/build_apk.sh releases/0.1.27/NoMoney_0.4.0_android.apk
+./android/build_apk.sh releases/0.1.27/NoMoney_0.4.1_android.apk
 ```
 
 脚本流程：`aapt2 compile` → `aapt2 link -A assets` → ECJ（bootclasspath = android.jar + `ecj-jdk-stub.jar`，仅为编译 lambda）→ `d8 --release --min-api 26` → 写入 `classes.dex` → `zipalign` → `apksigner`（v2 + v3，`--v4-signing-enabled false`）→ `aapt2 dump badging` + SHA-256。
 
-## 验收（0.4.0）
+## 验收（0.4.1）
 
 本环境没有 Android 模拟器 / adb / 真机，未做真机截图验收；以下是可复现的静态与工具链验收：
 
 - ECJ 全量编译通过，d8 生成 `classes.dex`；`dexdump` 检查所有 Manifest 组件类存在，无 `WebView` / `loadUrl` / `LambdaMetafactory` 残留引用。
-- `apksigner verify` v2 + v3 通过（同一把发布 keystore 证书 SHA-256 `58:66:B2:...:A6:11`）；versionCode 4000 / versionName 0.4.0，可直接覆盖 0.3.1 / 0.3.0 / 0.2.0。
+- `apksigner verify` v2 + v3 通过（同一把发布 keystore 证书 SHA-256 `58:66:B2:...:A6:11`）；versionCode 4100 / versionName 0.4.1，可直接覆盖 0.4.0 / 0.3.1 / 0.3.0 / 0.2.0。
 - `aapt2 dump permissions`：仅 INTERNET、ACCESS_NETWORK_STATE、POST_NOTIFICATIONS、RECEIVE_BOOT_COMPLETED；无定位/相机/存储/电话权限。
 - `aapt2 dump xmltree`：`UpdateJobService`、`ReminderReceiver`、`BootReceiver`、`NextWidgetProvider`、`LocalFileProvider`、`shortcuts` meta-data 均注册。
 - `unzip -l`：`assets/data/app-data.json`、`assets/textures/first-lesson/*.jpg`、`res/layout/widget_next.xml`、`res/xml/{next_widget_info,shortcuts}.xml`、`classes.dex`；无 `assets/www`。
-- 导出数据校验：`site/android/latest.json` 的 `sha256`/`size` 与 `app-data.json` 字节一致、`appVersionCode=4000`；8 个情景包引用的条目 ID 全部存在；52 城 `cityCalc` 上下限/费率/最低工资/计发基数完整且合理、四类 `quickSources` 依据链接齐全。
+- 导出数据校验：`site/android/latest.json` 的 `sha256`/`size` 与 `app-data.json` 字节一致、`appVersionCode=4100`；8 个情景包引用的条目 ID 全部存在；52 城 `cityCalc` 上下限/费率/最低工资/计发基数完整且合理、四类 `quickSources` 依据链接齐全。
 - 占位提示：网络更新、IP 定位、AI 接口、相机/相册、通知、桌面组件等依赖真机系统环境，静态检查不能替代真机操作；装到手机后如有 OEM 差异请带机型与日志/截图反馈。

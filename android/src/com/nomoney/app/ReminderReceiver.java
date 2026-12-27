@@ -17,7 +17,8 @@ public class ReminderReceiver extends BroadcastReceiver {
         String note = intent.getStringExtra("note");
         if (title == null || title.isEmpty()) title = "没钱 · 办事提醒";
         if (note == null) note = "";
-        boolean posted = Notify.reminder(context, id, title, note);
+        String itemId = intent.getStringExtra("itemId");
+        boolean posted = Notify.reminder(context, id, title, note, itemId);
         if (posted && id != 0) {
             List<Reminders.Reminder> items = Reminders.list(context);
             List<Reminders.Reminder> keep = new ArrayList<>();

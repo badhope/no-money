@@ -4,6 +4,7 @@ import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
+import android.os.Bundle;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -19,6 +20,12 @@ public class NextWidgetProvider extends AppWidgetProvider {
         for (int id : appWidgetIds) updateOne(context, appWidgetManager, id);
     }
 
+    @Override
+    public void onAppWidgetOptionsChanged(Context context, AppWidgetManager appWidgetManager, int appWidgetId, Bundle newOptions) {
+        super.onAppWidgetOptionsChanged(context, appWidgetManager, appWidgetId, newOptions);
+        updateOne(context, appWidgetManager, appWidgetId);
+    }
+
     public static void updateAll(Context context) {
         try {
             AppWidgetManager awm = AppWidgetManager.getInstance(context);
@@ -31,7 +38,13 @@ public class NextWidgetProvider extends AppWidgetProvider {
     }
 
     private static void updateOne(Context context, AppWidgetManager awm, int widgetId) {
-        RemoteViews rv = new RemoteViews(context.getPackageName(), R.layout.widget_next);
+        boolean compact = false;
+        try {
+            Bundle opts = awm.getAppWidgetOptions(widgetId);
+            int minW = opts == null ? 0 : opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0);
+            compact = minW > 0 && minW < 230;
+        } catch (Exception ignored) {}
+        RemoteViews rv = new RemoteViews(context.getPackageName(), compact ? R.layout.widget_next_compact : R.layout.widget_next);
         String title = "打开「没钱」看看下一步";
         String sub = "先选身份，领走第一课";
         try {
@@ -60,7 +73,7 @@ public class NextWidgetProvider extends AppWidgetProvider {
             }
         } catch (Exception ignored) {}
         rv.setTextViewText(R.id.widget_title, title);
-        rv.setTextViewText(R.id.widget_sub, sub);
+        if (!compact) rv.setTextViewText(R.id.widget_sub, sub);
         Intent i = new Intent(context, MainActivity.class);
         i.setAction("com.nomoney.app.SHORTCUT_CHECKLIST");
         i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);

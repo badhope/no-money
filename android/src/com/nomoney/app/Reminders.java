@@ -111,6 +111,7 @@ public final class Reminders {
         i.putExtra("id", r.id);
         i.putExtra("title", r.title);
         i.putExtra("note", r.note);
+        i.putExtra("itemId", r.itemId);
         PendingIntent pi = PendingIntent.getBroadcast(ctx, r.id, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, r.time, pi);

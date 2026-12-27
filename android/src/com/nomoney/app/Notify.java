@@ -63,6 +63,10 @@ public final class Notify {
     }
 
     public static boolean reminder(Context c, int id, String title, String text) {
+        return reminder(c, id, title, text, "");
+    }
+
+    public static boolean reminder(Context c, int id, String title, String text, String itemId) {
         if (!canNotify(c)) return false;
         ensureChannels(c);
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
@@ -79,6 +83,35 @@ public final class Notify {
                 .setContentIntent(pi)
                 .setAutoCancel(true)
                 .setShowWhen(true);
+        if (itemId != null && !itemId.isEmpty()) {
+            Intent mark = new Intent(c, MarkDoneReceiver.class);
+            mark.setAction(MarkDoneReceiver.ACTION_MARK_DONE);
+            mark.putExtra("id", id);
+            mark.putExtra("itemId", itemId);
+            mark.putExtra("title", title);
+            PendingIntent mp = PendingIntent.getBroadcast(c, 7300 + id, mark, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            b.addAction(R.drawable.ic_check, "标记已办", mp);
+        }
         try { nm.notify(7100 + id, b.build()); return true; } catch (Exception e) { return false; }
+    }
+
+    /** 通知栏点了“标记已办”后的确认通知。 */
+    public static void doneConfirm(Context c, int id, String title) {
+        if (!canNotify(c)) return;
+        ensureChannels(c);
+        NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm == null) return;
+        Intent i = new Intent(c, MainActivity.class);
+        i.putExtra("shortcut", "checklist");
+        i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        PendingIntent pi = PendingIntent.getActivity(c, 7400 + id, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ? new Notification.Builder(c, CH_REMINDERS) : new Notification.Builder(c);
+        b.setSmallIcon(R.drawable.ic_check)
+                .setContentTitle("已标记已办")
+                .setContentText(title == null || title.isEmpty() ? "已同步到我的清单" : title)
+                .setContentIntent(pi)
+                .setAutoCancel(true)
+                .setShowWhen(true);
+        try { nm.notify(7400 + id, b.build()); } catch (Exception ignored) {}
     }
 }

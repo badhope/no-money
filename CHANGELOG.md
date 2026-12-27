@@ -3,6 +3,27 @@
 All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 版本口径：`0.MINOR.PATCH` 三段式，默认只递增末段；架构/依赖边界级切换才升 MINOR；历史 `3.x` 标签保留。
 
+## [0.4.1] — 2026-12-28
+
+Android 原生版 0.4.1：按 `docs/ANDROID-ROADMAP.md` 完成 0.4.1 清单（通知栏标记已办、材料夹标签/压缩/多选、搜索同义词与相近建议、大字号、紧凑组件、无障碍）；数据版本维持 `2026.12.28.1`。
+
+### Added / Changed
+
+- **通知栏「标记已办」**：`Notify.reminder` 带 `itemId` 时添加 `MarkDoneReceiver` 广播操作按钮（新增 `ic_check` 图标）；`MarkDoneReceiver` 写入 `done_items` + `saved_items`、取消原提醒通知、弹出「已标记已办」确认通知、刷新桌面组件；`Reminders.schedule` Intent 补传 `itemId`。
+- **材料夹增强**：`MaterialsStore` 新增标签存储（`materials_tags_v1`，5 类：证件/合同/工资条/回执/其他）、按标签筛选、删除同步清标签；`importUri` 与 `commitCapture` 自动压缩到最长边 2000px、JPEG 86 重编码、透明 PNG 填白底，去掉 EXIF 定位/设备元数据并限制采样内存；`MaterialsScreen` 新增标签筛选条、标签编辑对话框、多选管理/批量删除、空筛选提示与压缩说明。
+- **搜索增强**：`SearchScreen` 增加 14 组常见说法同义词扩展；无结果时按共同汉字比例给出最多 4 条「你是不是想找」建议并可点击重搜。
+- **大字号**：`MainActivity.attachBaseContext` 读取 `large_font` 并用 1.16 fontScale 创建配置上下文；工具页新增开关，切换后 `recreate()` 立即全局放大并持久化；`Updates.largeFontEnabled/setLargeFontEnabled`。
+- **紧凑桌面组件**：新增 `res/layout/widget_next_compact.xml`（3×1 横向），`next_widget_info.xml` 最小 180×40dp、targetCell 3×1；`NextWidgetProvider` 读取 `OPTION_APPWIDGET_MIN_WIDTH`（<230dp 用紧凑布局）并重写 `onAppWidgetOptionsChanged`。
+- **无障碍**：底部导航图标、材料缩略图/预览、组件根布局补 contentDescription。
+- **版本**：Android `versionName 0.4.1` / `versionCode 4100`，`Updates.APP_VERSION_CODE=4100`；APK 1,256,203 bytes，SHA-256 `000a76751766127b19a6cc7a04c961cb349336a2f4f491ae3356ffbd4e038ac5`；`site/android/latest.json` 的 `appVersionCode=4100`、`appVersionName=0.4.1`，数据版本仍 `2026.12.28.1`。
+
+### Verification
+
+- ECJ 全量编译、d8 单 dex、`apksigner verify` v2+v3 通过；权限仍仅 INTERNET / ACCESS_NETWORK_STATE / POST_NOTIFICATIONS / RECEIVE_BOOT_COMPLETED；无 WebView / LambdaMetafactory 残留；Manifest 新增 `.MarkDoneReceiver`；`assets/data/app-data.json` 与 `site/android/app-data.json` 字节一致。
+- 数据校验：`latest.json` 的 `dataVersion=2026.12.28.1`、`appVersionCode=4100`、`sha256`/`size` 与 `app-data.json` 一致。
+- `npm run check` 通过；三端推送 main；GitHub Actions CI 两项通过；GitHub Release v0.1.27 替换为 `NoMoney_0.4.1_android.apk` 并回读哈希一致；三镜像 `latest.json` 实测可达。
+- 环境无 Android 模拟器/adb/真机，未做真机截图与交互验收；通知操作按钮、标签筛选、多选删除、大字号与紧凑组件需真机验证。
+
 ## [0.4.0] — 2026-12-28
 
 Android 原生版 0.4.0：首次启动引导、52 城本地政策速查与结构化本地问答（数据版本 `2026.12.28.1`）；同步补齐 Android 端路线图。

@@ -1,8 +1,10 @@
 package com.nomoney.app;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.net.Uri;
@@ -60,6 +62,20 @@ public class MainActivity extends Activity {
     private TextToSpeech tts;
     private boolean ttsReady = false;
     private boolean ttsInitStarted = false;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        Context base = newBase;
+        try {
+            SharedPreferences sp = newBase.getSharedPreferences("nomoney_native", MODE_PRIVATE);
+            if (sp.getBoolean("large_font", false)) {
+                Configuration cfg = new Configuration(newBase.getResources().getConfiguration());
+                cfg.fontScale = 1.16f;
+                base = newBase.createConfigurationContext(cfg);
+            }
+        } catch (Exception ignored) {}
+        super.attachBaseContext(base);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -170,6 +186,7 @@ public class MainActivity extends Activity {
             item.setBackground(Ui.ripple(Ui.round(Color.TRANSPARENT, 0, 12, this)));
             ImageView iv = new ImageView(this);
             iv.setImageResource(icons[i]);
+            iv.setContentDescription(labels[i]);
             iv.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(this, 21), Ui.dp(this, 21)));
             TextView tv = new TextView(this);
             tv.setText(labels[i]);

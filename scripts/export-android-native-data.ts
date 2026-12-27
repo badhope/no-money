@@ -25,8 +25,8 @@ import { WORKBENCH_LESSON_IDS } from '../src/data/firstLesson/workbench'
 
 const DATA_VERSION = '2026.12.28.1'
 const PUBLISHED_AT = '2026-12-28'
-const APP_VERSION_CODE = 4000
-const APP_VERSION_NAME = '0.4.0'
+const APP_VERSION_CODE = 4100
+const APP_VERSION_NAME = '0.4.1'
 const APP_DOWNLOAD_URL = 'https://github.com/badhope/no-money/releases/latest'
 
 const graduate = {
