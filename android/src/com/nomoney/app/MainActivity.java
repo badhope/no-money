@@ -237,6 +237,15 @@ public class MainActivity extends Activity {
         NextWidgetProvider.updateAll(this);
     }
 
+    public void resetToBundledData() {
+        stopSpeak();
+        data = Updates.resetToBundled(this);
+        dropScreens();
+        if (overlayShown) closeOverlay(); else selectTab(currentTab);
+        NextWidgetProvider.updateAll(this);
+        Toast.makeText(this, "已回退到 APK 内置数据（" + data.dataVersion + "）", Toast.LENGTH_LONG).show();
+    }
+
     public void checkUpdatesManually() {
         Toast.makeText(this, "正在检查更新…", Toast.LENGTH_SHORT).show();
         Updates.checkAsync(this, r -> {

@@ -26,6 +26,8 @@ public final class Notify {
         nm.createNotificationChannel(u);
     }
 
+    public static boolean notificationsEnabled(Context c) { return canNotify(c); }
+
     private static boolean canNotify(Context c) {
         if (Build.VERSION.SDK_INT >= 33) {
             try {
@@ -37,11 +39,16 @@ public final class Notify {
     }
 
     public static void update(Context c, String title, String text) {
+        update(c, title, text, false);
+    }
+
+    public static void update(Context c, String title, String text, boolean openTools) {
         if (!canNotify(c)) return;
         ensureChannels(c);
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
         Intent i = new Intent(c, MainActivity.class);
+        if (openTools) i.putExtra("shortcut", "tools");
         i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         PendingIntent pi = PendingIntent.getActivity(c, 7001, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ? new Notification.Builder(c, CH_UPDATES) : new Notification.Builder(c);

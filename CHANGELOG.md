@@ -3,6 +3,27 @@
 All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 版本口径：`0.MINOR.PATCH` 三段式，默认只递增末段；架构/依赖边界级切换才升 MINOR；历史 `3.x` 标签保留。
 
+## [0.3.1] — 2026-12-27
+
+Android 原生版 0.3.1：在 0.3.0 基础上做可用性优化与联网链路完善（数据版本 `2026.12.27.2`）。
+
+### Changed / Fixed
+
+- **工具页去密集**：AI 设置、数据更新日志改为可展开卡片；情景包默认展示 4 个，提供「展开全部 8 个 / 收起」；重建内容时保留当前滚动位置，不再跳回顶部。
+- **App 新版本提示**：`latest.json` 新增 `appVersionCode` / `appVersionName` / `appDownloadUrl`；`Updates` 比对当前 `APP_VERSION_CODE=3001`，远端更高时工具页显示下载横幅、手动/启动检查提示、后台 JobService 发通知（点击直达工具页）；`UpdateJobService` 在数据更新与 App 更新同时存在时合并通知。
+- **提醒体验**：新增 `Reminders.pick`，先选日期再选时间（24 小时制，默认 09:00），第一课与情景包共用；过期时间拦截；未授权通知时提醒不再从列表丢失。
+- **朗读体验**：第一课「朗读本页」可点击变为「停止朗读」，切换身份时停止朗读并重置状态；首次 TTS 初始化后自动朗读缓存文本。
+- **计算器与数据可信度**：`cityCalc` 导出 `pensionSource*` / `medicalSource*`（标题、URL、置信度），灵活就业计算器显示「养老基数依据 ↗ / 医保依据 ↗」按钮；数据版本升到 `2026.12.27.2`。
+- **联网设置与回退**：工具页显示系统通知是否开启；新增「启动时用网络 IP 猜城市」开关（可关闭，城市页仍可手动识别）；使用本机下载数据包时提供「回退到 APK 内置数据」；`loadData` 确认旧于内置版本的本机更新包会被清理，不会盖住新 APK 数据。
+- **搜索问答**：AI 回答清理 Markdown 标题/加粗符号；重新解释时不再重复堆叠旧的 AI 段落；本地搜索仍优先本地资料。
+- **版本**：Android `versionName 0.3.1` / `versionCode 3001`；APK 1,235,572 bytes，SHA-256 `8590d8ec75eb603bf06fb01ebe102e835a48eb82add54bad9df8010471f47b55`。
+
+### Verification
+
+- ECJ 全量编译、d8 单 dex、`apksigner verify` v2+v3 通过；Manifest 组件/权限与 0.3.0 一致（仅 4 项权限）；无 WebView/loadUrl/LambdaMetafactory 残留；`assets/data/app-data.json` 与 `site/android/app-data.json` 字节一致。
+- `npm run check` 通过；三端推送 `main`；GitHub Actions CI 两项通过；GitHub Release v0.1.27 替换为 `NoMoney_0.3.1_android.apk` 并回读哈希一致；三镜像 `latest.json` 实测 `dataVersion=2026.12.27.2`、`appVersionCode=3001`。
+- 环境无 Android 模拟器/adb/真机，未做真机截图与交互验收。
+
 ## [0.3.0] — 2026-12-27
 
 Android 原生版 0.3.0：从离线手册升级为“离线优先 + 联网更新 + 会提醒 + 能算账 + 能答疑”的办事助手（Web 数据基线仍为 v0.1.27，数据版本 `2026.12.27.1`）。

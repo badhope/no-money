@@ -23,8 +23,11 @@ import { RIGHTS_CATALOG } from '../src/data/rights/catalog'
 import { CITY_CHANNELS } from '../src/data/cityChannels'
 import { WORKBENCH_LESSON_IDS } from '../src/data/firstLesson/workbench'
 
-const DATA_VERSION = '2026.12.27.1'
+const DATA_VERSION = '2026.12.27.2'
 const PUBLISHED_AT = '2026-12-27'
+const APP_VERSION_CODE = 3001
+const APP_VERSION_NAME = '0.3.1'
+const APP_DOWNLOAD_URL = 'https://github.com/badhope/no-money/releases/latest'
 
 const graduate = {
   id: 'graduate',
@@ -202,6 +205,12 @@ interface CityCalc {
   medicalMax: number
   medicalRate: number
   minWage: number
+  pensionSourceTitle: string
+  pensionSourceUrl: string
+  pensionSourceConfidence: string
+  medicalSourceTitle: string
+  medicalSourceUrl: string
+  medicalSourceConfidence: string
 }
 const cityCalc: Record<string, CityCalc> = {}
 for (const c of CITY_CHANNELS) {
@@ -211,6 +220,7 @@ for (const c of CITY_CHANNELS) {
     lastCheckedAt?: string
     benefit?: { pension?: { baseMin?: number; baseMax?: number; rate?: number }; medical?: { baseMin?: number; baseMax?: number; rate?: number } }
     minimumWage?: { monthly?: number }
+    sources?: Record<string, { title?: string; url?: string; confidence?: string }>
   }
   const p = raw.benefit?.pension
   const m = raw.benefit?.medical
@@ -229,6 +239,12 @@ for (const c of CITY_CHANNELS) {
     medicalMax: m.baseMax,
     medicalRate: m.rate,
     minWage: raw.minimumWage?.monthly ?? 0,
+    pensionSourceTitle: raw.sources?.pension?.title ?? '',
+    pensionSourceUrl: raw.sources?.pension?.url ?? '',
+    pensionSourceConfidence: raw.sources?.pension?.confidence ?? '',
+    medicalSourceTitle: raw.sources?.medical?.title ?? '',
+    medicalSourceUrl: raw.sources?.medical?.url ?? '',
+    medicalSourceConfidence: raw.sources?.medical?.confidence ?? '',
   }
 }
 
@@ -238,8 +254,8 @@ const changelog = [
     date: PUBLISHED_AT,
     changes: [
       '新增 8 个情景办事包：入职、离职、被辞退/欠薪、跨城转移、失业金、毕业生补贴、实习、灵活就业。',
-      '新增 52 城社保/医保缴费基数与费率计算参数（来自 public/rules 规则文件）。',
-      '支持原生端联网检查更新、城市 IP 识别、本机提醒与桌面组件。',
+      '新增 52 城社保/医保缴费基数与费率计算参数，并附养老/医保官方依据链接。',
+      '支持原生端联网检查更新、App 新版本提示、城市 IP 识别、本机提醒与桌面组件。',
     ],
   },
 ]
@@ -291,7 +307,9 @@ const manifest = {
   schema: 2,
   dataVersion: DATA_VERSION,
   publishedAt: PUBLISHED_AT,
-  appVersionName: '0.3.0',
+  appVersionName: APP_VERSION_NAME,
+  appVersionCode: APP_VERSION_CODE,
+  appDownloadUrl: APP_DOWNLOAD_URL,
   dataUrl: 'app-data.json',
   size: Buffer.byteLength(json, 'utf8'),
   sha256,

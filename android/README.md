@@ -1,36 +1,39 @@
-# 没钱 No Money — Android 原生版（v0.3.0）
+# 没钱 No Money — Android 原生版（v0.3.1）
 
 不是 WebView 壳，也不是 PWA 套壳：用标准 Android SDK（Java + 原生 View + Canvas + 系统组件）写的原生应用。包名 `com.nomoney.app`，minSdk 26（Android 8.0+）/ targetSdk 34。
 
 数据与 Web 版 `v0.1.27` 同源：由 `scripts/export-android-native-data.ts` 从 `src/data/rights/*`、`src/data/cityChannels.ts`、`public/rules/*.json` 导出；内置一份，同时发布到 `site/android/` 供联网增量更新。
 
-## 0.3.0 现在能做什么
+## 0.3.1 现在能做什么
+
+**0.3.1 优化完善**：工具页把 AI 设置、更新日志、情景包收纳为可展开卡片（默认只显示 4 个情景包，可展开全部 8 个；刷新保留滚动位置）；联网检查同时读取 App 新版本号，在工具页显示「发现新版本 App」下载横幅并可发通知；提醒改为先选日期再选时间（默认上午 9:00）；第一课朗读按钮可再次点击停止；灵活就业计算器附养老/医保官方依据链接；设置里可关闭启动时 IP 猜城市；可一键回退到 APK 内置数据；工具页显示系统通知是否开启；AI 回答清理 Markdown 符号；旧于内置版本的本机更新包会被清理。
 
 - **五个原生页签**：首页 / 第一课 / 我的清单 / 城市入口 / 工具；覆盖页（搜索问答、计算器、情景包、材料夹）有独立返回逻辑。
 - **联网更新（离线优先）**：
   - 启动时（距上次检查 > 6 小时且开启自动更新）与每 12 小时 JobScheduler 巡检 `site/android/latest.json`。
   - 三个地址自动兜底：GitHub Pages → Gitee raw → GitHub raw；相对 `dataUrl` 跟随命中的镜像下载。
   - 下载后校验 SHA-256 与数据完整性（`schema` / 版本 / 5 套指南 / 城市数），原子落盘 `filesDir/update/app-data.json`；失败继续用当前内置或已下载版本。
-  - 更新了就立即在应用内生效；后台巡检发现变化发系统通知（需通知权限）。工具页显示数据版本、内容核验日期、上次检查时间与结果，可手动「立即检查更新」、开关自动巡检、查看数据更新日志。
+  - 更新了就立即在应用内生效；后台巡检发现变化发系统通知（需通知权限）。工具页显示数据版本、内容核验日期、上次检查时间与结果、系统通知是否开启，可手动「立即检查更新」、开关自动巡检（折叠查看更新日志）、开关「启动时用网络 IP 猜城市」、在用过下载包时一键「回退到 APK 内置数据」。
+  - 同时读取更新清单里的 `appVersionCode`/`appVersionName`/`appDownloadUrl`，远端 App 版本更高时在工具页显示下载横幅并可在后台通知提醒（本次 0.3.1 已对齐 3001）。
   - 本机下载的旧版本数据包不会盖住新 APK 内置的新数据。
 - **城市识别**：首页与城市入口支持联网按网络 IP 粗定位（`whois.pconline.com.cn/ipJson.jsp`，GBK），只给出建议城市由你确认；不申请定位权限、不保存轨迹；识别失败可手选。首页顶部有当前城市条与数据版本/检查更新入口。
 - **城市入口增强**：52 城四类官方入口 + 本地热线「拨 12333 / 12345 / 12329」直接打开系统拨号盘（`ACTION_DIAL`，不需要电话权限）。
 - **搜索 + 问答**：
   - 本地全库搜索（69 条权益、5 套第一课闪卡/阶段/FAQ、8 个情景包、52 城），中文长查询自动补 2 字切片；按相关度排序；点结果直达对应教程/情景包/城市。
   - 本地带来源问答：先给「先看这几条（来自 App 内置资料）」并标注分类、核验日期、去哪办；没有结果就明说没有。
-  - 可选联网 AI 解释：在工具页填任意 **OpenAI 兼容** 的国内模型接口（完整 https 地址、模型名、API Key，可留空用于本地网关），搜索页可把问题与本地检索到的资料发给它展开解释；回答始终与本地来源同屏展示，提示仅供参考。密钥只存本机 SharedPreferences，不进备份、不进日志。
-- **8 个情景办事包**：入职前 30 分钟、离职不踩坑、被辞退/欠薪留证据、跨城换工作、失业空窗期、毕业生补贴、实习前谈清 5 件事、灵活就业自己交社保领补贴；按先后顺序列条目，支持全部加入清单、标记已办、设提醒、导出图片/PDF、跳对应教程。
+  - 可选联网 AI 解释：在工具页折叠的「联网 AI 展开解释」里填任意 **OpenAI 兼容** 的国内模型接口（完整 https 地址、模型名、API Key，可留空用于本地网关），搜索页可把问题与本地检索到的资料发给它展开解释；回答始终与本地来源同屏展示（自动去掉 Markdown 符号），提示仅供参考。密钥只存本机 SharedPreferences，不进备份、不进日志。
+- **8 个情景办事包**：入职前 30 分钟、离职不踩坑、被辞退/欠薪留证据、跨城换工作、失业空窗期、毕业生补贴、实习前谈清 5 件事、灵活就业自己交社保领补贴；按先后顺序列条目，支持全部加入清单、标记已办、设提醒、导出图片/PDF、跳对应教程；工具页默认展示 4 个，点「展开全部 8 个情景包」看全部。
 - **4 个原生计算器**：
   - 到手工资估算（税前月薪 → 养老 8% + 医疗 2% + 失业 0.5% + 公积金自选比例 + 估算个税）。
-  - 灵活就业社保月缴：52 城规则文件里的养老/医保基数上下限与费率，基数可改，自动夹在上下限内并显示当地最低/最高档。
+  - 灵活就业社保月缴：52 城规则文件里的养老/医保基数上下限与费率，基数可改，自动夹在上下限内并显示当地最低/最高档；附养老基数 / 医保官方依据文件链接。
   - 离职补偿 N / N+1 / 2N：按法定折算（满 1 年 1 个月、6 个月以上按 1 年、不满 6 个月按半个月；2N 不叠加 N+1）；注明 3 倍封顶例外。
   - 公积金贷款月供（等额本息）：金额/年限/利率可改，提示以当地公积金中心为准。
-- **办证提醒**：第一课任意要办条目或情景包条目可「设个提醒」选日期（默认上午 9:00），`AlarmManager` 本机闹钟 + 通知；`BootReceiver` 重启恢复；工具页「我的提醒」可查看/删除；未授权通知时提醒仍保留在列表、不丢失。
+- **办证提醒**：第一课任意要办条目或情景包条目可「设个提醒」先选日期、再选时间（默认上午 9:00），`AlarmManager` 本机闹钟 + 通知；`BootReceiver` 重启恢复；工具页「我的提醒」可查看/删除；未授权通知时提醒仍保留在列表、不丢失。
 - **清单导出**：清单页与情景包可原生生成 PNG 长图、PDF（`PdfDocument`，多页自动分页）并通过 `ACTION_SEND` + 本机 `LocalFileProvider` 分享给微信/QQ/打印。
 - **本机材料夹**：拍照（`ACTION_IMAGE_CAPTURE` + 自有 ContentProvider 输出 URI）或从相册选择（SAF）存进应用私有目录 `files/materials`；可查看、分享、删除；不申请相机/存储权限（不声明 CAMERA，拍照交给系统相机）；不联网不上传；卸载即清除。
 - **换机备份**：工具页导出/导入 JSON（SAF `ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT`），恢复当前身份、城市、清单、已办、已懂、提醒、自动更新开关；不包含材料照片与 AI 密钥；不导入已过期提醒。
 - **桌面与系统入口**：桌面小组件显示当前身份下一件没办的事（点击进清单）；长按图标快捷方式「我的清单」「查城市入口」。
-- **第一课增强**：L1 常识 / L2 可办标签、系统 TTS「朗读本页」、条目「设个提醒」、条目「报错 / 纠错」（预填条目 ID、城市、数据版本到 GitHub Issue）。
+- **第一课增强**：L1 常识 / L2 可办标签、系统 TTS「朗读本页 / 停止朗读」、条目「设个提醒」、条目「报错 / 纠错」（预填条目 ID、城市、数据版本到 GitHub Issue）。
 
 ## 权限与隐私
 
@@ -49,7 +52,7 @@
 2. 执行 `npx tsx scripts/export-android-native-data.ts`，生成：
    - `android/assets/data/app-data.json`（随 APK 内置）
    - `site/android/app-data.json`（在线数据包）
-   - `site/android/latest.json`（更新清单：`dataVersion` / `publishedAt` / `dataUrl: "app-data.json"` / `size` / `sha256` / `notes`）
+   - `site/android/latest.json`（更新清单：`dataVersion` / `publishedAt` / `dataUrl: "app-data.json"` / `size` / `sha256` / `notes` / `appVersionCode` / `appVersionName` / `appDownloadUrl`）
 3. 提交并推送 `site/android/**`，GitHub Pages workflow（`on.push.paths: site/**`）自动部署；Gitee / GitHub raw 同步从 main 读取。
 4. 客户端下次巡检或手动检查时拉取 `latest.json`，版本号更大才下载并校验 SHA-256；脚本同时更新 `android/assets` 供下次 APK 发版内置。
 
@@ -103,19 +106,19 @@ npx tsx scripts/export-android-native-data.ts
 ECJ_JAR=/tmp/ecj-3.33.0.jar \
 NOMONEY_KS=/path/to/nomoney-android-release.keystore \
 NOMONEY_KS_PASS="$(cat /path/to/nomoney-android-release.pass)" \
-./android/build_apk.sh releases/0.1.27/NoMoney_0.3.0_android.apk
+./android/build_apk.sh releases/0.1.27/NoMoney_0.3.1_android.apk
 ```
 
 脚本流程：`aapt2 compile` → `aapt2 link -A assets` → ECJ（bootclasspath = android.jar + `ecj-jdk-stub.jar`，仅为编译 lambda）→ `d8 --release --min-api 26` → 写入 `classes.dex` → `zipalign` → `apksigner`（v2 + v3，`--v4-signing-enabled false`）→ `aapt2 dump badging` + SHA-256。
 
-## 验收（0.3.0）
+## 验收（0.3.1）
 
 本环境没有 Android 模拟器 / adb / 真机，未做真机截图验收；以下是可复现的静态与工具链验收：
 
 - ECJ 全量编译通过，d8 生成 `classes.dex`；`dexdump` 检查所有 Manifest 组件类存在，无 `WebView` / `loadUrl` / `LambdaMetafactory` 残留引用。
-- `apksigner verify` v2 + v3 通过（同一把发布 keystore 证书 SHA-256 `58:66:B2:...:A6:11`）；versionCode 3000 / versionName 0.3.0，可直接覆盖 0.2.0。
+- `apksigner verify` v2 + v3 通过（同一把发布 keystore 证书 SHA-256 `58:66:B2:...:A6:11`）；versionCode 3001 / versionName 0.3.1，可直接覆盖 0.3.0 / 0.2.0。
 - `aapt2 dump permissions`：仅 INTERNET、ACCESS_NETWORK_STATE、POST_NOTIFICATIONS、RECEIVE_BOOT_COMPLETED；无定位/相机/存储/电话权限。
 - `aapt2 dump xmltree`：`UpdateJobService`、`ReminderReceiver`、`BootReceiver`、`NextWidgetProvider`、`LocalFileProvider`、`shortcuts` meta-data 均注册。
 - `unzip -l`：`assets/data/app-data.json`、`assets/textures/first-lesson/*.jpg`、`res/layout/widget_next.xml`、`res/xml/{next_widget_info,shortcuts}.xml`、`classes.dex`；无 `assets/www`。
-- 导出数据校验：`site/android/latest.json` 的 `sha256`/`size` 与 `app-data.json` 字节一致；8 个情景包引用的条目 ID 全部存在；52 城 `cityCalc` 上下限/费率完整且合理。
+- 导出数据校验：`site/android/latest.json` 的 `sha256`/`size` 与 `app-data.json` 字节一致、`appVersionCode=3001`；8 个情景包引用的条目 ID 全部存在；52 城 `cityCalc` 上下限/费率完整且合理、来源链接字段已导出。
 - 占位提示：网络更新、IP 定位、AI 接口、相机/相册、通知、桌面组件等依赖真机系统环境，静态检查不能替代真机操作；装到手机后如有 OEM 差异请带机型与日志/截图反馈。

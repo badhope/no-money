@@ -165,6 +165,8 @@ public class CalcScreen {
         final TextView cityNote = Ui.text(act, "", 11f, Ui.TEXT_3, false);
         cityNote.setPadding(0, Ui.dp(act, 6), 0, 0);
         box.addView(cityNote);
+        final LinearLayout sourceRow = Ui.row(act);
+        box.addView(sourceRow);
         final TextView res = resultCard();
         final TextView btn = Ui.button(act, "算每月要交多少", 0);
         box.addView(btn, lpTop(12));
@@ -176,6 +178,7 @@ public class CalcScreen {
                 if (position < 0 || position >= cities.size()) return;
                 idx[0] = position;
                 AppData.CityCalc c = act.data.calc(cities.get(position).city);
+                sourceRow.removeAllViews();
                 if (c == null) {
                     cityNote.setText("该城市暂无计算参数，请用官方入口或拨 12333 咨询。");
                     pensionBase.setText("0"); medicalBase.setText("0");
@@ -186,6 +189,7 @@ public class CalcScreen {
                             + (c.minWage > 0 ? "\n当地月最低工资：" + Math.round(c.minWage) + " 元" : ""));
                     pensionBase.setText(String.valueOf(Math.round(c.pensionMin)));
                     medicalBase.setText(String.valueOf(Math.round(c.medicalMin)));
+                    populateSources(sourceRow, c);
                 }
                 res.setText("");
             }
@@ -221,7 +225,34 @@ public class CalcScreen {
                     + (c0.minWage > 0 ? "\n当地月最低工资：" + Math.round(c0.minWage) + " 元" : ""));
             pensionBase.setText(String.valueOf(Math.round(c0.pensionMin)));
             medicalBase.setText(String.valueOf(Math.round(c0.medicalMin)));
+            populateSources(sourceRow, c0);
         }
+    }
+
+    private void populateSources(LinearLayout row, final AppData.CityCalc c) {
+        row.removeAllViews();
+        if (c == null) return;
+        if (c.pensionSourceUrl != null && c.pensionSourceUrl.startsWith("http")) {
+            row.addView(sourceBtn("养老基数依据 ↗", c.pensionSourceUrl, c.pensionSourceTitle));
+        }
+        if (c.medicalSourceUrl != null && c.medicalSourceUrl.startsWith("http")) {
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.leftMargin = Ui.dp(act, 6);
+            lp.topMargin = Ui.dp(act, 6);
+            row.addView(sourceBtn("医保依据 ↗", c.medicalSourceUrl, c.medicalSourceTitle), lp);
+        }
+    }
+
+    private TextView sourceBtn(String label, final String url, final String title) {
+        TextView b = Ui.button(act, label, 1);
+        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
+        b.setMinHeight(Ui.dp(act, 32));
+        b.setPadding(Ui.dp(act, 9), Ui.dp(act, 4), Ui.dp(act, 9), Ui.dp(act, 4));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = Ui.dp(act, 6);
+        b.setLayoutParams(lp);
+        b.setOnClickListener(v -> Ui.openUrl(act, url));
+        return b;
     }
 
     private String fmtPct(double r) { return String.format(Locale.CHINA, "%.2f%%", r * 100); }

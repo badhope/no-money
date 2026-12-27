@@ -26,6 +26,9 @@ public class ToolsScreen {
     private final MainActivity act;
     public final ScrollView view;
     private final LinearLayout box;
+    private boolean showAiForm = false;
+    private boolean showChangelog = false;
+    private boolean showAllScenarios = false;
 
     public ToolsScreen(MainActivity a) {
         act = a;
@@ -39,6 +42,7 @@ public class ToolsScreen {
     }
 
     public void refresh() {
+        final int keepY = view.getScrollY();
         box.removeAllViews();
         box.addView(Ui.text(act, "工具", 22, Ui.INK, true));
         box.addView(Ui.text(act, "联网更新、城市识别、算一算、办事提醒、材料夹与换机备份，都在这里。", 12f, Ui.TEXT_3, false));
@@ -58,6 +62,7 @@ public class ToolsScreen {
         buildChangelog();
         box.addView(Ui.space(act, 12));
         buildFooter();
+        if (keepY > 0) view.post(() -> view.scrollTo(0, keepY));
     }
 
     // ---------------- 搜索 + 联网更新 ----------------
@@ -88,9 +93,27 @@ public class ToolsScreen {
                 .append("上次检查：").append(checkedStr);
         String msg = Updates.lastMessage(act);
         if (!TextUtils.isEmpty(msg)) info.append("\n结果：").append(msg.length() > 120 ? msg.substring(0, 120) + "…" : msg);
+        info.append("\n系统通知：").append(Notify.notificationsEnabled(act) ? "已开启" : "未开启（可点右侧按钮开启）");
+        if (Updates.usingDownloaded(act)) info.append("\n当前使用：本机下载的数据包");
         TextView infoV = Ui.text(act, info.toString(), 11.5f, Ui.TEXT_2, false);
         infoV.setPadding(0, Ui.dp(act, 6), 0, 0);
         upd.addView(infoV);
+
+        if (Updates.remoteAppNewer(act)) {
+            final String appVer = Updates.remoteAppName(act);
+            final String appUrl = Updates.remoteAppUrl(act);
+            LinearLayout appCard = Ui.card(act, Ui.SEAL_SOFT, Ui.SEAL);
+            appCard.addView(Ui.text(act, "发现新版本 App " + appVer + "（当前 0.3.1）", 13.5f, Ui.INK, true));
+            appCard.addView(Ui.text(act, "新版本可能包含新功能与修复；下载 APK 后可直接覆盖安装，清单与已懂记录会保留。", 11f, Ui.TEXT_2, false));
+            TextView go = Ui.button(act, "去下载新版本 ↗", 2);
+            go.setOnClickListener(v -> Ui.openUrl(act, appUrl));
+            LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            glp.topMargin = Ui.dp(act, 7);
+            appCard.addView(go, glp);
+            LinearLayout.LayoutParams allp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            allp.topMargin = Ui.dp(act, 8);
+            upd.addView(appCard, allp);
+        }
 
         LinearLayout row = Ui.row(act);
         TextView check = Ui.button(act, "立即检查更新", 0);
@@ -123,7 +146,26 @@ public class ToolsScreen {
             } else Toast.makeText(act, "已关闭自动巡检；仍可手动检查更新", Toast.LENGTH_SHORT).show();
         });
         upd.addView(sw);
-        upd.addView(Ui.text(act, "更新走 GitHub Pages / Gitee / GitHub 三个地址自动兜底，数据包先做 SHA-256 校验再落盘；失败就继续用当前内置或已下载版本。也可在「城市入口」里用网络 IP 粗定位城市。", 10.5f, Ui.TEXT_3, false));
+
+        Switch ipSw = new Switch(act);
+        ipSw.setText("启动时用网络 IP 猜城市（不申请定位）");
+        ipSw.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        ipSw.setTextColor(Ui.INK);
+        ipSw.setChecked(Updates.ipSuggestEnabled(act));
+        ipSw.setPadding(0, Ui.dp(act, 7), 0, 0);
+        ipSw.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            Updates.setIpSuggestEnabled(act, isChecked);
+            if (isChecked) HomeScreen.resetIpTried();
+            Toast.makeText(act, isChecked ? "已开启：首页会按网络 IP 给出城市建议，可点「不用」" : "已关闭：仍可在城市页手动点「联网识别」", Toast.LENGTH_SHORT).show();
+        });
+        upd.addView(ipSw);
+
+        if (Updates.usingDownloaded(act)) {
+            TextView reset = Ui.button(act, "回退到 APK 内置数据", 3);
+            reset.setOnClickListener(v -> act.resetToBundledData());
+            upd.addView(reset);
+        }
+        upd.addView(Ui.text(act, "更新走 GitHub Pages / Gitee / GitHub 三个地址自动兜底，数据包先做 SHA-256 校验再落盘；失败继续用当前内置或已下载版本。", 10.5f, Ui.TEXT_3, false), lpTop(4));
         box.addView(upd);
     }
 
@@ -136,7 +178,10 @@ public class ToolsScreen {
             box.addView(Ui.text(act, "当前数据包没有情景包；联网检查更新后再看。", 12f, Ui.TEXT_3, false));
             return;
         }
+        int shown = 0;
         for (final AppData.Scenario sc : act.data.scenarios) {
+            if (!showAllScenarios && shown >= 4) break;
+            shown++;
             LinearLayout card = Ui.card(act);
             card.setClickable(true);
             card.setBackground(Ui.ripple(Ui.round(Ui.CARD, Ui.BORDER, 15, act)));
@@ -156,6 +201,14 @@ public class ToolsScreen {
             card.addView(Ui.text(act, sc.subtitle, 11.5f, Ui.TEXT_2, false));
             card.setOnClickListener(v -> act.showOverlay(new ScenarioDetailScreen(act, sc.id).view));
             box.addView(card, lpBottom(7));
+        }
+        if (act.data.scenarios.size() > 4) {
+            TextView toggle = Ui.button(act, showAllScenarios ? "收起情景包 ↑" : "展开全部 " + act.data.scenarios.size() + " 个情景包 ↓", 3);
+            toggle.setOnClickListener(v -> {
+                showAllScenarios = !showAllScenarios;
+                refresh();
+            });
+            box.addView(toggle);
         }
     }
 
@@ -281,8 +334,36 @@ public class ToolsScreen {
     private void buildAiSettings() {
         box.addView(Ui.kicker(act, "联网问答设置（可选）"));
         box.addView(Ui.space(act, 6));
+        String configured = AiClient.ready(act) ? "已配置：" + AiClient.model(act) : "未配置 · 只用本地问答";
+        if (!showAiForm) {
+            LinearLayout card = Ui.card(act);
+            card.setOrientation(LinearLayout.HORIZONTAL);
+            card.setGravity(Gravity.CENTER_VERTICAL);
+            card.setClickable(true);
+            card.setBackground(Ui.ripple(Ui.round(Ui.CARD, Ui.BORDER, 15, act)));
+            LinearLayout copy = Ui.column(act);
+            copy.addView(Ui.text(act, "联网 AI 展开解释", 14.5f, Ui.INK, true));
+            copy.addView(Ui.text(act, configured + " · 填任意 OpenAI 兼容的国内模型接口即可启用", 11f, Ui.TEXT_2, false));
+            card.addView(copy, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            card.addView(Ui.text(act, "设置 ›", 12, Ui.SEAL_TEXT, true));
+            card.setOnClickListener(v -> {
+                showAiForm = true;
+                refresh();
+            });
+            box.addView(card);
+            return;
+        }
         LinearLayout card = Ui.card(act);
-        card.addView(Ui.text(act, "不填也能用本地搜索和本地问答；填上任意 OpenAI 兼容的国内模型接口（DeepSeek / 豆包方舟 / 通义等）后，可以在搜索页点「联网 AI 展开解释」。接口地址与密钥只存本机，不写入备份、不上传别处。", 11.5f, Ui.TEXT_2, false));
+        LinearLayout head = Ui.row(act);
+        head.addView(Ui.text(act, "联网 AI 展开解释", 14.5f, Ui.INK, true), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView collapse = Ui.button(act, "收起 ↑", 3);
+        collapse.setOnClickListener(v -> {
+            showAiForm = false;
+            refresh();
+        });
+        head.addView(collapse);
+        card.addView(head);
+        card.addView(Ui.text(act, configured + "。不填也能用本地搜索和本地问答；接口地址与密钥只存本机，不写入备份、不上传别处。", 11.5f, Ui.TEXT_2, false));
         final EditText url = aiInput("接口完整地址（https），如 https://api.deepseek.com/chat/completions", AiClient.url(act), false);
         final EditText model = aiInput("模型名，如 deepseek-chat", AiClient.model(act), false);
         final EditText key = aiInput("API Key（本地网关可留空）", AiClient.key(act), true);
@@ -297,6 +378,8 @@ public class ToolsScreen {
             }
             AiClient.save(act, u, model.getText().toString(), key.getText().toString());
             Toast.makeText(act, AiClient.ready(act) ? "已保存；去「搜一搜 · 问一问」试试" : "已保存（不完整仍用本地问答）", Toast.LENGTH_LONG).show();
+            showAiForm = false;
+            refresh();
         });
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         slp.topMargin = Ui.dp(act, 8);
@@ -305,8 +388,9 @@ public class ToolsScreen {
         TextView clear = Ui.button(act, "清空", 1);
         clear.setOnClickListener(v -> {
             AiClient.save(act, "", "", "");
-            url.setText(""); model.setText(""); key.setText("");
+            showAiForm = false;
             Toast.makeText(act, "已清空联网问答设置", Toast.LENGTH_SHORT).show();
+            refresh();
         });
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         clp.topMargin = Ui.dp(act, 8);
@@ -338,12 +422,39 @@ public class ToolsScreen {
     private void buildChangelog() {
         box.addView(Ui.kicker(act, "数据更新日志"));
         box.addView(Ui.space(act, 6));
+        if (!showChangelog) {
+            LinearLayout card = Ui.card(act);
+            card.setOrientation(LinearLayout.HORIZONTAL);
+            card.setGravity(Gravity.CENTER_VERTICAL);
+            card.setClickable(true);
+            card.setBackground(Ui.ripple(Ui.round(Ui.CARD, Ui.BORDER, 15, act)));
+            LinearLayout copy = Ui.column(act);
+            copy.addView(Ui.text(act, "当前数据 " + act.data.dataVersion + " · " + act.data.publishedAt, 13.5f, Ui.INK, true));
+            copy.addView(Ui.text(act, act.data.changelog.isEmpty() ? "看看这次更新了什么" : "最近：" + act.data.changelog.get(0).changes.get(0), 11f, Ui.TEXT_2, false));
+            card.addView(copy, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            card.addView(Ui.text(act, "查看日志 ↓", 11.5f, Ui.SEAL_TEXT, true));
+            card.setOnClickListener(v -> {
+                showChangelog = true;
+                refresh();
+            });
+            box.addView(card);
+            return;
+        }
         LinearLayout card = Ui.card(act, Ui.CARD_SOFT, Ui.BORDER);
+        LinearLayout head = Ui.row(act);
+        head.addView(Ui.text(act, "数据更新日志", 13.5f, Ui.INK, true), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView collapse = Ui.button(act, "收起 ↑", 3);
+        collapse.setOnClickListener(v -> {
+            showChangelog = false;
+            refresh();
+        });
+        head.addView(collapse);
+        card.addView(head);
         if (act.data.changelog.isEmpty()) {
             card.addView(Ui.text(act, "当前数据版本 " + act.data.dataVersion + "（" + act.data.publishedAt + "）", 12f, Ui.TEXT_2, false));
         } else {
             for (AppData.ChangelogEntry ce : act.data.changelog) {
-                card.addView(Ui.text(act, ce.version + " · " + ce.date, 13f, Ui.INK, true));
+                card.addView(Ui.text(act, ce.version + " · " + ce.date, 13f, Ui.INK, true), lpTop(4));
                 for (String c : ce.changes) {
                     TextView line = Ui.text(act, "· " + c, 11.5f, Ui.TEXT_2, false);
                     line.setPadding(0, Ui.dp(act, 3), 0, 0);

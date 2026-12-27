@@ -104,6 +104,8 @@ public class AppData {
         public double pensionMin = 0, pensionMax = 0, pensionRate = 0;
         public double medicalMin = 0, medicalMax = 0, medicalRate = 0;
         public double minWage = 0;
+        public String pensionSourceTitle = "", pensionSourceUrl = "", pensionSourceConfidence = "";
+        public String medicalSourceTitle = "", medicalSourceUrl = "", medicalSourceConfidence = "";
     }
 
     public String version = "";
@@ -283,6 +285,12 @@ public class AppData {
                 c.medicalMax = o.optDouble("medicalMax", 0);
                 c.medicalRate = o.optDouble("medicalRate", 0);
                 c.minWage = o.optDouble("minWage", 0);
+                c.pensionSourceTitle = o.optString("pensionSourceTitle", "");
+                c.pensionSourceUrl = o.optString("pensionSourceUrl", "");
+                c.pensionSourceConfidence = o.optString("pensionSourceConfidence", "");
+                c.medicalSourceTitle = o.optString("medicalSourceTitle", "");
+                c.medicalSourceUrl = o.optString("medicalSourceUrl", "");
+                c.medicalSourceConfidence = o.optString("medicalSourceConfidence", "");
                 d.cityCalc.put(key, c);
             }
         }

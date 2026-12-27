@@ -35,6 +35,8 @@ public final class Updates {
     };
     private static final String PREFS = "nomoney_native";
     private static final String UPDATE_PATH = "update/app-data.json";
+    /** 与 AndroidManifest.xml 的 versionCode 保持一致；用于提示 App 新版本。 */
+    public static final int APP_VERSION_CODE = 3001;
     public static final int UP_TO_DATE = 0;
     public static final int UPDATED = 1;
     public static final int FAILED = 2;
@@ -46,6 +48,9 @@ public final class Updates {
         public String source = "";
         public String notes = "";
         public AppData data;
+        public int appVersionCode = 0;
+        public String appVersionName = "", appDownloadUrl = "";
+        public boolean appNewer = false;
     }
 
     public static AppData loadData(Context ctx) {
@@ -133,6 +138,11 @@ public final class Updates {
                 JSONArray na = m.optJSONArray("notes");
                 if (na != null) for (int i = 0; i < na.length(); i++) notesList.add(na.optString(i));
                 String notes = TextUtils.join("\n", notesList);
+                int appCode = m.optInt("appVersionCode", 0);
+                String appName = m.optString("appVersionName", "");
+                String appUrl = m.optString("appDownloadUrl", "https://github.com/badhope/no-money/releases/latest");
+                boolean appNewer = appCode > APP_VERSION_CODE;
+                saveAppInfo(ctx, appCode, appName, appUrl, appNewer);
                 if (!isNewer(remoteVersion, current.dataVersion)) {
                     Result ok = new Result();
                     ok.status = UP_TO_DATE;
@@ -140,7 +150,8 @@ public final class Updates {
                     ok.source = mirror;
                     ok.notes = notes;
                     ok.data = current;
-                    ok.message = "已是最新数据（" + current.dataVersion + "）";
+                    ok.appVersionCode = appCode; ok.appVersionName = appName; ok.appDownloadUrl = appUrl; ok.appNewer = appNewer;
+                    ok.message = "已是最新数据（" + current.dataVersion + "）" + (appNewer ? "；发现新版本 App " + appName : "");
                     saveCheckInfo(ctx, "ok", ok.message, mirror);
                     return ok;
                 }
@@ -175,7 +186,8 @@ public final class Updates {
                 ok.source = mirror;
                 ok.notes = notes;
                 ok.data = next;
-                ok.message = "数据已更新到 " + remoteVersion;
+                ok.appVersionCode = appCode; ok.appVersionName = appName; ok.appDownloadUrl = appUrl; ok.appNewer = appNewer;
+                ok.message = "数据已更新到 " + remoteVersion + (appNewer ? "；发现新版本 App " + appName : "");
                 return ok;
             } catch (Exception e) {
                 String msg = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
@@ -190,6 +202,53 @@ public final class Updates {
 
     private static String shortHost(String url) {
         try { return new java.net.URL(url).getHost(); } catch (Exception e) { return url; }
+    }
+
+    private static void saveAppInfo(Context ctx, int code, String name, String url, boolean newer) {
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                .putInt("remote_app_code", code)
+                .putString("remote_app_name", name == null ? "" : name)
+                .putString("remote_app_url", url == null ? "" : url)
+                .putBoolean("remote_app_newer", newer)
+                .apply();
+    }
+
+    public static boolean remoteAppNewer(Context ctx) {
+        return ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("remote_app_newer", false);
+    }
+
+    public static String remoteAppName(Context ctx) {
+        return ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("remote_app_name", "");
+    }
+
+    public static String remoteAppUrl(Context ctx) {
+        String u = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("remote_app_url", "");
+        return TextUtils.isEmpty(u) ? "https://github.com/badhope/no-money/releases/latest" : u;
+    }
+
+    /** 是否正在使用本机下载的数据包（而不是内置数据）。 */
+    public static boolean usingDownloaded(Context ctx) {
+        File f = new File(ctx.getFilesDir(), UPDATE_PATH);
+        return f.exists() && f.length() > 1000;
+    }
+
+    /** 丢掉本机下载的数据包，回退到 APK 内置数据。 */
+    public static AppData resetToBundled(Context ctx) {
+        File f = new File(ctx.getFilesDir(), UPDATE_PATH);
+        if (f.exists()) //noinspection ResultOfMethodCallIgnored
+            f.delete();
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                .remove("update_notes").remove("update_available_version")
+                .putString("update_status", "reset").putString("update_message", "已回退到 APK 内置数据").apply();
+        return loadData(ctx);
+    }
+
+    public static boolean ipSuggestEnabled(Context ctx) {
+        return ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("ip_suggest", true);
+    }
+
+    public static void setIpSuggestEnabled(Context ctx, boolean enabled) {
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean("ip_suggest", enabled).apply();
     }
 
     private static void saveCheckInfo(Context ctx, String status, String message, String source) {
@@ -252,7 +311,9 @@ public final class Updates {
         checkAsync(act, r -> {
             if (r.status == UPDATED) {
                 act.applyUpdatedData(r.data);
-                Toast.makeText(act, "政策数据已更新到 " + r.version, Toast.LENGTH_LONG).show();
+                Toast.makeText(act, "政策数据已更新到 " + r.version + (r.appNewer ? "；App 新版本 " + r.appVersionName + " 可在工具页下载" : ""), Toast.LENGTH_LONG).show();
+            } else if (r.appNewer) {
+                Toast.makeText(act, "发现 App 新版本 " + r.appVersionName + "，可在工具页下载", Toast.LENGTH_LONG).show();
             }
         });
     }

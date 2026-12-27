@@ -39,9 +39,15 @@ public class UpdateJobService extends JobService {
             try {
                 AppData cur = Updates.loadData(this);
                 Updates.Result r = Updates.checkAndDownload(this, cur);
-                if (r.status == Updates.UPDATED) {
+                if (r.status == Updates.UPDATED && r.appNewer) {
+                    Notify.update(this, "政策数据已更新到 " + r.version + "，App 新版本 " + r.appVersionName + " 可下载",
+                            (r.notes == null || r.notes.isEmpty() ? "" : r.notes + "\n") + "点开「工具」下载新版本 App。", true);
+                } else if (r.status == Updates.UPDATED) {
                     Notify.update(this, "政策数据已更新到 " + r.version,
                             r.notes == null || r.notes.isEmpty() ? "打开「没钱」查看新内容。" : r.notes);
+                } else if (r.appNewer) {
+                    Notify.update(this, "「没钱」有新版本 " + r.appVersionName,
+                            "新版本 App 已发布，点开工具页查看更新与下载。", true);
                 }
             } catch (Exception ignored) {
             } finally {

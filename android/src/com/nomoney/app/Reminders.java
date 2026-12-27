@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
+import android.widget.Toast;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -129,6 +130,29 @@ public final class Reminders {
         long now = System.currentTimeMillis();
         for (Reminder r : list(ctx)) if (r.time > now) return r;
         return null;
+    }
+
+    /** 选日期 → 选时间（默认明天 09:00）→ 保存并设闹钟。 */
+    public static void pick(MainActivity act, final String title, final String note, final String itemId, final String roleId) {
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        c.add(java.util.Calendar.DAY_OF_YEAR, 1);
+        new android.app.DatePickerDialog(act, (view, year, month, dayOfMonth) -> {
+            final java.util.Calendar base = java.util.Calendar.getInstance();
+            base.set(year, month, dayOfMonth, 9, 0, 0);
+            base.set(java.util.Calendar.MILLISECOND, 0);
+            new android.app.TimePickerDialog(act, (tv, hour, minute) -> {
+                java.util.Calendar t = (java.util.Calendar) base.clone();
+                t.set(java.util.Calendar.HOUR_OF_DAY, hour);
+                t.set(java.util.Calendar.MINUTE, minute);
+                if (t.getTimeInMillis() <= System.currentTimeMillis()) {
+                    Toast.makeText(act, "这个时间已经过了，请选以后的时间", Toast.LENGTH_LONG).show();
+                    return;
+                }
+                add(act, title, note, t.getTimeInMillis(), itemId, roleId);
+                act.ensureNotificationPermission();
+                Toast.makeText(act, "已设提醒：" + format(t.getTimeInMillis()) + "（工具 → 我的提醒 可查看/删除）", Toast.LENGTH_LONG).show();
+            }, 9, 0, true).show();
+        }, c.get(java.util.Calendar.YEAR), c.get(java.util.Calendar.MONTH), c.get(java.util.Calendar.DAY_OF_MONTH)).show();
     }
 
     public static String format(long time) {

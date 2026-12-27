@@ -205,20 +205,7 @@ public class ScenarioDetailScreen {
     }
 
     private void openReminderDialog(final AppData.CatalogItem it) {
-        java.util.Calendar c = java.util.Calendar.getInstance();
-        c.add(java.util.Calendar.DAY_OF_YEAR, 1);
-        new android.app.DatePickerDialog(act, (view, year, month, dayOfMonth) -> {
-            java.util.Calendar t = java.util.Calendar.getInstance();
-            t.set(year, month, dayOfMonth, 9, 0, 0);
-            t.set(java.util.Calendar.MILLISECOND, 0);
-            if (t.getTimeInMillis() <= System.currentTimeMillis()) {
-                Toast.makeText(act, "这个时间已经过了，请选今天以后", Toast.LENGTH_SHORT).show();
-                return;
-            }
-            Reminders.add(act, it.title, it.oneLiner == null ? "" : it.oneLiner, t.getTimeInMillis(), it.id, act.role);
-            act.ensureNotificationPermission();
-            Toast.makeText(act, "已设提醒：" + Reminders.format(t.getTimeInMillis()) + "（可在 工具 → 我的提醒 查看）", Toast.LENGTH_LONG).show();
-        }, c.get(java.util.Calendar.YEAR), c.get(java.util.Calendar.MONTH), c.get(java.util.Calendar.DAY_OF_MONTH)).show();
+        Reminders.pick(act, it.title, it.oneLiner == null ? "" : it.oneLiner, it.id, act.role);
     }
 
     private LinearLayout.LayoutParams lpTop(float dp) {

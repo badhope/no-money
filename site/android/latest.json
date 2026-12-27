@@ -1,14 +1,16 @@
 {
   "schema": 2,
-  "dataVersion": "2026.12.27.1",
+  "dataVersion": "2026.12.27.2",
   "publishedAt": "2026-12-27",
-  "appVersionName": "0.3.0",
+  "appVersionName": "0.3.1",
+  "appVersionCode": 3001,
+  "appDownloadUrl": "https://github.com/badhope/no-money/releases/latest",
   "dataUrl": "app-data.json",
-  "size": 198602,
-  "sha256": "b20622db4e73fca84605a50e8ae6a99efe3fd41687b0784c33986f3033ea9bfa",
+  "size": 225572,
+  "sha256": "7fc23a34e0276865586e92001c5328f08ce7566f6ef5561c2c4795fce1e74a18",
   "notes": [
     "新增 8 个情景办事包：入职、离职、被辞退/欠薪、跨城转移、失业金、毕业生补贴、实习、灵活就业。",
-    "新增 52 城社保/医保缴费基数与费率计算参数（来自 public/rules 规则文件）。",
-    "支持原生端联网检查更新、城市 IP 识别、本机提醒与桌面组件。"
+    "新增 52 城社保/医保缴费基数与费率计算参数，并附养老/医保官方依据链接。",
+    "支持原生端联网检查更新、App 新版本提示、城市 IP 识别、本机提醒与桌面组件。"
   ]
 }

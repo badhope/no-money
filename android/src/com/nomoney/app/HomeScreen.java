@@ -23,6 +23,7 @@ public class HomeScreen {
     private LinearLayout bannerBox;
     private static boolean ipTried = false;
     private static String ipCity = "", ipLabel = "";
+    public static void resetIpTried() { ipTried = false; }
 
     public HomeScreen(MainActivity a) {
         act = a;
@@ -125,6 +126,7 @@ public class HomeScreen {
     private void maybeIpLocate() {
         if (ipTried) return;
         ipTried = true;
+        if (!Updates.ipSuggestEnabled(act)) return;
         if (!Updates.isNetworkAvailable(act)) return;
         if (!ipCity.isEmpty()) return;
         CityLocator.detect(act, new CityLocator.Callback() {

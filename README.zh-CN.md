@@ -26,11 +26,11 @@ Windows 10 / 11 · x64 · v0.1.27
 
 ### Android
 
-Android 8.0+ · v0.3.0 原生版 · 离线优先 + 联网更新 · 1.2 MB
+Android 8.0+ · v0.3.1 原生版 · 离线优先 + 联网更新 · 1.2 MB
 
-- [Android APK](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.3.0_android.apk) · SHA-256 `9b4c15042a6a7c529d785525bc759b63d6afd7242529d14070e82c35efc4d17d`
+- [Android APK](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.3.1_android.apk) · SHA-256 `8590d8ec75eb603bf06fb01ebe102e835a48eb82add54bad9df8010471f47b55`
 - 国内镜像：[GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.27) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.27)
-- 纯 Java + 原生 View（无 WebView）：五个原生页签（首页 / 第一课 / 我的清单 / 城市入口 / 工具）；联网增量更新（三镜像 + SHA-256 校验 + 每 12 小时巡检）、网络 IP 猜城市、本地全库搜索与带来源问答（可选 OpenAI 兼容模型展开解释）、8 个情景办事包、4 个原生计算器（到手工资 / 灵活就业社保 / 离职补偿 / 公积金月供）、本机提醒与桌面小组件、清单导出 PNG/PDF、本机材料夹、换机备份、第一课朗读与纠错反馈。数据与 Web v0.1.27 同源；源码与构建见 [`android/`](android/README.md)。
+- 纯 Java + 原生 View（无 WebView）：五个原生页签（首页 / 第一课 / 我的清单 / 城市入口 / 工具）；联网增量更新（三镜像 + SHA-256 校验 + 每 12 小时巡检 + App 新版本提示 + 可回退内置数据）、网络 IP 猜城市（可关）、本地全库搜索与带来源问答（可选 OpenAI 兼容模型展开解释）、8 个情景办事包、4 个原生计算器（含 52 城养老/医保官方依据链接）、本机日期+时间提醒与桌面小组件、清单导出 PNG/PDF、本机材料夹、换机备份、第一课朗读与纠错反馈；工具页折叠收纳，不再一次堆满。数据与 Web v0.1.27 同源；源码与构建见 [`android/`](android/README.md)。
 ## 截图
 
 | 首页 · 浅色 | 算一算 |

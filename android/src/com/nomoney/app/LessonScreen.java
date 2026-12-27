@@ -37,6 +37,8 @@ public class LessonScreen {
     private String activeStageId = "";
     private String expandedItemId = "";
     private int expandedFaq = -1;
+    private boolean reading = false;
+    private TextView readBtn;
 
     private PaperDeskView desk;
     private LinearLayout deskPanelBox;
@@ -92,6 +94,8 @@ public class LessonScreen {
 
     private void loadRole(String newRole) {
         if (newRole.equals(roleId)) return;
+        act.stopSpeak();
+        reading = false;
         act.setRole(newRole);
         roleId = newRole;
         guideKey = AppData.guideKey(roleId);
@@ -131,14 +135,24 @@ public class LessonScreen {
     private void buildHeader() {
         LinearLayout row = Ui.row(act);
         row.addView(Ui.text(act, "第一课", 22, Ui.INK, true), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        TextView read = Ui.button(act, "🔊 朗读本页", 1);
-        read.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
-        read.setMinHeight(Ui.dp(act, 34));
-        read.setPadding(Ui.dp(act, 10), Ui.dp(act, 6), Ui.dp(act, 10), Ui.dp(act, 6));
-        read.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { act.speak(buildReadText()); }
+        readBtn = Ui.button(act, "🔊 朗读本页", 1);
+        readBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+        readBtn.setMinHeight(Ui.dp(act, 34));
+        readBtn.setPadding(Ui.dp(act, 10), Ui.dp(act, 6), Ui.dp(act, 10), Ui.dp(act, 6));
+        readBtn.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                if (reading) {
+                    act.stopSpeak();
+                    reading = false;
+                    readBtn.setText("🔊 朗读本页");
+                } else {
+                    reading = true;
+                    readBtn.setText("⏹ 停止朗读");
+                    act.speak(buildReadText());
+                }
+            }
         });
-        row.addView(read);
+        row.addView(readBtn);
         box.addView(row);
         box.addView(Ui.text(act, "按你现在是谁来教：先懂该懂的，再照着办。", 12f, Ui.TEXT_3, false));
         box.addView(Ui.space(act, 10));
@@ -934,25 +948,8 @@ public class LessonScreen {
     }
 
     private void openReminderDialog(final AppData.CatalogItem it) {
-        java.util.Calendar c = java.util.Calendar.getInstance();
-        c.add(java.util.Calendar.DAY_OF_YEAR, 1);
-        android.app.DatePickerDialog dlg = new android.app.DatePickerDialog(act, new android.app.DatePickerDialog.OnDateSetListener() {
-            @Override public void onDateSet(android.widget.DatePicker view, int year, int month, int dayOfMonth) {
-                java.util.Calendar t = java.util.Calendar.getInstance();
-                t.set(year, month, dayOfMonth, 9, 0, 0);
-                t.set(java.util.Calendar.MILLISECOND, 0);
-                if (t.getTimeInMillis() <= System.currentTimeMillis()) {
-                    Toast.makeText(act, "这个时间已经过了，请选今天以后", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                String note = (it.oneLiner == null ? "" : it.oneLiner) + (it.deadline == null || it.deadline.isEmpty() ? "" : "\n时限：" + it.deadline);
-                Reminders.add(act, it.title, note, t.getTimeInMillis(), it.id, roleId);
-                act.ensureNotificationPermission();
-                Toast.makeText(act, "已设提醒：" + Reminders.format(t.getTimeInMillis()) + "（工具 → 我的提醒 可查看/删除）", Toast.LENGTH_LONG).show();
-            }
-        }, c.get(java.util.Calendar.YEAR), c.get(java.util.Calendar.MONTH), c.get(java.util.Calendar.DAY_OF_MONTH));
-        dlg.setTitle("哪一天提醒你办这件？默认上午 9:00");
-        dlg.show();
+        String note = (it.oneLiner == null ? "" : it.oneLiner) + (it.deadline == null || it.deadline.isEmpty() ? "" : "\n时限：" + it.deadline);
+        Reminders.pick(act, it.title, note, it.id, roleId);
     }
 
     private void openFeedback(final AppData.CatalogItem it) {

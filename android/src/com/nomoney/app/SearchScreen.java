@@ -347,8 +347,11 @@ public class SearchScreen {
                     aiBtn.setEnabled(true);
                     aiBtn.setText("重新联网解释");
                     String shown = answerView.getText().toString();
+                    int cut = shown.indexOf("\n\n【联网 AI 解释");
+                    if (cut >= 0) shown = shown.substring(0, cut);
+                    String clean = answer.replace("**", "").replace("###", "").replace("##", "").replace("#", "").trim();
                     String prefix = "【本地资料回答】\n" + shown + "\n\n【联网 AI 解释 · " + model + "（仅供参考，可能出错，请核对官方）】\n";
-                    answerView.setText(prefix + answer + "\n\n依据仍是上面列出的本地条目；具体以当地最新官方文件为准。");
+                    answerView.setText(prefix + clean + "\n\n依据仍是上面列出的本地条目；具体以当地最新官方文件为准。");
                 }
                 @Override public void onError(String message) {
                     aiBtn.setEnabled(true);
