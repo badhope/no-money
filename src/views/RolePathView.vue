@@ -16,6 +16,7 @@
       </div>
 
       <aside class="grad-map" :aria-label="`${guide.quickLabel}路线`">
+        <div class="grad-map-art"><TopicIllustration :kind="mapArtKind" size="md" /></div>
         <div class="grad-map-head">
           <span>{{ guide.mapTitle }}</span>
           <b>{{ doneCount }} / {{ itemIds.length }} 已办</b>
@@ -85,6 +86,7 @@
           </details>
         </div>
         <div class="gl-detail-side">
+          <TopicIllustration :text="`${activeLesson.tag} ${activeLesson.title}`" size="md" />
           <div class="gl-links">
             <button v-if="activeLesson.itemId" type="button" class="gl-link" @click="goLessonItem(activeLesson.itemId)">看对应教程 ↓</button>
             <button v-if="activeLesson.service" type="button" class="gl-link" @click="scrollToId('grad-city')">本地官方入口 ↓</button>
@@ -146,7 +148,10 @@
           :aria-labelledby="`stage-title-${stage.id}`"
         >
           <aside class="grad-stage-rail">
-            <span class="gs-index">{{ stage.index }}</span>
+            <div class="gs-top">
+              <span class="gs-index">{{ stage.index }}</span>
+              <TopicIllustration :text="`${stage.short} ${stage.title}`" size="sm" />
+            </div>
             <span class="gs-kicker">{{ stage.kicker }}</span>
             <h3 :id="`stage-title-${stage.id}`">{{ stage.title }}</h3>
             <p class="gs-lede">{{ stage.lede }}</p>
@@ -269,6 +274,7 @@ import { createPageHeading } from '../components/PageHeading'
 import CityServiceLinks from '../components/CityServiceLinks.vue'
 import RightsItemCard from '../components/RightsItemCard.vue'
 import RoleSwitcher from '../components/RoleSwitcher.vue'
+import TopicIllustration from '../components/TopicIllustration.vue'
 import { CITY_OPTIONS } from '../data/cities'
 import { CITY_CHANNELS } from '../data/cityChannels'
 import { RIGHTS_CATALOG, type RightsItem } from '../data/rights/catalog'
@@ -295,6 +301,8 @@ const checklist = useRightsChecklistStore()
 
 const roleId = computed<PathRoleId>(() => resolvePathRole(route.query.role))
 const guide = computed(() => ROLE_GUIDES[roleId.value])
+const MAP_ART: Record<PathRoleId, string> = { intern: 'intern', employed: 'payslip', flex: 'flex', jobseeker: 'unemployment' }
+const mapArtKind = computed(() => MAP_ART[roleId.value])
 const itemIds = computed(() => Array.from(new Set(guide.value.stages.flatMap((stage) => stage.itemIds))))
 const itemById = new Map(RIGHTS_CATALOG.map((item) => [item.id, item]))
 const items = computed<RightsItem[]>(() => itemIds.value
