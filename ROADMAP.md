@@ -10,7 +10,7 @@ See [docs/VERSIONING.md](docs/VERSIONING.md) for the release rule.
 
 ## Where we are now
 
-**0.1.24** is the current baseline. The product direction is settled — a rights-navigation and
+**0.1.25** is the current baseline. The product direction is settled — a rights-navigation and
 public-service guide for workers — and the six-section navigation, standalone guide page,
 new-grad first-year mode, plain-language guide search, guide sharing, whole-checklist sharing,
 the checklist export/share edge fixes, a local phone-calendar reminder, four front-end
@@ -161,6 +161,16 @@ repository automation, the employee wage-slip slice, seven ready-made checklists
 content-review loop. Page-level deadline hints and a user-set `.ics` phone-calendar export exist, but there is no push service or account.
 
 ---
+
+## 0.1.25 — First-lesson visual de-densifying (shipped 2026-12-27)
+
+**Goal: keep every word of guidance, but stop showing it as a wall of text.**
+
+- [x] `/graduate` + `/path`: 「该懂的」 becomes clickable flashcards (4×2 desktop, 2-col mobile); only one detail paper card visible at a time, with plain explanation / 记住 / 多知道一点.
+- [x] 「要办的」 becomes a stepper: step strip stays visible, only the active stage renders its 1–3 tutorial cards via `v-show`; prev/next buttons at the stage footer.
+- [x] 全国通用入口与热线 moved behind a native `<details>`; local 52-city official portals remain visible.
+- [x] Measured height: `/graduate` desktop 5344→3459 px (−35%), mobile 11798→5921 px (−50%); `/path?role=intern` mobile 8753→5511 px; zero horizontal overflow.
+- [x] E2E updated for flashcard switch, stage switch and next-stage navigation; 174 E2E and 947 unit tests pass; visual baselines stable.
 
 ## 0.1.24 — 更细、更连贯的第一课 (shipped 2026-12-27)
 

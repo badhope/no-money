@@ -24,7 +24,7 @@
         </div>
         <ol class="grad-map-list">
           <li v-for="stage in GRADUATE_STAGES" :key="stage.id" :class="{ done: stageDoneCount(stage) === stage.itemIds.length }">
-            <button type="button" @click="scrollToId(`stage-${stage.id}`)">
+            <button type="button" @click="openStage(stage.id)">
               <span class="gm-num">{{ stage.index }}</span>
               <span class="gm-copy">
                 <b>{{ stage.short }}</b>
@@ -55,27 +55,45 @@
         </div>
         <span class="grad-sec-pill">8 个常识 · 手机也能读</span>
       </header>
-      <div class="grad-lessons">
-        <article v-for="lesson in GRADUATE_LESSONS" :key="lesson.id" class="grad-lesson">
-          <header class="gl-top">
-            <span class="gl-num">{{ lesson.index }}</span>
-            <span class="gl-tag">{{ lesson.tag }}</span>
-          </header>
-          <h4>{{ lesson.title }}</h4>
-          <p class="gl-plain">{{ lesson.plain }}</p>
-          <p class="gl-remember"><b>记住</b>{{ lesson.remember }}</p>
+      <div class="grad-lessons" role="tablist" aria-label="先懂这 8 件事">
+        <button
+          v-for="lesson in GRADUATE_LESSONS"
+          :key="lesson.id"
+          type="button"
+          class="grad-lesson"
+          :class="{ active: activeLessonId === lesson.id }"
+          role="tab"
+          :aria-selected="activeLessonId === lesson.id"
+          aria-controls="gl-detail-panel"
+          @click="activeLessonId = lesson.id"
+        >
+          <span class="gl-top"><span class="gl-num">{{ lesson.index }}</span><span class="gl-tag">{{ lesson.tag }}</span></span>
+          <span class="gl-title">{{ lesson.title }}</span>
+          <span class="gl-hook">{{ lesson.plain }}</span>
+          <span class="gl-open-hint">{{ activeLessonId === lesson.id ? '正在看 ↓' : '点开看 ↓' }}</span>
+        </button>
+      </div>
+      <article v-if="activeLesson" id="gl-detail-panel" class="gl-detail" role="tabpanel" :aria-label="activeLesson.title">
+        <div class="gl-detail-main">
+          <div class="gl-detail-head"><span class="gl-num">{{ activeLesson.index }}</span><span class="gl-tag">{{ activeLesson.tag }}</span></div>
+          <h4>{{ activeLesson.title }}</h4>
+          <p class="gl-plain">{{ activeLesson.plain }}</p>
+          <p class="gl-remember"><b>记住</b>{{ activeLesson.remember }}</p>
           <details class="gl-more">
             <summary>多知道一点</summary>
             <ul>
-              <li v-for="(line, i) in lesson.details" :key="i">{{ line }}</li>
+              <li v-for="(line, i) in activeLesson.details" :key="i">{{ line }}</li>
             </ul>
           </details>
+        </div>
+        <div class="gl-detail-side">
           <div class="gl-links">
-            <button v-if="lesson.itemId" type="button" class="gl-link" @click="goLessonItem(lesson.itemId)">看对应教程 ↓</button>
-            <button v-if="lesson.service" type="button" class="gl-link" @click="scrollToId('grad-city')">本地官方入口 ↓</button>
+            <button v-if="activeLesson.itemId" type="button" class="gl-link" @click="goLessonItem(activeLesson.itemId)">看对应教程 ↓</button>
+            <button v-if="activeLesson.service" type="button" class="gl-link" @click="scrollToId('grad-city')">本地官方入口 ↓</button>
           </div>
-        </article>
-      </div>
+          <p class="gl-side-note">一次只看一张。点上面任意一张卡，就换成那一张的完整人话；不用一次背完。</p>
+        </div>
+      </article>
     </section>
 
     <section id="grad-steps" class="grad-section" aria-labelledby="grad-steps-title">
@@ -110,8 +128,9 @@
           :key="`chip-${stage.id}`"
           type="button"
           class="gstep-chip"
-          :class="{ done: stageDoneCount(stage) === stage.itemIds.length }"
-          @click="scrollToId(`stage-${stage.id}`)"
+          :class="{ active: activeStageId === stage.id, done: stageDoneCount(stage) === stage.itemIds.length }"
+          :aria-pressed="activeStageId === stage.id"
+          @click="openStage(stage.id)"
         >
           <b>{{ stage.index }}</b>
           <span>{{ stage.short }}</span>
@@ -122,6 +141,7 @@
       <div class="grad-stages">
         <section
           v-for="stage in GRADUATE_STAGES"
+          v-show="activeStageId === stage.id"
           :id="`stage-${stage.id}`"
           :key="stage.id"
           class="grad-stage"
@@ -140,6 +160,12 @@
           </aside>
           <div class="grad-stage-cards">
             <RightsItemCard v-for="item in graduateItemsOfStage(stage)" :key="item.id" :item="item" dense />
+          </div>
+          <div class="gs-nav">
+            <button v-if="prevStage" type="button" @click="openStage(prevStage.id)">← 上一阶段：{{ prevStage.short }}</button>
+            <span v-else></span>
+            <span class="gs-nav-step">第 {{ stage.index }} / {{ GRADUATE_STAGES.length }} 步</span>
+            <button v-if="nextStage" type="button" class="gs-next" @click="openStage(nextStage.id)">下一阶段：{{ nextStage.short }} →</button>
           </div>
         </section>
       </div>
@@ -182,24 +208,26 @@
 
       <CityServiceLinks :city="city" />
 
-      <div class="grad-nation">
-        <h4>全国通用入口（不知道去哪查时，从这里进）</h4>
-        <div class="grad-nation-grid">
-          <a
-            v-for="link in GRADUATE_NATIONAL_LINKS"
-            :key="link.url"
-            class="grad-nation-link"
-            :href="link.url"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <b>{{ link.name }}</b>
-            <span>{{ link.for }}</span>
-            <em>打开官网 ↗</em>
-          </a>
+      <details class="grad-nation-more">
+        <summary>全国通用入口与求助热线 <span>6 个入口 · 6 条热线</span></summary>
+        <div class="grad-nation">
+          <div class="grad-nation-grid">
+            <a
+              v-for="link in GRADUATE_NATIONAL_LINKS"
+              :key="link.url"
+              class="grad-nation-link"
+              :href="link.url"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <b>{{ link.name }}</b>
+              <span>{{ link.for }}</span>
+              <em>打开官网 ↗</em>
+            </a>
+          </div>
+          <p class="grad-hotlines"><b>记不住网址就打电话：</b>{{ GRADUATE_HOTLINES.join(' · ') }}</p>
         </div>
-        <p class="grad-hotlines"><b>记不住网址就打电话：</b>{{ GRADUATE_HOTLINES.join(' · ') }}</p>
-      </div>
+      </details>
     </section>
 
     <section id="grad-tools" class="grad-section" aria-labelledby="grad-tools-title">
@@ -237,7 +265,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { createPageHeading } from '../components/PageHeading'
 import CityServiceLinks from '../components/CityServiceLinks.vue'
@@ -277,6 +305,12 @@ const cityLabel = computed(() => CITY_OPTIONS.find((o) => o.value === city.value
 
 const actionNote = ref('')
 const sharingChecklist = ref(false)
+const activeLessonId = ref(GRADUATE_LESSONS[0]?.id ?? '')
+const activeLesson = computed(() => GRADUATE_LESSONS.find((l) => l.id === activeLessonId.value) ?? GRADUATE_LESSONS[0])
+const activeStageId = ref(GRADUATE_STAGES[0].id)
+const activeStageIndex = computed(() => GRADUATE_STAGES.findIndex((s) => s.id === activeStageId.value))
+const prevStage = computed(() => (activeStageIndex.value > 0 ? GRADUATE_STAGES[activeStageIndex.value - 1] : null))
+const nextStage = computed(() => (activeStageIndex.value >= 0 && activeStageIndex.value < GRADUATE_STAGES.length - 1 ? GRADUATE_STAGES[activeStageIndex.value + 1] : null))
 const doneCount = computed(() => GRADUATE_ITEM_IDS.filter((id) => checklist.isDone(id)).length)
 const trackedCount = computed(() => GRADUATE_ITEM_IDS.filter((id) => checklist.isSaved(id) || checklist.isDone(id)).length)
 const progressPct = computed(() => (GRADUATE_ITEM_IDS.length ? Math.round((doneCount.value / GRADUATE_ITEM_IDS.length) * 100) : 0))
@@ -290,9 +324,14 @@ function scrollToId(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
+function openStage(id: string) {
+  activeStageId.value = id
+  void nextTick(() => scrollToId(`stage-${id}`))
+}
+
 function goLessonItem(itemId: string) {
   const stage = graduateStageOfItem(itemId)
-  if (stage) scrollToId(`stage-${stage.id}`)
+  if (stage) openStage(stage.id)
   else void router.push('/guides')
 }
 

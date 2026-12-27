@@ -50,10 +50,30 @@ test.describe('按身份分流的第一课', () => {
     await expect(page.locator('.grad-lesson').first()).toContainText('实习协议和劳动合同')
     await expect(page.locator('.grad-stage .right-card').first()).toContainText('实习协议怎么签')
 
+    // 常识是闪卡：一次只展开一张，点第二张切换
+    const lessonTiles = page.locator('.grad-lesson')
+    await expect(lessonTiles.nth(1)).not.toHaveClass(/active/)
+    await lessonTiles.nth(1).click()
+    await expect(lessonTiles.nth(1)).toHaveClass(/active/)
+    await expect(page.locator('.gl-detail h4')).toContainText('实习报酬怎么算')
+
     // 多知道一点能展开
     const more = page.locator('.gl-more').first()
     await more.locator('summary').click()
     await expect(more).toHaveAttribute('open', '')
+
+    // 步骤一次只显示一个阶段，点第 2 步切换，底部的下一阶段可前进
+    await expect(page.locator('.grad-stage:visible')).toHaveCount(1)
+    await expect(page.locator('.grad-stage:visible')).toContainText('先查公司，再签协议')
+    await page.locator('.gstep-chip').filter({ hasText: '实习中' }).click()
+    await expect(page.locator('.grad-stage:visible')).toContainText('安全、报酬、证据')
+    await expect(page.locator('.gstep-chip').filter({ hasText: '实习中' })).toHaveClass(/active/)
+    await page.locator('.grad-stage:visible .gs-next').click()
+    await expect(page.locator('.grad-stage:visible')).toContainText('转正要签劳动合同')
+
+    // 回到第 1 步后再勾选
+    await page.locator('.gstep-chip').filter({ hasText: '实习前' }).click()
+    await expect(page.locator('.grad-stage:visible')).toContainText('先查公司，再签协议')
 
     // 常见追问
     const faq = page.locator('.grad-faq').first()
@@ -68,7 +88,7 @@ test.describe('按身份分流的第一课', () => {
     await expect(page.getByRole('button', { name: '分享清单' })).toBeVisible()
     await page.getByRole('button', { name: '全部加入我的清单' }).click()
     await expect(page.locator('.gpc-note')).toContainText('已加入我的清单：5 条')
-    const firstCard = page.locator('.grad-stage .right-card').first()
+    const firstCard = page.locator('.grad-stage:visible .right-card').first()
     await firstCard.getByRole('button', { name: '标记已办' }).click()
     await expect(page.getByText('1 / 5 已办').first()).toBeVisible()
 
