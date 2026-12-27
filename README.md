@@ -28,7 +28,7 @@ The installers are unsigned. Windows SmartScreen may warn about an unknown publi
 
 Android 8.0+ · v0.1.27.1 · offline bundle · 2.6 MB
 
-- [Android APK](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.1.27.1_android.apk) · SHA-256 `943c5ed964157ca6951035e04d191a972e9abdcca7b0c422413d6500a5970a76`
+- [Android APK](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.1.27.1_android.apk) · SHA-256 `778d761b992bf225591dea27a62bca885ed32e3ed40805151a9f235d69d6da72`
 - Mirrors: [GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.27) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.27)
 - The APK bundles the site and textures for offline use; external official links open in the system browser. Build from [`android/`](android/README.md).
 

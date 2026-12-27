@@ -8,7 +8,7 @@
 |---|---|---:|---|
 | `NoMoney_0.1.27_x64-setup.exe` | NSIS 安装程序 | 4.06 MB | `e87fefdc0997b048d391aa2d7206bdf9d66b135c018ddffc5b0137c5f8c0c6d6` |
 | `NoMoney_0.1.27_x64_zh-CN.msi` | MSI 安装包（简体中文） | 5.02 MB | `c6395d54022cfba3bf86cb3b6622b2e2427f4a7f1670c0c4a12921eaa572c7cc` |
-| `NoMoney_0.1.27.1_android.apk` | Android APK（离线内置修复版） | 2.6 MB | `943c5ed964157ca6951035e04d191a972e9abdcca7b0c422413d6500a5970a76` |
+| `NoMoney_0.1.27.1_android.apk` | Android APK（离线内置修复版） | 2.6 MB | `778d761b992bf225591dea27a62bca885ed32e3ed40805151a9f235d69d6da72` |
 
 - 适用系统：Windows 10 / 11 x64
 - 构建来源：Desktop installers workflow，run `52055146415`，tag `v0.1.27`（提交 `f7a3dfa`）

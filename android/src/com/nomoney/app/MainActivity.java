@@ -89,6 +89,9 @@ public class MainActivity extends Activity {
         s.setBuiltInZoomControls(false);
         s.setDisplayZoomControls(false);
         s.setTextZoom(100);
+        // 让 WebView 按 index.html 里的 viewport meta 以手机宽度渲染，避免旧 WebView 用桌面宽屏布局挤成一团
+        s.setUseWideViewPort(true);
+        s.setLoadWithOverviewMode(true);
         s.setSupportMultipleWindows(true);
         s.setJavaScriptCanOpenWindowsAutomatically(false);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
