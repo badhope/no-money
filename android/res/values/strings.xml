@@ -3,4 +3,7 @@
     <string name="app_name">没钱</string>
     <string name="app_subtitle">劳动者办事手册</string>
     <string name="splash_note">第一次走进社会，先把这几件事弄明白</string>
+    <string name="widget_desc">桌面显示当前身份下一件要办的事，点一下打开清单</string>
+    <string name="sc_checklist">我的清单</string>
+    <string name="sc_city">查城市入口</string>
 </resources>

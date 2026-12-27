@@ -1,4 +1,4 @@
-# 没钱 No Money — Windows 0.1.27 安装包 / Android 0.2.0 原生版
+# 没钱 No Money — Windows 0.1.27 安装包 / Android 0.3.0 原生版
 
 本目录用于 GitCode / Gitee 这类没有独立 Release 附件区的平台：安装包直接放在仓库目录里。
 
@@ -8,23 +8,28 @@
 |---|---|---:|---|
 | `NoMoney_0.1.27_x64-setup.exe` | NSIS 安装程序 | 4.06 MB | `e87fefdc0997b048d391aa2d7206bdf9d66b135c018ddffc5b0137c5f8c0c6d6` |
 | `NoMoney_0.1.27_x64_zh-CN.msi` | MSI 安装包（简体中文） | 5.02 MB | `c6395d54022cfba3bf86cb3b6622b2e2427f4a7f1670c0c4a12921eaa572c7cc` |
-| `NoMoney_0.2.0_android.apk` | Android APK（原生重写版，无 WebView） | 1.2 MB | `c371858c01fd6121666740cb0a6137fe74e3fe165b15b81add21020b0476cf10` |
+| `NoMoney_0.3.0_android.apk` | Android APK（原生版：联网更新/搜索问答/情景包/计算器/提醒/导出） | 1.2 MB | `9b4c15042a6a7c529d785525bc759b63d6afd7242529d14070e82c35efc4d17d` |
 
 - 适用系统：Windows 10 / 11 x64
 - 构建来源：Desktop installers workflow，run `52055146415`，tag `v0.1.27`（提交 `f7a3dfa`）
 - 版本：`0.1.27`
 - 本版主要变化：第一课模块深挖——3D 办事桌（纸/木/布/黄铜高清贴图、拖拽弹簧物理、拖印章盖章、状态联动）、动态纸墨背景、「下一步」建议、「已懂」盖章本机记录；无 WebGL 时回退 2D。安装包因内置 Three.js 懒加载块与离线贴图（jpg 进入 PWA 预缓存）比上一版大约 1 MB。详见 [`CHANGELOG.md`](../../CHANGELOG.md) 与 [`docs/FIRST-LESSON-MODULE.md`](../../docs/FIRST-LESSON-MODULE.md)。
 
-## Android APK（v0.2.0 原生版）
+## Android APK（v0.3.0 原生版）
 
-- 适用系统：Android 8.0+（minSdk 26），targetSdk 34；包名 `com.nomoney.app`，版本 `0.2.0`（versionCode 2000）。
-- **不是 WebView 壳**：纯 Java + 原生 View 重写，APK 内无 WebView、无 `assets/www`、不申请任何权限（没有 INTERNET）。
-- 四个原生页签：首页 / 第一课 / 我的清单 / 城市入口；第一课含原生 Canvas 纸墨办事桌（高清纸/木/布/黄铜贴图、拖拽弹簧回位、拖印章盖章、纸面按实际像素渲染文字）、常识闪卡、分步清单与 FAQ；清单 / 已懂状态存本机 `SharedPreferences`。
-- 内置 5 种身份第一课、69 条权益条目、52 城社保/医保/公积金/就业服务官方入口与全国热线；数据由 `scripts/export-android-native-data.ts` 从 Web 同一份数据导出，与 Web v0.1.27 对齐。
-- 外链交给系统浏览器（`ACTION_VIEW`），分享用系统分享面板（`ACTION_SEND`）；应用本身不联网、不注册、不收集个人信息。
-- 签名：RSA 2048，APK Signature Scheme v2 + v3，`apksigner verify` 通过；证书 SHA-256：`58:66:B2:9A:CF:BA:E6:12:80:AF:FE:FC:50:EB:6E:E8:11:AA:B1:1E:4C:74:CF:27:EF:29:A3:CA:3C:2D:A6:11`。与 0.1.27.1 旧壳同一把 keystore、versionCode 提升到 2000，可直接覆盖安装旧版。旧的 `NoMoney_0.1.27.1_android.apk` WebView 壳已移除。
-- 源码与构建脚本：[`android/`](../../android/README.md)。
-- 已知边界：当前环境没有 Android 模拟器 / adb / 真机，未做真机截图验收；已做 ECJ 编译、d8/aapt2/apksigner 校验、无权限与无 WebView 检查、资源清单与导出 JSON 完整性校验。真机安装后的 OEM 显示或手势问题请带机型与截图反馈。
+- 适用系统：Android 8.0+（minSdk 26），targetSdk 34；包名 `com.nomoney.app`，版本 `0.3.0`（versionCode 3000），1.2 MB；可直接覆盖安装 0.2.0 / 0.1.27.1 旧版（同一把 keystore，versionCode 更高）。
+- **不是 WebView 壳**：纯 Java + 原生 View 重写，APK 内无 WebView、无 `assets/www`。
+- **0.3.0 新增**：
+  - 联网增量更新：GitHub Pages / Gitee / GitHub 三镜像兜底，SHA-256 校验，JobScheduler 每 12 小时巡检，有变化通知；工具页可手动检查、开关自动巡检、看更新日志；断网/失败自动回退内置或已下载数据。
+  - 城市：网络 IP 粗定位建议城市（首页确认、城市页按钮，不申请定位权限）、当前城市/数据版本条、本地热线一键打开拨号盘。
+  - 搜索与问答：本地全库搜索 + 带来源本地问答；可选填任意 OpenAI 兼容的国内模型接口做联网 AI 解释（密钥只存本机、不进备份）。
+  - 工具页：8 个情景办事包（入职/离职/被辞退欠薪/跨城/失业金/毕业生补贴/实习/灵活就业）、4 个原生计算器（到手工资、灵活就业社保月缴、离职补偿 N/N+1/2N、公积金月供）、本机办事提醒、本机材料夹（拍照/选图存私有目录）、换机备份导出/导入、数据更新日志与纠错入口。
+  - 第一课新增系统 TTS 朗读本页、条目设提醒、报错纠错、L1/L2 标签；清单/情景包可原生导出 PNG 长图与 PDF 分享；桌面小组件显示下一件待办 + 长按图标快捷方式「我的清单」「查城市入口」。
+- 权限：仅 INTERNET、ACCESS_NETWORK_STATE、POST_NOTIFICATIONS、RECEIVE_BOOT_COMPLETED；不申请定位/相机/存储/电话权限（拨号用 ACTION_DIAL，拍照交给系统相机，选图与备份用 SAF）。
+- 签名：RSA 2048，APK Signature Scheme v2 + v3，`apksigner verify` 通过；证书 SHA-256：`58:66:B2:9A:CF:BA:E6:12:80:AF:FE:FC:50:EB:6E:E8:11:AA:B1:1E:4C:74:CF:27:EF:29:A3:CA:3C:2D:A6:11`。与旧版同一把私有 keystore。
+- 旧资产已移除：`NoMoney_0.1.27.1_android.apk`、`NoMoney_0.2.0_android.apk` 均已从本目录与 Release 删除，只保留 `NoMoney_0.3.0_android.apk`。
+- 源码、更新发布流程与构建见 [`android/README.md`](../../android/README.md)。
+- 已知边界：当前环境没有 Android 模拟器 / adb / 真机，未做真机截图与交互验收；已做 ECJ 编译、d8/aapt2/apksigner 校验、权限/组件/资源/导出数据/更新清单哈希校验。IP 定位依赖 pconline 公开接口；计算器为估算并注明边界；AI 问答需自备兼容接口；真机 OEM 差异（相机、通知、桌面组件、拨号）请带机型与截图反馈。
 
 ## 安装
 

@@ -30,6 +30,12 @@ public class ChecklistScreen {
         refresh();
     }
 
+    private int doneCountNow(AppData.Guide g) {
+        int n = 0;
+        for (String id : g.itemIds) if (act.isDone(id)) n++;
+        return n;
+    }
+
     public void refresh() {
         box.removeAllViews();
         AppData.Guide g = act.data.guide(act.role);
@@ -78,6 +84,35 @@ public class ChecklistScreen {
         });
         actions.addView(share, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         summary.addView(actions);
+        LinearLayout export = Ui.row(act);
+        TextView png = Ui.button(act, "导出清单图片", 1);
+        png.setMinHeight(Ui.dp(act, 38));
+        png.setPadding(Ui.dp(act, 8), Ui.dp(act, 8), Ui.dp(act, 8), Ui.dp(act, 8));
+        png.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                ExportHelper.shareChecklistPng(act, act.data, g.checklistTitle,
+                        g.quickLabel + " · 数据核验 " + act.data.dataVersion + " · 已完成 " + doneCountNow(g) + "/" + g.itemIds.size(),
+                        g.itemIds, true);
+            }
+        });
+        LinearLayout.LayoutParams elp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        elp.topMargin = Ui.dp(act, 6);
+        elp.rightMargin = Ui.dp(act, 7);
+        export.addView(png, elp);
+        TextView pdf = Ui.button(act, "导出清单 PDF", 1);
+        pdf.setMinHeight(Ui.dp(act, 38));
+        pdf.setPadding(Ui.dp(act, 8), Ui.dp(act, 8), Ui.dp(act, 8), Ui.dp(act, 8));
+        pdf.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                ExportHelper.shareChecklistPdf(act, act.data, g.checklistTitle,
+                        g.quickLabel + " · 数据核验 " + act.data.dataVersion + " · 已完成 " + doneCountNow(g) + "/" + g.itemIds.size(),
+                        g.itemIds, true);
+            }
+        });
+        LinearLayout.LayoutParams plp2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        plp2.topMargin = Ui.dp(act, 6);
+        export.addView(pdf, plp2);
+        summary.addView(export);
         TextView switchRole = Ui.button(act, "去第一课切换身份 / 看教程 →", 3);
         switchRole.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { act.selectTab(1); }

@@ -66,6 +66,9 @@ public class LessonScreen {
             activeStageId = a.pendingStageId;
             expandedItemId = a.pendingItemId;
         }
+        if (!a.pendingLessonId.isEmpty() && g.lesson(a.pendingLessonId) != null) {
+            activeLessonId = a.pendingLessonId;
+        }
         view = new ScrollView(a);
         view.setBackgroundColor(Ui.PAPER);
         view.setFillViewport(true);
@@ -76,6 +79,7 @@ public class LessonScreen {
         boolean jumpStage = !a.pendingStageId.isEmpty();
         a.pendingStageId = "";
         a.pendingItemId = "";
+        a.pendingLessonId = "";
         if (jumpStage) {
             scrollToChildDelayed(stageChipsBox);
         }
@@ -125,10 +129,37 @@ public class LessonScreen {
     // ---------------- 顶部与身份切换 ----------------
 
     private void buildHeader() {
-        TextView title = Ui.text(act, "第一课", 22, Ui.INK, true);
-        box.addView(title);
+        LinearLayout row = Ui.row(act);
+        row.addView(Ui.text(act, "第一课", 22, Ui.INK, true), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView read = Ui.button(act, "🔊 朗读本页", 1);
+        read.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+        read.setMinHeight(Ui.dp(act, 34));
+        read.setPadding(Ui.dp(act, 10), Ui.dp(act, 6), Ui.dp(act, 10), Ui.dp(act, 6));
+        read.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { act.speak(buildReadText()); }
+        });
+        row.addView(read);
+        box.addView(row);
         box.addView(Ui.text(act, "按你现在是谁来教：先懂该懂的，再照着办。", 12f, Ui.TEXT_3, false));
         box.addView(Ui.space(act, 10));
+    }
+
+    private String buildReadText() {
+        StringBuilder sb = new StringBuilder();
+        AppData.Lesson l = g.lesson(activeLessonId);
+        if (l != null) {
+            sb.append(l.title).append("。").append(l.plain).append(" 记住：").append(l.remember).append("。");
+        }
+        AppData.Stage st = g.stage(activeStageId);
+        if (st != null) {
+            sb.append(" 第").append(st.index).append("步，").append(st.shortLabel).append("。").append(st.lede).append(" 先记住：").append(st.tip).append("。");
+            for (String id : st.itemIds) {
+                AppData.CatalogItem it = act.data.catalog.get(id);
+                if (it != null) sb.append(" ").append(it.title).append("。");
+            }
+        }
+        sb.append(" 可以在「没钱」第一课里继续查看步骤。");
+        return sb.toString();
     }
 
     private void buildRoleSwitcher() {
@@ -740,6 +771,13 @@ public class LessonScreen {
             copy.addView(ol);
         }
         head.addView(copy, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView lv = Ui.text(act, "L2".equals(it.level) ? "L2 可办" : "L1 常识", 9.5f, Ui.TEXT_3, false);
+        lv.setBackground(Ui.round(Ui.CARD_SOFT, 0, 99, act));
+        lv.setPadding(Ui.dp(act, 6), Ui.dp(act, 2), Ui.dp(act, 6), Ui.dp(act, 2));
+        LinearLayout.LayoutParams lvlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lvlp.rightMargin = Ui.dp(act, 5);
+        lvlp.leftMargin = Ui.dp(act, 4);
+        head.addView(lv, lvlp);
         if (done) {
             TextView db = Ui.text(act, "已办", 10, Color.WHITE, false);
             db.setBackground(Ui.round(Ui.SUCCESS, 0, 99, act));
@@ -859,6 +897,29 @@ public class LessonScreen {
         actions.addView(detailBtn, flp);
         card.addView(actions, alp);
         if (expanded) {
+            LinearLayout extra = Ui.row(act);
+            TextView remind = Ui.button(act, "设个提醒", 1);
+            remind.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+            remind.setMinHeight(Ui.dp(act, 36));
+            remind.setPadding(Ui.dp(act, 10), Ui.dp(act, 6), Ui.dp(act, 10), Ui.dp(act, 6));
+            remind.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { openReminderDialog(it); }
+            });
+            LinearLayout.LayoutParams rlp2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            rlp2.rightMargin = Ui.dp(act, 6);
+            rlp2.topMargin = Ui.dp(act, 5);
+            extra.addView(remind, rlp2);
+            TextView report = Ui.button(act, "报错 / 纠错", 1);
+            report.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+            report.setMinHeight(Ui.dp(act, 36));
+            report.setPadding(Ui.dp(act, 10), Ui.dp(act, 6), Ui.dp(act, 10), Ui.dp(act, 6));
+            report.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { openFeedback(it); }
+            });
+            LinearLayout.LayoutParams rep = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            rep.topMargin = Ui.dp(act, 5);
+            extra.addView(report, rep);
+            card.addView(extra);
             TextView share = Ui.button(act, "分享这条给朋友", 3);
             share.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
@@ -870,6 +931,39 @@ public class LessonScreen {
             card.addView(share, slp);
         }
         return card;
+    }
+
+    private void openReminderDialog(final AppData.CatalogItem it) {
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        c.add(java.util.Calendar.DAY_OF_YEAR, 1);
+        android.app.DatePickerDialog dlg = new android.app.DatePickerDialog(act, new android.app.DatePickerDialog.OnDateSetListener() {
+            @Override public void onDateSet(android.widget.DatePicker view, int year, int month, int dayOfMonth) {
+                java.util.Calendar t = java.util.Calendar.getInstance();
+                t.set(year, month, dayOfMonth, 9, 0, 0);
+                t.set(java.util.Calendar.MILLISECOND, 0);
+                if (t.getTimeInMillis() <= System.currentTimeMillis()) {
+                    Toast.makeText(act, "这个时间已经过了，请选今天以后", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                String note = (it.oneLiner == null ? "" : it.oneLiner) + (it.deadline == null || it.deadline.isEmpty() ? "" : "\n时限：" + it.deadline);
+                Reminders.add(act, it.title, note, t.getTimeInMillis(), it.id, roleId);
+                act.ensureNotificationPermission();
+                Toast.makeText(act, "已设提醒：" + Reminders.format(t.getTimeInMillis()) + "（工具 → 我的提醒 可查看/删除）", Toast.LENGTH_LONG).show();
+            }
+        }, c.get(java.util.Calendar.YEAR), c.get(java.util.Calendar.MONTH), c.get(java.util.Calendar.DAY_OF_MONTH));
+        dlg.setTitle("哪一天提醒你办这件？默认上午 9:00");
+        dlg.show();
+    }
+
+    private void openFeedback(final AppData.CatalogItem it) {
+        try {
+            String title = "数据纠错：" + it.title;
+            String body = "条目 ID：" + it.id + "\n城市：" + act.cityId + "\n数据版本：" + act.data.dataVersion + "\n\n问题描述（请写清哪一句过期/链接打不开）：\n";
+            String url = "https://github.com/badhope/no-money/issues/new?title=" + android.net.Uri.encode(title) + "&body=" + android.net.Uri.encode(body);
+            Ui.openUrl(act, url);
+        } catch (Exception e) {
+            Toast.makeText(act, "打不开反馈页面", Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void goLessonItem(String itemId) {

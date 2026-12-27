@@ -10,6 +10,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -74,6 +75,33 @@ public class CityScreen {
         pick.addView(spinner, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         pick.addView(Ui.space(act, 5));
         pick.addView(Ui.text(act, "已核验 " + act.data.cities.size() + " 城本地官网 · 选城市只换入口，不改你的清单", 10.5f, Ui.TEXT_3, false));
+        TextView locate = Ui.button(act, "🌐 联网识别我在哪（按网络 IP 粗定位）", 1);
+        locate.setMinHeight(Ui.dp(act, 38));
+        locate.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                Toast.makeText(act, "正在按网络 IP 识别城市…", Toast.LENGTH_SHORT).show();
+                CityLocator.detect(act, new CityLocator.Callback() {
+                    @Override public void onCity(String cityId, String label, String raw) {
+                        if (cityId == null || cityId.isEmpty()) {
+                            Toast.makeText(act, "没识别出城市（" + (raw == null ? "" : raw) + "），请直接手选", Toast.LENGTH_LONG).show();
+                            return;
+                        }
+                        act.setCity(cityId);
+                        spinnerInit = false;
+                        for (int i = 0; i < act.data.cities.size(); i++) {
+                            if (act.data.cities.get(i).city.equals(cityId)) { spinner.setSelection(i, false); break; }
+                        }
+                        spinnerInit = true;
+                        renderCity();
+                        Toast.makeText(act, "识别到你大概在「" + label + "」，已切换（不对可手动改）", Toast.LENGTH_LONG).show();
+                    }
+                });
+            }
+        });
+        LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        llp.topMargin = Ui.dp(act, 7);
+        pick.addView(locate, llp);
+        pick.addView(Ui.text(act, "只把当前网络 IP 发给归属地查询服务（pconline），不申请定位权限、不保存轨迹。", 10f, Ui.TEXT_3, false));
         box.addView(pick);
         box.addView(Ui.space(act, 11));
 
@@ -157,8 +185,31 @@ public class CityScreen {
             cityBox.addView(card, lp);
         }
         LinearLayout hot = Ui.card(act, Ui.CARD_SOFT, Ui.BORDER);
-        hot.addView(Ui.text(act, "本地热线", 12.5f, Ui.INK, true));
-        hot.addView(Ui.text(act, city.hotlines, 12f, Ui.TEXT_2, false));
+        hot.addView(Ui.text(act, "本地热线 · 点号码直接打开拨号盘", 12.5f, Ui.INK, true));
+        String[] terms = (city.hotlines == null || city.hotlines.isEmpty()) ? new String[]{"12333", "12345"} : city.hotlines.split("/");
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(act);
+        hs.setHorizontalScrollBarEnabled(false);
+        LinearLayout hr = Ui.row(act);
+        for (String t : terms) {
+            final String num = t.trim();
+            if (num.isEmpty()) continue;
+            String shown = num.length() > 12 ? num.substring(Math.max(0, num.length() - 8)) : num;
+            if (shown.contains("-")) shown = shown.substring(shown.lastIndexOf('-') + 1);
+            TextView call = Ui.button(act, "拨 " + shown, 1);
+            call.setMinHeight(Ui.dp(act, 34));
+            call.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 11.5f);
+            call.setPadding(Ui.dp(act, 10), Ui.dp(act, 5), Ui.dp(act, 10), Ui.dp(act, 5));
+            call.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) { Ui.dial(act, num); }
+            });
+            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            clp.rightMargin = Ui.dp(act, 6);
+            clp.topMargin = Ui.dp(act, 6);
+            hr.addView(call, clp);
+        }
+        hs.addView(hr);
+        hot.addView(hs);
+        hot.addView(Ui.text(act, city.hotlines, 11.5f, Ui.TEXT_2, false));
         cityBox.addView(hot);
     }
 

@@ -12,6 +12,7 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 /** 首页：品牌、主标语、身份分流、进度入口。全原生 View。 */
 public class HomeScreen {
@@ -19,6 +20,9 @@ public class HomeScreen {
     public final ScrollView view;
     private final LinearLayout box;
     private View rolesAnchor;
+    private LinearLayout bannerBox;
+    private static boolean ipTried = false;
+    private static String ipCity = "", ipLabel = "";
 
     public HomeScreen(MainActivity a) {
         act = a;
@@ -34,6 +38,15 @@ public class HomeScreen {
     public void refresh() {
         box.removeAllViews();
         buildBrand();
+        box.addView(Ui.space(act, 9));
+        buildCityStrip();
+        bannerBox = Ui.column(act);
+        box.addView(bannerBox);
+        populateIpBanner();
+        box.addView(Ui.space(act, 8));
+        buildSearchBar();
+        box.addView(Ui.space(act, 8));
+        buildToolsStrip();
         box.addView(Ui.space(act, 12));
         buildHero();
         String lastLabel = act.lastRoleLabel();
@@ -49,6 +62,115 @@ public class HomeScreen {
         TextView foot = Ui.text(act, "不注册、不填身份证/工资；不代办、不代缴；金额、比例以当地最新文件为准。", 10.5f, Ui.TEXT_3, false);
         foot.setGravity(Gravity.CENTER);
         box.addView(foot);
+        maybeIpLocate();
+    }
+
+    private void buildCityStrip() {
+        LinearLayout card = Ui.card(act, Ui.CARD, Ui.BORDER);
+        card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(Ui.dp(act, 11), Ui.dp(act, 8), Ui.dp(act, 11), Ui.dp(act, 8));
+        AppData.City c = act.data.city(act.cityId);
+        TextView city = Ui.text(act, "📍 " + c.label + " · 切换城市", 12, Ui.SEAL_TEXT, false);
+        city.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        city.setPadding(Ui.dp(act, 9), Ui.dp(act, 5), Ui.dp(act, 9), Ui.dp(act, 5));
+        city.setBackground(Ui.ripple(Ui.round(Ui.SEAL_SOFT, 0, 99, act)));
+        city.setOnClickListener(v -> act.selectTab(3));
+        card.addView(city);
+        View fl = new View(act);
+        card.addView(fl, new LinearLayout.LayoutParams(0, 1, 1f));
+        TextView upd = Ui.text(act, "数据 " + act.data.dataVersion + " · 检查更新", 11, Ui.TEXT_2, false);
+        upd.setPadding(Ui.dp(act, 8), Ui.dp(act, 5), Ui.dp(act, 8), Ui.dp(act, 5));
+        upd.setBackground(Ui.ripple(Ui.round(Ui.CARD_SOFT, 0, 99, act)));
+        upd.setOnClickListener(v -> act.checkUpdatesManually());
+        card.addView(upd);
+        box.addView(card);
+    }
+
+    private void populateIpBanner() {
+        if (bannerBox == null) return;
+        bannerBox.removeAllViews();
+        if (ipCity == null || ipCity.isEmpty()) return;
+        final String cid = ipCity, label = ipLabel;
+        LinearLayout card = Ui.card(act, Ui.SEAL_SOFT, Ui.SEAL);
+        card.addView(Ui.text(act, "检测到你可能在「" + label + "」（按网络 IP 粗猜，不申请定位）", 12f, Ui.INK, true));
+        LinearLayout row = Ui.row(act);
+        TextView yes = Ui.button(act, "切换到" + label, 2);
+        yes.setMinHeight(Ui.dp(act, 34));
+        yes.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+        yes.setPadding(Ui.dp(act, 10), Ui.dp(act, 5), Ui.dp(act, 10), Ui.dp(act, 5));
+        yes.setOnClickListener(v -> {
+            act.setCity(cid);
+            ipCity = ""; ipLabel = "";
+            Toast.makeText(act, "已切换到" + label + "，城市入口也会跟着换", Toast.LENGTH_SHORT).show();
+            refresh();
+        });
+        LinearLayout.LayoutParams ylp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        ylp.topMargin = Ui.dp(act, 7);
+        ylp.rightMargin = Ui.dp(act, 7);
+        row.addView(yes, ylp);
+        TextView no = Ui.button(act, "不用，保持当前城市", 3);
+        no.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+        no.setOnClickListener(v -> {
+            ipCity = ""; ipLabel = "";
+            populateIpBanner();
+        });
+        row.addView(no);
+        card.addView(row);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = Ui.dp(act, 7);
+        bannerBox.addView(card, lp);
+    }
+
+    private void maybeIpLocate() {
+        if (ipTried) return;
+        ipTried = true;
+        if (!Updates.isNetworkAvailable(act)) return;
+        if (!ipCity.isEmpty()) return;
+        CityLocator.detect(act, new CityLocator.Callback() {
+            @Override public void onCity(String cityId, String label, String raw) {
+                if (cityId == null || cityId.isEmpty()) return;
+                if (cityId.equals(act.cityId)) return;
+                boolean exists = false;
+                for (AppData.City c : act.data.cities) if (c.city.equals(cityId)) { exists = true; break; }
+                if (!exists) return;
+                ipCity = cityId; ipLabel = label;
+                act.refreshHomeIfVisible();
+            }
+        });
+    }
+
+    private void buildSearchBar() {
+        LinearLayout card = Ui.card(act, Ui.CARD, Ui.BORDER);
+        card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(Ui.dp(act, 12), Ui.dp(act, 10), Ui.dp(act, 12), Ui.dp(act, 10));
+        card.setClickable(true);
+        card.setBackground(Ui.ripple(Ui.round(Ui.CARD, Ui.BORDER, 14, act)));
+        card.addView(Ui.text(act, "🔍", 16, Ui.SEAL, false));
+        TextView hint = Ui.text(act, "搜一搜 / 问一问：试用期不交社保、被辞退、公积金提取…", 12f, Ui.TEXT_3, false);
+        hint.setMaxLines(1);
+        hint.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        hlp.leftMargin = Ui.dp(act, 7);
+        card.addView(hint, hlp);
+        card.addView(Ui.text(act, "→", 15, Ui.TEXT_3, false));
+        card.setOnClickListener(v -> act.showOverlay(new SearchScreen(act).view));
+        box.addView(card);
+    }
+
+    private void buildToolsStrip() {
+        LinearLayout card = Ui.card(act, Ui.CARD_SOFT, Ui.BORDER);
+        card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(Ui.dp(act, 11), Ui.dp(act, 8), Ui.dp(act, 11), Ui.dp(act, 8));
+        card.setClickable(true);
+        card.setBackground(Ui.ripple(Ui.round(Ui.CARD_SOFT, Ui.BORDER, 14, act)));
+        TextView t = Ui.text(act, "🧮 算一算  ·  🧳 情景包  ·  ⏰ 提醒  ·  📁 材料夹", 11.5f, Ui.TEXT_2, false);
+        card.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        card.addView(Ui.text(act, "工具 ›", 11.5f, Ui.SEAL_TEXT, true));
+        card.setOnClickListener(v -> act.selectTab(4));
+        box.addView(card);
     }
 
     private void buildBrand() {
@@ -67,7 +189,7 @@ public class HomeScreen {
         row.addView(col, clp);
         View flex = new View(act);
         row.addView(flex, new LinearLayout.LayoutParams(0, 1, 1f));
-        TextView ver = Ui.text(act, "离线 · 不联网", 10, Ui.SEAL_TEXT, false);
+        TextView ver = Ui.text(act, "离线可用 · 可联网更新", 10, Ui.SEAL_TEXT, false);
         ver.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         ver.setPadding(Ui.dp(act, 9), Ui.dp(act, 4), Ui.dp(act, 9), Ui.dp(act, 4));
         ver.setBackground(Ui.round(Ui.CARD, Ui.BORDER, 99, act));

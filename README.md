@@ -26,12 +26,11 @@ The installers are unsigned. Windows SmartScreen may warn about an unknown publi
 
 ### Android
 
-Android 8.0+ · v0.2.0 native · offline · 1.2 MB
+Android 8.0+ · v0.3.0 native · offline-first + online updates · 1.2 MB
 
-- [Android APK](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.2.0_android.apk) · SHA-256 `c371858c01fd6121666740cb0a6137fe74e3fe165b15b81add21020b0476cf10`
+- [Android APK](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.3.0_android.apk) · SHA-256 `9b4c15042a6a7c529d785525bc759b63d6afd7242529d14070e82c35efc4d17d`
 - Mirrors: [GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.27) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.27)
-- Native Java + Android View rewrite (no WebView, no INTERNET permission): four bottom tabs (Home / First Lesson / My Checklist / City Entry), a Canvas paper-ink desk with HD textures, spring drag and a brass seal, five role guides, 69 catalog items and 52 city official portals. Data matches Web v0.1.27; external links open in the system browser. Source and build: [`android/`](android/README.md).
-
+- Native Java + Android View rewrite (no WebView): five bottom tabs (Home / First Lesson / My Checklist / City Entry / Tools), Canvas paper-ink desk, 8 scenario packs, 4 native calculators, full-text search with cited local Q&A (optional OpenAI-compatible AI explanation), online data updates with SHA-256 verification across three mirrors, IP city suggestion, local reminders, wallpaper widget, checklist export to PNG/PDF, private on-device material vault, transparent backup/restore, TTS. Data matches Web v0.1.27; source and build: [`android/`](android/README.md).
 ## Screenshots
 
 | Home · light | Dashboard |

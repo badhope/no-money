@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="checklist"
+        android:enabled="true"
+        android:exported="true"
+        android:shortcutShortLabel="@string/sc_checklist">
+        <intent
+            android:action="com.nomoney.app.SHORTCUT_CHECKLIST"
+            android:targetPackage="com.nomoney.app"
+            android:targetClass="com.nomoney.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="city"
+        android:enabled="true"
+        android:exported="true"
+        android:shortcutShortLabel="@string/sc_city">
+        <intent
+            android:action="com.nomoney.app.SHORTCUT_CITY"
+            android:targetPackage="com.nomoney.app"
+            android:targetClass="com.nomoney.app.MainActivity" />
+    </shortcut>
+</shortcuts>

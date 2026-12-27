@@ -10,7 +10,7 @@ cd "$(dirname "$0")"
 SDK="${ANDROID_HOME:-$HOME/Android/Sdk}"
 BT="${ANDROID_SDK_BUILD_TOOLS:-$SDK/build-tools/35.0.0}"
 PLATFORM="${ANDROID_SDK_PLATFORM:-$SDK/platforms/android-35/android.jar}"
-OUT="${1:-$PWD/../releases/0.1.27/NoMoney_0.2.0_android.apk}"
+OUT="${1:-$PWD/../releases/0.1.27/NoMoney_0.3.0_android.apk}"
 case "$OUT" in /*) ;; *) OUT="$ORIG_PWD/$OUT" ;; esac
 
 if [ -z "${NOMONEY_KS:-}" ] || [ -z "${NOMONEY_KS_PASS:-}" ]; then
@@ -46,7 +46,10 @@ if command -v javac >/dev/null 2>&1; then
     @build/sources.txt
 else
   [ -n "${ECJ_JAR:-}" ] || { echo "缺少 javac，也未设置 ECJ_JAR（指向 Eclipse ECJ jar）" >&2; exit 1; }
-  java -jar "$ECJ_JAR" -source 8 -target 8 -bootclasspath "$PLATFORM" -encoding UTF-8 -nowarn \
+  # ECJ 在 Android bootclasspath 下编译 lambda 需要 LambdaMetafactory 桩（仅编译期用；d8 负责脱糖）
+  ECJ_BOOT="$PLATFORM"
+  [ -f "$PWD/ecj-jdk-stub.jar" ] && ECJ_BOOT="$PLATFORM:$PWD/ecj-jdk-stub.jar"
+  java -jar "$ECJ_JAR" -source 8 -target 8 -bootclasspath "$ECJ_BOOT" -encoding UTF-8 -nowarn \
     -d build/classes \
     @build/sources.txt
 fi

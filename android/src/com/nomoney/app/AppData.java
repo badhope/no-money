@@ -84,7 +84,31 @@ public class AppData {
         public String name = "", url = "", forWho = "";
     }
 
+    public static class ScenarioItem {
+        public String id = "", when = "";
+    }
+
+    public static class Scenario {
+        public String id = "", kicker = "", title = "", subtitle = "", roles = "";
+        public List<ScenarioItem> items = new ArrayList<>();
+    }
+
+    public static class ChangelogEntry {
+        public String version = "", date = "";
+        public List<String> changes = new ArrayList<>();
+    }
+
+    public static class CityCalc {
+        public String city = "", name = "", lastCheckedAt = "";
+        public int year = 0;
+        public double pensionMin = 0, pensionMax = 0, pensionRate = 0;
+        public double medicalMin = 0, medicalMax = 0, medicalRate = 0;
+        public double minWage = 0;
+    }
+
     public String version = "";
+    public String dataVersion = "", publishedAt = "";
+    public int schema = 1;
     public int statCities = 0, statCatalog = 0, statL2 = 0;
     public List<RoleCard> cards = new ArrayList<>();
     public Map<String, Guide> guides = new LinkedHashMap<>();
@@ -93,6 +117,9 @@ public class AppData {
     public List<City> cities = new ArrayList<>();
     public List<NationalLink> nationalLinks = new ArrayList<>();
     public List<String> hotlines = new ArrayList<>();
+    public List<Scenario> scenarios = new ArrayList<>();
+    public List<ChangelogEntry> changelog = new ArrayList<>();
+    public Map<String, CityCalc> cityCalc = new LinkedHashMap<>();
 
     public static AppData load(InputStream in) throws Exception {
         ByteArrayOutputStream bos = new ByteArrayOutputStream();
@@ -103,6 +130,9 @@ public class AppData {
         JSONObject root = new JSONObject(new String(bos.toByteArray(), StandardCharsets.UTF_8));
         AppData d = new AppData();
         d.version = root.optString("version");
+        d.dataVersion = root.optString("dataVersion", d.version);
+        d.publishedAt = root.optString("publishedAt", "");
+        d.schema = root.optInt("schema", 1);
         JSONObject stats = root.optJSONObject("stats");
         if (stats != null) {
             d.statCities = stats.optInt("cities");
@@ -201,6 +231,61 @@ public class AppData {
             }
         }
         d.hotlines = strList(root.optJSONArray("hotlines"));
+        JSONArray scs = root.optJSONArray("scenarios");
+        if (scs != null) {
+            for (int i = 0; i < scs.length(); i++) {
+                JSONObject o = scs.getJSONObject(i);
+                Scenario sc = new Scenario();
+                sc.id = o.optString("id");
+                sc.kicker = o.optString("kicker");
+                sc.title = o.optString("title");
+                sc.subtitle = o.optString("subtitle");
+                sc.roles = o.optString("roles");
+                JSONArray its = o.optJSONArray("items");
+                if (its != null) {
+                    for (int j = 0; j < its.length(); j++) {
+                        JSONObject io = its.getJSONObject(j);
+                        ScenarioItem si = new ScenarioItem();
+                        si.id = io.optString("id");
+                        si.when = io.optString("when");
+                        sc.items.add(si);
+                    }
+                }
+                d.scenarios.add(sc);
+            }
+        }
+        JSONArray logs = root.optJSONArray("changelog");
+        if (logs != null) {
+            for (int i = 0; i < logs.length(); i++) {
+                JSONObject o = logs.getJSONObject(i);
+                ChangelogEntry ce = new ChangelogEntry();
+                ce.version = o.optString("version");
+                ce.date = o.optString("date");
+                ce.changes = strList(o.optJSONArray("changes"));
+                d.changelog.add(ce);
+            }
+        }
+        JSONObject cc = root.optJSONObject("cityCalc");
+        if (cc != null) {
+            for (java.util.Iterator<String> it = cc.keys(); it.hasNext(); ) {
+                String key = it.next();
+                JSONObject o = cc.optJSONObject(key);
+                if (o == null) continue;
+                CityCalc c = new CityCalc();
+                c.city = o.optString("city", key);
+                c.name = o.optString("name");
+                c.year = o.optInt("year");
+                c.lastCheckedAt = o.optString("lastCheckedAt");
+                c.pensionMin = o.optDouble("pensionMin", 0);
+                c.pensionMax = o.optDouble("pensionMax", 0);
+                c.pensionRate = o.optDouble("pensionRate", 0);
+                c.medicalMin = o.optDouble("medicalMin", 0);
+                c.medicalMax = o.optDouble("medicalMax", 0);
+                c.medicalRate = o.optDouble("medicalRate", 0);
+                c.minWage = o.optDouble("minWage", 0);
+                d.cityCalc.put(key, c);
+            }
+        }
         return d;
     }
 
@@ -308,6 +393,15 @@ public class AppData {
     public Guide guide(String roleId) {
         Guide g = guides.get(guideKey(roleId));
         return g != null ? g : guides.get("intern");
+    }
+
+    public Scenario scenario(String id) {
+        for (Scenario s : scenarios) if (s.id.equals(id)) return s;
+        return null;
+    }
+
+    public CityCalc calc(String cityId) {
+        return cityCalc.get(cityId);
     }
 
     public City city(String cityId) {

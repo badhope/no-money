@@ -229,4 +229,29 @@ public final class Ui {
         if (lp instanceof LinearLayout.LayoutParams) ((LinearLayout.LayoutParams) lp).bottomMargin = dp(c, dp);
         v.setLayoutParams(lp);
     }
+    public static void dial(Activity activity, String number) {
+        if (number == null) number = "";
+        String clean = number.replaceAll("[^0-9+\\-]", "");
+        if (clean.isEmpty()) {
+            Toast.makeText(activity, "没有可拨打的号码", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        try {
+            Intent i = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + clean));
+            activity.startActivity(i);
+        } catch (Exception e) {
+            Toast.makeText(activity, "这台手机无法打开拨号盘", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    public static void copyText(Activity activity, String label, String text) {
+        try {
+            android.content.ClipboardManager cm = (android.content.ClipboardManager) activity.getSystemService(Context.CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(android.content.ClipData.newPlainText(label, text));
+            Toast.makeText(activity, "已复制", Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            Toast.makeText(activity, "复制失败", Toast.LENGTH_SHORT).show();
+        }
+    }
+
 }

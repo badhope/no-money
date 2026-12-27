@@ -3,6 +3,34 @@
 All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 版本口径：`0.MINOR.PATCH` 三段式，默认只递增末段；架构/依赖边界级切换才升 MINOR；历史 `3.x` 标签保留。
 
+## [0.3.0] — 2026-12-27
+
+Android 原生版 0.3.0：从离线手册升级为“离线优先 + 联网更新 + 会提醒 + 能算账 + 能答疑”的办事助手（Web 数据基线仍为 v0.1.27，数据版本 `2026.12.27.1`）。
+
+### Added
+
+- **联网增量更新**：新增 `Net` / `Updates` / `UpdateJobService` / `Notify`；启动时（距上次 >6 小时且开启自动更新）与 JobScheduler 每 12 小时巡检；GitHub Pages→Gitee raw→GitHub raw 三镜像兜底；校验 SHA-256/版本/数据完整性后原子落盘 `filesDir/update/app-data.json`；失败回退内置或已下载数据；旧本机更新包不会盖住新 APK 内置数据；工具页可手动检查、开关自动巡检、看检查结果与更新日志；后台发现更新发系统通知。
+- **在线数据发布**：`scripts/export-android-native-data.ts` 扩展为同时生成 `site/android/app-data.json` 与 `site/android/latest.json`（含 `dataVersion`、`publishedAt`、`dataUrl`、`size`、`sha256`、`notes`），Pages workflow 随 `site/**` 自动部署；`AppData` 支持 schema 2（情景包/更新日志/52 城计算参数）。
+- **城市识别与拨号**：`CityLocator` 用 pconline 网络 IP 归属地（GBK）粗定位，不申请定位权限；首页自动给建议条由用户确认，城市页有识别按钮；首页新增当前城市条/数据版本/检查更新条；城市页热线可点「拨 12333/12345/12329」用 `ACTION_DIAL` 打开拨号盘。
+- **搜索与问答**：新增 `SearchScreen`：本地全库索引（69 权益 + 5 套课程/阶段/FAQ + 8 情景包 + 52 城），中文长查询补 2 字切片，结果直跳对应教程/情景包/城市；本地带来源问答卡；可选 `AiClient`（OpenAI 兼容接口，配置与密钥只存本机、不进备份）联网展开解释，回答与本地来源同屏。
+- **情景办事包**：导出 8 个情景包（入职前 30 分钟、离职不踩坑、被辞退/欠薪留证据、跨城换工作、失业空窗期、毕业生补贴、实习、灵活就业），新增 `ScenarioDetailScreen` 支持按顺序查看、全部加入清单、已办、设提醒、导出 PNG/PDF、跳教程。
+- **4 个原生计算器**（`CalcScreen`）：职工到手工资估算、灵活就业社保月缴（52 城养老/医保基数上下限与费率来自 `public/rules/*.json`，可改基数并显示最低/最高档）、离职补偿 N/N+1/2N、公积金贷款等额本息月供。
+- **提醒与系统入口**：`Reminders` + `ReminderReceiver` + `BootReceiver`：条目/情景包可设日期提醒（上午 9:00），`AlarmManager.setAndAllowWhileIdle` 本机闹钟 + 通知；重启恢复；工具页管理；未授权通知时不丢提醒。`NextWidgetProvider` 桌面小组件显示当前身份下一件待办；`shortcuts.xml` 长按图标「我的清单」「查城市入口」；`MainActivity` 支持通知/快捷方式 intent 跳转。
+- **导出与备份**：`ExportHelper` 用原生 Bitmap 生成清单 PNG 长图、`PdfDocument` 生成多页 PDF，`LocalFileProvider` + `ACTION_SEND` 分享；`BackupHelper` 通过 SAF 导出/导入 JSON 恢复身份/城市/清单/已办/已懂/提醒/自动更新开关（不含照片与 AI 密钥，过滤过期提醒）。
+- **本机材料夹**：`MaterialsStore` / `MaterialsScreen` / `LocalFileProvider`：拍照（系统相机 + 授权输出 URI，不声明 CAMERA 权限）或 SAF 选图，存 `files/materials` 私有目录，可预览/分享/删除，不上传不自动外发。
+- **第一课增强**：系统 TTS「朗读本页」；任意要办条目可设提醒；「报错/纠错」预填条目 ID/城市/数据版本到 GitHub Issue；条目显示 L1 常识 / L2 可办标签；新增第五页签「工具」（更新、搜索入口、情景包、计算器、提醒、材料夹、备份、AI 设置、日志、反馈）。
+- **权限与版本**：Manifest 新增 INTERNET / ACCESS_NETWORK_STATE / POST_NOTIFICATIONS / RECEIVE_BOOT_COMPLETED（无定位/相机/存储/电话权限）；注册 JobService、Receivers、AppWidget、LocalFileProvider、shortcuts meta-data；versionCode 3000 / versionName 0.3.0。
+- **构建**：新增 `android/ecj-jdk-stub.jar`（ECJ 在 Android bootclasspath 下编译 lambda 的 LambdaMetafactory 编译期桩，d8 负责脱糖），`build_apk.sh` 仅在 ECJ 路径加入。
+
+### Verification
+
+- ECJ 全量编译通过，d8 生成单 dex；`dexdump` 确认全部 Manifest 组件类在包内、无 WebView/loadUrl/LambdaMetafactory 残留。
+- `apksigner verify` v2 + v3 通过（同一把发布 keystore）；`versionCode 3000 / versionName 0.3.0`。
+- `aapt2 dump permissions` 仅上述 4 项；`aapt2 dump xmltree` 组件/元数据齐全；`unzip -l` 含更新数据、贴图、widget 布局/xml、shortcuts，无 `assets/www`。
+- 数据校验：`site/android/latest.json` 的 sha256/size 与 `app-data.json` 字节一致；8 情景包条目 ID 全部有效；52 城 cityCalc 参数完整合理。
+- APK：`releases/0.1.27/NoMoney_0.3.0_android.apk`，1,227,380 bytes，SHA-256 `9b4c15042a6a7c529d785525bc759b63d6afd7242529d14070e82c35efc4d17d`。
+- 环境无 Android 模拟器/adb/真机，未做真机截图验收；网络更新/IP 定位/AI/通知/相机/小组件需真机验证。
+
 ## [0.2.0] — 2026-12-27
 
 Android 端从 WebView 壳重写为**原生 Android 应用**（纯 Java + 原生 View + Canvas），不再套壳；Web 数据基线仍为 v0.1.27。

@@ -1,83 +1,121 @@
-# 没钱 No Money — Android 原生版（v0.2.0）
+# 没钱 No Money — Android 原生版（v0.3.0）
 
-不是 WebView 壳，也不是 PWA 套壳：用标准 Android SDK（Java + 原生 View + Canvas）重写的原生应用。包名 `com.nomoney.app`，minSdk 26（Android 8.0+）/ targetSdk 34，**不申请任何权限（没有 INTERNET）**。
+不是 WebView 壳，也不是 PWA 套壳：用标准 Android SDK（Java + 原生 View + Canvas + 系统组件）写的原生应用。包名 `com.nomoney.app`，minSdk 26（Android 8.0+）/ targetSdk 34。
 
-数据与 Web 版 `v0.1.27` 同源：由脚本从 `src/data/rights/*`、`src/data/cityChannels.ts` 导出到 `assets/data/app-data.json`，生成后随 APK 离线可用。
+数据与 Web 版 `v0.1.27` 同源：由 `scripts/export-android-native-data.ts` 从 `src/data/rights/*`、`src/data/cityChannels.ts`、`public/rules/*.json` 导出；内置一份，同时发布到 `site/android/` 供联网增量更新。
 
-## 现在能做什么
+## 0.3.0 现在能做什么
 
-- **首页**：品牌、主标语、`52 城 / 69 条权益 / 44 条可办清单` 数字、上次身份继续入口、5 种身份卡（实习生 / 刚毕业 / 已就业 / 灵活就业 / 待业求职）。
-- **第一课（原生纸墨办事桌）**：
-  - 5 个身份各有自己的 6–8 条常识、4–6 个阶段、要办条目与 FAQ；切换身份滚到顶即可换一套。
-  - 办事桌是**原生 Canvas 自绘**（不依赖 WebView / WebGL）：胡桃木桌 + 墨绿桌垫 + 5 件纸质物件（随身卡 / 合同纸 / 工资条 / 档案袋 / 手册）+ 黄铜印章 + 印泥；纸纤维、木纹、亚麻、牛皮纸、黄铜 5 张高清 JPEG 贴图打包在 `assets/textures/first-lesson/`。
-  - 点纸张或拖动纸张：弹簧回位、倾斜、抬起；选中的物件高亮，下方「当前拿起」面板同步显示标题、大白话解释、盖「已懂」章 / 撤销。
-  - 把黄铜印章拖到纸上（或点印章盖当前物件）：五段盖章动画 + 朱砂墨晕 + 纸面「已懂」章印；点空白桌面不拦截，页面可正常滑动。
-  - 纸面文字按实际屏幕像素渲染，不随分辨率缩成小字；窄纸（工资条）只放标签与版式，完整标题与解释在下方原生面板里。
-- **常识闪卡**：展开看「记住」句与「多知道一点」；已懂显示朱砂角标；「看对应教程」跳到阶段并展开对应条目；支持撤销与单条分享。
-- **要办的（分步清单）**：阶段标签、进度条与「下一步」；每条含怎么做、可能拿到、要带材料、去哪办、时限、注意、官方入口；可加入我的清单、标记已办、看步骤、分享单条；「全部加入我的清单」；上一步 / 下一步阶段。
-- **我的清单**：当前身份全部要办事项，打勾即存本机，今日进度条；全部加入 / 分享清单；点条目直接打开第一课对应阶段并展开。
-- **城市入口**：52 城下拉选择（记住上次城市），每城四类官方入口（社保 / 医保 / 公积金 / 就业服务）+ 本地热线；全国通用入口与全国热线；外链交给系统浏览器打开（`ACTION_VIEW`，不需要本 App 联网）。
-- **FAQ、复制问 AI 提示词、分享清单**：全部本机完成。
-- **状态持久化**：`SharedPreferences("nomoney_native")`：`role_last`、`city_id`、`done_items`、`saved_items`、`understood_<guideKey>`；不上传、不注册、不收集个人信息。
+- **五个原生页签**：首页 / 第一课 / 我的清单 / 城市入口 / 工具；覆盖页（搜索问答、计算器、情景包、材料夹）有独立返回逻辑。
+- **联网更新（离线优先）**：
+  - 启动时（距上次检查 > 6 小时且开启自动更新）与每 12 小时 JobScheduler 巡检 `site/android/latest.json`。
+  - 三个地址自动兜底：GitHub Pages → Gitee raw → GitHub raw；相对 `dataUrl` 跟随命中的镜像下载。
+  - 下载后校验 SHA-256 与数据完整性（`schema` / 版本 / 5 套指南 / 城市数），原子落盘 `filesDir/update/app-data.json`；失败继续用当前内置或已下载版本。
+  - 更新了就立即在应用内生效；后台巡检发现变化发系统通知（需通知权限）。工具页显示数据版本、内容核验日期、上次检查时间与结果，可手动「立即检查更新」、开关自动巡检、查看数据更新日志。
+  - 本机下载的旧版本数据包不会盖住新 APK 内置的新数据。
+- **城市识别**：首页与城市入口支持联网按网络 IP 粗定位（`whois.pconline.com.cn/ipJson.jsp`，GBK），只给出建议城市由你确认；不申请定位权限、不保存轨迹；识别失败可手选。首页顶部有当前城市条与数据版本/检查更新入口。
+- **城市入口增强**：52 城四类官方入口 + 本地热线「拨 12333 / 12345 / 12329」直接打开系统拨号盘（`ACTION_DIAL`，不需要电话权限）。
+- **搜索 + 问答**：
+  - 本地全库搜索（69 条权益、5 套第一课闪卡/阶段/FAQ、8 个情景包、52 城），中文长查询自动补 2 字切片；按相关度排序；点结果直达对应教程/情景包/城市。
+  - 本地带来源问答：先给「先看这几条（来自 App 内置资料）」并标注分类、核验日期、去哪办；没有结果就明说没有。
+  - 可选联网 AI 解释：在工具页填任意 **OpenAI 兼容** 的国内模型接口（完整 https 地址、模型名、API Key，可留空用于本地网关），搜索页可把问题与本地检索到的资料发给它展开解释；回答始终与本地来源同屏展示，提示仅供参考。密钥只存本机 SharedPreferences，不进备份、不进日志。
+- **8 个情景办事包**：入职前 30 分钟、离职不踩坑、被辞退/欠薪留证据、跨城换工作、失业空窗期、毕业生补贴、实习前谈清 5 件事、灵活就业自己交社保领补贴；按先后顺序列条目，支持全部加入清单、标记已办、设提醒、导出图片/PDF、跳对应教程。
+- **4 个原生计算器**：
+  - 到手工资估算（税前月薪 → 养老 8% + 医疗 2% + 失业 0.5% + 公积金自选比例 + 估算个税）。
+  - 灵活就业社保月缴：52 城规则文件里的养老/医保基数上下限与费率，基数可改，自动夹在上下限内并显示当地最低/最高档。
+  - 离职补偿 N / N+1 / 2N：按法定折算（满 1 年 1 个月、6 个月以上按 1 年、不满 6 个月按半个月；2N 不叠加 N+1）；注明 3 倍封顶例外。
+  - 公积金贷款月供（等额本息）：金额/年限/利率可改，提示以当地公积金中心为准。
+- **办证提醒**：第一课任意要办条目或情景包条目可「设个提醒」选日期（默认上午 9:00），`AlarmManager` 本机闹钟 + 通知；`BootReceiver` 重启恢复；工具页「我的提醒」可查看/删除；未授权通知时提醒仍保留在列表、不丢失。
+- **清单导出**：清单页与情景包可原生生成 PNG 长图、PDF（`PdfDocument`，多页自动分页）并通过 `ACTION_SEND` + 本机 `LocalFileProvider` 分享给微信/QQ/打印。
+- **本机材料夹**：拍照（`ACTION_IMAGE_CAPTURE` + 自有 ContentProvider 输出 URI）或从相册选择（SAF）存进应用私有目录 `files/materials`；可查看、分享、删除；不申请相机/存储权限（不声明 CAMERA，拍照交给系统相机）；不联网不上传；卸载即清除。
+- **换机备份**：工具页导出/导入 JSON（SAF `ACTION_CREATE_DOCUMENT` / `ACTION_OPEN_DOCUMENT`），恢复当前身份、城市、清单、已办、已懂、提醒、自动更新开关；不包含材料照片与 AI 密钥；不导入已过期提醒。
+- **桌面与系统入口**：桌面小组件显示当前身份下一件没办的事（点击进清单）；长按图标快捷方式「我的清单」「查城市入口」。
+- **第一课增强**：L1 常识 / L2 可办标签、系统 TTS「朗读本页」、条目「设个提醒」、条目「报错 / 纠错」（预填条目 ID、城市、数据版本到 GitHub Issue）。
+
+## 权限与隐私
+
+| 权限 | 用途 | 拒绝/关闭会怎样 |
+|---|---|---|
+| `INTERNET` | 检查下载数据更新、IP 粗定位、可选 AI 问答、打开官方外链交给浏览器（浏览器自身联网） | 全部离线功能照常可用 |
+| `ACCESS_NETWORK_STATE` | 判断有没有网络，避免无网时白等 | 无法判断，检查更新会报失败 |
+| `POST_NOTIFICATIONS` | 办事提醒与数据更新通知（Android 13+ 需运行时授权） | 提醒仍在工具页列表，但到点不弹系统通知 |
+| `RECEIVE_BOOT_COMPLETED` | 重启后恢复提醒闹钟与 12 小时巡检任务 | 重启后已有提醒不再响，直到重新打开 App |
+
+**没有申请**：定位（ACCESS_FINE/COARSE_LOCATION）、相机（CAMERA）、存储读写、通讯录、短信、电话（拨号用 ACTION_DIAL 由用户确认）、后台常驻。数据默认全部存本机（SharedPreferences + 应用私有目录），不注册、不上传身份/工资信息。IP 定位会把当前网络出口 IP 发给 pconline 的公开归属地接口；可选 AI 问答会把你输入的问题和本地检索到的资料发给你自己配置的接口。
+
+## 联网更新怎么发布新数据
+
+1. 修改 `scripts/export-android-native-data.ts` 里的 `DATA_VERSION`（日期序号，例如 `2026.12.28.1`）、`PUBLISHED_AT` 和 `changelog`。
+2. 执行 `npx tsx scripts/export-android-native-data.ts`，生成：
+   - `android/assets/data/app-data.json`（随 APK 内置）
+   - `site/android/app-data.json`（在线数据包）
+   - `site/android/latest.json`（更新清单：`dataVersion` / `publishedAt` / `dataUrl: "app-data.json"` / `size` / `sha256` / `notes`）
+3. 提交并推送 `site/android/**`，GitHub Pages workflow（`on.push.paths: site/**`）自动部署；Gitee / GitHub raw 同步从 main 读取。
+4. 客户端下次巡检或手动检查时拉取 `latest.json`，版本号更大才下载并校验 SHA-256；脚本同时更新 `android/assets` 供下次 APK 发版内置。
+
+镜像顺序在 `Updates.MIRRORS`：`https://badhope.github.io/no-money/android/latest.json` → `https://gitee.com/badhope/no-money/raw/main/site/android/latest.json` → `https://raw.githubusercontent.com/badhope/no-money/main/site/android/latest.json`。
 
 ## 源码结构
 
 ```
 android/
-├── AndroidManifest.xml              # 无权限、单 Activity、纸色主题
-├── build_apk.sh                     # 零 Gradle 构建：aapt2 + ECJ + d8 + zipalign + apksigner
+├── AndroidManifest.xml              # 权限、MainActivity、UpdateJobService、Receivers、Widget、LocalFileProvider、shortcut meta-data
+├── build_apk.sh                     # aapt2 + ECJ + d8 + zipalign + apksigner（零 Gradle）
+├── ecj-jdk-stub.jar                 # 仅编译期 LambdaMetafactory 桩（d8 负责 lambda 脱糖）
 ├── assets/
-│   ├── data/app-data.json           # 导出脚本生成（不要手改）
-│   └── textures/first-lesson/*.jpg  # 与 Web 版同一套高清贴图
-├── res/                             # 图标（自适应 + 各密度 PNG）、4 个底部导航矢量图标、纸色主题
+│   ├── data/app-data.json           # 导出脚本生成（schema 2：指南/条目/52 城/8 情景包/52 城计算参数/更新日志）
+│   └── textures/first-lesson/*.jpg  # 7 张高清贴图
+├── res/                             # 图标、导航矢量图、纸色主题、widget_next 布局、next_widget_info、shortcuts
 └── src/com/nomoney/app/
-    ├── AppData.java                 # org.json 解析只读数据包
-    ├── Ui.java                      # 纸墨色板 / 圆角卡片 / 按钮 / 分享 / 外链
-    ├── MainActivity.java            # 单 Activity + 底部四页签 + SharedPreferences
-    ├── HomeScreen.java              # 首页
-    ├── LessonScreen.java            # 第一课：身份切换、办事桌、闪卡、分步清单、FAQ
-    ├── PaperDeskView.java           # 原生 Canvas 纸墨办事桌（贴图、弹簧物理、拖拽、盖章）
-    ├── ChecklistScreen.java         # 我的清单
-    └── CityScreen.java              # 52 城城市入口
+    ├── AppData.java                 # 解析只读数据包（含情景包 / 更新日志 / cityCalc）
+    ├── Ui.java                      # 纸墨色板 / 卡片 / 按钮 / 分享 / 外链 / 拨号 / 复制
+    ├── MainActivity.java            # 五个页签 + 覆盖页 + 更新回调 + TTS + SAF/相机结果 + 通知权限
+    ├── Net.java                     # HttpURLConnection GET/POST；无第三方库
+    ├── Updates.java                 # 内置/更新包加载、三镜像检查、SHA-256、落盘、后台检查
+    ├── UpdateJobService.java        # JobScheduler 每 12 小时巡检 + 更新通知
+    ├── Notify.java                  # 通知渠道（提醒 / 更新）
+    ├── CityLocator.java             # pconline 网络 IP 粗定位（GBK）
+    ├── HomeScreen.java              # 首页 + 城市条 + IP 建议 + 搜索/工具入口 + 身份卡
+    ├── LessonScreen.java            # 第一课（办事桌/闪卡/分步清单/FAQ/朗读/提醒/纠错）
+    ├── PaperDeskView.java           # 原生 Canvas 纸墨办事桌（贴图/弹簧/拖章）
+    ├── ChecklistScreen.java         # 我的清单 + PNG/PDF 导出
+    ├── CityScreen.java              # 52 城入口 + 本地拨号 + IP 定位按钮
+    ├── ToolsScreen.java             # 工具：搜索入口/更新/情景包/计算器/提醒/材料夹/备份/AI 设置/日志
+    ├── SearchScreen.java            # 本地全库搜索 + 本地带来源问答 + 可选联网 AI
+    ├── AiClient.java                # OpenAI 兼容 Chat Completions 客户端（配置仅本机）
+    ├── CalcScreen.java              # 4 个原生计算器
+    ├── ScenarioDetailScreen.java    # 情景包详情
+    ├── Reminders.java / ReminderReceiver.java / BootReceiver.java
+    ├── ExportHelper.java            # 清单 PNG 长图 + 原生 PdfDocument
+    ├── BackupHelper.java            # 换机备份导出/导入
+    ├── MaterialsStore.java / MaterialsScreen.java
+    ├── LocalFileProvider.java       # 仅暴露 materials/ 与 exports/ 的最小 ContentProvider
+    └── NextWidgetProvider.java      # 桌面小组件
 ```
-
-## 数据同步
-
-Web 端数据是唯一来源。改完 `src/data/rights/*` 或 `src/data/cityChannels.ts` 后重跑：
-
-```bash
-npx tsx scripts/export-android-native-data.ts
-```
-
-会重写 `android/assets/data/app-data.json`（5 个身份指南、工作台五件映射、69 条权益条目、52 城入口、全国入口与热线）并打印字节数。Android 源码只读这份 JSON，不另外维护第二份文案。
 
 ## 构建
 
-需要 Android SDK（build-tools 35.0.0 + platforms/android-35）、OpenJDK 11+。环境没有 `javac` 时用 Eclipse ECJ 编译器（从 Maven Central 下载 `org.eclipse.jdt:ecj:3.33.0` 到 `/tmp/ecj-3.33.0.jar`）。
+需要 Android SDK（build-tools 35.0.0 + platforms/android-35）、OpenJDK 11+；没有 `javac` 时用 Eclipse ECJ（`org.eclipse.jdt:ecj:3.33.0` 下载到 `/tmp/ecj-3.33.0.jar`）。
 
 ```bash
-# 1) 生成原生数据包
 npx tsx scripts/export-android-native-data.ts
 
-# 2) 打包并签名（keystore 只存本机私有区，绝不进公开仓）
 ECJ_JAR=/tmp/ecj-3.33.0.jar \
 NOMONEY_KS=/path/to/nomoney-android-release.keystore \
 NOMONEY_KS_PASS="$(cat /path/to/nomoney-android-release.pass)" \
-./android/build_apk.sh releases/0.1.27/NoMoney_0.2.0_android.apk
+./android/build_apk.sh releases/0.1.27/NoMoney_0.3.0_android.apk
 ```
 
-脚本步骤：`aapt2 compile` 资源 → `aapt2 link -A assets`（把 `assets/` 打进 APK）→ ECJ 编译全部 Java → `d8 --release --min-api 26` → 写入 `classes.dex` → `zipalign` → `apksigner`（v2 + v3，`--v4-signing-enabled false` 避免生成 `.idsig`）→ `aapt2 dump badging` 与 SHA-256。默认输出 `releases/0.1.27/NoMoney_0.2.0_android.apk`。
+脚本流程：`aapt2 compile` → `aapt2 link -A assets` → ECJ（bootclasspath = android.jar + `ecj-jdk-stub.jar`，仅为编译 lambda）→ `d8 --release --min-api 26` → 写入 `classes.dex` → `zipalign` → `apksigner`（v2 + v3，`--v4-signing-enabled false`）→ `aapt2 dump badging` + SHA-256。
 
-## 验收
+## 验收（0.3.0）
 
-本仓库环境没有 Android 模拟器 / adb / 真机，所以没有做真机截图验收；已做的是：
+本环境没有 Android 模拟器 / adb / 真机，未做真机截图验收；以下是可复现的静态与工具链验收：
 
-- ECJ 全量编译通过、d8 dex 生成成功；
-- `apksigner verify` 通过（v2 + v3，证书 SHA-256 `58:66:B2:9A:CF:BA:E6:12:80:AF:FE:FC:50:EB:6E:E8:11:AA:B1:1E:4C:74:CF:27:EF:29:A3:CA:3C:2D:A6:11`，与旧版同一把 keystore，versionCode 2000 可直接覆盖 0.1.27.1 旧壳）；
-- `aapt2 dump badging`：`package com.nomoney.app`、`versionCode 2000`、`versionName 0.2.0`、`minSdk 26`、`targetSdk 34`、label `没钱`；
-- `aapt2 dump permissions`：无任何权限（没有 INTERNET）；
-- `unzip -l`：只有 `classes.dex`、`assets/data/app-data.json`、`assets/textures/first-lesson/*.jpg`、图标与矢量图资源，无 `assets/www`；
-- `dexdump`：只有 `com.nomoney.app.*` 类，无任何 `WebView` / `loadUrl` 引用；
-- `python3` 校验导出 JSON：5 个指南的阶段、条目、工作台五件映射、52 城全部有对应记录。
-
-真机安装后如果遇到机型相关的显示或手势问题，请带机型与截图反馈；这里没有真机无法替你判断 OEM 差异。
+- ECJ 全量编译通过，d8 生成 `classes.dex`；`dexdump` 检查所有 Manifest 组件类存在，无 `WebView` / `loadUrl` / `LambdaMetafactory` 残留引用。
+- `apksigner verify` v2 + v3 通过（同一把发布 keystore 证书 SHA-256 `58:66:B2:...:A6:11`）；versionCode 3000 / versionName 0.3.0，可直接覆盖 0.2.0。
+- `aapt2 dump permissions`：仅 INTERNET、ACCESS_NETWORK_STATE、POST_NOTIFICATIONS、RECEIVE_BOOT_COMPLETED；无定位/相机/存储/电话权限。
+- `aapt2 dump xmltree`：`UpdateJobService`、`ReminderReceiver`、`BootReceiver`、`NextWidgetProvider`、`LocalFileProvider`、`shortcuts` meta-data 均注册。
+- `unzip -l`：`assets/data/app-data.json`、`assets/textures/first-lesson/*.jpg`、`res/layout/widget_next.xml`、`res/xml/{next_widget_info,shortcuts}.xml`、`classes.dex`；无 `assets/www`。
+- 导出数据校验：`site/android/latest.json` 的 `sha256`/`size` 与 `app-data.json` 字节一致；8 个情景包引用的条目 ID 全部存在；52 城 `cityCalc` 上下限/费率完整且合理。
+- 占位提示：网络更新、IP 定位、AI 接口、相机/相册、通知、桌面组件等依赖真机系统环境，静态检查不能替代真机操作；装到手机后如有 OEM 差异请带机型与日志/截图反馈。
