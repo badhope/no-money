@@ -10,6 +10,8 @@ See [docs/VERSIONING.md](docs/VERSIONING.md) for the release rule.
 
 ## Where we are now
 
+- Android 原生端计划与完成状态见 [docs/ANDROID-ROADMAP.md](docs/ANDROID-ROADMAP.md)（0.2.0 原生重写 → 0.3.x 联网与工具 → 0.4.0 首次引导、52 城政策速查与结构化问答，后续 0.4.1/0.4.2/0.5.0 已列清单）。
+
 **0.1.27** is the current baseline. The product direction is settled — a rights-navigation and
 public-service guide for workers — and the six-section navigation, standalone guide page,
 new-grad first-year mode, plain-language guide search, guide sharing, whole-checklist sharing,

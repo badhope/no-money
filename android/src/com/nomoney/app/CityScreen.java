@@ -157,6 +157,7 @@ public class CityScreen {
         titleRow.addView(Ui.text(act, "核验 " + (city.lastVerified == null ? "" : city.lastVerified), 10.5f, Ui.TEXT_3, false));
         cityBox.addView(titleRow);
         cityBox.addView(Ui.space(act, 7));
+        buildPolicyCard(city);
         String[] keys = {"social", "medical", "housing", "employment"};
         String[] names = {"社会保险", "医疗保险", "住房公积金", "就业服务"};
         for (int i = 0; i < keys.length; i++) {
@@ -211,6 +212,81 @@ public class CityScreen {
         hot.addView(hs);
         hot.addView(Ui.text(act, city.hotlines, 11.5f, Ui.TEXT_2, false));
         cityBox.addView(hot);
+    }
+
+    private void buildPolicyCard(final AppData.City city) {
+        final AppData.CityCalc cc = act.data.calc(city.city);
+        if (cc == null) return;
+        LinearLayout card = Ui.card(act, Ui.CARD_SOFT, Ui.BORDER);
+        LinearLayout head = Ui.row(act);
+        head.addView(Ui.text(act, "本地政策速查（" + cc.year + " 规则年度）", 13.5f, Ui.INK, true), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        head.addView(Ui.text(act, "核验 " + cc.lastCheckedAt, 10f, Ui.TEXT_3, false));
+        card.addView(head);
+        card.addView(Ui.text(act, "缴费与测算参考，不是个人待遇核定；具体以当地最新文件和经办审核为准。", 10f, Ui.TEXT_3, false), lpTop(3));
+        addKeyVal(card, "职工养老缴费基数", Math.round(cc.pensionMin) + "–" + Math.round(cc.pensionMax) + " 元/月 · 灵活就业费率 " + fmtPct(cc.pensionRate));
+        addKeyVal(card, "职工医保缴费基数", Math.round(cc.medicalMin) + "–" + Math.round(cc.medicalMax) + " 元/月 · 灵活就业费率 " + fmtPct(cc.medicalRate));
+        if (cc.minWage > 0) addKeyVal(card, "月最低工资", Math.round(cc.minWage) + " 元/月" + (cc.hourlyWage > 0 ? " · 非全日制 " + trimNum(cc.hourlyWage) + " 元/小时" : ""));
+        if (cc.retirementBase > 0) addKeyVal(card, "养老金计发基数", Math.round(cc.retirementBase) + " 元/月" + (cc.retirementBaseYear > 0 ? "（" + cc.retirementBaseYear + " 年）" : ""));
+
+        if (!cc.quickSources.isEmpty()) {
+            int official = 0, derived = 0, other = 0;
+            for (AppData.CitySource cs : cc.quickSources) {
+                if ("official".equals(cs.confidence)) official++;
+                else if ("derived".equals(cs.confidence)) derived++;
+                else other++;
+            }
+            TextView conf = Ui.text(act, "依据来源：官方 " + official + " · 推算 " + derived + (other > 0 ? " · 待核验 " + other : ""), 10.5f, official == cc.quickSources.size() ? Ui.SUCCESS : Ui.SEAL_TEXT, true);
+            LinearLayout.LayoutParams cflp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            cflp.topMargin = Ui.dp(act, 6);
+            card.addView(conf, cflp);
+            android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(act);
+            hs.setHorizontalScrollBarEnabled(false);
+            LinearLayout sr = Ui.row(act);
+            for (final AppData.CitySource cs : cc.quickSources) {
+                if (cs.url == null || !cs.url.startsWith("http")) continue;
+                String label = cs.label + "依据" + ("official".equals(cs.confidence) ? "" : ("derived".equals(cs.confidence) ? "（推算）" : "（待核验）")) + " ↗";
+                TextView b = Ui.button(act, label, 1);
+                b.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 10.5f);
+                b.setMinHeight(Ui.dp(act, 32));
+                b.setPadding(Ui.dp(act, 8), Ui.dp(act, 4), Ui.dp(act, 8), Ui.dp(act, 4));
+                b.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) { Ui.openUrl(act, cs.url); }
+                });
+                LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                blp.rightMargin = Ui.dp(act, 6);
+                blp.topMargin = Ui.dp(act, 5);
+                sr.addView(b, blp);
+            }
+            hs.addView(sr);
+            card.addView(hs);
+            card.addView(Ui.text(act, "点依据可打开官方原文 / 原文转述；推算项已标注，办理前请再向当地 12333 核实。", 10f, Ui.TEXT_3, false), lpTop(3));
+        }
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        clp.bottomMargin = Ui.dp(act, 8);
+        cityBox.addView(card, clp);
+    }
+
+    private void addKeyVal(LinearLayout parent, String key, String value) {
+        LinearLayout row = Ui.row(act);
+        row.setGravity(android.view.Gravity.TOP);
+        LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        rlp.topMargin = Ui.dp(act, 5);
+        TextView k = Ui.text(act, key, 11.5f, Ui.TEXT_3, false);
+        k.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(act, 104), ViewGroup.LayoutParams.WRAP_CONTENT));
+        row.addView(k);
+        TextView v = Ui.text(act, value, 12f, Ui.INK, true);
+        row.addView(v, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        parent.addView(row, rlp);
+    }
+
+    private String fmtPct(double r) { return String.format(java.util.Locale.CHINA, "%.2f%%", r * 100); }
+
+    private String trimNum(double v) { return v == Math.floor(v) ? String.valueOf((int) v) : String.valueOf(Math.round(v * 100.0) / 100.0); }
+
+    private LinearLayout.LayoutParams lpTop(float dp) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = Ui.dp(act, dp);
+        return lp;
     }
 
     public void refresh() {

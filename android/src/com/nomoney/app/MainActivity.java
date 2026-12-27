@@ -88,6 +88,7 @@ public class MainActivity extends Activity {
         setContentView(root);
         selectTab(0);
         handleIntent(getIntent());
+        maybeShowOnboarding();
         Notify.ensureChannels(this);
         if (Updates.autoUpdateEnabled(this)) UpdateJobService.schedule(this);
         NextWidgetProvider.updateAll(this);
@@ -108,6 +109,37 @@ public class MainActivity extends Activity {
         if ("com.nomoney.app.SHORTCUT_CHECKLIST".equals(action) || "checklist".equals(shortcut)) selectTab(2);
         else if ("com.nomoney.app.SHORTCUT_CITY".equals(action) || "city".equals(shortcut)) selectTab(3);
         else if ("com.nomoney.app.SHORTCUT_TOOLS".equals(action) || "tools".equals(shortcut)) selectTab(4);
+    }
+
+    private void maybeShowOnboarding() {
+        if (prefs.getBoolean("onboarded", false)) return;
+        if (currentTab != 0 || overlayShown) return;
+        boolean hasProgress = false;
+        for (String key : prefs.getAll().keySet()) {
+            if (key.startsWith("understood_") || key.equals("role_last") || key.equals("city_id")
+                    || key.equals("done_items") || key.equals("saved_items") || key.equals("reminders_v1")) {
+                hasProgress = true;
+                break;
+            }
+        }
+        if (hasProgress) {
+            prefs.edit().putBoolean("onboarded", true).apply();
+            return;
+        }
+        showOverlay(new OnboardingScreen(this).view);
+    }
+
+    /** 首次引导完成：保存身份与城市；toLesson=true 直接进第一课，否则回首页。 */
+    public void finishOnboarding(String roleId, String cityId, boolean toLesson) {
+        setRole(roleId);
+        setCity(cityId);
+        prefs.edit().putBoolean("onboarded", true).apply();
+        if (toLesson) {
+            openFirstLesson(roleId);
+        } else {
+            overlayShown = false;
+            selectTab(0);
+        }
     }
 
     private void setupWindow() {

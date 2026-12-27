@@ -106,6 +106,13 @@ public class AppData {
         public double minWage = 0;
         public String pensionSourceTitle = "", pensionSourceUrl = "", pensionSourceConfidence = "";
         public String medicalSourceTitle = "", medicalSourceUrl = "", medicalSourceConfidence = "";
+        public double hourlyWage = 0, retirementBase = 0;
+        public int retirementBaseYear = 0;
+        public List<CitySource> quickSources = new ArrayList<>();
+    }
+
+    public static class CitySource {
+        public String key = "", label = "", title = "", url = "", date = "", confidence = "", issuedBy = "";
     }
 
     public String version = "";
@@ -291,6 +298,21 @@ public class AppData {
                 c.medicalSourceTitle = o.optString("medicalSourceTitle", "");
                 c.medicalSourceUrl = o.optString("medicalSourceUrl", "");
                 c.medicalSourceConfidence = o.optString("medicalSourceConfidence", "");
+                c.hourlyWage = o.optDouble("hourlyWage", 0);
+                c.retirementBase = o.optDouble("retirementBase", 0);
+                c.retirementBaseYear = o.optInt("retirementBaseYear", 0);
+                JSONArray qs = o.optJSONArray("quickSources");
+                if (qs != null) {
+                    for (int i = 0; i < qs.length(); i++) {
+                        JSONObject so = qs.getJSONObject(i);
+                        CitySource cs = new CitySource();
+                        cs.key = so.optString("key"); cs.label = so.optString("label");
+                        cs.title = so.optString("title"); cs.url = so.optString("url");
+                        cs.date = so.optString("date"); cs.confidence = so.optString("confidence");
+                        cs.issuedBy = so.optString("issuedBy");
+                        c.quickSources.add(cs);
+                    }
+                }
                 d.cityCalc.put(key, c);
             }
         }

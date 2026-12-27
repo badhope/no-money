@@ -248,27 +248,49 @@ public class SearchScreen {
         if (hits.isEmpty()) {
             return "本地资料里没有直接匹配「" + q + "」的条目。可以换个更具体的说法（如：试用期、社保、医保、公积金、离职、欠薪、失业金、毕业生补贴），或到首页按你的身份领第一课。";
         }
+        Hit top = hits.get(0);
         StringBuilder sb = new StringBuilder();
-        sb.append("先看这几条（来自 App 内置资料，不是 AI 猜测）：\n");
-        int n = Math.min(4, hits.size());
-        for (int i = 0; i < n; i++) {
-            Hit h = hits.get(i);
-            sb.append("\n").append(i + 1).append(". ").append(h.title).append("\n");
-            if (h.snippet != null && !h.snippet.isEmpty()) {
-                String s = h.snippet.length() > 110 ? h.snippet.substring(0, 110) + "…" : h.snippet;
-                sb.append("   ").append(s).append("\n");
-            }
-            if (h.type == 0) {
-                AppData.CatalogItem it = act.data.catalog.get(h.id);
-                if (it != null) {
-                    sb.append("   依据：").append(h.tag).append(" · 核验 ").append(it.lastVerified);
-                    if (it.whereToGo != null && !it.whereToGo.isEmpty()) sb.append(" · 去哪办：").append(it.whereToGo.length() > 36 ? it.whereToGo.substring(0, 36) + "…" : it.whereToGo);
+        if (top.type == 0) {
+            AppData.CatalogItem it = act.data.catalog.get(top.id);
+            if (it != null) {
+                sb.append("先看这条：").append(it.title).append("\n");
+                if (it.oneLiner != null && !it.oneLiner.isEmpty()) sb.append(it.oneLiner).append("\n");
+                if (!it.whatToDo.isEmpty()) {
+                    sb.append("\n先做什么：\n");
+                    int n = Math.min(4, it.whatToDo.size());
+                    for (int i = 0; i < n; i++) sb.append(i + 1).append(". ").append(clip(it.whatToDo.get(i), 90)).append("\n");
+                }
+                if (!it.materials.isEmpty()) {
+                    sb.append("\n要带什么：");
+                    int n = Math.min(4, it.materials.size());
+                    for (int i = 0; i < n; i++) { if (i > 0) sb.append("；"); sb.append(clip(it.materials.get(i), 42)); }
+                    if (it.materials.size() > n) sb.append(" 等 ").append(it.materials.size()).append(" 项");
                     sb.append("\n");
                 }
-            } else sb.append("   分类：").append(h.tag).append("\n");
+                if (it.whereToGo != null && !it.whereToGo.isEmpty()) sb.append("\n去哪办：").append(clip(it.whereToGo, 100)).append("\n");
+                if (it.deadline != null && !it.deadline.isEmpty()) sb.append("什么时候办：").append(clip(it.deadline, 100)).append("\n");
+                if (it.caution != null && !it.caution.isEmpty()) sb.append("注意：").append(clip(it.caution, 110)).append("\n");
+                sb.append("\n依据：").append("L2".equals(it.level) ? "L2 可办清单" : "L1 权益常识")
+                        .append(" · 核验 ").append(it.lastVerified).append(" · 来自 App 内置资料");
+                if (it.officialUrl != null && !it.officialUrl.isEmpty()) sb.append(" · 官方入口在展开的步骤里");
+            }
+        } else {
+            sb.append("先看这条：").append(top.title).append("\n");
+            if (top.snippet != null && !top.snippet.isEmpty()) sb.append(clip(top.snippet, 180)).append("\n");
+            sb.append("\n分类：").append(top.tag).append(" · 点下面结果打开完整").append(top.type == 2 ? "情景包" : "教程").append("。");
         }
-        sb.append("\n下一步：点下面任意一条打开完整步骤、材料、时限和官方入口。");
+        if (hits.size() > 1) {
+            sb.append("\n\n其他相关：");
+            int n = Math.min(3, hits.size() - 1);
+            for (int i = 1; i <= n; i++) sb.append("\n· ").append(hits.get(i).title);
+        }
         return sb.toString();
+    }
+
+    private String clip(String s, int max) {
+        if (s == null) return "";
+        String t = s.replace("\n", " ").trim();
+        return t.length() > max ? t.substring(0, max) + "…" : t;
     }
 
     private String buildContext(List<Hit> hits) {

@@ -103,7 +103,7 @@ public class ToolsScreen {
             final String appVer = Updates.remoteAppName(act);
             final String appUrl = Updates.remoteAppUrl(act);
             LinearLayout appCard = Ui.card(act, Ui.SEAL_SOFT, Ui.SEAL);
-            appCard.addView(Ui.text(act, "发现新版本 App " + appVer + "（当前 0.3.1）", 13.5f, Ui.INK, true));
+            appCard.addView(Ui.text(act, "发现新版本 App " + appVer + "（当前 " + Updates.APP_VERSION_NAME + "）", 13.5f, Ui.INK, true));
             appCard.addView(Ui.text(act, "新版本可能包含新功能与修复；下载 APK 后可直接覆盖安装，清单与已懂记录会保留。", 11f, Ui.TEXT_2, false));
             TextView go = Ui.button(act, "去下载新版本 ↗", 2);
             go.setOnClickListener(v -> Ui.openUrl(act, appUrl));

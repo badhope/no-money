@@ -36,7 +36,8 @@ public final class Updates {
     private static final String PREFS = "nomoney_native";
     private static final String UPDATE_PATH = "update/app-data.json";
     /** 与 AndroidManifest.xml 的 versionCode 保持一致；用于提示 App 新版本。 */
-    public static final int APP_VERSION_CODE = 3001;
+    public static final int APP_VERSION_CODE = 4000;
+    public static final String APP_VERSION_NAME = "0.4.0";
     public static final int UP_TO_DATE = 0;
     public static final int UPDATED = 1;
     public static final int FAILED = 2;
@@ -305,6 +306,7 @@ public final class Updates {
 
     /** 启动时静默检查：距上次超过 6 小时且开启自动更新才发请求；有更新只提示一次 Toast。 */
     public static void autoCheckOnLaunch(MainActivity act) {
+        if (act.isOverlayShown()) return;
         if (!autoUpdateEnabled(act)) return;
         long last = lastCheckedAt(act);
         if (System.currentTimeMillis() - last < 6L * 3600L * 1000L) return;

@@ -23,10 +23,10 @@ import { RIGHTS_CATALOG } from '../src/data/rights/catalog'
 import { CITY_CHANNELS } from '../src/data/cityChannels'
 import { WORKBENCH_LESSON_IDS } from '../src/data/firstLesson/workbench'
 
-const DATA_VERSION = '2026.12.27.2'
-const PUBLISHED_AT = '2026-12-27'
-const APP_VERSION_CODE = 3001
-const APP_VERSION_NAME = '0.3.1'
+const DATA_VERSION = '2026.12.28.1'
+const PUBLISHED_AT = '2026-12-28'
+const APP_VERSION_CODE = 4000
+const APP_VERSION_NAME = '0.4.0'
 const APP_DOWNLOAD_URL = 'https://github.com/badhope/no-money/releases/latest'
 
 const graduate = {
@@ -211,6 +211,10 @@ interface CityCalc {
   medicalSourceTitle: string
   medicalSourceUrl: string
   medicalSourceConfidence: string
+  hourlyWage: number
+  retirementBase: number
+  retirementBaseYear: number
+  quickSources: Array<{ key: string; label: string; title: string; url: string; date: string; confidence: string; issuedBy: string }>
 }
 const cityCalc: Record<string, CityCalc> = {}
 for (const c of CITY_CHANNELS) {
@@ -219,8 +223,9 @@ for (const c of CITY_CHANNELS) {
     year?: number
     lastCheckedAt?: string
     benefit?: { pension?: { baseMin?: number; baseMax?: number; rate?: number }; medical?: { baseMin?: number; baseMax?: number; rate?: number } }
-    minimumWage?: { monthly?: number }
-    sources?: Record<string, { title?: string; url?: string; confidence?: string }>
+    minimumWage?: { monthly?: number; nonFullTimeHourly?: number }
+    retirement?: { benefitBaseMonthly?: number; benefitBaseYear?: number }
+    sources?: Record<string, { title?: string; url?: string; confidence?: string; retrievedAt?: string; issuedBy?: string }>
   }
   const p = raw.benefit?.pension
   const m = raw.benefit?.medical
@@ -245,6 +250,27 @@ for (const c of CITY_CHANNELS) {
     medicalSourceTitle: raw.sources?.medical?.title ?? '',
     medicalSourceUrl: raw.sources?.medical?.url ?? '',
     medicalSourceConfidence: raw.sources?.medical?.confidence ?? '',
+    hourlyWage: raw.minimumWage?.nonFullTimeHourly ?? 0,
+    retirementBase: raw.retirement?.benefitBaseMonthly ?? 0,
+    retirementBaseYear: raw.retirement?.benefitBaseYear ?? 0,
+    quickSources: [
+      ['pension', '养老基数'],
+      ['medical', '医保'],
+      ['minimumWage', '最低工资'],
+      ['retirement', '养老金计发基数'],
+    ].flatMap(([key, label]) => {
+      const src = raw.sources?.[key]
+      if (!src || !src.url) return []
+      return [{
+        key,
+        label,
+        title: src.title ?? '',
+        url: src.url,
+        date: src.retrievedAt ?? '',
+        confidence: src.confidence ?? '',
+        issuedBy: src.issuedBy ?? '',
+      }]
+    }),
   }
 }
 
@@ -253,9 +279,10 @@ const changelog = [
     version: DATA_VERSION,
     date: PUBLISHED_AT,
     changes: [
-      '新增 8 个情景办事包：入职、离职、被辞退/欠薪、跨城转移、失业金、毕业生补贴、实习、灵活就业。',
-      '新增 52 城社保/医保缴费基数与费率计算参数，并附养老/医保官方依据链接。',
-      '支持原生端联网检查更新、App 新版本提示、城市 IP 识别、本机提醒与桌面组件。',
+      '首次启动引导：先选身份与城市，只存本机，随时可改。',
+      '52 城本地政策速查：最低工资、养老/医保基数与费率、养老金计发基数及官方依据链接。',
+      '本地问答升级为结构化回答：先做什么、带什么、去哪办、时限与注意。',
+      '保留情景包、计算器、联网更新、提醒、导出、材料夹与桌面组件等全部功能。',
     ],
   },
 ]

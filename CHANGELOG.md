@@ -3,6 +3,25 @@
 All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 版本口径：`0.MINOR.PATCH` 三段式，默认只递增末段；架构/依赖边界级切换才升 MINOR；历史 `3.x` 标签保留。
 
+## [0.4.0] — 2026-12-28
+
+Android 原生版 0.4.0：首次启动引导、52 城本地政策速查与结构化本地问答（数据版本 `2026.12.28.1`）；同步补齐 Android 端路线图。
+
+### Added
+
+- **首次启动引导**：新增 `OnboardingScreen`：先选身份（5 种）与城市（52 城下拉），说明隐私与联网边界；「开始我的第一课」直接保存并进入对应第一课，或「先自己逛逛首页」；已有进度/身份/城市的老用户自动标记 onboarded，不重复打扰；引导期间暂缓启动自动更新检查。
+- **52 城本地政策速查**：`export-android-native-data.ts` 从 `public/rules/*.json` 增导出 `hourlyWage`、`retirementBase` / `retirementBaseYear` 与 `quickSources`（养老 / 医保 / 最低工资 / 计发基数四类依据的标题、URL、日期、置信度、发布机关，52 城全部 ≥3 类）；`AppData.CityCalc` 解析；`CityScreen` 每城显示政策速查卡：养老/医保缴费基数上下限与灵活就业费率、月/非全日制最低工资、养老金计发基数（年度）、规则年度/核验日期、依据来源官方/推算计数与可点击原文按钮，注明“测算参考，不是个人待遇核定”。
+- **结构化本地问答**：`SearchScreen.localAnswer` 对命中首条直接输出「先看这条 / 先做什么（最多 4 步）/ 要带什么 / 去哪办 / 什么时候办 / 注意 / 依据（L1/L2 + 核验日期）」及其他相关条目；非条目命中给出摘要与入口；无命中明说没有；全程离线、不编造。
+- **路线图文档**：新增 `docs/ANDROID-ROADMAP.md`：0.2.0–0.4.0 已完成清单、0.4.1/0.4.2/0.5.0 待办（通知栏标记已办、材料夹标签与压缩、搜索同义词、大字号、更多城市条款、更新订阅、来源失效巡检、多城对比、进度备注、可选同步、自动发布流水线）与每次发版的完成定义；`ROADMAP.md` 首页链接到该文档。
+- **版本**：Android `versionName 0.4.0` / `versionCode 4000`，`Updates.APP_VERSION_CODE=4000`；数据版本 `2026.12.28.1`、`publishedAt 2026-12-28`；APK 1,247,860 bytes，SHA-256 `496003a734f05fce9e1fb3abe414bffdb516ec909f21285b2220b515935e5f79`。
+
+### Verification
+
+- ECJ 全量编译、d8 单 dex、`apksigner verify` v2+v3 通过；权限仍仅 INTERNET / ACCESS_NETWORK_STATE / POST_NOTIFICATIONS / RECEIVE_BOOT_COMPLETED；无 WebView / LambdaMetafactory 残留；`assets/data/app-data.json` 与 `site/android/app-data.json` 字节一致。
+- 数据校验：`latest.json` 的 `dataVersion=2026.12.28.1`、`appVersionCode=4000`、`sha256`/`size` 与 `app-data.json` 一致；52/52 城 `quickSources` 至少 3 类、`quickSources` URL/置信度齐全；8 情景包条目 ID 有效。
+- `npm run check` 通过；三端推送 main；GitHub Actions CI 两项通过；GitHub Release v0.1.27 替换为 `NoMoney_0.4.0_android.apk` 并回读哈希一致；三镜像 `latest.json` 实测可达且数据包 SHA-256 一致。
+- 环境无 Android 模拟器/adb/真机，未做真机截图与交互验收；首次引导、城市政策卡、结构化问答的排版与触控需真机验证。
+
 ## [0.3.1] — 2026-12-27
 
 Android 原生版 0.3.1：在 0.3.0 基础上做可用性优化与联网链路完善（数据版本 `2026.12.27.2`）。
