@@ -42,3 +42,6 @@ dist-server/
 
 # 走查截图（scripts/walkthrough.mjs 生成，发版复核用，不入库）
 docs/screenshots-review/
+
+# Android 构建产物（源码与签名脚本入库，keystore 绝不入库）
+android/build/

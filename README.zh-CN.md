@@ -24,6 +24,14 @@ Windows 10 / 11 · x64 · v0.1.27
 
 安装包未签名，Windows SmartScreen 可能提示“未知发布者”；运行前请先核对 [`releases/0.1.27/README.md`](releases/0.1.27/README.md) 里的 SHA-256。
 
+### Android
+
+Android 8.0+ · v0.1.27 · 离线内置版 · 2.6 MB
+
+- [Android APK](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.1.27_android.apk) · SHA-256 `3e356c1d304a1b91489744572fed7c42f678207468d846b1c2fb8361b7fa7e22`
+- 国内镜像：[GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.27) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.27)
+- 离线内置网页与 3D 贴图，断网可用；官方外链会交给系统浏览器打开。源码与构建见 [`android/`](android/README.md)。
+
 ## 截图
 
 | 首页 · 浅色 | 算一算 |
