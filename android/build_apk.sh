@@ -11,7 +11,7 @@ SDK="${ANDROID_HOME:-$HOME/Android/Sdk}"
 BT="${ANDROID_SDK_BUILD_TOOLS:-$SDK/build-tools/35.0.0}"
 PLATFORM="${ANDROID_SDK_PLATFORM:-$SDK/platforms/android-35/android.jar}"
 DIST="${NOMONEY_DIST:-$PWD/../dist}"
-OUT="${1:-$PWD/../releases/0.1.27/NoMoney_0.1.27_android.apk}"
+OUT="${1:-$PWD/../releases/0.1.27/NoMoney_0.1.27.1_android.apk}"
 case "$OUT" in /*) ;; *) OUT="$ORIG_PWD/$OUT" ;; esac
 
 if [ -z "${NOMONEY_KS:-}" ] || [ -z "${NOMONEY_KS_PASS:-}" ]; then

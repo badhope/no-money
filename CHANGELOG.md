@@ -15,7 +15,7 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.
 - **动态纸墨背景**：新增纯 Canvas 2D 固定背景层，暖金 / 朱砂 / 青黛墨晕缓慢漂移，纸纤维浮尘上升并会被指针轻轻推开；离屏标签页自动停 RAF。
 - **「下一步」建议**：路线卡底部按阶段顺序自动给出第一件没打勾的事，点击直达对应阶段；全办完给出收尾提示。
 - **「已懂」盖章**：常识详情侧栏与 3D 侧栏都能盖章；闪卡显示「已懂」角标；按身份存本机 `nomoney_lesson_understood_v1`，与清单「已办」分开，支持撤销和刷新保留。
-- **Android 离线 APK**：新增零第三方依赖的原生 WebView 壳（`android/`），离线内置整个网站与 3D 贴图；包名 `com.nomoney.app`，minSdk 26 / targetSdk 34，版本 0.1.27，2.6 MB；`shouldInterceptRequest` 映射 `https://no-money.local/` 到 APK 资产，History 路由回退 `index.html`，外链交给系统浏览器；构建脚本 `android/build_apk.sh`，签名 keystore 仅存本机私有区。
+- **Android 离线 APK**：新增零第三方依赖的原生 WebView 壳（`android/`），离线内置整个网站与 3D 贴图；包名 `com.nomoney.app`，minSdk 26 / targetSdk 34，版本 0.1.27.1（versionCode 1028），2.6 MB；修复启动地址：必须加载根路径 `/`（写 `/index.html` 会被 Vue Router 判为不存在的路由，打开显示「页面不存在」），并可直接覆盖安装旧版；`shouldInterceptRequest` 映射 `https://no-money.local/` 到 APK 资产，History 路由回退 `index.html`，外链交给系统浏览器；构建脚本 `android/build_apk.sh`，签名 keystore 仅存本机私有区。
 - **模块文档**：新增 `docs/FIRST-LESSON-MODULE.md`：第一课应该有什么、v0.1.26 有什么、缺口清单、v0.1.27 落地内容与后续 P1/P2（情景自检、一图看懂工资条、分享卡片图、角色衔接）。
 - **性能与降级**：软件光栅化（SwiftShader / llvmpipe）自动切换按需出帧 + 交互帧半分辨率 + 停手后高清补帧；正常 GPU 走自适应 30fps 细动效；静态阴影只更新一次；离屏 / 隐藏暂停；无 WebGL2 时回退 2D 插画，侧栏盖章仍可用。
 

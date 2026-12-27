@@ -26,9 +26,9 @@ Windows 10 / 11 · x64 · v0.1.27
 
 ### Android
 
-Android 8.0+ · v0.1.27 · 离线内置版 · 2.6 MB
+Android 8.0+ · v0.1.27.1 · 离线内置版 · 2.6 MB
 
-- [Android APK](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.1.27_android.apk) · SHA-256 `3e356c1d304a1b91489744572fed7c42f678207468d846b1c2fb8361b7fa7e22`
+- [Android APK](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.1.27.1_android.apk) · SHA-256 `943c5ed964157ca6951035e04d191a972e9abdcca7b0c422413d6500a5970a76`
 - 国内镜像：[GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.27) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.27)
 - 离线内置网页与 3D 贴图，断网可用；官方外链会交给系统浏览器打开。源码与构建见 [`android/`](android/README.md)。
 

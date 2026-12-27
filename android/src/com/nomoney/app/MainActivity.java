@@ -48,7 +48,8 @@ import java.util.Map;
  */
 public class MainActivity extends Activity {
     private static final String VIRTUAL_HOST = "no-money.local";
-    private static final String START_URL = "https://no-money.local/index.html";
+    // 必须用根路径启动：Vue Router 看到 /index.html 会把它当成不存在的路由（404 页面不存在）
+    private static final String START_URL = "https://no-money.local/";
     private static final String PAPER = "#f7f2e7";
 
     private WebView webView;
@@ -123,6 +124,14 @@ public class MainActivity extends Activity {
             }
 
             @Override
+            public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
+                Uri started = Uri.parse(url);
+                if (isVirtualHost(started) && "/index.html".equals(started.getPath())) {
+                    view.loadUrl(START_URL);
+                }
+            }
+
+            @Override
             public void onPageFinished(WebView view, String url) {
                 hideSplash();
             }
@@ -163,7 +172,8 @@ public class MainActivity extends Activity {
 
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState);
-            if (webView.getUrl() == null) {
+            String restored = webView.getUrl();
+            if (restored == null || restored.endsWith("/index.html")) {
                 webView.loadUrl(START_URL);
             }
         } else {
@@ -286,6 +296,12 @@ public class MainActivity extends Activity {
         String host = uri.getHost();
         if (isVirtualHost(uri)) {
             if ("https".equalsIgnoreCase(scheme)) {
+                String path = uri.getPath();
+                if (path == null || path.isEmpty() || "/index.html".equals(path)) {
+                    String query = uri.getEncodedQuery();
+                    webView.loadUrl("https://" + VIRTUAL_HOST + "/" + (query == null ? "" : "?" + query));
+                    return true;
+                }
                 return false;
             }
             if ("http".equalsIgnoreCase(scheme)) {
