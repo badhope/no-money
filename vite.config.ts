@@ -83,7 +83,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,jpg}'],
         // 规则 JSON 体积小但数量多，单独走运行时缓存而不是预缓存，
         // 避免首次安装时下载全部 34 城（用户通常只用一个城市）
         globIgnores: ['**/rules/**', '**/knowledge/**'],

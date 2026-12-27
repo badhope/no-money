@@ -1,5 +1,6 @@
 <template>
   <div class="grad">
+    <PaperInkBackdrop />
     <PageHeading />
     <RoleSwitcher active="new-grad" />
 
@@ -36,6 +37,10 @@
           </li>
         </ol>
         <p class="grad-map-foot">本机打勾 · 只存本机 · 不上传</p>
+        <button v-if="nextStep" type="button" class="grad-next" data-testid="grad-next" @click="openNextStep">
+          <span>下一步</span><b>{{ nextStepTitle }}</b><em>→</em>
+        </button>
+        <p v-else class="grad-next-done">清单已全部办完，凭证记得留好。</p>
       </aside>
     </section>
 
@@ -46,6 +51,20 @@
       <button type="button" @click="scrollToId('grad-city')"><b>04</b> 我的城市路口</button>
       <button type="button" @click="scrollToId('grad-tools')"><b>05</b> 顺手工具</button>
     </nav>
+
+    <FirstLessonWorkbench
+      role-key="graduate"
+      :lessons-count="GRADUATE_LESSONS.length"
+      :items="workbenchItems"
+      :active-key="activeWorkbenchKey"
+      :done="doneCount"
+      :total="GRADUATE_ITEM_IDS.length"
+      @select="selectWorkbench"
+      @stamp="stampWorkbench"
+      @unstamp="unstampWorkbench"
+      @open-lesson="openWorkbenchLesson"
+      @open-item="openWorkbenchItem"
+    />
 
     <section id="grad-lessons" class="grad-section" aria-labelledby="grad-lessons-title">
       <header class="grad-sec-head">
@@ -68,7 +87,7 @@
           aria-controls="gl-detail-panel"
           @click="activeLessonId = lesson.id"
         >
-          <span class="gl-top"><span class="gl-num">{{ lesson.index }}</span><span class="gl-tag">{{ lesson.tag }}</span></span>
+          <span class="gl-top"><span class="gl-num">{{ lesson.index }}</span><span class="gl-top-right"><span v-if="isUnderstood(lesson.id)" class="gl-understood">已懂</span><span class="gl-tag">{{ lesson.tag }}</span></span></span>
           <span class="gl-title">{{ lesson.title }}</span>
           <span class="gl-hook">{{ lesson.plain }}</span>
           <span class="gl-open-hint">{{ activeLessonId === lesson.id ? '正在看 ↓' : '点开看 ↓' }}</span>
@@ -90,6 +109,7 @@
         <div class="gl-detail-side">
           <TopicIllustration :text="`${activeLesson.tag} ${activeLesson.title}`" size="md" />
           <div class="gl-links">
+            <button type="button" class="gl-link gl-stamp" :class="{ 'is-understood': isUnderstood(activeLesson.id) }" data-testid="lesson-stamp" :aria-pressed="isUnderstood(activeLesson.id)" @click="toggleUnderstood(activeLesson.id)">{{ isUnderstood(activeLesson.id) ? '已懂 ✓（点此撤销）' : '我看懂了 · 盖个章' }}</button>
             <button v-if="activeLesson.itemId" type="button" class="gl-link" @click="goLessonItem(activeLesson.itemId)">看对应教程 ↓</button>
             <button v-if="activeLesson.service" type="button" class="gl-link" @click="scrollToId('grad-city')">本地官方入口 ↓</button>
           </div>
@@ -277,8 +297,13 @@ import CityServiceLinks from '../components/CityServiceLinks.vue'
 import RightsItemCard from '../components/RightsItemCard.vue'
 import RoleSwitcher from '../components/RoleSwitcher.vue'
 import TopicIllustration from '../components/TopicIllustration.vue'
+import PaperInkBackdrop from '../components/first-lesson/PaperInkBackdrop.vue'
+import FirstLessonWorkbench from '../components/first-lesson/FirstLessonWorkbench.vue'
 import { CITY_OPTIONS } from '../data/cities'
 import { CITY_CHANNELS } from '../data/cityChannels'
+import { RIGHTS_CATALOG } from '../data/rights/catalog'
+import { buildWorkbenchItems, nextUndoneStep, type WorkbenchPropKey } from '../data/firstLesson/workbench'
+import { loadUnderstood, saveUnderstood } from '../utils/lessonUnderstood'
 import {
   GRADUATE_FAQS,
   GRADUATE_HOTLINES,
@@ -320,6 +345,71 @@ const nextStage = computed(() => (activeStageIndex.value >= 0 && activeStageInde
 const doneCount = computed(() => GRADUATE_ITEM_IDS.filter((id) => checklist.isDone(id)).length)
 const trackedCount = computed(() => GRADUATE_ITEM_IDS.filter((id) => checklist.isSaved(id) || checklist.isDone(id)).length)
 const progressPct = computed(() => (GRADUATE_ITEM_IDS.length ? Math.round((doneCount.value / GRADUATE_ITEM_IDS.length) * 100) : 0))
+
+const workbenchRole = 'graduate'
+const understoodIds = ref<string[]>(loadUnderstood(workbenchRole))
+const workbenchItems = computed(() => buildWorkbenchItems(workbenchRole, GRADUATE_LESSONS, understoodIds.value))
+const activeWorkbenchKey = computed<WorkbenchPropKey | null>(() => {
+  const found = workbenchItems.value.find((i) => i.lessonId === activeLessonId.value)
+  return found ? found.key : null
+})
+const nextStep = computed(() => nextUndoneStep(GRADUATE_STAGES, (id) => checklist.isDone(id)))
+const nextStepTitle = computed(() => {
+  if (!nextStep.value) return ''
+  const item = RIGHTS_CATALOG.find((i) => i.id === nextStep.value?.itemId)
+  return `${nextStep.value.stage.short} · ${item?.title ?? '去办这一件'}`
+})
+
+function isUnderstood(lessonId: string): boolean {
+  return understoodIds.value.includes(lessonId)
+}
+
+function markUnderstood(lessonId: string) {
+  if (understoodIds.value.includes(lessonId)) return
+  understoodIds.value = [...understoodIds.value, lessonId]
+  saveUnderstood(workbenchRole, understoodIds.value)
+}
+
+function unmarkUnderstood(lessonId: string) {
+  understoodIds.value = understoodIds.value.filter((id) => id !== lessonId)
+  saveUnderstood(workbenchRole, understoodIds.value)
+}
+
+function toggleUnderstood(lessonId: string) {
+  if (isUnderstood(lessonId)) unmarkUnderstood(lessonId)
+  else markUnderstood(lessonId)
+}
+
+function selectWorkbench(key: WorkbenchPropKey) {
+  const item = workbenchItems.value.find((i) => i.key === key)
+  if (item) activeLessonId.value = item.lessonId
+}
+
+function stampWorkbench(key: WorkbenchPropKey) {
+  const item = workbenchItems.value.find((i) => i.key === key)
+  if (item) markUnderstood(item.lessonId)
+}
+
+function unstampWorkbench(key: WorkbenchPropKey) {
+  const item = workbenchItems.value.find((i) => i.key === key)
+  if (item) unmarkUnderstood(item.lessonId)
+}
+
+function openWorkbenchLesson(lessonId: string) {
+  activeLessonId.value = lessonId
+  void nextTick(() => {
+    document.getElementById('gl-detail-panel')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  })
+}
+
+function openWorkbenchItem(lessonId: string) {
+  const item = workbenchItems.value.find((i) => i.lessonId === lessonId)
+  if (item?.itemId) goLessonItem(item.itemId)
+}
+
+function openNextStep() {
+  if (nextStep.value) openStage(nextStep.value.stage.id)
+}
 
 function stageDoneCount(stage: GraduateStage): number {
   return stage.itemIds.filter((id) => checklist.isDone(id)).length

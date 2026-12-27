@@ -1,6 +1,6 @@
 {
   "name": "no-money",
-  "version": "0.1.26",
+  "version": "0.1.27",
   "private": true,
   "type": "module",
   "description": "面向中国劳动者的权益导航与办事平台：该做什么、能领什么、去哪办。",
@@ -46,6 +46,7 @@
     "echarts": "^6.1.0",
     "naive-ui": "^2.38.0",
     "pinia": "^2.2.0",
+    "three": "^0.180.0",
     "vue": "^3.5.48",
     "vue-router": "^4.6.5"
   },
@@ -54,6 +55,7 @@
     "@playwright/test": "^1.66.1",
     "@tauri-apps/cli": "^2.13.1",
     "@types/node": "^26.6.12",
+    "@types/three": "^0.180.0",
     "@vitejs/plugin-vue": "^5.1.0",
     "@vitest/coverage-v8": "^4.1.12",
     "@vue/test-utils": "^2.6.0",
