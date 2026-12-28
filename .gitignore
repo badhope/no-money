@@ -48,3 +48,4 @@ android/build/
 
 # Pages workflow 构建产物：Web / PWA 挂在 /app/
 site/app/
+site/404.html

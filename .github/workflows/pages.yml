@@ -40,14 +40,18 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Build Web / PWA for /app/
+      - name: Build Web / PWA for /no-money/app/
         env:
-          VITE_BASE: /app/
+          VITE_BASE: /no-money/app/
         run: |
           npm ci
           npm run build
           rm -rf site/app
           cp -r dist site/app
+          # GitHub Pages 无 SPA 重写：把应用壳复制为 404.html，深链接（/app/start 等）直接加载，
+          # 其余未知路径回到官网首页。
+          cp dist/index.html site/404.html
+          sed -i 's#</head>#<script>if(!location.pathname.startsWith("/no-money/app/"))location.replace("/no-money/");</script></head>#' site/404.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
