@@ -12,7 +12,7 @@ Web / Windows `0.1.27` 与 Android `0.4.2` 版本号不变；本轮做仓库级�
 - **许可证改为非商业**：根许可由 MIT 改为 PolyForm Noncommercial License 1.0.0（仅限学习与非商业用途，商用联系 `3383432254@qq.com`）；新增中文摘要 `LICENSE.zh-CN.md`；`package.json` / `Cargo.toml` / OpenAPI / 第三方声明 / 中英文 README 同步；第三方依赖仍按各自许可（6 个生产依赖：5 MIT + 1 Apache-2.0）。
 - **文档与展示翻新**：重写 `README.md`、`README.zh-CN.md`（新版封面、本地徽章、六张 0.1.27 真实截图、Android 0.4.2 折叠详情、数据置信度、非商业许可）；重写 `TERMS.md`、`PRIVACY.md`；更新 `AGENTS.md`、`ARCHITECTURE.md`、`ROADMAP.md`、`docs/VERSIONING.md`、`docs/ENGINEERING.md` 当前基线；为 `docs/POSITIONING.md`、`docs/REALITY-AND-SCOPE.md`、`docs/AUDIT-2026-11-19.md` 加历史口径说明；`docs/DEPLOYMENT.md` 更新体积口径。
 - **官网 `site/index.html`**：全部换为新版文案与统计口径（52 城、广东 21 市全核完、5 种身份第一课、44 条 L2、69 条权益与教程）；替换六张实拍图并删除旧图；下载区新增 Android 原生 APK 与网页版 / PWA 卡片、Android SHA-256 与未签名提示；页脚改非商业许可与当前版本。
-- **网页版真正上线 `/app/`**：`pages.yml` 在部署官网时以 `VITE_BASE=/app/` 构建 Web / PWA 并放入 `site/app/`，`https://badhope.github.io/no-money/app/` 可直接打开；README 网页版链接同步修正。
+- **网页版真正上线 `/no-money/app/`**：`pages.yml` 在部署官网时以 `VITE_BASE=/no-money/app/` 构建 Web / PWA 并放入 `site/app/`，`https://badhope.github.io/no-money/app/` 可直接打开；构建后的应用壳同时作为 `404.html` 兜底深链接（非 `/no-money/app/` 路径回官网）；README 网页版链接同步修正。
 - **首屏与体积优化**：Three.js 独立为 `vendor-three` 按需块（125K gzip），3D 贴图压缩到约 280 KB 并移出 PWA 预缓存，PNG 图标与 OG 图量化压缩；`dist` 4.92 MB（新 OG 后约 5.2 MB，仍在 5 MB 二进制预算内），PWA 1.54 MB（预算 3 MB），首屏 195K gzip（预算 300K）。
 - **仓库清理**：删除 `releases/0.1.2`–`0.1.26` 共 25 个历史发布包目录与全部旧截图，只保留 `releases/0.1.27`（3 个安装包）；`site/app/` 加入 `.gitignore`，由 Pages 工作流构建。
 

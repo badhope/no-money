@@ -51,7 +51,7 @@ The interface has its own "workbook" visual language: warm paper, ink green, a c
 |---|---|---|---|
 | **Windows 10 / 11 x64** | v0.1.27 | [NSIS installer](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.1.27_x64-setup.exe) · 4.06 MB<br>[MSI installer](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.1.27_x64_zh-CN.msi) · 5.02 MB | Tauri 2 desktop app; mirrors: [GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.27) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.27) |
 | **Android 8.0+** | v0.4.2 native | [APK](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.4.2_android.apk) · 1.3 MB | Pure Java + Android View, no WebView; mirrors: [GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.27) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.27) |
-| **Web / PWA** | v0.1.27 | [Open the web app](https://badhope.github.io/no-money/) | Installable on desktop or phone home screen; works offline after first load |
+| **Web / PWA** | v0.1.27 | [Open the web app](https://badhope.github.io/no-money/app/) · [Website](https://badhope.github.io/no-money/) | No install needed; installable on desktop or phone home screen, works offline after first load |
 
 The Windows installers are unsigned. SmartScreen may warn about an unknown publisher; check the SHA-256 in [`releases/0.1.27/README.md`](releases/0.1.27/README.md) before running.
 

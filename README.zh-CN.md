@@ -51,7 +51,7 @@
 |---|---|---|---|
 | **Windows 10 / 11 x64** | v0.1.27 | [NSIS 安装包](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.1.27_x64-setup.exe) · 4.06 MB<br>[MSI 安装包](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.1.27_x64_zh-CN.msi) · 5.02 MB | Tauri 2 桌面版；国内镜像：[GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.27) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.27) |
 | **Android 8.0+** | v0.4.2 原生版 | [APK](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.4.2_android.apk) · 1.3 MB | 纯 Java + Android View，无 WebView；同样支持 [GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.27) / [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.27) 镜像 |
-| **Web / PWA** | v0.1.27 | [打开网页版](https://badhope.github.io/no-money/) | 可安装到桌面或手机主屏，装好后离线可用 |
+| **Web / PWA** | v0.1.27 | [打开网页版](https://badhope.github.io/no-money/app/) · [官网](https://badhope.github.io/no-money/) | 免安装直接使用；可装到桌面或手机主屏，装好后离线可用 |
 
 Windows 安装包未签名，SmartScreen 可能提示“未知发布者”；运行前请核对 [`releases/0.1.27/README.md`](releases/0.1.27/README.md) 中的 SHA-256。
 
