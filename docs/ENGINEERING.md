@@ -4,45 +4,41 @@
 > 产品定位见 [`POSITIONING.md`](POSITIONING.md)，范围与内容标准见
 > [`REALITY-AND-SCOPE.md`](REALITY-AND-SCOPE.md)。
 
-## 1. 当前基线（2026-12-25）
+## 1. 当前基线（2026-12-28，Web v0.1.27 / Android 0.4.2）
 
 | 项目 | 结果 |
 |---|---|
-| 单元/组件/规则测试 | **72 文件 / 903 项全过**，耗时 5m41s |
-| E2E | **11 文件 / 152 项全过**（含 4 条视觉基线、首帧壳、naive-ui 拆包与 ARIA 关系断言，6.6 分钟） |
-| 可访问性 | 10 条路由 Lighthouse 12 mobile `accessibility` **1.00**；`color-contrast` / `aria-*` / `button-name` / `link-in-text-block` 0 失败 |
-| 覆盖率 | `domain` + `application`：语句 **90.6%** / 分支 **80.19%** / 函数 **96.36%** / 行 **94.96%**，四项门槛均 80% |
-| 依赖环 | `dependency-cruiser` 扫描 `src`（含 `.vue`）：**143 模块 / 333 依赖 / 0 环** |
-| 视觉回归 | 首页首屏 + 向导第二步，桌面/移动共 4 张基线；桌面 4% / 移动 6% 像素容差，向导固定滚动位置，另锁 4 入口/4 身份/无横向溢出 |
+| 单元/组件/规则/架构测试 | `npm test` 全量通过（数量以 CI 与命令输出为准，不写死在文档里） |
+| E2E | Playwright 桌面 + 移动端流程（CI 跑全量；本次界面改版已用当前构建截取真实页面复核） |
+| 覆盖率 | `domain` + `application` 四项门槛均 ≥ 80%，`test:coverage` 进 CI |
+| 依赖环 | `dependency-cruiser` 扫描 `src`（含 `.vue`）：0 环 |
 | 类型检查 | `typecheck` + `typecheck:test` 通过 |
 | 引擎闭合 | `verify` 通过 |
-| 现实数据 | `verify:reality` 通过（S6 全职缴最低基数、S7 退休面板口径） |
-| 知识库 | `kb:check` 409 条与数据源一致 |
-| 四入口一致 | `verify:entrypoints` 广州 6843.7 / 深圳 7924.77；34 城全部可计算 |
-| 构建 | 34.92s（并发回归负载下）；`dist` **3.51 MB**（assets 2.62 MB）；首屏 **193K gzip**（预算 300K） |
-| PWA | 75 条 precache（72 个去重文件）/ **2,862.20 KiB（约 2.79 MB）**（预算 3 MB） |
-| 健康检查 | `doctor` 全部通过（25 个关键文件、版本三处一致、34 城、PWA、体积、文档、首屏依赖） |
-| 依赖漏洞 | `npm audit --audit-level=high` **0 vulnerabilities**（0.1.3 恢复：overrides minimatch 11.0.23 / glob 14.0.9 / ws 8.23.4 / terser 5.51.4） |
-| 外链 | `links:check` 16/16 可达；`doctor` 外链归属守卫通过（0.1.3） |
-| 运行环境 | Node `v22.23.4`，npm `10.9.9` |
+| 知识库 / 新鲜度 / 四入口 | `kb:check`、`freshness:check`、`verify:entrypoints` 通过（52 城全部可计算） |
+| 构建 | `dist` **4.92 MB**（assets 约 3.44 MB，最大单文件 `echarts` 864 KB）；首屏 **195K gzip**（预算 300K） |
+| PWA | 81 条 precache / **1.54 MB**（预算 3 MB）；`vendor-three` / `echarts` / `naive-ui` 大块与 3D 贴图改为运行时缓存 |
+| 健康检查 | `doctor` 全部通过：25 个关键文件、版本三处一致、52 城、PWA、体积、文档、首屏依赖、外链归属 |
+| 依赖漏洞 | `npm audit --audit-level=high` 按 CI 结果为准 |
+| 外链 | `links:check` 覆盖 README / SECURITY / 官网全部外链；`doctor` 外链归属守卫通过 |
+| 运行环境 | Node `>=22 <25`（CI 用 Node 22） |
 
 关键 chunk（gzip）：
 
 | chunk | 大小 | 说明 |
 |---|---:|---|
-| `index` | 28.92K | 应用入口 + 布局 + 首屏原生组件 |
-| `naive-ui` | 176.19K | **按需**：进算一算/政策/权益等页面才下载 |
-| `vendor-misc` | 118.80K | 其余运行时依赖 |
+| `index` | 29.96K | 应用入口 + 布局 + 首屏原生组件 |
+| `vendor-misc` | 119.58K | 其余首屏运行时依赖 |
 | `vendor-util` | 29.89K | 工具库 |
-| `vendor-vue` | 20.01K | Vue 运行时 |
-| `RightsView` | 27.14K | 路由懒加载 |
-| `AdminView` | 2.92K | 34 城治理面板，复用 `cityRules` + `useCityRules` |
-| `AuditView` | 2.20K | 34 × 7 核验矩阵，复用 `cityRules` + `useCityRules` |
-| `RightsItemCard` | 4.41K | 权益卡入口，详情按需拆到 GuideCard |
-| `RightsStartView` | 12.25K | 办事首页与我的清单，含整张清单分享 |
-| `EmployeeView` | 5.25K | 企业职工工资条页，路由懒加载 |
-| `PolicyView` | 8.44K | 政策页，34 城总览按页签懒加载 |
-| `echarts` | 294.44K | 仅图表页加载，未进首屏 |
+| `vendor-vue` | 20.11K | Vue 运行时 |
+| `vendor-three` | 125.28K | **按需**：仅第一课 3D 办事桌动态加载，独立成块，不进首屏 |
+| `naive-ui` | 173.05K | **按需**：进算一算 / 政策 / 权益等页面才下载 |
+| `echarts` | 294.44K | **按需**：仅图表页加载，不进首屏 |
+| `workbenchScene` | 10.62K | 3D 场景逻辑，随办事桌动态加载 |
+| `RightsView` | 32.26K | 路由懒加载 |
+| `RightsStartView` | 13.65K | 办事首页与我的清单 |
+| `EmployeeView` | 6.95K | 企业职工工资条页 |
+
+> 说明：本文件后面章节保留了 0.0.x–0.1.2 时期的历史数据与风险清单；当前城市数、内容条数、版本与门禁数字以本节、README 和应用内数据为准。
 
 ## 2. 质量门禁
 
@@ -59,7 +55,7 @@ npm run freshness:check
 npm run verify:entrypoints
 npm run build
 npm run doctor
-npm run links:check   # 联网检查 README / 官网 / SECURITY 的 16 个对外 URL，CI 也跑
+npm run links:check   # 联网检查 README / 官网 / SECURITY 的对外 URL，CI 也跑
 ```
 
 任何一项失败都不提交。只改文档时至少跑 `npm run doctor`（它会检查 README 链接、
@@ -67,7 +63,7 @@ npm run links:check   # 联网检查 README / 官网 / SECURITY 的 16 个对外
 
 ### CI
 
-`.github/workflows/ci.yml` 两个 job；另有 `.github/workflows/freshness.yml` 每月 1 日检查 34 城来源是否超过 365 天：
+`.github/workflows/ci.yml` 两个 job；另有 `.github/workflows/freshness.yml` 每月 1 日检查 52 城来源是否超过 365 天：
 
 | job | 内容 |
 |---|---|

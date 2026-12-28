@@ -72,8 +72,8 @@ export default defineConfig({
         scope: BASE,
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#f8fafc',
-        theme_color: '#0d9488',
+        background_color: '#f4f0e6',
+        theme_color: '#1e5b4a',
         categories: ['finance', 'productivity', 'utilities'],
         icons: [
           { src: 'icons/128x128.png', sizes: '128x128', type: 'image/png' },
@@ -84,11 +84,39 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,jpg}'],
-        // 规则 JSON 体积小但数量多，单独走运行时缓存而不是预缓存，
-        // 避免首次安装时下载全部 34 城（用户通常只用一个城市）
-        globIgnores: ['**/rules/**', '**/knowledge/**'],
+        // 规则、知识库、3D 贴图与三个大体积库不进首装预缓存：
+        // 52 城规则按城市懒加载，three / echarts / naive-ui 只在用到对应页面时拉取。
+        // 它们仍走下面的运行时缓存，访问过一次即可离线重开，首装不再一次下载 5 MB。
+        globIgnores: [
+          '**/rules/**',
+          '**/knowledge/**',
+          '**/textures/**',
+          '**/assets/vendor-three-*.js',
+          '**/assets/echarts-*.js',
+          '**/assets/naive-ui-*.js',
+        ],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         runtimeCaching: [
+          {
+            // 3D 场景依赖：只在使用第一课办事桌时按需拉取，之后缓存离线可用
+            urlPattern: /\/assets\/(?:vendor-three|echarts|naive-ui)-.*\.js$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'no-money-heavy',
+              expiration: { maxEntries: 12, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
+            // 3D 纸墨贴图：首次进入办事桌后缓存，避免预缓存撑大安装体积
+            urlPattern: /\/textures\/.*\.(?:jpg|jpeg|png|webp)$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'no-money-textures',
+              expiration: { maxEntries: 16, maxAgeSeconds: 60 * 60 * 24 * 60 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
           {
             // 城市规则：先返回缓存（保证离线可用），同时后台拉新版
             urlPattern: /\/rules\/.*\.json$/,
@@ -179,15 +207,20 @@ export default defineConfig({
           if (id.includes('node_modules/vue') || id.includes('node_modules/vue-router') || id.includes('node_modules/pinia')) {
             return 'vendor-vue'
           }
-          // 2. naive-ui：单块打包（避免循环依赖，依赖 tree-shaking 剔除未用代码）
+          // 3. three.js：只在第一课 3D 办事桌动态 import，单独成块，
+          //    避免和首屏要用的工具库混在 vendor-misc 里被一起预加载
+          if (id.includes('node_modules/three')) {
+            return 'vendor-three'
+          }
+          // 4. naive-ui：单块打包（避免循环依赖，依赖 tree-shaking 剔除未用代码）
           if (id.includes('node_modules/naive-ui')) {
             return 'naive-ui'
           }
-          // 3. echarts：单块打包（避免循环依赖，依赖 tree-shaking）
+          // 5. echarts：单块打包（避免循环依赖，依赖 tree-shaking）
           if (id.includes('node_modules/echarts')) {
             return 'echarts'
           }
-          // 4. 其余 node_modules：按用途细分，避免一个 424K 的巨块在首屏同步加载。
+          // 6. 其余 node_modules：按用途细分，避免一个 424K 的巨块在首屏同步加载。
           //    拆分依据是"谁在什么时候需要"：
           //    - 日期/数字格式化：几乎全局都要，留在 vendor-util
           //    - 图标与 CSS-in-JS（vueuc/date-fns 等）：首屏需要，vendor-util

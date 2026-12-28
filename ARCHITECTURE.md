@@ -21,8 +21,8 @@ src/
 ├── composables/     AI 对话（流式 SSE、离线知识库兜底）
 ├── data/            城市 / 省级入口 / 权益内容目录（`rights/catalog.ts`，含 L1/L2 等级）
 ├── components/      UI 组件（含 RightsWizard / RightsItemCard / CityServiceLinks）
-└── views/           九个页面：办事入口 / 总览 / 方案对比 / 税务与养老 / 权益护航 /
-                    政策百科 / 数据核验 / 管理 / 404
+└── views/           13 个页面：办事入口 / 第一课（毕业、角色路线、指南） / 总览 /
+                    权益与方案 / 税务与养老 / 政策与数据 / 管理 / 404
 ```
 
 ### 依赖方向
@@ -58,7 +58,7 @@ src/
 ## 数据流
 
 ```
-public/rules/<city>.json  （34 城，含 sources 置信度）
+public/rules/<city>.json  （52 城，含 sources 置信度）
       │  fetch（stores/main.ts:loadRule）
       ▼
 Pinia store ──► ScenarioService ──► 领域纯函数
@@ -72,7 +72,7 @@ components / views 渲染
 前端入口与页签：四入口的标题/序号/描述只在 `src/data/rights/entries.ts` 定义，`/start` 页签使用；`/scenario`、`/planning`、`/policy` 的 `?tab=` 同步统一走 `src/composables/useTabQuery.ts`。合并/去重边界见 `docs/FRONTEND-CONSOLIDATION.md`。
 
 权益内容（`docs/POSITIONING.md` 的 `RightsItem`）走另一条链路：
-`src/data/rights/catalog.ts`（23 条民生手册迁移 + 20 条新增，共 43 条；30 条 L2）→ 内容校验 → `/start` 四入口 / 3 步向导 / 条目卡；`src/data/cityChannels.ts`（10 城 × 4 类本地官方入口）→ 向导结果本地入口卡。均不参与计算内核。
+`src/data/rights/catalog.ts`（共 69 条：25 条 L1 + 44 条 L2）→ 内容校验 → `/start` 四入口 / 3 步向导 / 条目卡；`src/data/cityChannels.ts`（52 城 × 4 类本地官方入口；广东 21 市全部覆盖）→ 向导结果本地入口卡。均不参与计算内核。
 
 ## 数据可信度
 
@@ -94,11 +94,11 @@ components / views 渲染
 
 ## 加载与性能
 
-- 页面按路由懒加载；ECharts 只在图表页异步加载，不进首屏。
-- naive-ui 不挂根组件：`App.vue` 只留原生骨架，`NaiveShell.vue` 异步提供主题与消息容器，`/start` 不使用它。首屏从 410K 降到 193K gzip，`doctor` 锁 300K 预算并禁止 echarts / naive-ui 进首屏。
-- 首屏 JS 预算 **300K gzip**；`dist` 总量 **5MB**；PWA precache **3MB**（当前 2.78MB）。
-- PWA：app shell precache；`rules/*.json` 与 `knowledge/*.json` 用 StaleWhileRevalidate；
-  不缓存用户输入。
+- 页面按路由懒加载；ECharts 只在图表页异步加载，Three.js 只在第一课 3D 办事桌动态 import，各自独立成块，不进首屏。
+- naive-ui 不挂根组件：`App.vue` 只留原生骨架，`NaiveShell.vue` 异步提供主题与消息容器，`/start` 不使用它。首屏从 410K 降到 195K gzip；Three.js 拆为 `vendor-three` 按需块，`echarts` / `naive-ui` / 3D 贴图均不进首屏，`doctor` 锁 300K 预算。
+- 首屏 JS 预算 **300K gzip**；`dist` 总量 **5MB**；PWA precache **3MB**；具体数字由 `npm run build && npm run doctor` 实时校验。
+- PWA：首装预缓存 app shell 与常用页面；`rules/*.json` 与 `knowledge/*.json` 用 StaleWhileRevalidate；
+  `vendor-three` / `echarts` / `naive-ui` 大块与 3D 贴图改走运行时 CacheFirst（用过一次后可离线）；不缓存用户输入。
 - 子路径部署：`VITE_BASE` 同时作用于路由、资源、manifest `start_url`/`scope` 与
   `navigateFallback`；`index.html` 用 `%BASE_URL%`，不写死 `/`。
 - chunk 加载失败时给出刷新提示（`src/app/router.ts` / `src/main.ts`）。
@@ -114,10 +114,10 @@ components / views 渲染
 | `tests/components/` | 组件挂载级回归（happy-dom）：补偿时序、文书金额与按月分段、页签配置 |
 | `tests/data/` | 省份归属映射（决定是否引用地方性法规） |
 | `tests/rulesGate.spec.ts` | 规则文件溯源门禁 |
-| `tests/cities.spec.ts` | 34 城数据完整性 |
+| `tests/cities.spec.ts` | 52 城数据完整性与广东 21 市重点门禁 |
 | `tests/architecture.spec.ts` | 分层/内核/单一计算路径门禁 |
 
-`npm test` 一条命令覆盖全部（当前 69 文件 / 861 项）；`npm run test:coverage` 对
+`npm test` 一条命令覆盖全部单测、规则门禁与架构门禁；`npm run test:coverage` 对
 `domain` + `application` 设 80% 四项门槛；`npm run lint:cycles` 扫描含 `.vue` 的循环依赖；
 `npm run verify` 额外跑生产路径引擎自检；`e2e/visual.spec.ts` 锁首页与向导的桌面/移动基线；
 `e2e/start-shell.spec.ts` 锁首帧壳在 JS 到达前可见、路由就绪后移除，并断言首页不请求 naive-ui；

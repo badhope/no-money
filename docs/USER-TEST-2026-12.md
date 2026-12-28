@@ -4,7 +4,7 @@
 
 - 自动化测试证明「代码按预期跑」；这份测试只回答一个问题：**第一次打开的人，能不能不靠解释，自己把最要紧的事办明白。**
 - 需要 **10 位真人**、每人 30–40 分钟。AI 只能准备物料（任务卡、记录表、话术、合格线），执行必须由真人完成。
-- 测试对象：官网 `https://badhope.github.io/no-money/`（推荐，手机或电脑都行）或仓库 `releases/0.1.3/` 的 Windows 安装包。
+- 测试对象：官网 `https://badhope.github.io/no-money/`（推荐，手机或电脑都行）或仓库 `releases/0.1.27/` 的 Windows 安装包。
 - 关联文档：`docs/REALITY-AND-SCOPE.md` §6.7（人话词典与禁用词）、`docs/POSITIONING.md`。
 
 ## 1. 要验证的三个假设

@@ -132,9 +132,12 @@ const OPENAPI = {
     title: 'No Money API',
     version: APP_VERSION,
     description:
-      '中国灵活就业者收入 / 个税 / 社保 / 权益测算 API。只读服务，不存储任何用户数据。' +
+      '中国劳动者权益导航与办事平台 API：52 城政策规则、社保/个税/权益测算与办事数据。只读服务，不存储任何用户数据。' +
       '所有结果会标注数据置信度——未核实字段的结论只能视为假设测算。',
-    license: { name: 'MIT', url: 'https://opensource.org/licenses/MIT' },
+    license: {
+      name: 'PolyForm Noncommercial 1.0.0',
+      url: 'https://github.com/badhope/no-money/blob/main/LICENSE',
+    },
   },
   servers: [{ url: `http://${HOST}:${PORT}`, description: '本地实例' }],
   paths: {

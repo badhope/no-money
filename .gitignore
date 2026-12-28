@@ -45,3 +45,6 @@ docs/screenshots-review/
 
 # Android 构建产物（源码与签名脚本入库，keystore 绝不入库）
 android/build/
+
+# Pages workflow 构建产物：Web / PWA 挂在 /app/
+site/app/

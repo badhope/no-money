@@ -59,7 +59,7 @@ jobs:
       - name: Build CLI and API bundles
         run: npm run build:entries
 
-      # 项目健康检查：跨切面一致性（四端数字、34 城数据、文件齐全、
+      # 项目健康检查：跨切面一致性（四端数字、52 城数据、文件齐全、
       # 版本一致、PWA 产物、打包体积、首屏依赖）。单测测不到的在这里兜底。
       - name: Project doctor
         run: npm run doctor
@@ -70,7 +70,7 @@ jobs:
       - name: Knowledge base in sync
         run: npm run kb:check
 
-      # 34 城规则文件：城市齐全、日期合法、没有超过 365 天未复核的来源。
+      # 52 城规则文件：城市齐全、日期合法、没有超过 365 天未复核的来源。
       - name: Data freshness
         run: npm run freshness:check
 

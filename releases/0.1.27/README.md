@@ -2,6 +2,8 @@
 
 本目录用于 GitCode / Gitee 这类没有独立 Release 附件区的平台：安装包直接放在仓库目录里。
 
+> 许可：本项目自本版起改为 PolyForm Noncommercial License 1.0.0（仅限学习与非商业用途，商用需联系 `3383432254@qq.com`，详见仓库根目录 `LICENSE` / `LICENSE.zh-CN.md`）。已发布安装包与源码的功能、哈希未变，许可条款自仓库更新起生效。
+
 ## 文件
 
 | 文件 | 类型 | 大小 | SHA-256 |
@@ -13,7 +15,7 @@
 - 适用系统：Windows 10 / 11 x64
 - 构建来源：Desktop installers workflow，run `52055146415`，tag `v0.1.27`（提交 `f7a3dfa`）
 - 版本：`0.1.27`
-- 本版主要变化：第一课模块深挖——3D 办事桌（纸/木/布/黄铜高清贴图、拖拽弹簧物理、拖印章盖章、状态联动）、动态纸墨背景、「下一步」建议、「已懂」盖章本机记录；无 WebGL 时回退 2D。安装包因内置 Three.js 懒加载块与离线贴图（jpg 进入 PWA 预缓存）比上一版大约 1 MB。详见 [`CHANGELOG.md`](../../CHANGELOG.md) 与 [`docs/FIRST-LESSON-MODULE.md`](../../docs/FIRST-LESSON-MODULE.md)。
+- 本版主要变化：第一课模块深挖——3D 办事桌（纸/木/布/黄铜高清贴图、拖拽弹簧物理、拖印章盖章、状态联动）、动态纸墨背景、「下一步」建议、「已懂」盖章本机记录；无 WebGL 时回退 2D。安装包内置第一课 3D 办事桌、Three.js 懒加载块与离线贴图。仓库收尾时已把 Three.js 拆为按需块、把 3D 贴图移出 PWA 首装预缓存并把贴图压缩到约 280 KB；这些优化随下一版安装包生效，本目录已发布安装包与哈希保持不变。详见 [`CHANGELOG.md`](../../CHANGELOG.md) 与 [`docs/FIRST-LESSON-MODULE.md`](../../docs/FIRST-LESSON-MODULE.md)。
 
 ## Android APK（v0.4.2 原生版）
 
@@ -40,6 +42,7 @@
 1. 下载 `NoMoney_0.1.27_x64-setup.exe`，双击安装；或下载 `.msi` 交给系统安装器。
 2. 安装包未做代码签名，Windows SmartScreen 可能提示“未知发布者”。请先核对上面的 SHA-256，再选择“更多信息 → 仍要运行”。
 3. 首次启动需要系统自带 WebView2；Windows 10 21H2 及以上和 Windows 11 默认具备。
+4. 不想安装可以直接打开网页版 / PWA：https://badhope.github.io/no-money/app/ 。
 
 ## 校验
 

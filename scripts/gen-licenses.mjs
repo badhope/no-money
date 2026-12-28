@@ -69,7 +69,7 @@ const lines = [
 
 const mit = rows.filter((r) => /MIT/i.test(r.license))
 if (mit.length) {
-  lines.push(`**MIT（${mit.length} 个）**：允许商用、修改、分发，需保留版权声明。与本项目许可一致。`)
+  lines.push(`**MIT（${mit.length} 个）**：允许商用、修改、分发，需保留版权声明。第三方依赖仍按自身 MIT 许可授权，不等同于本项目的非商业许可。`)
 }
 
 const apache = rows.filter((r) => /Apache/i.test(r.license))
@@ -88,7 +88,9 @@ lines.push(
   '',
   '## 本项目许可',
   '',
-  '本项目以 MIT 许可发布，见 [LICENSE](LICENSE)。',
+  '本项目以 **PolyForm Noncommercial License 1.0.0** 发布：仅限非商业用途学习、研究、个人使用与非营利组织使用，**不得商用**；',
+  '商业使用须事先取得书面授权，联系方式见 [LICENSE](LICENSE) 与 [LICENSE.zh-CN.md](LICENSE.zh-CN.md)。',
+  '本项目自身的非商业许可不改变上述第三方依赖各自的许可条款。',
   '',
   '## 如何验证这份清单',
   '',

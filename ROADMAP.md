@@ -10,26 +10,25 @@ See [docs/VERSIONING.md](docs/VERSIONING.md) for the release rule.
 
 ## Where we are now
 
-- Android 原生端计划与完成状态见 [docs/ANDROID-ROADMAP.md](docs/ANDROID-ROADMAP.md)（0.2.0 原生重写 → 0.3.x 联网与工具 → 0.4.0 首次引导、52 城政策速查与结构化问答，后续 0.4.1/0.4.2/0.5.0 已列清单）。
+- Android 原生端计划与完成状态见 [docs/ANDROID-ROADMAP.md](docs/ANDROID-ROADMAP.md)（0.2.0 原生重写 → 0.3.x 联网与工具 → 0.4.0 首次引导、52 城政策速查与结构化问答 → 0.4.2 城市条款扩充、链接巡检与关注范围提醒，均已交付；0.5.0 待定）。
 
 **0.1.27** is the current baseline. The product direction is settled — a rights-navigation and
 public-service guide for workers — and the six-section navigation, standalone guide page,
 new-grad first-year mode, plain-language guide search, guide sharing, whole-checklist sharing,
 the checklist export/share edge fixes, a local phone-calendar reminder, four front-end
-dedupe fixes, the `/policy` manual-body dedupe, the 34-city loading/coverage cleanup, the cross-module duplicate audit, the legacy-engine removal, and the coverage / cycle / visual gates, the first-paint shell and home declutter, the first-screen dependency split, and the accessibility pass, are shipped:
+dedupe fixes, the `/policy` manual-body dedupe, the 52-city loading/coverage cleanup, the cross-module duplicate audit, the legacy-engine removal, and the coverage / cycle / visual gates, the first-paint shell and home declutter, the first-screen dependency split, and the accessibility pass, are shipped:
 
 - [docs/POSITIONING.md](docs/POSITIONING.md) — one-sentence positioning, audience, three questions,
   IA v2, content model, P0/P1/P2, explicit non-goals
-- Six-section nav: 该做什么 / 能拿什么 / 怎么弄 / 算一算 / 问一问 / 政策与数据; `/guides` lists 29
+- Six-section nav: 该做什么 / 能拿什么 / 怎么弄 / 算一算 / 问一问 / 政策与数据; `/guides` lists 44
   L2 how-to entries in 9 categories, with `?cat=` deep links, plain-language search and one-card sharing; saved/generated checklists can be shared as one message
 - `/employee` now has a new-grad first-year mode: probation + regular months, annual tax and
   take-home; resident mode still blocked on city-level contribution data
 - [docs/REALITY-AND-SCOPE.md](docs/REALITY-AND-SCOPE.md) — 12 real-world blockers, 8 paths,
   60+ rights inventory, L1/L2/L3 standard, four home entries, 3-step onboarding, nine-section
   content template, four-level confidence, assistant + 7 templates, policy anchors
-- `/admin` and `/audit` now share `src/data/cityRules.ts`: one 34-city load path, exact
-  numerators/denominators for “all-source” 225/343 and “7 core fields” 186/238, no per-page
-  38/8 fallback lists
+- `/admin` and `/audit` now share `src/data/cityRules.ts`: one 52-city load path, exact
+  numerators/denominators computed from the loaded rules, no per-page fallback lists
 - 0.0.42 removes the remaining duplicate implementations: one default-parameter source for Web /
   CLI / API / MCP, one Node rule loader, one `isAbortError`, one official-link component, one
   Admin/Audit page scaffold, and `scenarios` no longer re-runs the engine behind `comparison`

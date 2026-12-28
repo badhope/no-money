@@ -1,129 +1,143 @@
 <div align="center">
 
+<img src="docs/assets/hero.png" alt="No Money — what you are owed, what to do, ask first" width="100%" />
+
 # No Money
 
-A plain-language guide to rights navigation and benefits for workers in China.
+**A plain-language rights navigation and public-service guide for workers in China: what to do, what you may be owed, and where to go.**
 
-[**English**](README.md) · [简体中文](README.zh-CN.md) · [官网](https://badhope.github.io/no-money/)
+[Website](https://badhope.github.io/no-money/) · [简体中文](README.zh-CN.md) · [Download](#download) · [License](#license)
 
-<img src="docs/screenshots/demo.gif" alt="Type a city name, press Enter, and the numbers update" width="720" />
+<p>
+  <img src="docs/assets/badges/license.svg" alt="License: PolyForm Noncommercial 1.0.0" height="28" />
+  <img src="docs/assets/badges/web.svg" alt="Web / PWA v0.1.27" height="28" />
+  <img src="docs/assets/badges/android.svg" alt="Android v0.4.2 native" height="28" />
+  <img src="docs/assets/badges/data.svg" alt="52 cities, 541 sources" height="28" />
+  <img src="docs/assets/badges/offline.svg" alt="Offline: PWA, Desktop, Mobile" height="28" />
+</p>
 
 </div>
 
-Work starts with questions nobody explains: how to register for social insurance, what happens when medical insurance lapses, which benefits you can claim, and where to go when an employer stops paying.
+---
 
-No Money turns those questions into a short, ordered list. It tells you what to do first, what you may be owed, and which official channel to use. A calculator sits inside the guide as a tool, not the other way around. The assistant is optional and never invents an amount, document number, or link.
+Work starts with questions nobody explains: how to register for social insurance, what happens when medical insurance lapses, how probation pay works, which subsidies you can claim, and where to go when an employer stops paying.
 
-## Download
-
-Windows 10 / 11 · x64 · v0.1.27
-
-- [NSIS installer](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.1.27_x64-setup.exe) · 4.06 MB
-- [MSI installer](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.1.27_x64_zh-CN.msi) · 5.02 MB
-- Mirrors: [GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.27) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.27)
-
-The installers are unsigned. Windows SmartScreen may warn about an unknown publisher; check the SHA-256 in [`releases/0.1.27/README.md`](releases/0.1.27/README.md) before running.
-
-### Android
-
-Android 8.0+ · v0.4.2 native · offline-first + online updates · 1.3 MB
-
-- [Android APK](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.4.2_android.apk) · SHA-256 `887e777eea7905e269db34463d3b7032f9cfafb777159f1b9b4d9157d8bc6d79`
-- Mirrors: [GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.27) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.27)
-- Native Java + Android View rewrite (no WebView): five bottom tabs (Home / First Lesson / My Checklist / City Entry / Tools), first-run role + city onboarding, 52-city local policy quick-reference with official source links (expanded clauses: 17-city medical tiers, 7-city housing-fund loan limits, 21 Guangdong unemployment standards; missing cities clearly marked “not collected” with official entry & hotline), 156 city-entry / policy link health checks with yellow warnings and update log, structured local answers (what to do first / bring / where / deadline), Canvas paper-ink desk, 8 scenario packs, 4 native calculators, full-text search with cited local Q&A (optional OpenAI-compatible AI explanation), online data updates with SHA-256 verification across three mirrors, new-version App notice, scoped update alerts (“only my city / role”, silently applies unrelated updates), IP city suggestion (can be turned off), local reminders with date + time and a “mark done” notification action, tagged/compressed on-device material vault, search synonyms + near-match suggestions, large-font mode, resizable compact wallpaper widget, checklist export to PNG/PDF, private on-device material vault, transparent backup/restore, TTS. Data matches Web v0.1.27; source and build: [`android/`](android/README.md).
-## Screenshots
-
-| Home · light | Dashboard |
-|---|---|
-| <img src="docs/screenshots/0.1.2/01-home-light-desktop.webp" alt="Home page in light mode" width="420" /> | <img src="docs/screenshots/0.1.2/02-dashboard-light-desktop.webp" alt="Dashboard with the first KPI card highlighted" width="420" /> |
-| **Rights** | **Tax planning** |
-| <img src="docs/screenshots/0.1.2/03-rights-light-desktop.webp" alt="Rights page with two assumptions side by side" width="420" /> | <img src="docs/screenshots/0.1.2/04-planning-light-desktop.webp" alt="Tax planning table with roomier rows" width="420" /> |
-| **Home · dark** | **Home · mobile** |
-| <img src="docs/screenshots/0.1.2/05-home-dark-desktop.webp" alt="Home page in dark mode" width="420" /> | <img src="docs/screenshots/0.1.2/06-home-light-mobile.webp" alt="Home page on a 390px-wide phone" width="220" /> |
+**No Money** turns those questions into an ordered checklist: what to do first, what you may be owed, which official channel handles it, and where the rule comes from. The calculator is a tool inside the guide, not the whole product. The assistant is optional and never invents an amount, document number, or link.
 
 ## What it helps with
 
-- **Find the next step.** Pick who you are first (five roles, each with its own first lesson), or use the 3-step wizard / eight ready-made checklists; the first action is always highlighted.
-- **Check what you may be owed.** Unpaid wages, injury, dismissal, unused leave, and other common disputes, with the legal basis shown.
-- **Understand the numbers.** Net income, effective hourly pay, income tax, pension contributions, and a new grad’s first year across probation and regular pay, with every assumption visible.
-- **Verify the source.** Each policy value is marked official, derived, or unverified. When a value is unverified, the result says so instead of pretending.
+- **Give the next step first.** Pick who you are — intern, new graduate, employed, freelance/gig, or job seeker — and get a first lesson, a checkable list, FAQs, and local official portals built for that role. A 3-step wizard and 8 scenario packs turn "I don't know where to start" into the first few things to do.
+- **Make how-to guides concrete.** 69 rights and how-to entries, including 44 L2 step-by-step guides with materials, steps, deadlines, pitfalls, and official links. Plain-language search, one-tap guide sharing, and whole-checklist forwarding included.
+- **Make the numbers visible.** Take-home pay, effective hourly wage, income tax and pension, a new grad's first year across probation and regular pay, and compensation estimates for unpaid wages, dismissal, injury, and more — with assumptions shown.
+- **Keep every claim traceable.** Every policy value is marked `official`, `derived`, or `unverified`; all 52 cities have local official portals, and all 21 Guangdong cities have all 9 policy parameters verified. If a value is not verified, the app says so instead of pretending.
 
-## Inside
+## Current screenshots
 
-| Area | What it answers |
+Captured from the current build on 2026-12-28 at a 1440 × 900 desktop viewport and a 390 × 844 phone viewport — no concept art.
+
+| Home · pick your role | First lesson · 3D workbench |
 |---|---|
-| **What to do** | A 3-step wizard and eight ready-made checklists, first action highlighted |
-| **First lesson by role** | Pick who you are first: intern / new graduate / employed / freelance-gig / job seeker — each gets its own plain-language basics, checkable checklist, 5–6 FAQs, 52-city official portals and tools; remembers your last role for one-tap continue; basics are clickable flashcards and the steps reveal one stage at a time; checklist supports add/mark/export/print/share; the wizard hands off to the matching first lesson. New-grad has 8 basics + 6-step 13-item track |
-| **What to claim** | Benefits and rights, each with its legal basis and deadline |
-| **How to do it** | 33 step-by-step L2 guides in 9 categories, with materials and official entry; plain-language search such as “can I get unemployment benefits after being laid off?”, one-tap sharing of a guide, and whole-checklist forwarding as one message |
-| **Run the numbers** | Take-home pay, effective hourly wage, tax and pension, plus a new-grad probation-to-regular first year |
-| **Ask** | Opens the assistant with your city and first checklist item prefilled |
-| **Policy & data** | Local insurance bases, minimum wage, tax rates, and every value's provenance |
+| <img src="docs/screenshots/0.1.27/01-home-light-desktop.webp" alt="Home page with warm paper and ink-green palette, serif headline, and five role entries" width="420" /> | <img src="docs/screenshots/0.1.27/02-workbench-light-desktop.webp" alt="First lesson 3D workbench with draggable paper objects and a seal, plus the selected lesson panel" width="420" /> |
+| **Run the numbers** | **Policy & data · 52-city provenance** |
+| <img src="docs/screenshots/0.1.27/03-dashboard-light-desktop.webp" alt="Calculator dashboard with monthly net income, rights score, and a donut chart" width="420" /> | <img src="docs/screenshots/0.1.27/04-policy-sources-light-desktop.webp" alt="Policy provenance page with a 52-city completeness grid and source composition chart" width="420" /> |
+| **Home · dark** | **Home · mobile** |
+| <img src="docs/screenshots/0.1.27/05-home-dark-desktop.webp" alt="Dark mode home page" width="420" /> | <img src="docs/screenshots/0.1.27/06-home-light-mobile.webp" alt="Home page on a 390px-wide phone" width="180" /> |
 
-## Run it
+The interface has its own "workbook" visual language: warm paper, ink green, a cinnabar seal, serif headlines, and a full dark theme. The first lesson includes a draggable, stampable 3D desk (with an automatic 2D fallback when WebGL is unavailable).
+
+## Download
+
+| Platform | Version | Direct download | Notes |
+|---|---|---|---|
+| **Windows 10 / 11 x64** | v0.1.27 | [NSIS installer](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.1.27_x64-setup.exe) · 4.06 MB<br>[MSI installer](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.1.27_x64_zh-CN.msi) · 5.02 MB | Tauri 2 desktop app; mirrors: [GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.27) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.27) |
+| **Android 8.0+** | v0.4.2 native | [APK](https://github.com/badhope/no-money/releases/download/v0.1.27/NoMoney_0.4.2_android.apk) · 1.3 MB | Pure Java + Android View, no WebView; mirrors: [GitCode](https://gitcode.com/badhope/no-money/tree/main/releases/0.1.27) · [Gitee](https://gitee.com/badhope/no-money/tree/main/releases/0.1.27) |
+| **Web / PWA** | v0.1.27 | [Open the web app](https://badhope.github.io/no-money/) | Installable on desktop or phone home screen; works offline after first load |
+
+The Windows installers are unsigned. SmartScreen may warn about an unknown publisher; check the SHA-256 in [`releases/0.1.27/README.md`](releases/0.1.27/README.md) before running.
+
+<details>
+<summary><b>What's inside Android 0.4.2</b> (SHA-256: <code>887e777e…d79</code>)</summary>
+
+- **First-run onboarding**: choose a role and city, stored on-device only; five native bottom tabs — Home / First Lesson / My Checklist / City Portal / Tools.
+- **52-city offline policy lookup**: minimum wage, pension and medical bases/rates, pension benefit base, and official source links; expanded clauses for 17 cities' 36 medical tiers, 7 cities' housing-fund loan rules, and all 21 Guangdong cities' unemployment standards; uncollected cities are clearly marked and linked to official portals instead of guessed.
+- **Local Q&A and tools**: structured answers (what to do first / bring / where / deadline / cautions), 8 scenario packs, 4 native calculators, full-text search with cited local answers (optional OpenAI-compatible endpoint), a Canvas paper-ink desk, and first-lesson read-aloud.
+- **Online, but optional**: incremental updates from three mirrors with SHA-256 verification, new-version notices, scoped alerts ("only my city and role"), opt-out IP city suggestion, and link health checks for 388 policy sources and city portals (failing links are highlighted and logged).
+- **On-device utilities**: date + time reminders with a "mark done" notification action, resizable home-screen widgets, checklist export to PNG/PDF, a tagged compressed material vault with EXIF stripping, backup/restore, large-font mode, and search synonyms with near-match suggestions.
+
+Full details: [`android/README.md`](android/README.md).
+
+</details>
+
+## Data, provenance, and limits
+
+Policy data is not presented as a finished truth. Every field carries a confidence level:
+
+- `official` — traced to a government document, official notice, or official portal;
+- `derived` — calculated from official figures with a stated method, not directly published;
+- `unverified` — no authoritative source yet; shown as an assumption or placeholder, never as a fact.
+
+Coverage: 52 cities, with all four local service channels (social insurance, medical insurance, housing fund, employment) filled for every city. **All 21 prefecture-level cities in Guangdong have all 9 policy parameters verified (0 pending).** For other cities, items without a current authoritative source remain `unverified` and link to the official portal. Platform per-order pay is always a commercial term — enter your own real rate.
+
+Maintenance: a monthly check flags sources older than 365 days, and a daily watch checks official policy-source URLs. Changes or failures open an issue and wait for human review before any rule changes. **These are maintenance alarms, not a real-time policy database.** The assistant answers only from the local knowledge base and rule files.
+
+## Four entry points
+
+| Entry point | Stack | Best for |
+|---|---|---|
+| **Web / PWA** | Vue 3 + Vite + Pinia, paper-and-ink design, offline-capable | Opening on a phone or desktop |
+| **Windows desktop** | Tauri 2 (v0.1.27) | Installing locally and working offline |
+| **Android native** | Pure Java + Android View (independent v0.4.2) | Offline policy lookup, checklists, and reminders on a phone |
+| **CLI / HTTP API / MCP** | Node / TypeScript, sharing the same calculation kernel | Automation, self-hosted read-only API, AI assistant tools |
+
+## Run it locally
 
 ```bash
 npm ci
-npm run dev        # web app
+npm run dev          # web app on port 3000
+npm test             # unit / component / rule and architecture gates
+npm run build        # typecheck + production build
+npm run doctor       # bundle, PWA, docs, link ownership, and data checks
+npm run test:e2e     # Playwright desktop + mobile flows
 ```
 
 ```bash
 npm run cli -- calc --city guangzhou
 npm run cli -- compare --cities guangzhou,shenzhen,dongguan
 npm run cli -- check
+npm run api          # listens on 127.0.0.1:8787 by default
 ```
 
-Also available as a Windows desktop app, an HTTP API, and an MCP tool for AI assistants. The same calculation kernel powers all of them. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
-
-## Data, in plain terms
-
-Policy data is not presented as a finished truth. Every field carries a confidence level:
-
-- `official` — traced to a government document and source link
-- `derived` — calculated from official figures, not directly published
-- `unverified` — no authoritative source yet; shown as an assumption, never as a fact
-
-Platform per-order pay is always unverified because it is a commercial rate, not a published policy. Enter your own rate to get a useful result.
-
-Coverage: 52 cities. All 21 prefecture-level cities in Guangdong are now complete: nine policy parameters per city (pension base and rules, medical base and rate, income-tax table, minimum wage, pension benefit base, sole-proprietor VAT and assessed income rate) are backed by official sources or derived from official figures, with zero pending items; all four local service channels (social insurance, medical insurance, housing fund, employment) are filled for all 52 cities (the 21 Guangdong cities plus 31 provincial capitals and major cities).
-
-The monthly freshness check fails when a source is older than a year and opens an issue with the failing cities and fields. A daily source watch also fetches the 204 official policy-source URLs registered in the rule files and policy library (homepages and service channels are excluded because their banners change daily), hashes the normalised page text and opens an issue when a page changes; a human reviews the original before any number is updated. These are maintenance alarms, not a claim that the policy is current in real time. The assistant answers from the local knowledge base and rule files only and does not query the latest policy online.
+Architecture is one-way: `views → components → stores → application → domain`. Every entry point calls the same calculation kernel. See [`AGENTS.md`](AGENTS.md), [`ARCHITECTURE.md`](ARCHITECTURE.md), [`docs/ENGINEERING.md`](docs/ENGINEERING.md), and [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
 ## Privacy
 
-No backend, no account, no telemetry, and no third-party JavaScript. The web app works offline once installed. Chat history and API keys stay in the browser unless you explicitly choose to remember them. The assistant only sends the question and calculation context to the endpoint you configure.
-
-## Development
-
-```bash
-npm test
-npm run test:e2e
-npm run typecheck
-npm run verify
-npm run verify:reality
-npm run kb:check
-npm run freshness:check
-npm run build
-npm run doctor
-```
-
-Architecture is one-way: `views → components → stores → application → domain`. Every entry point calls the same calculation kernel. See [ARCHITECTURE.md](ARCHITECTURE.md) and [AGENTS.md](AGENTS.md).
+**Core features have no account, no telemetry, and no backend of ours.** City, role, checklists, reminders, and materials stay on your device. The web app loads no third-party JavaScript. The AI assistant is off by default and only contacts the endpoint you configure. Android's IP city suggestion and online updates can both be turned off. Details: [`PRIVACY.md`](PRIVACY.md).
 
 ## Docs
 
 | Document | Contents |
 |---|---|
-| [docs/POSITIONING.md](docs/POSITIONING.md) | Product direction and information architecture |
-| [docs/REALITY-AND-SCOPE.md](docs/REALITY-AND-SCOPE.md) | Real-world constraints and scope |
-| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Web, Docker, desktop, API, and cache setup |
-| [docs/ENGINEERING.md](docs/ENGINEERING.md) | Local checks, CI, and release gates |
-| [docs/CONTENT-REVIEW.md](docs/CONTENT-REVIEW.md) | Content cadence, source rules, and reviewer sign-off |
-| [docs/VERSIONING.md](docs/VERSIONING.md) | Version and release policy |
-| [ROADMAP.md](ROADMAP.md) | What is shipped and what comes next |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute |
-| [SECURITY.md](SECURITY.md) | Security model and reporting |
-| [PRIVACY.md](PRIVACY.md) · [TERMS.md](TERMS.md) | Privacy and terms |
+| [`docs/POSITIONING.md`](docs/POSITIONING.md) | Product direction and information architecture |
+| [`docs/REALITY-AND-SCOPE.md`](docs/REALITY-AND-SCOPE.md) | Real-world constraints and scope |
+| [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Web, Docker, desktop, API, MCP, and caching |
+| [`docs/ENGINEERING.md`](docs/ENGINEERING.md) | Local checks, CI, and release gates |
+| [`docs/CONTENT-REVIEW.md`](docs/CONTENT-REVIEW.md) | Content cadence and source rules |
+| [`docs/VERSIONING.md`](docs/VERSIONING.md) | Versioning and release policy |
+| [`docs/ANDROID-ROADMAP.md`](docs/ANDROID-ROADMAP.md) | Android native delivery record |
+| [`ROADMAP.md`](ROADMAP.md) | What is shipped and what comes next |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute |
+| [`SECURITY.md`](SECURITY.md) | Security model and reporting |
+| [`PRIVACY.md`](PRIVACY.md) · [`TERMS.md`](TERMS.md) | Privacy policy and terms |
+| [`LICENSE.zh-CN.md`](LICENSE.zh-CN.md) · [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) | Chinese license summary and third-party notices |
 
 ## License
 
-[MIT](LICENSE)
+This project is released under the **PolyForm Noncommercial License 1.0.0** (source-available, noncommercial):
+
+- ✅ Allowed: personal study, research, experiments, hobby projects; use by educational institutions, charities, public research/health/safety organizations, environmental organizations, and government institutions; copying, modifying, and distributing for noncommercial purposes with copyright, license, and `Required Notice` preserved.
+- ❌ Not allowed: **any commercial use**, including selling, paid services, use in business operations, or integration into commercial products or commercial distribution.
+- 💼 Commercial licensing: prior written permission is required. Contact **3383432254@qq.com** (subject: `No Money commercial license`).
+
+The binding legal text is [`LICENSE`](LICENSE); a Chinese summary is in [`LICENSE.zh-CN.md`](LICENSE.zh-CN.md). Third-party dependencies remain under their own licenses (MIT / Apache-2.0, etc.), listed in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+
+> This tool is for navigation and planning, not legal, tax, or financial advice. Before any important decision, verify the official source and consult a qualified professional.

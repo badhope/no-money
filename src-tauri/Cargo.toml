@@ -1,10 +1,10 @@
 [package]
 name = "no-money"
 version = "0.1.27"
-description = "没钱 No Money — 灵活就业者收入精算与权益决策平台"
+description = "没钱 No Money — 面向中国劳动者的权益导航与办事平台（仅限非商业用途）"
 authors = ["badhope"]
 edition = "2021"
-license = "MIT"
+license-file = "../LICENSE"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }

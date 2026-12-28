@@ -2,7 +2,7 @@ name: Data freshness
 
 on:
   schedule:
-    # 每月 1 日 01:00 UTC（北京 09:00）检查 34 城来源是否超过 365 天。
+    # 每月 1 日 01:00 UTC（北京 09:00）检查 52 城来源是否超过 365 天。
     - cron: '0 1 1 * *'
   workflow_dispatch:
 
@@ -43,7 +43,7 @@ jobs:
             const report = fs.existsSync('freshness-report.txt')
               ? fs.readFileSync('freshness-report.txt', 'utf8').trim()
               : '检查失败，但没有生成 freshness-report.txt，请查看本 job 日志。';
-            const title = '[数据新鲜度] 34 城有来源超过 365 天';
+            const title = '[数据新鲜度] 52 城有来源超过 365 天';
             const body = [
               '月度新鲜度检查未通过。需要复核对应规则文件的 `sources[].retrievedAt`，不要为了变绿直接改日期。',
               '',

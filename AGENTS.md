@@ -23,7 +23,7 @@ A wrong number is worse than a missing feature.
 ```bash
 npm ci                    # install
 npm run dev               # web dev server (port 3000)
-npm test                  # 900 unit/component/rule tests
+npm test                  # unit / component / rule tests
 npm run test:coverage     # domain + application 覆盖率门禁（四项均 80%）
 npm run lint:cycles       # 含 .vue 的循环依赖扫描
 npm run typecheck         # source typecheck
@@ -34,8 +34,8 @@ npm run kb:check          # knowledge base sync check
 npm run verify:entrypoints# CLI / API / MCP / Web share one kernel
 npm run build             # typecheck + production build
 npm run doctor            # cross-cutting health check (bundle, docs, links ownership, PWA, data)
-npm run links:check       # HTTP-check the 16 public URLs in README / SECURITY / site
-npm run test:e2e          # 152 Playwright tests (desktop + mobile)
+npm run links:check       # HTTP-check public URLs in README / SECURITY / site
+npm run test:e2e          # Playwright tests (desktop + mobile)
 npm run cli -- --help     # CLI
 npm run mcp               # MCP server (stdio)
 npm run api               # HTTP API (port 8787)
@@ -55,7 +55,7 @@ src/
 ├── stores/        Pinia. All browser I/O lives here.
 ├── components/    UI
 ├── data/          City/province/rights catalog (src/data/rights/catalog.ts)
-└── views/         Nine pages (start, dashboard, scenario, planning, rights, policy, audit, admin, 404)
+└── views/         13 pages (start, graduate, path, guides, scenario, planning, rights, policy, employee, dashboard, audit, admin, 404)
 
 cli/               Command line entry
 mcp/               MCP server (stdio transport)
@@ -119,7 +119,8 @@ Every content item also carries `lastVerified`; stale items are re-labelled "待
 - Sub-path deployment (`VITE_BASE=/app/`) must work for routes, assets, PWA `start_url`/`scope`
   and `navigateFallback`. Use `%BASE_URL%` in `index.html`, not hardcoded `/`.
 - PWA: app shell precached; `rules/*.json` and `knowledge/*.json` use StaleWhileRevalidate;
-  no user data cached.
+  `vendor-three` / `echarts` / `naive-ui` and 3D textures use runtime CacheFirst; no user data cached.
+- Three.js must stay a separate lazy chunk (`vendor-three`), never in first-screen preload.
 - Chunk-load failure must show a refresh prompt (`src/app/router.ts` + `src/main.ts`).
 
 Run `npm run build && npm run doctor` after any change that touches imports, chunks or `index.html`.
@@ -162,7 +163,15 @@ Keep commits scoped. Never mix a refactor with a behavior change.
 ## Release
 
 See `docs/VERSIONING.md`. Three files carry the version (`package.json`, `tauri.conf.json`, `Cargo.toml`);
-`node scripts/bump-version.mjs X.Y.Z` updates all three.
+`node scripts/bump-version.mjs X.Y.Z` updates all three, and the two lockfiles must be kept in sync too.
+Public commits go to `origin` (GitHub), `gitee`, and `gitcode`; only `main` is kept.
+
+## License
+
+Source-available under **PolyForm Noncommercial License 1.0.0**: learning, research, personal use and
+nonprofit organizations only. Commercial use requires prior written permission
+(contact: 3383432254@qq.com). Third-party dependencies keep their own licenses (see
+`THIRD-PARTY-NOTICES.md`). See `LICENSE`, `LICENSE.zh-CN.md`, and `TERMS.md`.
 
 ## What not to do
 
