@@ -1,0 +1,959 @@
+{
+  "checkedAt": "2027-01-02T07:41:21.367Z",
+  "total": 156,
+  "ok": 21,
+  "unreachable": 135,
+  "unreachableTargets": [
+    {
+      "url": "https://rsj.beijing.gov.cn/",
+      "label": "北京·社会保险",
+      "city": "beijing",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://ybj.beijing.gov.cn/",
+      "label": "北京·医疗保险",
+      "city": "beijing",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://gjj.beijing.gov.cn/",
+      "label": "北京·住房公积金",
+      "city": "beijing",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://rsj.sh.gov.cn/",
+      "label": "上海·社会保险",
+      "city": "shanghai",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.shzfgjj.cn/",
+      "label": "上海·住房公积金",
+      "city": "shanghai",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://hrss.sz.gov.cn/",
+      "label": "深圳·社会保险",
+      "city": "shenzhen",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://hsa.sz.gov.cn/",
+      "label": "深圳·医疗保险",
+      "city": "shenzhen",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://cdhrss.chengdu.gov.cn/",
+      "label": "成都·社会保险",
+      "city": "chengdu",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://cdyb.chengdu.gov.cn/ylbzj/",
+      "label": "成都·医疗保险",
+      "city": "chengdu",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://cdzfgjj.chengdu.gov.cn/",
+      "label": "成都·住房公积金",
+      "city": "chengdu",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://rlsbj.cq.gov.cn/",
+      "label": "重庆·社会保险",
+      "city": "chongqing",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://ylbzj.cq.gov.cn/",
+      "label": "重庆·医疗保险",
+      "city": "chongqing",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://gjj.wuhan.gov.cn/",
+      "label": "武汉·住房公积金",
+      "city": "wuhan",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://xahrss.xa.gov.cn/",
+      "label": "西安·社会保险",
+      "city": "xian",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://ybj.xa.gov.cn/",
+      "label": "西安·医疗保险",
+      "city": "xian",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://zfgjj.xa.gov.cn/",
+      "label": "西安·住房公积金",
+      "city": "xian",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://zzrs.zhengzhou.gov.cn/",
+      "label": "郑州·社会保险",
+      "city": "zhengzhou",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://hrss.hangzhou.gov.cn/",
+      "label": "杭州·社会保险",
+      "city": "hangzhou",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.hangzhou.gov.cn/col/col1229460765/index.html",
+      "label": "杭州·医疗保险",
+      "city": "hangzhou",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://gjj.hangzhou.gov.cn/",
+      "label": "杭州·住房公积金",
+      "city": "hangzhou",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://dghrss.dg.gov.cn/",
+      "label": "东莞·社会保险",
+      "city": "dongguan",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.dg.gov.cn/ylbzj/index.html",
+      "label": "东莞·医疗保险",
+      "city": "dongguan",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://dggjj.dg.gov.cn/",
+      "label": "东莞·住房公积金",
+      "city": "dongguan",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://zhrsj.zhuhai.gov.cn/",
+      "label": "珠海·社会保险",
+      "city": "zhuhai",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.zhuhai.gov.cn/ylbzj/",
+      "label": "珠海·医疗保险",
+      "city": "zhuhai",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://gjj.zhuhai.gov.cn/",
+      "label": "珠海·住房公积金",
+      "city": "zhuhai",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.shantou.gov.cn/hrss/",
+      "label": "汕头·社会保险",
+      "city": "shantou",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.shantou.gov.cn/ylbzj/index.html",
+      "label": "汕头·医疗保险",
+      "city": "shantou",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.shantou.gov.cn/stszjj/",
+      "label": "汕头·住房公积金",
+      "city": "shantou",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://hrss.foshan.gov.cn/",
+      "label": "佛山·社会保险",
+      "city": "foshan",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.foshan.gov.cn/gzjg/fsylbzj/",
+      "label": "佛山·医疗保险",
+      "city": "foshan",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://fsgjj.foshan.gov.cn/",
+      "label": "佛山·住房公积金",
+      "city": "foshan",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.sg.gov.cn/bmpdlm/rlzyhshbzj/",
+      "label": "韶关·社会保险",
+      "city": "shaoguan",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.sg.gov.cn/sgylbzj/",
+      "label": "韶关·医疗保险",
+      "city": "shaoguan",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://gjj.sg.gov.cn/",
+      "label": "韶关·住房公积金",
+      "city": "shaoguan",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://www.heyuan.gov.cn/hysrsj/",
+      "label": "河源·社会保险",
+      "city": "heyuan",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://www.heyuan.gov.cn/hysylbzj/",
+      "label": "河源·医疗保险",
+      "city": "heyuan",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://www.heyuan.gov.cn/bmjy/hyszfgjjglzx/",
+      "label": "河源·住房公积金",
+      "city": "heyuan",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.meizhou.gov.cn/zwgk/zfjg/srlzyhshbzj/",
+      "label": "梅州·社会保险",
+      "city": "meizhou",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.meizhou.gov.cn/zwgk/zfjg/sylbzj/",
+      "label": "梅州·医疗保险",
+      "city": "meizhou",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.meizhou.gov.cn/zwgk/zfjg/sgjjzx/",
+      "label": "梅州·住房公积金",
+      "city": "meizhou",
+      "service": "housing",
+      "httpStatus": 521,
+      "error": "HTTP 521"
+    },
+    {
+      "url": "http://rsj.huizhou.gov.cn/",
+      "label": "惠州·社会保险",
+      "city": "huizhou",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.huizhou.gov.cn/bmpd/hzsylbzj/",
+      "label": "惠州·医疗保险",
+      "city": "huizhou",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://hzgjj.huizhou.gov.cn/",
+      "label": "惠州·住房公积金",
+      "city": "huizhou",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://www.shanwei.gov.cn/swrsj/",
+      "label": "汕尾·社会保险",
+      "city": "shanwei",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.shanwei.gov.cn/swybj/",
+      "label": "汕尾·医疗保险",
+      "city": "shanwei",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.shanwei.gov.cn/swzfjs/",
+      "label": "汕尾·住房公积金",
+      "city": "shanwei",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://www.yangjiang.gov.cn/yjrsj/",
+      "label": "阳江·社会保险",
+      "city": "yangjiang",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://www.yangjiang.gov.cn/yjylbzj/",
+      "label": "阳江·医疗保险",
+      "city": "yangjiang",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.zhanjiang.gov.cn/zjsylbzj/",
+      "label": "湛江·医疗保险",
+      "city": "zhanjiang",
+      "service": "medical",
+      "httpStatus": 404,
+      "error": "HTTP 404"
+    },
+    {
+      "url": "http://mmrs.maoming.gov.cn/",
+      "label": "茂名·社会保险",
+      "city": "maoming",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://www.maoming.gov.cn/mmylbzj/",
+      "label": "茂名·医疗保险",
+      "city": "maoming",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://www.maoming.gov.cn/mmzfgjj/",
+      "label": "茂名·住房公积金",
+      "city": "maoming",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.zhaoqing.gov.cn/zqrsj/",
+      "label": "肇庆·社会保险",
+      "city": "zhaoqing",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.zhaoqing.gov.cn/zqylj/",
+      "label": "肇庆·医疗保险",
+      "city": "zhaoqing",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://zqgjj.net/ish/",
+      "label": "肇庆·住房公积金",
+      "city": "zhaoqing",
+      "service": "housing",
+      "httpStatus": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "url": "http://www.gdqy.gov.cn/channel/srlzyhshbz/",
+      "label": "清远·社会保险",
+      "city": "qingyuan",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://www.gdqy.gov.cn/qyylbzj/",
+      "label": "清远·医疗保险",
+      "city": "qingyuan",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://www.gdqy.gov.cn/channel/qysgjj/",
+      "label": "清远·住房公积金",
+      "city": "qingyuan",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://hsa.zs.gov.cn/",
+      "label": "中山·医疗保险",
+      "city": "zhongshan",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.chaozhou.gov.cn/zwgk/szfgz/srlzy/",
+      "label": "潮州·社会保险",
+      "city": "chaozhou",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.chaozhou.gov.cn/zwgk/szfgz/sylbz/",
+      "label": "潮州·医疗保险",
+      "city": "chaozhou",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.chaozhou.gov.cn/zwgk/szsydw/szfgjj/index.html",
+      "label": "潮州·住房公积金",
+      "city": "chaozhou",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://www.jieyang.gov.cn/rsj/",
+      "label": "揭阳·社会保险",
+      "city": "jieyang",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://www.jieyang.gov.cn/ylbz/",
+      "label": "揭阳·医疗保险",
+      "city": "jieyang",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.jygjj.cn/jyweb/website/index.html",
+      "label": "揭阳·住房公积金",
+      "city": "jieyang",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.yunfu.gov.cn/yfybj/",
+      "label": "云浮·医疗保险",
+      "city": "yunfu",
+      "service": "medical",
+      "httpStatus": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "url": "https://www.yunfu.gov.cn/yfgjj/",
+      "label": "云浮·住房公积金",
+      "city": "yunfu",
+      "service": "housing",
+      "httpStatus": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "url": "https://hrss.tj.gov.cn/",
+      "label": "天津·社会保险",
+      "city": "tianjin",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://ylbz.tj.gov.cn/",
+      "label": "天津·医疗保险",
+      "city": "tianjin",
+      "service": "medical",
+      "httpStatus": 403,
+      "error": "HTTP 403"
+    },
+    {
+      "url": "http://www.zfgjj.cn/",
+      "label": "天津·住房公积金",
+      "city": "tianjin",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://rsj.nanjing.gov.cn/",
+      "label": "南京·社会保险",
+      "city": "nanjing",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://ybj.nanjing.gov.cn/",
+      "label": "南京·医疗保险",
+      "city": "nanjing",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://gjj.nanjing.gov.cn/",
+      "label": "南京·住房公积金",
+      "city": "nanjing",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://gjj.suzhou.gov.cn/",
+      "label": "苏州·住房公积金",
+      "city": "suzhou",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://rsj.changsha.gov.cn/",
+      "label": "长沙·社会保险",
+      "city": "changsha",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://ybj.changsha.gov.cn/",
+      "label": "长沙·医疗保险",
+      "city": "changsha",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://gjjzx.changsha.gov.cn/",
+      "label": "长沙·住房公积金",
+      "city": "changsha",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://rsj.sjz.gov.cn/",
+      "label": "石家庄·社会保险",
+      "city": "shijiazhuang",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://ylbzj.sjz.gov.cn/",
+      "label": "石家庄·医疗保险",
+      "city": "shijiazhuang",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://wx.sjzgjj.cn/",
+      "label": "石家庄·住房公积金",
+      "city": "shijiazhuang",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://rsj.taiyuan.gov.cn/",
+      "label": "太原·社会保险",
+      "city": "taiyuan",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://ybzx.taiyuan.gov.cn/",
+      "label": "太原·医疗保险",
+      "city": "taiyuan",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://zfgjj.taiyuan.gov.cn/",
+      "label": "太原·住房公积金",
+      "city": "taiyuan",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://rsj.huhhot.gov.cn/",
+      "label": "呼和浩特·社会保险",
+      "city": "huhehaote",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://ybj.huhhot.gov.cn/",
+      "label": "呼和浩特·医疗保险",
+      "city": "huhehaote",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.hhhtgjj.org.cn/website/index.html",
+      "label": "呼和浩特·住房公积金",
+      "city": "huhehaote",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://rsj.shenyang.gov.cn/",
+      "label": "沈阳·社会保险",
+      "city": "shenyang",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://ybj.shenyang.gov.cn/",
+      "label": "沈阳·医疗保险",
+      "city": "shenyang",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://sygjj.shenyang.gov.cn/",
+      "label": "沈阳·住房公积金",
+      "city": "shenyang",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://ccrs.changchun.gov.cn/",
+      "label": "长春·社会保险",
+      "city": "changchun",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://ccyb.changchun.gov.cn/",
+      "label": "长春·医疗保险",
+      "city": "changchun",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://zfgjj.changchun.gov.cn/",
+      "label": "长春·住房公积金",
+      "city": "changchun",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.harbin.gov.cn/haerbin/c107195/",
+      "label": "哈尔滨·社会保险",
+      "city": "haerbin",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.harbin.gov.cn/haerbin/zdgkjbmlfd/",
+      "label": "哈尔滨·医疗保险",
+      "city": "haerbin",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.hrbgjj.org.cn/",
+      "label": "哈尔滨·住房公积金",
+      "city": "haerbin",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://rsj.hefei.gov.cn/",
+      "label": "合肥·社会保险",
+      "city": "hefei",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://ybj.hefei.gov.cn/",
+      "label": "合肥·医疗保险",
+      "city": "hefei",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://gjjzx.hefei.gov.cn/",
+      "label": "合肥·住房公积金",
+      "city": "hefei",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.fuzhou.gov.cn/zgfzzt/srsj/fzrs/",
+      "label": "福州·社会保险",
+      "city": "fuzhou",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://ybj.fuzhou.gov.cn/",
+      "label": "福州·医疗保险",
+      "city": "fuzhou",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://zfgjj.fuzhou.gov.cn/",
+      "label": "福州·住房公积金",
+      "city": "fuzhou",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://rsj.nc.gov.cn/",
+      "label": "南昌·社会保险",
+      "city": "nanchang",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://ybj.nc.gov.cn/",
+      "label": "南昌·医疗保险",
+      "city": "nanchang",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://ncgjj.nc.gov.cn/",
+      "label": "南昌·住房公积金",
+      "city": "nanchang",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://jnhrss.jinan.gov.cn/",
+      "label": "济南·社会保险",
+      "city": "jinan",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://ybj.jinan.gov.cn/",
+      "label": "济南·医疗保险",
+      "city": "jinan",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://gjj.jinan.gov.cn/",
+      "label": "济南·住房公积金",
+      "city": "jinan",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://rsj.nanning.gov.cn/",
+      "label": "南宁·社会保险",
+      "city": "nanning",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://ybj.nanning.gov.cn/",
+      "label": "南宁·医疗保险",
+      "city": "nanning",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://gjj.nanning.gov.cn/",
+      "label": "南宁·住房公积金",
+      "city": "nanning",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://rsj.haikou.gov.cn/",
+      "label": "海口·社会保险",
+      "city": "haikou",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://ybj.haikou.gov.cn/",
+      "label": "海口·医疗保险",
+      "city": "haikou",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://gjj.hainan.gov.cn/",
+      "label": "海口·住房公积金",
+      "city": "haikou",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://rsj.guiyang.gov.cn/",
+      "label": "贵阳·社会保险",
+      "city": "guiyang",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://ybj.guiyang.gov.cn/",
+      "label": "贵阳·医疗保险",
+      "city": "guiyang",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://gjj.guiyang.gov.cn/",
+      "label": "贵阳·住房公积金",
+      "city": "guiyang",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://rsj.km.gov.cn/",
+      "label": "昆明·社会保险",
+      "city": "kunming",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://ybj.km.gov.cn/",
+      "label": "昆明·医疗保险",
+      "city": "kunming",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://zfgjj.km.gov.cn/",
+      "label": "昆明·住房公积金",
+      "city": "kunming",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://hrss.lasa.gov.cn/",
+      "label": "拉萨·社会保险",
+      "city": "lasa",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://ybj.lasa.gov.cn/",
+      "label": "拉萨·医疗保险",
+      "city": "lasa",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://zfgjj.zjt.xizang.gov.cn/",
+      "label": "拉萨·住房公积金",
+      "city": "lasa",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://rsj.lanzhou.gov.cn/",
+      "label": "兰州·社会保险",
+      "city": "lanzhou",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://ybj.lanzhou.gov.cn/",
+      "label": "兰州·医疗保险",
+      "city": "lanzhou",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "http://gjj.lanzhou.gov.cn/",
+      "label": "兰州·住房公积金",
+      "city": "lanzhou",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://xnsrsj.xining.gov.cn/",
+      "label": "西宁·社会保险",
+      "city": "xining",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://ybj.qinghai.gov.cn/xnyb/index.html",
+      "label": "西宁·医疗保险",
+      "city": "xining",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.xnzfgjj.com/",
+      "label": "西宁·住房公积金",
+      "city": "xining",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://rsj.yinchuan.gov.cn/",
+      "label": "银川·社会保险",
+      "city": "yinchuan",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.yinchuan.gov.cn/xxgk/bmxxgkml/ycsylbzj/",
+      "label": "银川·医疗保险",
+      "city": "yinchuan",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://gjj.yinchuan.gov.cn/",
+      "label": "银川·住房公积金",
+      "city": "yinchuan",
+      "service": "housing",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.wlmq.gov.cn/wlmqs/c119187/bm_com_list.shtml",
+      "label": "乌鲁木齐·社会保险",
+      "city": "wulumuqi",
+      "service": "social",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://www.wlmq.gov.cn/wlmqs/c119364/bm_com_list.shtml",
+      "label": "乌鲁木齐·医疗保险",
+      "city": "wulumuqi",
+      "service": "medical",
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://xjgjj.xjjs.gov.cn/wlmqgjj/index.htm",
+      "label": "乌鲁木齐·住房公积金",
+      "city": "wulumuqi",
+      "service": "housing",
+      "error": "fetch failed"
+    }
+  ]
+}
